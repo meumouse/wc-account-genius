@@ -1,0 +1,99 @@
+/*
+ * Tailwind CSS 4 for a page we don't own (wp-admin, any theme).
+ *
+ * - No preflight: it would restyle the whole page. A reset scoped to our mount points replaces it.
+ * - Prefix `ag:` (`ag:flex`, `ag:hover:bg-primary`): no clash with themes built with Tailwind, and the
+ *   theme variables come out as `--ag-*`, the same names the appearance tokens override.
+ * - `important`: Tailwind emits utilities inside cascade layers, and unlayered CSS (themes,
+ *   wp-admin) always beats layered CSS. Important declarations reverse that order.
+ * - `source(none)`: each entry declares the folders it scans, so the customer panel never ships
+ *   the admin's utilities.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme) prefix(ag);
+@import "tailwindcss/utilities.css" layer(utilities) important source(none);
+
+/*
+ * Design tokens. Defaults only: the appearance settings (phase 6) print overrides of these
+ * variables on the mount point, e.g. `#ag-customer { --ag-color-primary: #111; }`.
+ */
+@theme {
+  --color-primary: #008aff;
+  --color-primary-hover: #0070d1;
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #1f2937;
+  --color-secondary-hover: #111827;
+  --color-secondary-contrast: #ffffff;
+  --color-surface: #ffffff;
+  --color-background: #f5f7fa;
+  --color-text: #1f2937;
+  --color-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0284c7;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+}
+
+/*
+ * Scoped reset (replaces preflight). Unlayered and scoped by id, so it beats theme selectors such as
+ * `.woocommerce button.button`; the important utilities still beat it. Content we don't render
+ * (shortcodes, third-party endpoints) goes inside `.ag-raw` and keeps the theme styles.
+ */
+:is(#ag-admin, #ag-customer) :where(*, ::before, ::after):not(:where(.ag-raw, .ag-raw *)) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  border-color: var(--ag-color-border);
+}
+
+:is(#ag-admin, #ag-customer) :where(button, input, select, textarea):not(:where(.ag-raw *)) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  background: transparent;
+  box-shadow: none;
+  min-height: 0;
+  appearance: none;
+}
+
+:is(#ag-admin, #ag-customer) :where(button, [role="button"]):not(:where(.ag-raw *)) {
+  cursor: pointer;
+}
+
+:is(#ag-admin, #ag-customer) :where(a):not(:where(.ag-raw *)) {
+  color: inherit;
+  text-decoration: inherit;
+  box-shadow: none;
+}
+
+:is(#ag-admin, #ag-customer) :where(h1, h2, h3, h4, h5, h6):not(:where(.ag-raw *)) {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: inherit;
+}
+
+:is(#ag-admin, #ag-customer) :where(ol, ul, menu):not(:where(.ag-raw *)) {
+  list-style: none;
+}
+
+:is(#ag-admin, #ag-customer) :where(img, svg, video):not(:where(.ag-raw *)) {
+  display: block;
+  max-width: 100%;
+}
+
+:is(#ag-admin, #ag-customer) :where(table):not(:where(.ag-raw *)) {
+  border-collapse: collapse;
+  width: auto;
+}

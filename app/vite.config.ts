@@ -1,0 +1,44 @@
+/// <reference types="vitest/config" />
+import { defineConfig } from 'vite';
+import vue from '@vitejs/plugin-vue';
+import tailwindcss from '@tailwindcss/vite';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import boxiconsCatalog from './build/boxicons-catalog.ts';
+
+const root = dirname(fileURLToPath(import.meta.url));
+
+export default defineConfig({
+  base: './',
+  plugins: [vue(), tailwindcss(), boxiconsCatalog()],
+  resolve: {
+    alias: {
+      '@': resolve(root, 'src'),
+    },
+  },
+  build: {
+    outDir: resolve(root, 'dist'),
+    emptyOutDir: true,
+    // Outside a dot-folder: WordPress.org Plugin Check rejects hidden files.
+    manifest: 'manifest.json',
+    sourcemap: false,
+    rollupOptions: {
+      // Two entries of one build: they share the chunks of src/shared (components, API client, i18n).
+      input: {
+        admin: resolve(root, 'src/admin/main.ts'),
+        customer: resolve(root, 'src/customer/main.ts'),
+      },
+      output: {
+        // Hashed entries, enqueued without a "?ver=" query: lazy chunks import the entry by its bare URL,
+        // and a query string would make the browser evaluate (and mount) a second copy of the app.
+        entryFileNames: '[name]/app-[hash].js',
+        // WordPress.org rejects unusual file names; keep chunk names to [A-Za-z0-9-].
+        chunkFileNames: (chunk) => `chunks/${chunk.name.replace(/[^A-Za-z0-9-]+/g, '-')}-[hash].js`,
+        assetFileNames: (asset) => (asset.names?.[0]?.endsWith('.css') ? 'styles/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]'),
+      },
+    },
+  },
+  test: {
+    include: ['src/**/*.test.ts', 'build/**/*.test.ts'],
+  },
+});

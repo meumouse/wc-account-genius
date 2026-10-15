@@ -1,0 +1,11 @@
+@import "./tailwind.css";
+
+@source "../admin";
+@source "../shared";
+
+#ag-admin {
+  font-family: var(--ag-font-sans);
+  color: var(--ag-color-text);
+  line-height: 1.5;
+  margin-top: 1rem;
+}

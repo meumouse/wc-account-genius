@@ -1,0 +1,196 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Core;
+
+use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
+use MeuMouse\Account_Genius\Admin\Menu;
+use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
+use MeuMouse\Account_Genius\Frontend\Render_Mode;
+use MeuMouse\Account_Genius\Frontend\Renderer;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Plugin kernel: defines constants, builds the service container and wires the core services.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Core
+ * @author MeuMouse.com
+ */
+final class Plugin {
+
+	/**
+	 * Booted instance.
+	 *
+	 * @since 3.0.0
+	 * @var Plugin|null
+	 */
+	private static ?Plugin $instance = null;
+
+	/**
+	 * Service container.
+	 *
+	 * @since 3.0.0
+	 * @var Container
+	 */
+	private Container $container;
+
+	/**
+	 * Boot the plugin once.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $file Absolute path to the main plugin file.
+	 * @param string $version Plugin version.
+	 * @return Plugin
+	 */
+	public static function boot( string $file, string $version ): Plugin {
+		if ( null === self::$instance ) {
+			self::$instance = new self( $file, $version );
+		}
+
+		return self::$instance;
+	}
+
+	/**
+	 * Get the booted instance.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return Plugin|null
+	 */
+	public static function instance(): ?Plugin {
+		return self::$instance;
+	}
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $file Main plugin file.
+	 * @param string $version Plugin version.
+	 */
+	private function __construct( private string $file, private string $version ) {
+		$this->define_constants();
+
+		require_once ACCOUNT_GENIUS_SRC . 'Core/Functions.php';
+
+		$this->container = new Container();
+		$this->register_services();
+		$this->register_hooks();
+	}
+
+	/**
+	 * Get the service container.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return Container
+	 */
+	public function container(): Container {
+		return $this->container;
+	}
+
+	/**
+	 * Get the plugin version.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	public function version(): string {
+		return $this->version;
+	}
+
+	/**
+	 * Define the plugin constants.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return void
+	 */
+	private function define_constants(): void {
+		$constants = array(
+			'ACCOUNT_GENIUS_VERSION'        => $this->version,
+			'ACCOUNT_GENIUS_FILE'           => $this->file,
+			'ACCOUNT_GENIUS_BASENAME'       => plugin_basename( $this->file ),
+			'ACCOUNT_GENIUS_DIR'            => plugin_dir_path( $this->file ),
+			'ACCOUNT_GENIUS_SRC'            => plugin_dir_path( $this->file ) . 'admin/src/',
+			'ACCOUNT_GENIUS_URL'            => plugin_dir_url( $this->file ),
+			'ACCOUNT_GENIUS_SLUG'           => 'wc-account-genius',
+			'ACCOUNT_GENIUS_REST_NAMESPACE' => 'account-genius/v1',
+		);
+
+		foreach ( $constants as $name => $value ) {
+			if ( ! defined( $name ) ) {
+				// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.VariableConstantNameFound -- every name above starts with ACCOUNT_GENIUS_.
+				define( $name, $value );
+			}
+		}
+	}
+
+	/**
+	 * Register the core services in the container.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return void
+	 */
+	private function register_services(): void {
+		$c = $this->container;
+
+		$c->set( 'vite', fn() => new Vite_Manifest( ACCOUNT_GENIUS_DIR . 'app/dist/', ACCOUNT_GENIUS_URL . 'app/dist/' ) );
+		$c->set( 'frontend.mode', fn() => new Render_Mode() );
+		$c->set( 'frontend.assets', fn( Container $c ) => new Frontend_Assets( $c->get( 'vite' ), $c->get( 'frontend.mode' ) ) );
+		$c->set( 'frontend.renderer', fn( Container $c ) => new Renderer( $c->get( 'frontend.mode' ) ) );
+	}
+
+	/**
+	 * Wire the core services to WordPress.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return void
+	 */
+	private function register_hooks(): void {
+		$c = $this->container;
+
+		Compatibility::register();
+		Dependencies::register();
+
+		// MDS has no language packs: the maintained locales ship compiled in languages/.
+		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
+		add_action( 'admin_init', array( Upgrader::class, 'maybe_upgrade' ) );
+
+		// The customer panel needs WooCommerce, which loads after this plugin (alphabetical order).
+		add_action( 'plugins_loaded', function() use ( $c ) {
+			if ( ! Dependencies::has_woocommerce() ) {
+				return;
+			}
+
+			$c->get( 'frontend.renderer' )->register_hooks();
+			$c->get( 'frontend.assets' )->register_hooks();
+		}, 20 );
+
+		if ( is_admin() ) {
+			( new Menu() )->register_hooks();
+			( new Admin_Assets( $c->get( 'vite' ) ) )->register_hooks();
+		}
+	}
+
+	/**
+	 * Point the text domain at the bundled languages/ directory.
+	 *
+	 * Only the path is registered: WordPress loads the .mo just in time, and a language pack in
+	 * wp-content/languages/plugins/ still takes precedence.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return void
+	 */
+	public function load_textdomain(): void {
+		load_plugin_textdomain( 'wc-account-genius', false, dirname( ACCOUNT_GENIUS_BASENAME ) . '/languages' );
+	}
+}

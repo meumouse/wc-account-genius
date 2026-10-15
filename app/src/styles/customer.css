@@ -1,0 +1,11 @@
+@import "./tailwind.css";
+
+@source "../customer";
+@source "../shared";
+
+/* The panel inherits the theme typography unless the appearance settings pick a font. */
+#ag-customer {
+  font-family: var(--ag-font-panel, inherit);
+  color: var(--ag-color-text);
+  line-height: 1.5;
+}

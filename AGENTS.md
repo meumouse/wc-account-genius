@@ -1,0 +1,167 @@
+# AGENTS.md — Account Genius guide for AI agents and developers
+
+Canonical entry point for working on Account Genius 3. Read it before editing anything. The phased
+roadmap lives in [`docs/PLANO-V3.md`](docs/PLANO-V3.md); spike conclusions live in [`docs/spikes/`](docs/spikes/).
+The architecture follows the Headpress plugin (same author): `/admin` for the PHP backend, `/app` for
+the Vue frontend, REST routes as the only contract between them.
+
+> **Free software, distributed through MeuMouse.** GPLv2 or later, shipped through the Modular
+> Distribution Service (MDS) with the MDS PHP SDK. The license gates **updates and version downloads
+> only**, never a feature. WordPress.org review rules still guide the code: no remote code, no external
+> request before the owner enables the feature that makes it, no tracking, and no minified asset
+> without its source (the package ships `app/src`).
+
+---
+
+## 0. Golden rules
+
+1. **API first.** Every capability is a REST endpoint (`account-genius/v1`) before it is a screen. The
+   admin panel and the customer panel are clients of the same contracts; PHP renders mount points
+   only (exception: the `server` renderer for third-party My Account endpoints).
+2. **Components, not raw HTML.** Views compose components from `app/src/shared/ui`; native controls
+   (`<button>`, `<input>`, `<select>`, `<textarea>`, `<table>`, `<a>`) exist only inside the component
+   that owns them. Missing a piece? Create a reusable component.
+3. **Tokens, not values.** Customer panel components read design tokens (CSS variables) only, so the
+   appearance settings can restyle everything. No hard-coded colors, radii or shadows in views.
+4. **Tailwind, not CSS.** The only `.css` files are the Tailwind entries in `app/src/styles/`. Variant
+   maps live in `.ts` files next to their component (see `shared/ui/button.ts`).
+5. **Extend, don't edit the core.** Features are modules; add-ons use `Account_Genius/...` hooks and the
+   JS registry. If an add-on would need to edit the core, add the extension point.
+6. **Match the surrounding code.** Style, naming and comment density follow the neighboring file.
+7. **Don't invent APIs.** Confirm a symbol exists (repository, WooCommerce source, node_modules) before
+   using it. Boxicons 3 names differ from Boxicons 2 (`bx-log-out` has no direct equivalent).
+8. **Everything in the repository is written in English** (identifiers, comments, docblocks, commit
+   messages, source strings). Users get pt_BR and es_ES through the i18n pipeline. The roadmap in
+   `docs/PLANO-V3.md` is the one Portuguese document, written for the product owner.
+9. **No authorship or tool attribution** in commits, PRs, docblocks or changelogs.
+10. **Don't commit, push, publish or run destructive commands** without an explicit request.
+11. **`legacy/v2/` is read-only reference** for the migration (phase 1). It is never loaded or shipped.
+
+---
+
+## 1. Requirements
+
+PHP 8.1+, WordPress 6.8+, WooCommerce 9.0+ (HPOS and cart/checkout blocks declared compatible).
+Tooling: Node 24, Composer 2. Avoid PHP functions newer than 8.1 (`array_find`, `json_validate`…):
+they parse on 8.1 but fatal at runtime, and `npm run lint:php` can't catch them.
+
+## 2. Layout
+
+```
+wc-account-genius.php      Bootstrap: PHP check, autoload, MDS SDK loader, Plugin::boot()
+admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => admin/src/
+  src/Core/                Plugin (kernel), Container, Activator/Deactivator/Upgrader, Capabilities,
+                           Compatibility, Dependencies, Vite_Manifest, Functions.php
+  src/Admin/               Menu (WooCommerce submenu), Assets, Views/App_View (mount point)
+  src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Views/canvas.php
+app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4
+  build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
+  src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
+  src/customer/            Customer entry: main.ts, App.vue, router (history), layouts/, views/
+  src/shared/              ui/ (components), icons/, api/, i18n/
+  src/styles/              tailwind.css (shared), admin.css, customer.css
+scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs
+docs/                      Roadmap, spikes, API docs
+legacy/v2/                 Version 2 source, migration reference only
+```
+
+Planned folders (see the roadmap): `Settings/`, `Rest/`, `Modules/`, `Migration/`, `Appearance/`,
+`Icons/`, `Account/`, `Customer/`, `Auth/`, `Integrations/`.
+
+## 3. Backend conventions (PHP)
+
+- WordPress Coding Standards (`phpcs.xml.dist`), **tabs**, `array()`, spaces inside parentheses.
+- `defined( 'ABSPATH' ) || exit;` at the top of every file. One class per file, file name = class name.
+- Classes `Studly_Snake_Case`; methods, properties and variables `snake_case`; interfaces end in
+  `_Interface`, abstract classes start with `Abstract_`. Type declarations everywhere PHP 8.1 allows.
+- Docblocks on classes, methods and hooks with `@since` (first version, never changed) and `@version`
+  (last change). Classes also carry `@package MeuMouse\Account_Genius\<Dir>` and `@author MeuMouse.com`.
+- Services are lazy factories in the container (`Plugin::register_services()`); hooks are wired in
+  `register_hooks()` methods, never in constructors.
+- Sanitize on input (route `args`), escape on output, `$wpdb->prepare()` with `%i` for table names.
+- Orders only through WooCommerce CRUD (`wc_get_order()`), never post meta (HPOS).
+- `phpcs:ignore` only with the exact sniff code and a reason after `--`.
+
+## 4. Frontend conventions (Vue)
+
+- `<script setup lang="ts">`, Composition API, Pinia for shared state, native `fetch` through
+  `shared/api/client.ts` (`createApiClient(config)`), no axios.
+- **Two entries, one build.** `src/admin/main.ts` and `src/customer/main.ts` share the chunks of
+  `src/shared`. PHP enqueues them through `Core\Vite_Manifest` as ES modules, **without** a `?ver=`
+  query (the file name carries the hash; a query would make lazy chunks load a second app copy).
+- Mount points: `#ag-admin` (admin), `#ag-customer.ag-root` (customer). Each entry refuses to mount
+  twice. Modals and popovers render inside the mount point (no teleport to `body`), because the reset
+  and the tokens are scoped to it.
+- Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
+  the hash.
+- Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
+  customizer selects elements through them.
+- i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, always with the literal `'wc-account-genius'`
+  domain.
+
+### 4.1 Tailwind CSS 4
+
+- Utilities use the **`ag:` prefix** (`ag:flex`, `ag:md:grid-cols-2`, `ag:hover:bg-primary`). Theme
+  variables come out as `--ag-*` (e.g. `--ag-color-primary`), the names appearance tokens override.
+- No preflight; a reset scoped to `#ag-admin` / `#ag-customer` replaces it (`styles/tailwind.css`).
+  HTML the plugin doesn't render (shortcodes, third-party endpoints) goes inside `.ag-raw`, which the
+  reset skips.
+- Utilities are emitted with `!important`: Tailwind 4 puts them in cascade layers, which always lose
+  to unlayered theme CSS; important declarations reverse that.
+- Tokens are declared in the `@theme` block of `styles/tailwind.css`. A new token there is a new
+  utility (`--color-surface` → `ag:bg-surface`).
+
+### 4.2 Icons
+
+- `AgIcon` takes a Boxicons name (`"cart"`) or an `IconRef` (`{ source: 'boxicons', name, pack }`,
+  `{ source: 'custom', id }`).
+- Icons the UI uses are imported statically from `@boxicons/vue` in `shared/icons/registry.ts`.
+- Icons chosen at runtime are never imported dynamically (one chunk per icon would add ~2,200 files).
+  PHP resolves them from `app/dist/icons/boxicons.json` (or the uploaded SVG) and sends their SVG
+  data in the boot payload; `registerIconSvgs()` makes them available to `AgIcon`.
+
+## 5. Naming and prefixes
+
+| Thing | Pattern | Example |
+|-------|---------|---------|
+| PHP namespace | `MeuMouse\Account_Genius\<Dir>` | `MeuMouse\Account_Genius\Frontend\Renderer` |
+| REST namespace | `account-genius/v1` | `/wp-json/account-genius/v1/customer/orders` |
+| Hooks | `Account_Genius/Area/Name` | `Account_Genius/Frontend/Render_Mode` |
+| Global helpers | `account_genius_*()` | `account_genius()` |
+| Constants | `ACCOUNT_GENIUS_*` | `ACCOUNT_GENIUS_VERSION`, `ACCOUNT_GENIUS_REST_NAMESPACE` |
+| Options / transients | `account_genius_*` | `account_genius_settings`, `account_genius_db_version` |
+| Capability | `manage_account_genius` | granted to administrator and shop_manager |
+| Admin page slug | `account-genius` | WooCommerce → Account Genius |
+| Script handles | `account-genius-admin`, `account-genius-customer` | |
+| JS globals | `accountGeniusAdmin`, `accountGeniusCustomer` | |
+| CSS | prefix `ag:`, variables `--ag-*`, ids `#ag-admin`, `#ag-customer` | |
+| Text domain | `wc-account-genius` | |
+| Error codes | `account_genius_<snake_case>` | `account_genius_validation_failed` |
+
+The plugin folder and main file stay `wc-account-genius/wc-account-genius.php`: changing the basename
+would deactivate the plugin on every 2.x site that updates.
+
+## 6. Settings and render modes
+
+- Settings live in one option, `account_genius_settings` = `[module => [key => value]]` (the settings
+  repository and schema arrive in phase 1).
+- `general.render_mode`: `classic` (default, the panel replaces the `woocommerce_my_account`
+  shortcode output inside the theme) or `canvas` (own document through `template_include`, with
+  `wp_head()` / `wp_footer()` but no theme header or footer). Filter: `Account_Genius/Frontend/Render_Mode`.
+
+## 7. Build and verification
+
+| Command | Description |
+|---------|-------------|
+| `npm run build` | Full build: Vue apps → `composer install --no-dev -o` → staging → `release/wc-account-genius-<version>.zip`. |
+| `npm run build:fast` | Staging and zip only (reuses `app/dist` and `admin/vendor`). |
+| `npm run build:app` | Vue apps only (`app/dist`). |
+| `npm run dev` | Rebuilds `app/dist` on change (no dev server: WordPress serves the built files). |
+| `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). |
+| `npm run lint:php` | `php -l` on every source file with a PHP 8.1 binary (`PHP81_BIN` in `.env`). |
+| `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/`. |
+
+- The build refuses to run when the plugin header, `$account_genius_plugin_version`, readme.txt
+  `Stable tag` and `package.json` disagree (`scripts/version.mjs`).
+- Not versioned: `app/dist/`, `admin/vendor/`, `node_modules/`, `release/`, `.env`.
+- The package never contains `legacy/`, `docs/`, `scripts/`, tests, dotfiles or agent docs.
