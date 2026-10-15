@@ -4,6 +4,7 @@
 
 	<file>./admin/src</file>
 	<file>./wc-account-genius.php</file>
+	<file>./uninstall.php</file>
 
 	<exclude-pattern>*/vendor/*</exclude-pattern>
 	<exclude-pattern>*/node_modules/*</exclude-pattern>

@@ -2,11 +2,20 @@
 
 namespace MeuMouse\Account_Genius\Core;
 
+use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
 use MeuMouse\Account_Genius\Admin\Menu;
+use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
 use MeuMouse\Account_Genius\Frontend\Renderer;
+use MeuMouse\Account_Genius\Icons\Icon_Catalog;
+use MeuMouse\Account_Genius\Migration\Legacy_Icon_Map;
+use MeuMouse\Account_Genius\Migration\V2_Migrator;
+use MeuMouse\Account_Genius\Modules\Module_Registry;
+use MeuMouse\Account_Genius\Rest\Route_Registry;
+use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
+use MeuMouse\Account_Genius\Settings\Schema_Registry;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -141,8 +150,25 @@ final class Plugin {
 	private function register_services(): void {
 		$c = $this->container;
 
+		$c->set( 'logger', fn() => new Logger() );
+		$c->set( 'settings.schema', fn() => new Schema_Registry() );
+		$c->set( 'settings', fn( Container $c ) => new Settings_Repository( $c->get( 'settings.schema' ) ) );
+		$c->set( 'modules', fn( Container $c ) => new Module_Registry( $c ) );
+		$c->set( 'rest', fn( Container $c ) => new Route_Registry( $c ) );
+		$c->set( 'license', fn( Container $c ) => new License( $c->get( 'logger' ) ) );
 		$c->set( 'vite', fn() => new Vite_Manifest( ACCOUNT_GENIUS_DIR . 'app/dist/', ACCOUNT_GENIUS_URL . 'app/dist/' ) );
-		$c->set( 'frontend.mode', fn() => new Render_Mode() );
+		$c->set( 'icons.catalog', fn() => new Icon_Catalog( ACCOUNT_GENIUS_DIR . 'app/dist/icons/boxicons.json' ) );
+		$c->set( 'tabs', fn() => new Tab_Repository() );
+		$c->set( 'appearance', fn() => new Appearance_Repository() );
+		$c->set( 'migration.v2', fn( Container $c ) => new V2_Migrator(
+			$c->get( 'settings' ),
+			$c->get( 'modules' ),
+			$c->get( 'tabs' ),
+			$c->get( 'appearance' ),
+			new Legacy_Icon_Map( $c->get( 'icons.catalog' ) ),
+			$c->get( 'logger' )
+		) );
+		$c->set( 'frontend.mode', fn( Container $c ) => new Render_Mode( $c->get( 'settings' ) ) );
 		$c->set( 'frontend.assets', fn( Container $c ) => new Frontend_Assets( $c->get( 'vite' ), $c->get( 'frontend.mode' ) ) );
 		$c->set( 'frontend.renderer', fn( Container $c ) => new Renderer( $c->get( 'frontend.mode' ) ) );
 	}
@@ -162,7 +188,20 @@ final class Plugin {
 
 		// MDS has no language packs: the maintained locales ship compiled in languages/.
 		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
+
+		// MDS licensing: updates and version downloads only, every feature works without a license.
+		$c->get( 'license' )->register_hooks();
+		add_action( V2_Migrator::LICENSE_EVENT, fn() => $c->get( 'license' )->activate_legacy_key() );
+
+		// Modules load on init: integrated plugins are loaded and translations are available.
+		add_action( 'init', array( $c->get( 'modules' ), 'load' ), 1 );
 		add_action( 'admin_init', array( Upgrader::class, 'maybe_upgrade' ) );
+
+		// Version 2 data moves to the version 3 storage once, on the first admin load (two autoloaded
+		// options are read when there is nothing to do).
+		add_action( 'admin_init', fn() => $c->get( 'migration.v2' )->maybe_run(), 20 );
+
+		$c->get( 'rest' )->register_hooks();
 
 		// The customer panel needs WooCommerce, which loads after this plugin (alphabetical order).
 		add_action( 'plugins_loaded', function() use ( $c ) {

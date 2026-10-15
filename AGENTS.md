@@ -51,9 +51,19 @@ they parse on 8.1 but fatal at runtime, and `npm run lint:php` can't catch them.
 wc-account-genius.php      Bootstrap: PHP check, autoload, MDS SDK loader, Plugin::boot()
 admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => admin/src/
   src/Core/                Plugin (kernel), Container, Activator/Deactivator/Upgrader, Capabilities,
-                           Compatibility, Dependencies, Vite_Manifest, Functions.php
+                           Compatibility, Dependencies, License (MDS), Logger, Vite_Manifest, Functions.php
+  src/Settings/            Field, Field_Types, Schema_Registry, Repository (schema-driven settings)
+  src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General, Avatar…)
+  src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
+  src/Security/            Rate_Limiter
+  src/Account/             Tab_Repository (navigation tabs)
+  src/Appearance/          Repository (tokens, components, layout)
+  src/Icons/               Icon_Ref, Icon_Catalog (Boxicons catalog reader)
+  src/Migration/           V2_Migrator, Legacy_Icon_Map
   src/Admin/               Menu (WooCommerce submenu), Assets, Views/App_View (mount point)
   src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Views/canvas.php
+uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
+tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
@@ -65,8 +75,29 @@ docs/                      Roadmap, spikes, API docs
 legacy/v2/                 Version 2 source, migration reference only
 ```
 
-Planned folders (see the roadmap): `Settings/`, `Rest/`, `Modules/`, `Migration/`, `Appearance/`,
-`Icons/`, `Account/`, `Customer/`, `Auth/`, `Integrations/`.
+Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
+
+### 2.1 Core contracts
+
+- **Modules** implement `Module_Interface` (usually through `Abstract_Module`): `id()`, `label()`,
+  `settings()`, `register( Container )` (always), `boot()` (only when available and enabled),
+  `routes()`, `customer_config()`. Add-ons register theirs on `Account_Genius/Modules/Register`.
+  Enabled states live in `account_genius_modules`; core modules can't be toggled.
+- **Settings** are declared as field definitions (`Settings\Field`: type, default, visibility, section,
+  depends_on, options…) and stored in `account_genius_settings` (`[module => [key => value]]`).
+  `visibility: public` values reach the customer panel; the rest stay in the admin. Validation errors
+  are `422 account_genius_validation_failed` with `data.fields`.
+- **REST routes** are one class per method + path extending `Rest\Abstract_Route`, with a `scope`:
+  `admin` (capability), `customer` (logged-in user, no-store, rate limits), `auth` (anyone, no-store,
+  rate limits) or `public`. Routes declare `args()` (request schema), `schema()` (response schema for
+  non-admin scopes) and `rate_limits()`. Errors are `WP_Error( 'account_genius_<code>', …, [ status ] )`.
+- **License (MDS)** gates updates and version downloads only. Product slug `account-genius` (SDK hooks
+  and options `mds_account_genius_*`). The public product keys are bundled in `Core\License` or set in
+  wp-config.php (`ACCOUNT_GENIUS_MDS_API_KEY`, `ACCOUNT_GENIUS_MDS_PUBLIC_KEY`); without them the SDK
+  is not registered and the license screen says licensing is unavailable.
+- **Version 2 migration** (`Migration\V2_Migrator`) runs once on `admin_init` when 2.x options exist,
+  writes the report to `account_genius_v2_migration`, queues the old license key for one MDS activation
+  and never deletes the 2.x options (rollback safety; removal planned for 3.1).
 
 ## 3. Backend conventions (PHP)
 
@@ -143,8 +174,7 @@ would deactivate the plugin on every 2.x site that updates.
 
 ## 6. Settings and render modes
 
-- Settings live in one option, `account_genius_settings` = `[module => [key => value]]` (the settings
-  repository and schema arrive in phase 1).
+- `general.enable_panel` turns the panel off entirely (WooCommerce templates come back).
 - `general.render_mode`: `classic` (default, the panel replaces the `woocommerce_my_account`
   shortcode output inside the theme) or `canvas` (own document through `template_include`, with
   `wp_head()` / `wp_footer()` but no theme header or footer). Filter: `Account_Genius/Frontend/Render_Mode`.
@@ -157,6 +187,7 @@ would deactivate the plugin on every 2.x site that updates.
 | `npm run build:fast` | Staging and zip only (reuses `app/dist` and `admin/vendor`). |
 | `npm run build:app` | Vue apps only (`app/dist`). |
 | `npm run dev` | Rebuilds `app/dist` on change (no dev server: WordPress serves the built files). |
+| `npm run test` | PHP harnesses (`tests/run.php`) inside the dev site through WP-CLI (`ACCOUNT_GENIUS_WP_CLI` in `.env`); `-- --only=settings,rest` filters files. Plugin options are backed up and restored around the run. |
 | `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). |
 | `npm run lint:php` | `php -l` on every source file with a PHP 8.1 binary (`PHP81_BIN` in `.env`). |
 | `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/`. |

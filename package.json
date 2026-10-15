@@ -10,7 +10,8 @@
 		"dev": "npm run dev --prefix app",
 		"test:app": "npm run test --prefix app",
 		"lint:php": "node scripts/lint-php.mjs",
-		"lint:phpcs": "composer --working-dir=admin run phpcs"
+		"lint:phpcs": "composer --working-dir=admin run phpcs",
+		"test": "node scripts/test.mjs"
 	},
 	"devDependencies": {
 		"archiver": "^8.0.0"

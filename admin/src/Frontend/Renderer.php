@@ -57,7 +57,8 @@ class Renderer {
 	 * @return bool
 	 */
 	public static function is_panel_request(): bool {
-		$is_panel = ! is_admin() && function_exists( 'is_account_page' ) && is_account_page();
+		$mode     = account_genius()?->container()->get( 'frontend.mode' );
+		$is_panel = ! is_admin() && function_exists( 'is_account_page' ) && is_account_page() && $mode && $mode->is_panel_enabled();
 
 		/**
 		 * Filter whether the current request renders the customer panel.
@@ -94,11 +95,11 @@ class Renderer {
 	 * @return false|string
 	 */
 	public function replace_shortcode( $output, $tag ) {
-		if ( 'woocommerce_my_account' !== $tag ) {
+		if ( 'woocommerce_my_account' !== $tag || ! $this->mode->is_panel_enabled() ) {
 			return $output;
 		}
 
-		return self::mount_markup();
+		return self::mount_markup( $this->mode->is_full_width() );
 	}
 
 	/**
@@ -125,12 +126,14 @@ class Renderer {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
+	 * @param bool $full_width Break out of the theme content column (block themes use `alignfull`).
 	 * @return string
 	 */
-	public static function mount_markup(): string {
+	public static function mount_markup( bool $full_width = false ): string {
 		return sprintf(
-			'<div id="%1$s" class="ag-root" aria-busy="true"><noscript>%2$s</noscript></div>',
+			'<div id="%1$s" class="%2$s" aria-busy="true"><noscript>%3$s</noscript></div>',
 			esc_attr( self::MOUNT_ID ),
+			esc_attr( $full_width ? 'ag-root ag-full-width alignfull' : 'ag-root' ),
 			esc_html__( 'Enable JavaScript to use your account.', 'wc-account-genius' )
 		);
 	}

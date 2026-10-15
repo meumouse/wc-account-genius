@@ -1,0 +1,277 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Account;
+
+use MeuMouse\Account_Genius\Icons\Icon_Ref;
+use WP_Error;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Navigation tabs of the customer panel, stored in `account_genius_tabs` as an ordered list.
+ *
+ * Tab shape:
+ * - id:        unique slug (also the URL endpoint of content tabs);
+ * - type:      "endpoint" (a WooCommerce or third-party My Account endpoint, by menu key),
+ *              "content" (a page of HTML or shortcodes) or "link" (an external URL);
+ * - label, icon (IconRef or empty), enabled, css_class, roles (empty: everyone);
+ * - endpoint:  menu key of endpoint tabs (orders, downloads, subscriptions…);
+ * - url, new_tab: link tabs; content: content tabs;
+ * - native:    WooCommerce core endpoints, which can be hidden but never deleted.
+ *
+ * Endpoint slugs are resolved from the WooCommerce settings at runtime, so renaming an endpoint in
+ * WooCommerce keeps working.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Account
+ * @author MeuMouse.com
+ */
+class Tab_Repository {
+
+	/**
+	 * Option name.
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	public const OPTION = 'account_genius_tabs';
+
+	/**
+	 * Tab types.
+	 *
+	 * @since 3.0.0
+	 * @var string[]
+	 */
+	public const TYPES = array( 'endpoint', 'content', 'link' );
+
+	/**
+	 * WooCommerce core menu keys with their default label and icon.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, array{label: string, icon: string}>
+	 */
+	public static function native_endpoints(): array {
+		return array(
+			'dashboard'       => array( 'label' => __( 'Dashboard', 'wc-account-genius' ), 'icon' => 'home' ),
+			'orders'          => array( 'label' => __( 'Orders', 'wc-account-genius' ), 'icon' => 'cart' ),
+			'downloads'       => array( 'label' => __( 'Downloads', 'wc-account-genius' ), 'icon' => 'arrow-in-down-square-half' ),
+			'edit-address'    => array( 'label' => __( 'Addresses', 'wc-account-genius' ), 'icon' => 'map' ),
+			'payment-methods' => array( 'label' => __( 'Payment methods', 'wc-account-genius' ), 'icon' => 'credit-card' ),
+			'edit-account'    => array( 'label' => __( 'Account details', 'wc-account-genius' ), 'icon' => 'user' ),
+			'customer-logout' => array( 'label' => __( 'Log out', 'wc-account-genius' ), 'icon' => 'arrow-out-right-square-half' ),
+		);
+	}
+
+	/**
+	 * Default tabs: the WooCommerce core endpoints.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array[]
+	 */
+	public function defaults(): array {
+		$tabs = array();
+
+		foreach ( self::native_endpoints() as $key => $native ) {
+			$tabs[] = $this->normalize( array(
+				'id'       => $key,
+				'type'     => 'endpoint',
+				'endpoint' => $key,
+				'label'    => $native['label'],
+				'icon'     => Icon_Ref::boxicons( $native['icon'] ),
+				'native'   => true,
+			) );
+		}
+
+		return $tabs;
+	}
+
+	/**
+	 * Every tab, in order. Native tabs missing from the stored list are appended, so they can't be lost.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array[]
+	 */
+	public function all(): array {
+		$stored = get_option( self::OPTION, null );
+
+		if ( ! is_array( $stored ) ) {
+			return $this->defaults();
+		}
+
+		$tabs = array();
+		$ids  = array();
+
+		foreach ( $stored as $tab ) {
+			$tab = $this->normalize( (array) $tab );
+
+			if ( '' === $tab['id'] || isset( $ids[ $tab['id'] ] ) ) {
+				continue;
+			}
+
+			$ids[ $tab['id'] ] = true;
+			$tabs[]            = $tab;
+		}
+
+		foreach ( $this->defaults() as $default ) {
+			if ( ! isset( $ids[ $default['id'] ] ) ) {
+				$tabs[] = $default;
+			}
+		}
+
+		return $tabs;
+	}
+
+	/**
+	 * Get one tab.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $id Tab id.
+	 * @return array|null
+	 */
+	public function get( string $id ): ?array {
+		foreach ( $this->all() as $tab ) {
+			if ( $tab['id'] === $id ) {
+				return $tab;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Validate and replace the whole list (order included).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $tabs Raw tabs.
+	 * @return array[]|WP_Error The saved tabs, or a validation error.
+	 */
+	public function save( array $tabs ): array|WP_Error {
+		$errors = array();
+		$clean  = array();
+		$ids    = array();
+
+		foreach ( array_values( $tabs ) as $index => $raw ) {
+			$tab   = $this->normalize( (array) $raw );
+			$error = $this->validate( $tab );
+
+			if ( '' === $error && isset( $ids[ $tab['id'] ] ) ) {
+				$error = __( 'Another tab already uses this id.', 'wc-account-genius' );
+			}
+
+			if ( '' !== $error ) {
+				$errors[ "tabs.{$index}" ] = $error;
+				continue;
+			}
+
+			$ids[ $tab['id'] ] = true;
+			$clean[]           = $tab;
+		}
+
+		foreach ( self::native_endpoints() as $key => $native ) {
+			if ( ! isset( $ids[ $key ] ) ) {
+				/* translators: %s: tab label */
+				$errors['tabs'] = sprintf( __( 'The "%s" tab can be hidden but not removed.', 'wc-account-genius' ), $native['label'] );
+			}
+		}
+
+		if ( ! empty( $errors ) ) {
+			return new WP_Error( 'account_genius_validation_failed', __( 'Some tabs are invalid.', 'wc-account-genius' ), array(
+				'status' => 422,
+				'fields' => $errors,
+			) );
+		}
+
+		update_option( self::OPTION, $clean, true );
+
+		/**
+		 * Fires after the navigation tabs were saved.
+		 *
+		 * @since 3.0.0
+		 * @param array[] $tabs Saved tabs.
+		 */
+		do_action( 'Account_Genius/Tabs/Saved', $clean );
+
+		return $clean;
+	}
+
+	/**
+	 * Normalize and sanitize a raw tab.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $tab Raw tab.
+	 * @return array
+	 */
+	public function normalize( array $tab ): array {
+		$type = in_array( $tab['type'] ?? '', self::TYPES, true ) ? (string) $tab['type'] : 'content';
+		$id   = sanitize_title( (string) ( $tab['id'] ?? '' ) );
+
+		$normalized = array(
+			'id'        => $id,
+			'type'      => $type,
+			'label'     => sanitize_text_field( (string) ( $tab['label'] ?? '' ) ),
+			'icon'      => Icon_Ref::sanitize( $tab['icon'] ?? array() ),
+			'enabled'   => ! isset( $tab['enabled'] ) || (bool) $tab['enabled'],
+			'native'    => isset( self::native_endpoints()[ $id ] ) && 'endpoint' === $type,
+			'css_class' => implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( $tab['css_class'] ?? '' ) ) ) ) ),
+			'roles'     => array_values( array_filter( array_map( 'sanitize_key', (array) ( $tab['roles'] ?? array() ) ) ) ),
+			'endpoint'  => 'endpoint' === $type ? sanitize_title( (string) ( $tab['endpoint'] ?? $id ) ) : '',
+			'url'       => 'link' === $type ? esc_url_raw( trim( (string) ( $tab['url'] ?? '' ) ) ) : '',
+			'new_tab'   => 'link' === $type && ! empty( $tab['new_tab'] ),
+			'content'   => 'content' === $type ? self::sanitize_content( (string) ( $tab['content'] ?? '' ) ) : '',
+		);
+
+		if ( ! empty( $tab['legacy_icon'] ) ) {
+			$normalized['legacy_icon'] = sanitize_text_field( (string) $tab['legacy_icon'] );
+		}
+
+		return $normalized;
+	}
+
+	/**
+	 * Validate a normalized tab.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $tab Normalized tab.
+	 * @return string Error message, empty when valid.
+	 */
+	private function validate( array $tab ): string {
+		if ( '' === $tab['id'] ) {
+			return __( 'Enter an id for the tab.', 'wc-account-genius' );
+		}
+
+		if ( '' === $tab['label'] ) {
+			return __( 'Enter a label for the tab.', 'wc-account-genius' );
+		}
+
+		if ( 'link' === $tab['type'] && '' === $tab['url'] ) {
+			return __( 'Enter the link address.', 'wc-account-genius' );
+		}
+
+		if ( 'endpoint' === $tab['type'] && '' === $tab['endpoint'] ) {
+			return __( 'Choose the endpoint the tab opens.', 'wc-account-genius' );
+		}
+
+		return '';
+	}
+
+	/**
+	 * Content of content tabs: users without `unfiltered_html` get post-level HTML only. Shortcodes
+	 * are kept as text and run when the tab renders.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $content Raw content.
+	 * @return string
+	 */
+	public static function sanitize_content( string $content ): string {
+		return current_user_can( 'unfiltered_html' ) ? $content : wp_kses_post( $content );
+	}
+}

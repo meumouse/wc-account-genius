@@ -2,6 +2,9 @@
 
 namespace MeuMouse\Account_Genius\Frontend;
 
+use MeuMouse\Account_Genius\Modules\General\General_Module;
+use MeuMouse\Account_Genius\Settings\Repository;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -32,12 +35,24 @@ class Render_Mode {
 	public const CLASSIC = 'classic';
 
 	/**
-	 * Settings option (module => key => value). The settings repository takes it over in phase 1.
+	 * Constructor.
 	 *
 	 * @since 3.0.0
-	 * @var string
+	 * @version 3.0.0
+	 * @param Repository $settings Settings repository.
 	 */
-	public const OPTION = 'account_genius_settings';
+	public function __construct( private Repository $settings ) {}
+
+	/**
+	 * Whether the panel replaces the My Account page at all.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return bool
+	 */
+	public function is_panel_enabled(): bool {
+		return (bool) $this->settings->get( General_Module::ID, 'enable_panel', true );
+	}
 
 	/**
 	 * Current mode.
@@ -47,8 +62,7 @@ class Render_Mode {
 	 * @return string One of the class constants.
 	 */
 	public function current(): string {
-		$settings = get_option( self::OPTION, array() );
-		$mode     = is_array( $settings ) ? (string) ( $settings['general']['render_mode'] ?? self::CLASSIC ) : self::CLASSIC;
+		$mode = (string) $this->settings->get( General_Module::ID, 'render_mode', self::CLASSIC );
 
 		/**
 		 * Filter the customer panel render mode.
@@ -70,5 +84,16 @@ class Render_Mode {
 	 */
 	public function is_canvas(): bool {
 		return self::CANVAS === $this->current();
+	}
+
+	/**
+	 * Whether the Classic panel spans the full page width.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return bool
+	 */
+	public function is_full_width(): bool {
+		return ! $this->is_canvas() && (bool) $this->settings->get( General_Module::ID, 'full_width', false );
 	}
 }
