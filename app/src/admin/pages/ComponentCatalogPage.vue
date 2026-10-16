@@ -103,7 +103,7 @@ const tones = { Completed: 'success', Processing: 'info', Cancelled: 'danger' } 
     </AgCard>
 
     <AgCard title="Form fields">
-      <div class="ag:grid ag:gap-4 ag:md:grid-cols-2">
+      <div class="ag:grid ag:gap-4 ag:@3xl:grid-cols-2">
         <AgFormField label="Name" hint="As it appears on invoices." required><AgInput v-model="text" placeholder="Your name" /></AgFormField>
         <AgFormField label="E-mail" error="Enter a valid email address."><AgInput v-model="email" type="email" icon="envelope" /></AgFormField>
         <AgFormField label="Password"><AgPasswordInput v-model="password" autocomplete="new-password" show-strength /></AgFormField>
@@ -122,7 +122,7 @@ const tones = { Completed: 'success', Processing: 'info', Cancelled: 'danger' } 
     </AgCard>
 
     <AgCard title="Navigation and tabs">
-      <div class="ag:grid ag:gap-6 ag:md:grid-cols-[14rem_1fr]">
+      <div class="ag:grid ag:gap-6 ag:@3xl:grid-cols-[14rem_1fr]">
         <AgNavMenu
           label="Account"
           active-id="orders"
@@ -145,14 +145,14 @@ const tones = { Completed: 'success', Processing: 'info', Cancelled: 'danger' } 
       <div class="ag:border-t ag:border-border ag:p-4"><AgPagination v-model="page" :total-pages="12" /></div>
     </AgCard>
 
-    <div class="ag:grid ag:gap-4 ag:md:grid-cols-3">
+    <div class="ag:grid ag:gap-4 ag:@3xl:grid-cols-3">
       <AgStatTile label="Orders" value="24" icon="cart" />
       <AgStatTile label="Downloads" value="8" icon="arrow-in-down-square-half" />
       <AgStatTile label="Total spent" value="R$ 2.340,00" icon="receipt" hint="Since 2023" />
     </div>
 
     <AgCard title="Lists and states">
-      <div class="ag:grid ag:gap-6 ag:md:grid-cols-2">
+      <div class="ag:grid ag:gap-6 ag:@3xl:grid-cols-2">
         <AgSection title="Description list">
           <AgDescriptionList :columns="2" :items="[{ label: 'Order', value: '#1042' }, { label: 'Date', value: '12/10/2026' }, { label: 'Payment', value: 'Pix' }, { label: 'Shipping', value: null }]" />
         </AgSection>

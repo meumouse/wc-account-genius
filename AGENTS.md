@@ -56,26 +56,30 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General, Avatar…)
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
-  src/Account/             Tab_Repository (navigation tabs)
+  src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
   src/Appearance/          Repository (tokens, components, layout)
-  src/Icons/               Icon_Ref, Icon_Catalog (Boxicons catalog reader)
+  src/Icons/               Icon_Ref, Icon_Catalog, Svg_Sanitizer, Custom_Icon_Repository, Icon_Resolver
+  src/Customer/            Orders, Downloads, Address, Account, Payment_Methods, Dashboard services
+  src/Auth/                Auth_Service (login, register, lost/reset password, logout)
+  src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
   src/Admin/               Menu (WooCommerce submenu), Assets, Views/App_View (mount point)
-  src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Views/canvas.php
+  src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
 tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
-  src/customer/            Customer entry: main.ts, App.vue, router (history), layouts/, views/
-  src/shared/              ui/ (components), icons/, api/, i18n/
+  src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
+                           components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
+  src/shared/              ui/ (components), icons/, api/, i18n/, composables/, commerce.ts
   src/styles/              tailwind.css (shared), admin.css, customer.css
 scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs
 docs/                      Roadmap, spikes, API docs
 legacy/v2/                 Version 2 source, migration reference only
 ```
 
-Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
+Planned folders (see the roadmap): `Integrations/`.
 
 ### 2.1 Core contracts
 
@@ -131,8 +135,13 @@ Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
   `src/shared`. PHP enqueues them through `Core\Vite_Manifest` as ES modules, **without** a `?ver=`
   query (the file name carries the hash; a query would make lazy chunks load a second app copy).
 - Mount points: `#ag-admin` (admin), `#ag-customer.ag-root` (customer). Each entry refuses to mount
-  twice. Modals and popovers render inside the mount point (no teleport to `body`), because the reset
-  and the tokens are scoped to it.
+  twice. Each `App.vue` wraps the UI in an `ag:@container` element followed by `<div data-ag-portal />`.
+  Fixed overlays (modals, drawers, the bottom bar) teleport to that portal (`<Teleport defer
+  to="[data-ag-portal]">`): it stays inside the mount point, so the reset and the tokens apply, but
+  outside the container, which would otherwise become their containing block. Never teleport to `body`.
+- **Container queries, not breakpoints.** The panel may live in a narrow theme column on a wide
+  screen, so layout utilities use the container variants (`ag:@3xl:grid-cols-2`), not `ag:md:`.
+  Only things tied to the device itself (the phone bottom bar) read the viewport.
 - Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
   the hash.
 - **Admin panel** (`src/admin`): screens are listed once in `router/index.ts` (`screens`: menu and
@@ -140,6 +149,15 @@ Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
   in `api.ts`. Module settings render from their PHP schema through `schema/SchemaForm.vue` and
   `ModuleSettingsCard` (save, discard, 422 field errors): adding a setting needs no Vue code. Field
   types map to components in `schema/registry.ts`.
+- **Customer panel** (`src/customer`): the boot payload (`window.accountGeniusCustomer.boot`, built by
+  `FrontendBoot_Payload`) carries the user, the navigation, the layout, icons and notices, so the
+  first screen renders without a request. Each navigation item has a renderer: `vue` (a view in
+  `router/index.ts`), `server` (HTML rendered by PHP into `#ag-server-content.ag-raw`, moved into the
+  panel by `ServerView`; third-party endpoints keep working) or `link`. Views load data with
+  `useResource()` and show loading/empty/error states through `ViewState`. Guests get `GuestLayout`
+  (login, register, lost and reset password through the auth routes). Add-ons extend the panel with
+  `window.accountGenius.registerRoute()` / `registerWidget()` (or queue calls in
+  `window.accountGeniusAddons` before the app loads).
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them.
 - i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, always with the literal `'wc-account-genius'`
@@ -147,7 +165,7 @@ Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
 
 ### 4.1 Tailwind CSS 4
 
-- Utilities use the **`ag:` prefix** (`ag:flex`, `ag:md:grid-cols-2`, `ag:hover:bg-primary`). Theme
+- Utilities use the **`ag:` prefix** (`ag:flex`, `ag:@3xl:grid-cols-2`, `ag:hover:bg-primary`). Theme
   variables come out as `--ag-*` (e.g. `--ag-color-primary`), the names appearance tokens override.
 - No preflight; a reset scoped to `#ag-admin` / `#ag-customer` replaces it (`styles/tailwind.css`).
   HTML the plugin doesn't render (shortcodes, third-party endpoints) goes inside `.ag-raw`, which the

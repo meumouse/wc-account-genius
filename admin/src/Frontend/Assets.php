@@ -72,21 +72,19 @@ class Assets {
 		wp_add_inline_style( self::HANDLE . '-tokens', account_genius()->container()->get( 'appearance' )->customer_css() );
 		wp_enqueue_style( self::HANDLE . '-tokens' );
 
-		$user = wp_get_current_user();
+		// The whole boot payload inline: the first screen renders without waiting for a request.
+		// wp_json_encode() keeps the JSON types (wp_localize_script() would turn booleans into strings).
+		$config = array(
+			'restUrl'       => esc_url_raw( rest_url( ACCOUNT_GENIUS_REST_NAMESPACE . '/' ) ),
+			'nonce'         => wp_create_nonce( 'wp_rest' ),
+			'baseUrl'       => self::base_path(),
+			'mode'          => $this->mode->current(),
+			'version'       => ACCOUNT_GENIUS_VERSION,
+			'serverContent' => Renderer::server_endpoint() !== '',
+			'boot'          => account_genius()->container()->get( 'boot_payload' )->build(),
+		);
 
-		// Inline, so the first paint needs no extra request. The full payload (navigation, appearance
-		// tokens, icons) joins it in phase 5.
-		wp_localize_script( self::HANDLE, 'accountGeniusCustomer', array(
-			'restUrl' => esc_url_raw( rest_url( ACCOUNT_GENIUS_REST_NAMESPACE . '/' ) ),
-			'nonce'   => wp_create_nonce( 'wp_rest' ),
-			'baseUrl' => self::base_path(),
-			'mode'    => $this->mode->current(),
-			'version' => ACCOUNT_GENIUS_VERSION,
-			'user'    => $user->exists() ? array(
-				'id'          => $user->ID,
-				'displayName' => $user->display_name,
-			) : null,
-		) );
+		wp_add_inline_script( self::HANDLE, 'window.accountGeniusCustomer = ' . wp_json_encode( $config ) . ';', 'before' );
 
 		/**
 		 * Fires after the customer panel was enqueued. Add-ons enqueue their scripts here.

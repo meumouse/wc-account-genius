@@ -1,15 +1,12 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router';
-import PanelNav from '../components/PanelNav.vue';
+import PanelShell from '../components/PanelShell.vue';
+import { useSession } from '../stores/session';
+
+const session = useSession();
 </script>
 
 <template>
-  <div class="ag:grid ag:gap-6 ag:py-4 ag:md:grid-cols-[14rem_1fr]" data-ag-layout="classic">
-    <aside>
-      <PanelNav />
-    </aside>
-    <main class="ag:min-w-0">
-      <RouterView />
-    </main>
+  <div class="ag:mx-auto ag:w-full ag:py-2" :style="{ maxWidth: session.layout.container_width }" data-ag-layout="classic">
+    <PanelShell />
   </div>
 </template>

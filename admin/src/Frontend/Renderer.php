@@ -132,13 +132,81 @@ class Renderer {
 	public static function mount_markup( bool $full_width = false ): string {
 		$appearance = account_genius()?->container()->get( 'appearance' );
 		$scheme     = $appearance ? (string) ( $appearance->layout()['color_scheme'] ?? 'light' ) : 'light';
+		$server     = self::server_content();
 
-		return sprintf(
+		$markup = sprintf(
 			'<div id="%1$s" class="%2$s" data-ag-theme="%3$s" aria-busy="true"><noscript>%4$s</noscript></div>',
 			esc_attr( self::MOUNT_ID ),
 			esc_attr( $full_width ? 'ag-root ag-full-width alignfull' : 'ag-root' ),
 			esc_attr( $scheme ),
 			esc_html__( 'Enable JavaScript to use your account.', 'wc-account-genius' )
 		);
+
+		// Next to the mount point (Vue replaces its children); the server view moves it into the panel.
+		if ( '' !== $server ) {
+			$markup .= '<div id="ag-server-content" class="ag-raw" hidden>' . $server . '</div>';
+		}
+
+		return $markup;
+	}
+
+	/**
+	 * Endpoint of the current request that PHP renders (endpoints added by other plugins, "add payment
+	 * method"), or '' when the panel renders the request itself.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string Menu key / query var of the endpoint.
+	 */
+	public static function server_endpoint(): string {
+		if ( ! self::is_panel_request() || ! function_exists( 'WC' ) || ! WC()->query ) {
+			return '';
+		}
+
+		$current = (string) WC()->query->get_current_endpoint();
+
+		if ( '' === $current || in_array( $current, array_merge( Boot_Payload::VUE_ENDPOINTS, array( 'view-order', 'lost-password' ) ), true ) ) {
+			return '';
+		}
+
+		$tab = account_genius()?->container()->get( 'tabs' )->get( $current );
+
+		/**
+		 * Filter the endpoint rendered by PHP for the current request ('' lets the panel render it).
+		 * Add-ons that render their endpoint with a panel view return ''.
+		 *
+		 * @since 3.0.0
+		 * @param string $endpoint Endpoint key.
+		 */
+		return (string) apply_filters( 'Account_Genius/Frontend/Server_Endpoint', $tab && 'content' === $tab['type'] ? '' : $current );
+	}
+
+	/**
+	 * HTML WooCommerce renders for the current server endpoint (its `woocommerce_account_content`).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	public static function server_content(): string {
+		static $html = null;
+
+		if ( null !== $html ) {
+			return $html;
+		}
+
+		$html = '';
+
+		if ( '' === self::server_endpoint() ) {
+			return $html;
+		}
+
+		ob_start();
+
+		do_action( 'woocommerce_account_content' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce renders the endpoint.
+
+		$html = (string) ob_get_clean();
+
+		return $html;
 	}
 }

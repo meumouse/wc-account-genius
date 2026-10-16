@@ -1,0 +1,93 @@
+import type { IconData, IconRef } from '@/shared/icons/types';
+import type { PaymentMethod } from '@/shared/commerce';
+
+export * from '@/shared/commerce';
+
+export interface AddressField {
+  key: string;
+  label: string;
+  type: 'text' | 'email' | 'tel' | 'select' | 'radio' | 'textarea' | 'checkbox' | 'hidden' | 'number' | 'date';
+  required: boolean;
+  placeholder: string;
+  autocomplete: string;
+  width: 'full' | 'half';
+  options: { value: string; label: string }[];
+  value: string;
+  reload: boolean;
+}
+
+export interface Address {
+  type: 'billing' | 'shipping';
+  country: string;
+  fields: AddressField[];
+}
+
+export interface AccountDetails {
+  first_name: string;
+  last_name: string;
+  display_name: string;
+  email: string;
+  password_changed?: boolean;
+}
+
+export interface PaymentMethods {
+  methods: PaymentMethod[];
+  can_add: boolean;
+  add_url: string;
+}
+
+export interface NavItem {
+  id: string;
+  label: string;
+  icon: IconRef | [];
+  css_class: string;
+  path: string;
+  url: string;
+  new_tab: boolean;
+  renderer: 'vue' | 'server' | 'link';
+  endpoint?: string;
+}
+
+export interface CustomerUser {
+  id: number;
+  display_name: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  avatar: string;
+  has_avatar: boolean;
+}
+
+export interface Layout {
+  color_scheme: 'light' | 'dark' | 'auto';
+  nav_position: 'left' | 'right' | 'top';
+  nav_style: 'list' | 'pills' | 'icons';
+  mobile_nav: 'drawer' | 'bottom_bar' | 'scroll';
+  canvas_background: 'plain' | 'slanted' | 'gradient';
+  orders_layout: 'table' | 'cards';
+  container_width: string;
+  show_user_card: boolean;
+  canvas_logo: number;
+  show_store_link: boolean;
+  dashboard_widgets: string[];
+}
+
+export interface BootPayload {
+  user: CustomerUser | null;
+  navigation: NavItem[];
+  endpoints: Record<string, string>;
+  modules: Record<string, Record<string, unknown>>;
+  layout: Layout;
+  icons: Record<string, IconData>;
+  auth: {
+    registration_enabled: boolean;
+    generate_username: boolean;
+    generate_password: boolean;
+    privacy_text: string;
+    privacy_url: string;
+  } | null;
+  reset: { login: string; key: string; valid: boolean } | null;
+  notices: { tone: 'success' | 'info' | 'error'; message: string }[];
+  store: { name: string; logo: string };
+  urls: { home: string; shop: string; cart: string; account: string };
+}

@@ -14,7 +14,7 @@ const groups = ['multiselect', 'repeater', 'object', 'list'];
 
 <template>
   <!-- Wide screens: label and description on the left, control on the right. -->
-  <div v-if="layout === 'row'" class="ag:grid ag:gap-3 ag:py-5 ag:md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ag:md:gap-8" data-ag-field="row">
+  <div v-if="layout === 'row'" class="ag:grid ag:gap-3 ag:py-5 ag:@3xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ag:@3xl:gap-8" data-ag-field="row">
     <div>
       <p class="ag:text-sm ag:font-medium ag:text-text">
         {{ field.label }}<span v-if="field.required" class="ag:text-danger" aria-hidden="true"> *</span>

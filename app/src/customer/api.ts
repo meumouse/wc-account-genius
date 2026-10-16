@@ -1,0 +1,61 @@
+import { createApiClient } from '@/shared/api/client';
+import type { AccountDetails, Address, AddressOverview, BootPayload, Download, Order, OrderSummary, PaymentMethods } from './types';
+
+const config = window.accountGeniusCustomer;
+
+export const client = createApiClient({ restUrl: config?.restUrl ?? '/wp-json/account-genius/v1/', nonce: config?.nonce ?? '' });
+
+/** One typed function per customer and auth route of account-genius/v1. */
+export const customerApi = {
+  bootstrap: () => client.request<BootPayload>('GET', 'customer/bootstrap'),
+  dashboard: () => client.request<{ stats: { orders: number; total_spent: { amount: number; formatted: string }; downloads: number }; recent_orders: OrderSummary[] }>('GET', 'customer/dashboard'),
+
+  orders: (page = 1, status = '', perPage = 10) => client.requestPage<OrderSummary>(`customer/orders?page=${page}&per_page=${perPage}${status ? `&status=${encodeURIComponent(status)}` : ''}`),
+  order: (id: number) => client.request<Order>('GET', `customer/orders/${id}`),
+  downloads: () => client.request<Download[]>('GET', 'customer/downloads'),
+
+  addresses: () => client.request<Partial<Record<'billing' | 'shipping', AddressOverview>>>('GET', 'customer/addresses'),
+  address: (type: string, country = '') => client.request<Address>('GET', `customer/addresses/${type}${country ? `?country=${country}` : ''}`),
+  saveAddress: (type: string, values: Record<string, string>) => client.request<Address>('PUT', `customer/addresses/${type}`, values),
+
+  account: () => client.request<AccountDetails>('GET', 'customer/account'),
+  saveAccount: (values: Record<string, string>) => client.request<AccountDetails>('PUT', 'customer/account', values),
+  deleteAvatar: () => client.request<{ url: string }>('DELETE', 'customer/avatar'),
+
+  paymentMethods: () => client.request<PaymentMethods>('GET', 'customer/payment-methods'),
+  deletePaymentMethod: (id: number) => client.request<PaymentMethods>('DELETE', `customer/payment-methods/${id}`),
+  defaultPaymentMethod: (id: number) => client.request<PaymentMethods>('POST', `customer/payment-methods/${id}/default`),
+
+  tabContent: (id: string) => client.request<{ id: string; label: string; html: string }>('GET', `customer/tabs/${id}`),
+
+  login: (login: string, password: string, remember: boolean) => client.request<{ user_id: number }>('POST', 'auth/login', { login, password, remember }),
+  register: (values: { email: string; username?: string; password?: string }) => client.request<{ user_id: number }>('POST', 'auth/register', values),
+  lostPassword: (login: string) => client.request<{ sent: boolean }>('POST', 'auth/lost-password', { login }),
+  resetPassword: (login: string, key: string, password: string) => client.request<{ reset: boolean }>('POST', 'auth/reset-password', { login, key, password }),
+  logout: () => client.request<{ redirect: string }>('POST', 'auth/logout'),
+};
+
+/**
+ * Upload a profile picture (multipart: the JSON client sends JSON bodies only).
+ *
+ * @param file Image file.
+ */
+export async function uploadAvatar(file: File): Promise<{ url: string }> {
+  const body = new FormData();
+
+  body.append('file', file);
+
+  const response = await fetch(`${(config?.restUrl ?? '').replace(/\/?$/, '/')}customer/avatar`, {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: { 'X-WP-Nonce': config?.nonce ?? '' },
+    body,
+  });
+  const data = await response.json().catch(() => null);
+
+  if (!response.ok) {
+    throw new Error(data?.message ?? 'Upload failed.');
+  }
+
+  return data as { url: string };
+}

@@ -1,21 +1,50 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
+import type { BootPayload } from '../types';
 
 /**
- * The panel routes are the real My Account URLs (/my-account/orders/, /my-account/view-order/123/):
- * WordPress still resolves every endpoint to the account page, so deep links, reloads and e-mail links
- * keep working, and navigation inside the panel happens without page loads.
+ * The panel routes are the real My Account URLs, built from the WooCommerce endpoint slugs
+ * (/my-account/orders/, /my-account/view-order/123/): WordPress resolves every endpoint to the account
+ * page, so deep links, reloads and e-mail links keep working, and navigation inside the panel happens
+ * without page loads. `meta.nav` names the navigation item a route belongs to.
  *
  * @param baseUrl Path of the My Account page, e.g. "/my-account/".
+ * @param boot Boot payload.
  */
-export function createCustomerRouter(baseUrl: string) {
+export function createCustomerRouter(baseUrl: string, boot: BootPayload) {
+  const slug = (key: string) => boot.endpoints[key] ?? key;
+  const routes: RouteRecordRaw[] = [];
+
+  if (!boot.user) {
+    routes.push(
+      { path: `/${slug('lost-password')}/`, name: 'lost-password', component: () => import('../views/auth/LostPasswordView.vue') },
+      { path: '/:path(.*)*', name: 'login', component: () => import('../views/auth/LoginView.vue') },
+    );
+  } else {
+    routes.push(
+      { path: '/', name: 'dashboard', component: () => import('../views/DashboardView.vue'), meta: { nav: 'dashboard' } },
+      { path: `/${slug('orders')}/:page(\\d+)?/`, name: 'orders', component: () => import('../views/OrdersView.vue'), meta: { nav: 'orders' } },
+      { path: `/${slug('view-order')}/:id(\\d+)/`, name: 'order', component: () => import('../views/OrderView.vue'), props: (route) => ({ id: Number(route.params.id) }), meta: { nav: 'orders' } },
+      { path: `/${slug('downloads')}/`, name: 'downloads', component: () => import('../views/DownloadsView.vue'), meta: { nav: 'downloads' } },
+      { path: `/${slug('edit-address')}/`, name: 'addresses', component: () => import('../views/AddressesView.vue'), meta: { nav: 'edit-address' } },
+      { path: `/${slug('edit-address')}/:type(billing|shipping)/`, name: 'address', component: () => import('../views/AddressFormView.vue'), props: true, meta: { nav: 'edit-address' } },
+      { path: `/${slug('payment-methods')}/`, name: 'payment-methods', component: () => import('../views/PaymentMethodsView.vue'), meta: { nav: 'payment-methods' } },
+      { path: `/${slug('edit-account')}/`, name: 'account', component: () => import('../views/AccountView.vue'), meta: { nav: 'edit-account' } },
+      { path: `/${slug('customer-logout')}/`, name: 'logout', component: () => import('../views/LogoutView.vue'), meta: { nav: 'customer-logout' } },
+    );
+
+    for (const item of boot.navigation) {
+      if (item.renderer === 'vue' && !item.endpoint && item.path) {
+        routes.push({ path: `/${item.path}/`, name: `tab-${item.id}`, component: () => import('../views/ContentView.vue'), props: { id: item.id }, meta: { nav: item.id } });
+      }
+    }
+
+    // Endpoints rendered by PHP (other plugins, "add payment method") and unknown paths.
+    routes.push({ path: '/:path(.*)*', name: 'server', component: () => import('../views/ServerView.vue') });
+  }
+
   return createRouter({
     history: createWebHistory(baseUrl),
-    routes: [
-      { path: '/', name: 'dashboard', component: () => import('../views/DashboardView.vue') },
-      // Phase 0: every endpoint lands on a placeholder. Phase 5 maps the WooCommerce endpoints
-      // (slugs from the boot payload) to their views and to the server renderer.
-      { path: '/:endpoint/:value?', name: 'endpoint', component: () => import('../views/EndpointView.vue'), props: true },
-    ],
-    scrollBehavior: () => ({ top: 0 }),
+    routes,
+    scrollBehavior: (to, from, saved) => saved ?? (to.path === from.path ? undefined : { top: 0 }),
   });
 }

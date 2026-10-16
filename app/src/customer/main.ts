@@ -1,7 +1,10 @@
+import * as Vue from 'vue';
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import App from './App.vue';
 import { createCustomerRouter } from './router';
+import { registerIconData } from '@/shared/icons/registry';
+import { setupCustomerExtensions } from './extensions';
 import '@/styles/customer.css';
 
 const config = window.accountGeniusCustomer;
@@ -12,5 +15,12 @@ if (config && mount && !mount.dataset.agMounted) {
   mount.dataset.agMounted = '1';
   mount.removeAttribute('aria-busy');
   mount.replaceChildren();
-  createApp(App).use(createPinia()).use(createCustomerRouter(config.baseUrl)).mount(mount);
+
+  registerIconData(config.boot.icons);
+
+  const router = createCustomerRouter(config.baseUrl, config.boot);
+  const app = createApp(App).use(createPinia()).use(router);
+
+  setupCustomerExtensions(app, router, Vue);
+  app.mount(mount);
 }

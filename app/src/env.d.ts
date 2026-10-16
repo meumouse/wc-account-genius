@@ -27,7 +27,9 @@ interface AccountGeniusCustomerConfig {
   baseUrl: string;
   mode: 'canvas' | 'classic';
   version: string;
-  user: { id: number; displayName: string } | null;
+  /** The page carries HTML rendered by PHP for a third-party endpoint (#ag-server-content). */
+  serverContent: boolean;
+  boot: import('./customer/types').BootPayload;
 }
 
 interface WpI18n {

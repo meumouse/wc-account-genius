@@ -22,6 +22,7 @@ onMounted(() => store.load());
 </script>
 
 <template>
+  <div class="ag:@container">
   <div class="ag:mx-auto ag:flex ag:max-w-6xl ag:flex-col ag:gap-6 ag:pr-5 ag:pb-10">
     <header class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-4">
       <div class="ag:flex ag:items-center ag:gap-3">
@@ -50,7 +51,8 @@ onMounted(() => store.load());
       <AgSkeleton height="20rem" rounded="card" />
     </div>
     <RouterView v-else-if="store.bootstrap" />
-
-    <AgToastStack />
   </div>
+  </div>
+  <div data-ag-portal />
+  <AgToastStack />
 </template>

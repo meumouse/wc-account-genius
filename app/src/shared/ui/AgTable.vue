@@ -33,7 +33,7 @@ const align = { left: 'ag:text-left', right: 'ag:text-right', center: 'ag:text-c
 <template>
   <div data-ag-component="table">
     <!-- Wide screens: a real table. -->
-    <div class="ag:hidden ag:overflow-x-auto ag:md:block">
+    <div class="ag:hidden ag:overflow-x-auto ag:@3xl:block">
       <table class="ag:w-full ag:text-sm">
         <caption v-if="caption" class="ag:sr-only">{{ caption }}</caption>
         <thead class="ag:bg-(--ag-table-header-bg)">
@@ -69,7 +69,7 @@ const align = { left: 'ag:text-left', right: 'ag:text-right', center: 'ag:text-c
     </div>
 
     <!-- Phones: one stacked block per row. -->
-    <ul class="ag:flex ag:flex-col ag:md:hidden">
+    <ul class="ag:flex ag:flex-col ag:@3xl:hidden">
       <template v-if="loading">
         <li v-for="index in 3" :key="index" class="ag:border-t ag:border-(--ag-table-row-border) ag:p-4 ag:first:border-t-0"><AgSkeleton :lines="3" /></li>
       </template>

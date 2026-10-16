@@ -70,6 +70,7 @@ class Boot_Payload {
 			'layout'     => $this->container->get( 'appearance' )->layout(),
 			'icons'      => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
 			'auth'       => $logged_in ? null : $this->container->get( 'auth' )->settings(),
+			'reset'      => $logged_in ? null : $this->reset_link(),
 			'notices'    => Notices::take_all(),
 			'store'      => array(
 				'name' => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
@@ -209,6 +210,34 @@ class Boot_Payload {
 		}
 
 		return $modules;
+	}
+
+	/**
+	 * Password reset link the visitor followed. WooCommerce moves `?key=&login=` from the e-mail link
+	 * into an HTTP-only cookie and redirects to `lost-password/?show-reset-form=true`; the reset form
+	 * needs the pair back, as WooCommerce's own form gets it in hidden fields.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array{login: string, key: string, valid: bool}|null
+	 */
+	private function reset_link(): ?array {
+		$cookie = 'wp-resetpass-' . COOKIEHASH;
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only flag set by WooCommerce's redirect.
+		if ( ! isset( $_GET['show-reset-form'], $_COOKIE[ $cookie ] ) ) {
+			return null;
+		}
+
+		$value           = sanitize_text_field( wp_unslash( $_COOKIE[ $cookie ] ) );
+		[ $login, $key ] = array_pad( explode( ':', $value, 2 ), 2, '' );
+		$user            = check_password_reset_key( $key, $login );
+
+		return array(
+			'login' => $login,
+			'key'   => $key,
+			'valid' => $user instanceof WP_User,
+		);
 	}
 
 	/**

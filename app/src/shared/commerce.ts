@@ -1,0 +1,77 @@
+import type { BadgeTone } from '@/shared/ui/AgBadge.vue';
+
+/**
+ * Commerce shapes of the customer API (docs/api/customer.md), shared by the panel views and the
+ * domain components of the library.
+ */
+export interface Money {
+  amount: number;
+  formatted: string;
+}
+
+export interface DateValue {
+  iso: string;
+  formatted: string;
+}
+
+export interface OrderStatus {
+  key: string;
+  label: string;
+  tone: BadgeTone;
+}
+
+export interface OrderAction {
+  id: string;
+  label: string;
+  url: string;
+}
+
+export interface OrderSummary {
+  id: number;
+  number: string;
+  date: DateValue | null;
+  status: OrderStatus;
+  total: Money;
+  item_count: number;
+  actions: OrderAction[];
+}
+
+export interface Download {
+  id: string;
+  product: { id: number; name: string; url: string };
+  name: string;
+  url: string;
+  order_id: number;
+  remaining: number | null;
+  expires: DateValue | null;
+}
+
+export interface Order extends OrderSummary {
+  items: { id: number; name: string; quantity: number; total: Money; image: string; permalink: string; meta: { label: string; value: string }[] }[];
+  totals: { key: string; label: string; value: string }[];
+  payment_method: string;
+  customer_note: string;
+  billing_address: string[];
+  shipping_address: string[];
+  billing_email: string;
+  billing_phone: string;
+  notes: { id: number; date: DateValue; content: string }[];
+  downloads: Download[];
+}
+
+export interface AddressOverview {
+  type: 'billing' | 'shipping';
+  title: string;
+  lines: string[];
+}
+
+export interface PaymentMethod {
+  id: number;
+  type: string;
+  gateway: string;
+  label: string;
+  brand: string;
+  last4: string;
+  expires: string;
+  is_default: boolean;
+}

@@ -78,7 +78,7 @@ async function remove(): Promise<void> {
 </script>
 
 <template>
-  <div class="ag:grid ag:gap-6 ag:lg:grid-cols-[22rem_1fr] ag:lg:items-start">
+  <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-[22rem_1fr] ag:@5xl:items-start">
     <AgCard :title="__('Add an icon', 'wc-account-genius')" :description="__('SVG files are cleaned on the server before they are stored.', 'wc-account-genius')">
       <div class="ag:grid ag:gap-4">
         <AgTabs v-model="mode" variant="pills" :tabs="[{ value: 'file', label: __('Upload file', 'wc-account-genius') }, { value: 'code', label: __('Paste SVG', 'wc-account-genius') }]" />

@@ -88,7 +88,7 @@ async function copyStatus(): Promise<void> {
 </script>
 
 <template>
-  <div class="ag:grid ag:gap-6 ag:lg:grid-cols-2 ag:lg:items-start">
+  <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-2 ag:@5xl:items-start">
     <AgCard :title="__('Export and import', 'wc-account-genius')" :description="__('Move the settings, navigation and appearance between sites.', 'wc-account-genius')">
       <div class="ag:grid ag:gap-4">
         <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings', 'wc-account-genius') }}</AgButton>
@@ -120,7 +120,7 @@ async function copyStatus(): Promise<void> {
       </div>
     </AgCard>
 
-    <AgCard :title="__('System status', 'wc-account-genius')" class="ag:lg:col-span-2" flush>
+    <AgCard :title="__('System status', 'wc-account-genius')" class="ag:@5xl:col-span-2" flush>
       <template #actions>
         <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy', 'wc-account-genius') }}</AgButton>
       </template>

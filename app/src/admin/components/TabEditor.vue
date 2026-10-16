@@ -109,7 +109,7 @@ function submit(): void {
         />
       </AgFormField>
 
-      <div class="ag:grid ag:gap-4 ag:sm:grid-cols-2">
+      <div class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2">
         <AgFormField :label="__('Label', 'wc-account-genius')" :error="errors.label" required>
           <AgInput v-model="draft.label" />
         </AgFormField>
@@ -138,7 +138,7 @@ function submit(): void {
       </AgFormField>
 
       <AgFormField :label="__('Visible to', 'wc-account-genius')" :hint="__('No role selected: every customer sees the tab.', 'wc-account-genius')" group>
-        <div class="ag:grid ag:gap-2 ag:sm:grid-cols-3">
+        <div class="ag:grid ag:gap-2 ag:@2xl:grid-cols-3">
           <AgCheckbox
             v-for="role in store.bootstrap?.roles ?? []"
             :key="role.value"
@@ -149,7 +149,7 @@ function submit(): void {
         </div>
       </AgFormField>
 
-      <div class="ag:grid ag:gap-4 ag:sm:grid-cols-2">
+      <div class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2">
         <AgFormField :label="__('CSS class', 'wc-account-genius')">
           <AgInput v-model="draft.css_class" />
         </AgFormField>

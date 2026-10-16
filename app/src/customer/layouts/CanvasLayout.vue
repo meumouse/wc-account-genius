@@ -1,19 +1,45 @@
 <script setup lang="ts">
-import { RouterView } from 'vue-router';
-import PanelNav from '../components/PanelNav.vue';
+import { computed } from 'vue';
+import AgButton from '@/shared/ui/AgButton.vue';
+import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import PanelShell from '../components/PanelShell.vue';
 import { __ } from '@/shared/i18n';
+import { useSession } from '../stores/session';
+
+const session = useSession();
+
+/** Decorative band behind the top of the panel (version 2's slanted background lives on here). */
+const background = computed(() => session.layout.canvas_background);
 </script>
 
 <template>
-  <div class="ag:min-h-screen ag:bg-background" data-ag-layout="canvas">
-    <div class="ag:mx-auto ag:grid ag:max-w-6xl ag:gap-6 ag:px-4 ag:py-8 ag:md:grid-cols-[16rem_1fr]">
-      <aside class="ag:rounded-card ag:bg-surface ag:p-4 ag:shadow-card">
-        <p class="ag:mb-4 ag:px-3 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-wide ag:text-muted">{{ __('My account', 'wc-account-genius') }}</p>
-        <PanelNav />
-      </aside>
-      <main class="ag:min-w-0">
-        <RouterView />
-      </main>
+  <div class="ag:relative ag:min-h-screen ag:bg-background" data-ag-layout="canvas">
+    <div
+      v-if="background !== 'plain'"
+      aria-hidden="true"
+      :class="[
+        'ag:pointer-events-none ag:absolute ag:inset-x-0 ag:top-0 ag:h-72',
+        background === 'slanted' ? 'ag:bg-primary ag:[clip-path:polygon(0_0,100%_0,100%_70%,0_100%)]' : 'ag:bg-linear-to-b ag:from-primary/25 ag:to-transparent',
+      ]"
+    />
+
+    <header class="ag:relative ag:z-10 ag:border-b ag:border-(--ag-header-border) ag:bg-(--ag-header-bg) ag:text-(--ag-header-text)" data-ag-component="header">
+      <div class="ag:mx-auto ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-4 ag:py-3" :style="{ maxWidth: session.layout.container_width }">
+        <a :href="session.boot.urls.home" class="ag:flex ag:min-w-0 ag:items-center ag:gap-3">
+          <img v-if="session.boot.store.logo" :src="session.boot.store.logo" :alt="session.boot.store.name" class="ag:h-9 ag:w-auto ag:max-w-40 ag:object-contain" />
+          <span v-else class="ag:truncate ag:text-lg ag:font-semibold">{{ session.boot.store.name }}</span>
+        </a>
+        <div class="ag:flex ag:items-center ag:gap-3">
+          <AgButton v-if="session.layout.show_store_link" :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store" class="ag:hidden ag:@2xl:inline-flex">
+            {{ __('Back to store', 'wc-account-genius') }}
+          </AgButton>
+          <AgUserCard v-if="session.user" :name="session.user.display_name" :avatar="session.user.avatar" compact />
+        </div>
+      </div>
+    </header>
+
+    <div class="ag:relative ag:z-10 ag:mx-auto ag:px-4 ag:py-6 ag:@3xl:py-8" :style="{ maxWidth: session.layout.container_width }">
+      <PanelShell />
     </div>
   </div>
 </template>
