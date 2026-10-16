@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Rest\Routes\Admin;
 
+use MeuMouse\Account_Genius\Frontend\Assets;
 use MeuMouse\Account_Genius\Rest\Abstract_Route;
 use WP_REST_Request;
 
@@ -44,9 +45,16 @@ class Bootstrap_Get extends Abstract_Route {
 			'schema'      => array(),
 			'settings'    => array(),
 			'license'     => $this->container->get( 'license' )->summary(),
+			'roles'       => array_map(
+				fn( $key, $name ) => array( 'value' => (string) $key, 'label' => translate_user_role( (string) $name ) ),
+				array_keys( wp_roles()->get_names() ),
+				array_values( wp_roles()->get_names() )
+			),
+			'icons'       => $this->container->get( 'icons.custom' )->all(),
+			'migration'   => get_option( 'account_genius_v2_migration', null ),
 			'environment' => array(
 				'woocommerce_version' => defined( 'WC_VERSION' ) ? WC_VERSION : null,
-				'my_account_url'      => function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'myaccount' ) : '',
+				'my_account_url'      => Assets::account_url(),
 				'can_update_plugins'  => current_user_can( 'update_plugins' ),
 				'locale'              => determine_locale(),
 			),

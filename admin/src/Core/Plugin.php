@@ -2,6 +2,8 @@
 
 namespace MeuMouse\Account_Genius\Core;
 
+use MeuMouse\Account_Genius\Account\Endpoints;
+use MeuMouse\Account_Genius\Account\Tab_Endpoints;
 use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
 use MeuMouse\Account_Genius\Admin\Menu;
@@ -24,6 +26,7 @@ use MeuMouse\Account_Genius\Modules\Module_Registry;
 use MeuMouse\Account_Genius\Rest\Route_Registry;
 use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
 use MeuMouse\Account_Genius\Settings\Schema_Registry;
+use MeuMouse\Account_Genius\Tools\Tools_Service;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -167,6 +170,8 @@ final class Plugin {
 		$c->set( 'vite', fn() => new Vite_Manifest( ACCOUNT_GENIUS_DIR . 'app/dist/', ACCOUNT_GENIUS_URL . 'app/dist/' ) );
 		$c->set( 'icons.catalog', fn() => new Icon_Catalog( ACCOUNT_GENIUS_DIR . 'app/dist/icons/boxicons.json' ) );
 		$c->set( 'tabs', fn() => new Tab_Repository() );
+		$c->set( 'endpoints', fn() => new Endpoints() );
+		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
 		$c->set( 'icons.custom', fn() => new Custom_Icon_Repository( new Svg_Sanitizer() ) );
 		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );
 		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
@@ -221,6 +226,7 @@ final class Plugin {
 		add_action( 'admin_init', fn() => $c->get( 'migration.v2' )->maybe_run(), 20 );
 
 		$c->get( 'rest' )->register_hooks();
+		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 
 		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
 

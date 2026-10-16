@@ -76,6 +76,15 @@ class Route_Registry {
 			Routes\Admin\Icons_List::class,
 			Routes\Admin\Icons_Create::class,
 			Routes\Admin\Icons_Delete::class,
+			Routes\Admin\Tabs_Get::class,
+			Routes\Admin\Tabs_Update::class,
+			Routes\Admin\Appearance_Get::class,
+			Routes\Admin\Appearance_Update::class,
+			Routes\Admin\Appearance_Reset::class,
+			Routes\Admin\Tools_Export::class,
+			Routes\Admin\Tools_Import::class,
+			Routes\Admin\Tools_Reset::class,
+			Routes\Admin\Tools_Status::class,
 		);
 	}
 

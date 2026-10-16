@@ -14,6 +14,14 @@ msgstr ""
 msgid " or "
 msgstr ""
 
+#: app/src/admin/pages/GeneralPage.vue:27
+msgid "%s disabled."
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:27
+msgid "%s enabled."
+msgstr ""
+
 #: app/src/customer/components/PanelNav.vue:19
 msgid "Account"
 msgstr ""
@@ -22,8 +30,12 @@ msgstr ""
 msgid "Account details"
 msgstr ""
 
-#: admin/src/Admin/Menu.php:83 app/src/admin/App.vue:11
+#: admin/src/Admin/Menu.php:83 admin/src/Tools/Tools_Service.php:171 app/src/admin/App.vue:30
 msgid "Account Genius"
+msgstr ""
+
+#: admin/src/Icons/Custom_Icon_Repository.php:57
+msgid "Account Genius icons"
 msgstr ""
 
 #: wc-account-genius.php:52
@@ -39,17 +51,69 @@ msgstr ""
 msgid "Account Genius requires WooCommerce %s or newer to be installed and active."
 msgstr ""
 
-#: admin/src/Admin/Menu.php:79 admin/src/Admin/Menu.php:82
+#: admin/src/Admin/Menu.php:79 admin/src/Admin/Menu.php:82 app/src/admin/App.vue:39
 msgid "Account Genius settings"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:131
+msgid "Actions"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:106
+msgid "Activate"
 msgstr ""
 
 #: admin/src/Core/License.php:661
 msgid "Activate your license to receive updates and version downloads. Every feature keeps working without one."
 msgstr ""
 
+#: app/src/admin/pages/LicensePage.vue:94
+msgid "Activations"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:180 app/src/admin/pages/LicensePage.vue:80
+msgid "Active"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:87
+msgid "Active item background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:88
+msgid "Active item text"
+msgstr ""
+
+#: app/src/admin/schema/fields/ListField.vue:34
+msgid "Add"
+msgstr ""
+
+#: app/src/admin/schema/fields/RepeaterField.vue:48
+msgid "Add %s"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:82
+msgid "Add an icon"
+msgstr ""
+
 #. translators: %d: maximum number of items.
 #: admin/src/Settings/Field_Types.php:312
 msgid "Add at most %d items."
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:92
+msgid "Add icon"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:94 app/src/admin/components/TabEditor.vue:163 app/src/admin/pages/NavigationPage.vue:112
+msgid "Add tab"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:107
+msgid "Added by another plugin"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:130
+msgid "Address"
 msgstr ""
 
 #: admin/src/Account/Tab_Repository.php:60 app/src/customer/components/PanelNav.vue:12
@@ -60,36 +124,192 @@ msgstr ""
 msgid "Advanced"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:164
+#: admin/src/Account/Tab_Repository.php:164 app/src/admin/components/TabEditor.vue:75
 msgid "Another tab already uses this id."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:106
+msgid "Any address"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:179
+msgid "App build"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:115
+msgid "Appearance"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:163
+msgid "Apply"
 msgstr ""
 
 #: admin/src/Rest/Middleware/Capability.php:38
 msgid "Authentication required."
 msgstr ""
 
+#: admin/src/Appearance/Component_Schema.php:140
+msgid "Avatar"
+msgstr ""
+
+#: app/src/shared/ui/AgPageHeader.vue:13
+msgid "Back"
+msgstr ""
+
 #: app/src/customer/views/EndpointView.vue:18
 msgid "Back to dashboard"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:60 admin/src/Appearance/Component_Schema.php:72 admin/src/Appearance/Component_Schema.php:83 admin/src/Appearance/Component_Schema.php:95 admin/src/Appearance/Component_Schema.php:150
+msgid "Background"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:145
+msgid "Badge corners"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:110
+msgid "Badges and order statuses"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:112
+msgid "Base font size"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:175
+msgid "block theme"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:62 admin/src/Appearance/Component_Schema.php:73 admin/src/Appearance/Component_Schema.php:97
+msgid "Border"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:63
+msgid "Border (focus)"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:88
+msgid "Borders"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:52
+msgid "Bottom bar"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:63
+msgid "Boxicons"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:78
+msgid "Brands"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:37
+msgid "Buttons"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:122
+msgid "Buttons shown in the shortcuts widget. Empty: the first navigation tabs."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:162 app/src/shared/ui/AgConfirmDialog.vue:21
+msgid "Cancel"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:121
+msgid "Cancelled / failed background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:122
+msgid "Cancelled / failed text"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:135
 msgid "Canvas (without theme header and footer)"
 msgstr ""
 
+#: admin/src/Appearance/Layout_Schema.php:55
+msgid "Canvas background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:93
+msgid "Canvas header"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:66
+msgid "Canvas header logo"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:32
+msgid "Capitalize"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:137
+msgid "Card corners"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:161
+msgid "Card shadow"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:70 admin/src/Appearance/Layout_Schema.php:62
+msgid "Cards"
+msgstr ""
+
+#: app/src/admin/schema/fields/IconField.vue:27
+msgid "Change"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:133
+msgid "Check"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:125
+msgid "Check for updates"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:113
+msgid "Check now"
+msgstr ""
+
+#: app/src/shared/ui/AgFileUpload.vue:61
+msgid "Choose a file or drag it here"
+msgstr ""
+
 #: admin/src/Settings/Field_Types.php:62
 msgid "Choose a valid icon."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:137
+msgid "Choose an endpoint"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:96
+msgid "Choose an export file to import"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:57
+msgid "Choose an icon"
 msgstr ""
 
 #: admin/src/Settings/Field_Types.php:286 admin/src/Settings/Field_Types.php:293
 msgid "Choose from the available options."
 msgstr ""
 
+#: app/src/admin/schema/fields/IconField.vue:27
+msgid "Choose icon"
+msgstr ""
+
 #: admin/src/Settings/Field_Types.php:55
 msgid "Choose one of the available options."
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:259
+#: admin/src/Account/Tab_Repository.php:259 app/src/admin/components/TabEditor.vue:83
 msgid "Choose the endpoint the tab opens."
+msgstr ""
+
+#: app/src/admin/pages/DashboardPage.vue:68
+msgid "Choose which blocks the dashboard shows, and their order."
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:134
@@ -100,12 +320,64 @@ msgstr ""
 msgid "Classic keeps your theme header and footer. Canvas shows the panel on its own screen."
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:18
-msgid "Components"
+#: app/src/shared/ui/AgModal.vue:97
+msgid "Close"
 msgstr ""
 
-#: admin/src/Modules/Module_Registry.php:287
+#: admin/src/Appearance/Component_Schema.php:158 admin/src/Appearance/Component_Schema.php:165
+msgid "Color"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:159
+msgid "Color (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:35
+msgid "Color scheme"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:60
+msgid "Colors"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:115
+msgid "Completed background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:116
+msgid "Completed text"
+msgstr ""
+
+#: app/src/shared/ui/AgConfirmDialog.vue:23
+msgid "Confirm"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:125 app/src/admin/pages/DashboardPage.vue:82 app/src/admin/pages/NavigationPage.vue:33
+msgid "Content"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:129
+msgid "Control corners"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:86
+msgid "Copied to the clipboard."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:125
+msgid "Copy"
+msgstr ""
+
+#: admin/src/Modules/Module_Registry.php:289
 msgid "Core modules cannot be disabled."
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:39 admin/src/Appearance/Component_Schema.php:66 admin/src/Appearance/Component_Schema.php:75 admin/src/Appearance/Component_Schema.php:112 admin/src/Appearance/Component_Schema.php:128 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:152
+msgid "Corners"
+msgstr ""
+
+#: app/src/admin/App.vue:46
+msgid "Could not load the settings"
 msgstr ""
 
 #: admin/src/Core/License.php:585
@@ -116,20 +388,93 @@ msgstr ""
 msgid "Could not reach the server. Check your connection and try again."
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:24
+#: app/src/admin/components/TabEditor.vue:153
+msgid "CSS class"
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Icons_Create.php:70
+msgid "Custom icon"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:176 app/src/admin/pages/GeneralPage.vue:42
+msgid "Customer panel"
+msgstr ""
+
+#: app/src/admin/App.vue:31
+msgid "Customer panel for WooCommerce"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:91
 msgid "Danger"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:57 app/src/customer/components/PanelNav.vue:9
+#: admin/src/Appearance/Component_Schema.php:53
+msgid "Danger background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:54
+msgid "Danger text"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:37
+msgid "Dark"
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:57 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/router/index.ts:8 app/src/customer/components/PanelNav.vue:9
 msgid "Dashboard"
+msgstr ""
+
+#: app/src/admin/pages/DashboardPage.vue:57
+msgid "Dashboard saved."
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:71
+msgid "Dashboard widgets"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:112
+msgid "Deactivate on this site"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113
+msgid "Delete"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:170
 msgid "Delete data on uninstall"
 msgstr ""
 
+#: app/src/admin/pages/IconsPage.vue:110
+msgid "Delete this icon?"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:148
+msgid "Dialogs"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:176
+msgid "Disabled"
+msgstr ""
+
+#: app/src/admin/components/ModuleSettingsCard.vue:51 app/src/admin/pages/NavigationPage.vue:153
+msgid "Discard"
+msgstr ""
+
+#: app/src/shared/ui/AgNotice.vue:35
+msgid "Dismiss"
+msgstr ""
+
 #: admin/src/Modules/General/General_Module.php:94
 msgid "Display"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:96
+msgid "Domain"
+msgstr ""
+
+#. translators: %s: date
+#: admin/src/Tools/Tools_Service.php:181
+msgid "Done on %s"
 msgstr ""
 
 #: admin/src/Core/License.php:571
@@ -140,19 +485,39 @@ msgstr ""
 msgid "Downloads"
 msgstr ""
 
+#: app/src/admin/pages/NavigationPage.vue:110
+msgid "Drag to reorder. WooCommerce tabs can be hidden but not removed."
+msgstr ""
+
 #: admin/src/Settings/Field_Types.php:333
 msgid "Each item must be an object."
 msgstr ""
 
-#: admin/src/Frontend/Renderer.php:137
+#: app/src/admin/pages/NavigationPage.vue:145
+msgid "Edit"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:94
+msgid "Edit tab"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:64
+msgid "Effects"
+msgstr ""
+
+#: admin/src/Frontend/Renderer.php:141
 msgid "Enable JavaScript to use your account."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:107 app/src/admin/components/TabEditor.vue:136 app/src/admin/pages/NavigationPage.vue:32
+msgid "Endpoint"
 msgstr ""
 
 #: admin/src/Settings/Field_Types.php:57
 msgid "Enter a hex color such as #008aff."
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:251
+#: admin/src/Account/Tab_Repository.php:251 app/src/admin/components/TabEditor.vue:69
 msgid "Enter a label for the tab."
 msgstr ""
 
@@ -186,11 +551,11 @@ msgstr ""
 msgid "Enter a valid email address."
 msgstr ""
 
-#: admin/src/Settings/Field_Types.php:58
+#: admin/src/Settings/Field_Types.php:58 app/src/admin/components/TabEditor.vue:79
 msgid "Enter a valid URL, including https://."
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:247
+#: admin/src/Account/Tab_Repository.php:247 app/src/admin/components/TabEditor.vue:73
 msgid "Enter an id for the tab."
 msgstr ""
 
@@ -210,32 +575,304 @@ msgstr ""
 msgid "Enter true or false."
 msgstr ""
 
+#: app/src/admin/pages/GeneralPage.vue:54
+msgid "Error"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:131
+msgid "Error background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:132
+msgid "Error border"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:111
+msgid "Everything"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:93
+msgid "Expires"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:92
+msgid "Export and import"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:94
+msgid "Export settings"
+msgstr ""
+
+#: app/src/shared/ui/AgPasswordInput.vue:29
+msgid "Fair"
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:44 app/src/admin/pages/ToolsPage.vue:113
+msgid "Features"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:77
+msgid "Filled"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:38
+msgid "Follow the device"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:88
+msgid "Follow the text color"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:98
+msgid "Font family"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:40
+msgid "Font weight"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:58
+msgid "Form fields"
+msgstr ""
+
 #: admin/src/Modules/General/General_Module.php:143
 msgid "Full width"
 msgstr ""
 
-#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48
+#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:6
 msgid "General"
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:23
-msgid "Ghost"
+#: admin/src/Appearance/Component_Schema.php:52
+msgid "Ghost background (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:51
+msgid "Ghost text"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:105
+msgid "Go back to the default configuration."
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:104
+msgid "Go to Icons"
+msgstr ""
+
+#: app/src/shared/ui/AgPasswordInput.vue:29
+msgid "Good"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:58
+msgid "Gradient"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:103
+msgid "Header background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:104
+msgid "Header text"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:120
+msgid "Heading weight"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:163
+msgid "Headings"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:99
+msgid "Hello, {name}"
 msgstr ""
 
 #: app/src/customer/views/DashboardView.vue:11
 msgid "Hello, %s"
 msgstr ""
 
+#: app/src/shared/ui/AgPasswordInput.vue:39
+msgid "Hide password"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:178
+msgid "High-performance order storage"
+msgstr ""
+
 #: admin/src/Modules/General/General_Module.php:59
 msgid "How the customer panel replaces the My Account page."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:125
+msgid "HTML and shortcodes are allowed."
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:142 app/src/admin/components/TabEditor.vue:121
+msgid "Icon"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:34
+msgid "Icon added."
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:71
+msgid "Icon deleted."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Icons_Delete.php:48
+msgid "Icon not found."
+msgstr ""
+
+#: app/src/admin/router/index.ts:9
+msgid "Icons"
+msgstr ""
+
+#: admin/src/Icons/Custom_Icon_Repository.php:159 admin/src/Rest/Routes/Admin/Icons_Create.php:107
+msgid "Icons must be SVG, PNG or WebP files."
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:48
+msgid "Icons only"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:98
+msgid "Icons you upload appear here."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:116
+msgid "Id (URL slug)"
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Icons_Create.php:111
+msgid "Image icons must be smaller than 1 MB."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:61
+msgid "Import finished."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:99
+msgid "Imported:"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:144
 msgid "In Classic mode, let the panel use the full width of the page instead of the theme content column."
 msgstr ""
 
+#: admin/src/Appearance/Token_Schema.php:92
+msgid "Information"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:133
+msgid "Information background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:134
+msgid "Information border"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:101
+msgid "Inherit from the theme"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:144
+msgid "Initials"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:140
+msgid "Install"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:148
+msgid "Install version %s?"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:136
+msgid "Installed"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:119
+msgid "Installed version: %s"
+msgstr ""
+
+#: admin/src/Appearance/Appearance_Service.php:166 admin/src/Appearance/Appearance_Service.php:189 admin/src/Appearance/Appearance_Service.php:209
+msgid "Invalid value."
+msgstr ""
+
+#: app/src/admin/schema/fields/RepeaterField.vue:48
+msgid "item"
+msgstr ""
+
+#: app/src/admin/schema/fields/RepeaterField.vue:37
+msgid "Item"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:85
+msgid "Item background (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:89
+msgid "Item corners"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:84
+msgid "Item text"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:86
+msgid "Item text (hover)"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:91
+msgid "Key"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:130 app/src/admin/components/TabEditor.vue:113
+msgid "Label"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:65
+msgid "Labels"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:167
+msgid "Large"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:95
+msgid "Last check"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:41
+msgid "Left sidebar"
+msgstr ""
+
 #: admin/src/Modules/Avatar/Avatar_Module.php:58
 msgid "Let customers upload their own profile picture."
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:41
+msgid "Letter case"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:77 app/src/admin/router/index.ts:10
+msgid "License"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:45
+msgid "License activated."
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:102
+msgid "License key"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:180
+msgid "Licensing"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:73
+msgid "Licensing is not configured"
 msgstr ""
 
 #: admin/src/Core/License.php:658
@@ -244,6 +881,22 @@ msgstr ""
 
 #: admin/src/Core/License.php:560
 msgid "Licensing is unavailable on this site."
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:36
+msgid "Light"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:136 app/src/admin/components/TabEditor.vue:106 app/src/admin/pages/NavigationPage.vue:34
+msgid "Link"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:156
+msgid "Links"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:46
+msgid "List"
 msgstr ""
 
 #: admin/src/Admin/Views/App_View.php:50
@@ -266,40 +919,333 @@ msgstr ""
 msgid "Maximum file size (KB)"
 msgstr ""
 
-#: admin/src/Modules/Module_Registry.php:283
+#: admin/src/Appearance/Layout_Schema.php:64
+msgid "Maximum width"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:166
+msgid "Medium"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:51
+msgid "Menu button"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:179
+msgid "Missing"
+msgstr ""
+
+#: admin/src/Modules/Module_Registry.php:285
 msgid "Module not found."
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:104
+msgid "Monospace"
+msgstr ""
+
+#: app/src/admin/pages/DashboardPage.vue:74 app/src/admin/pages/NavigationPage.vue:143 app/src/admin/schema/fields/RepeaterField.vue:40
+msgid "Move down"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:92
+msgid "Move the settings, navigation and appearance between sites."
+msgstr ""
+
+#: app/src/admin/pages/DashboardPage.vue:73 app/src/admin/pages/NavigationPage.vue:142 app/src/admin/schema/fields/RepeaterField.vue:39
+msgid "Move up"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:85
+msgid "Muted surface"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:87
+msgid "Muted text"
 msgstr ""
 
 #: app/src/customer/layouts/CanvasLayout.vue:11
 msgid "My account"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:98
+#: admin/src/Tools/Tools_Service.php:177
+msgid "My Account page"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:64
+msgid "My icons"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:85
+msgid "Name"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:81 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:114 app/src/admin/router/index.ts:7
 msgid "Navigation"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:50
+msgid "Navigation on phones"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:40
+msgid "Navigation position"
+msgstr ""
+
+#: app/src/admin/pages/NavigationPage.vue:97
+msgid "Navigation saved."
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:45
+msgid "Navigation style"
+msgstr ""
+
+#: app/src/admin/pages/NavigationPage.vue:110
+msgid "Navigation tabs"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:113
+msgid "Neutral background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:114
+msgid "Neutral text"
+msgstr ""
+
+#: app/src/shared/ui/AgPagination.vue:49
+msgid "Next page"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:122
+msgid "No icon"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:98
+msgid "No icons yet"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:140
+msgid "No role selected: every customer sees the tab."
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:103
+msgid "No uploaded icons"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:30 admin/src/Appearance/Token_Schema.php:164
+msgid "None"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:80
+msgid "Not activated"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:173 admin/src/Tools/Tools_Service.php:180
+msgid "Not active"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:180
+msgid "Not configured"
+msgstr ""
+
+#. translators: %s: date
+#: admin/src/Tools/Tools_Service.php:181
+msgid "Not needed"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:177
+msgid "Not set"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:80
+msgid "Not valid"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:126
+msgid "Notices"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:133
+msgid "Open in a new browser tab"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:86
+msgid "Optional"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:75
+msgid "Order statistics"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:178
+msgid "Order storage"
 msgstr ""
 
 #: admin/src/Account/Tab_Repository.php:58 app/src/customer/components/PanelNav.vue:10
 msgid "Orders"
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:22
+#: admin/src/Appearance/Layout_Schema.php:60
+msgid "Orders list"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:76
 msgid "Outline"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:48
+msgid "Outline border"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:50
+msgid "Outline border (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:49
+msgid "Outline text"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:151
+msgid "Overlay"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:77
+msgid "Padding"
+msgstr ""
+
+#: app/src/shared/ui/AgPagination.vue:39
+msgid "Page %d"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:83
+msgid "Page background"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:105
+msgid "Page content"
+msgstr ""
+
+#: app/src/shared/ui/AgPagination.vue:31
+msgid "Pagination"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:84
+msgid "Paste SVG"
 msgstr ""
 
 #: admin/src/Account/Tab_Repository.php:61 app/src/customer/components/PanelNav.vue:13
 msgid "Payment methods"
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:20
+#: admin/src/Appearance/Component_Schema.php:119
+msgid "Pending / on hold background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:120
+msgid "Pending / on hold text"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:174
+msgid "PHP"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:47
+msgid "Pills"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:64
+msgid "Placeholder"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:143
+msgid "Placeholder background"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:56
+msgid "Plain"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:92
+msgid "Plan"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:178
+msgid "Posts"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:179
+msgid "Present"
+msgstr ""
+
+#: app/src/shared/ui/AgPagination.vue:32
+msgid "Previous page"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:126
+msgid "Previous versions"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:77
 msgid "Primary"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:78
+msgid "Primary (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:42
+msgid "Primary background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:44
+msgid "Primary background (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:43
+msgid "Primary text"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:133
+msgid "Problem"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:117
+msgid "Processing background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:118
+msgid "Processing text"
 msgstr ""
 
 #: admin/src/Modules/Avatar/Avatar_Module.php:47
 msgid "Profile picture"
 msgstr ""
 
+#: app/src/admin/pages/LicensePage.vue:131
+msgid "Published"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:76
+msgid "Recent orders"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:111
+msgid "Recent orders shown"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:88
+msgid "Recommended for single-color SVG icons."
+msgstr ""
+
+#: app/src/admin/pages/NavigationPage.vue:146 app/src/admin/pages/NavigationPage.vue:165 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
+msgid "Remove"
+msgstr ""
+
 #: admin/src/Modules/General/General_Module.php:171
 msgid "Remove every Account Genius setting, tab and uploaded icon when the plugin is deleted."
+msgstr ""
+
+#: app/src/admin/pages/NavigationPage.vue:162
+msgid "Remove this tab?"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:129
@@ -308,6 +1254,10 @@ msgstr ""
 
 #: app/src/customer/views/DashboardView.vue:20
 msgid "Render mode: %s"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:111
+msgid "Renew"
 msgstr ""
 
 #: admin/src/Core/License.php:684
@@ -327,16 +1277,108 @@ msgstr ""
 msgid "Requires: %s."
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:21
+#: app/src/admin/pages/ToolsPage.vue:105 app/src/admin/pages/ToolsPage.vue:119 app/src/admin/pages/ToolsPage.vue:145
+msgid "Reset"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:76
+msgid "Reset done."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:141
+msgid "Reset the configuration?"
+msgstr ""
+
+#: app/src/admin/pages/NavigationPage.vue:136
+msgid "Review icon"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:42
+msgid "Right sidebar"
+msgstr ""
+
+#: app/src/admin/pages/NavigationPage.vue:137
+msgid "roles"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:106
+msgid "Row background (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:105
+msgid "Row border"
+msgstr ""
+
+#: app/src/admin/components/ModuleSettingsCard.vue:52 app/src/admin/pages/DashboardPage.vue:78 app/src/admin/pages/NavigationPage.vue:154
+msgid "Save changes"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:53
+msgid "Scrolling tabs"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:69
+msgid "Search icons"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:80
 msgid "Secondary"
 msgstr ""
 
-#: admin/src/Admin/Menu.php:103
+#: admin/src/Appearance/Token_Schema.php:81
+msgid "Secondary (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:45
+msgid "Secondary background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:47
+msgid "Secondary background (hover)"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:46
+msgid "Secondary text"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:103
+msgid "Serif"
+msgstr ""
+
+#: admin/src/Admin/Menu.php:103 app/src/admin/pages/ToolsPage.vue:112
 msgid "Settings"
+msgstr ""
+
+#: app/src/admin/components/ModuleSettingsCard.vue:33
+msgid "Settings saved."
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:76
+msgid "Shadow"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:62
+msgid "Shape"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:124
+msgid "Shortcut"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:77 admin/src/Modules/Dashboard/Dashboard_Module.php:121
+msgid "Shortcuts"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:67
+msgid "Show a \"Back to store\" link in Canvas mode"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:162
 msgid "Show icons in the navigation"
+msgstr ""
+
+#: app/src/shared/ui/AgPasswordInput.vue:39
+msgid "Show password"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:154
@@ -347,8 +1389,36 @@ msgstr ""
 msgid "Show the Account Genius panel instead of the WooCommerce templates."
 msgstr ""
 
+#: admin/src/Appearance/Layout_Schema.php:65
+msgid "Show the customer card in the navigation"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:99
+msgid "Showing the first results; refine the search to find more icons."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:100
+msgid "Skipped (invalid):"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:57
+msgid "Slanted band"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:165
+msgid "Small"
+msgstr ""
+
+#: admin/src/Appearance/Appearance_Service.php:222
+msgid "Some appearance values are invalid."
+msgstr ""
+
 #: admin/src/Settings/Repository.php:198
 msgid "Some settings are invalid."
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:39
+msgid "Some tab icons had no match in the new icon library and now use a placeholder. Review them on the Navigation screen."
 msgstr ""
 
 #: admin/src/Account/Tab_Repository.php:184
@@ -357,6 +1427,86 @@ msgstr ""
 
 #: admin/src/Rest/Abstract_Route.php:221
 msgid "Something went wrong while handling the request."
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:63
+msgid "Spacing"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:153
+msgid "Spacing scale"
+msgstr ""
+
+#: app/src/shared/ui/AgPasswordInput.vue:29
+msgid "Strong"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:89
+msgid "Success"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:129
+msgid "Success background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:130
+msgid "Success border"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:84
+msgid "Surface"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:82
+msgid "SVG files are cleaned on the server before they are stored."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Icons_Create.php:99
+msgid "SVG icons must be smaller than 200 KB."
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:89
+msgid "SVG up to 200 KB, PNG or WebP up to 1 MB"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:102
+msgid "System sans-serif"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:123
+msgid "System status"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:61
+msgid "Table"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:101
+msgid "Tables"
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:111
+msgid "Tabs that use it will show a placeholder icon."
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:61 admin/src/Appearance/Component_Schema.php:96 admin/src/Appearance/Token_Schema.php:86
+msgid "Text"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:79
+msgid "Text on primary"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:82
+msgid "Text on secondary"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:105
+msgid "Text, HTML or shortcodes"
+msgstr ""
+
+#: app/src/admin/pages/DashboardPage.vue:82
+msgid "Texts and shortcuts of the dashboard widgets."
 msgstr ""
 
 #: app/src/customer/views/EndpointView.vue:15
@@ -372,15 +1522,35 @@ msgstr ""
 msgid "The Account Genius admin app has not been built. Run \"npm run build:app\" in the plugin directory, or install a release package."
 msgstr ""
 
+#: app/src/shared/ui/AgFileUpload.vue:30
+msgid "The file is larger than %s KB."
+msgstr ""
+
+#: admin/src/Icons/Custom_Icon_Repository.php:127
+msgid "The file is not a usable SVG icon."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:63
+msgid "The file is not valid JSON."
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:77
+msgid "The license gives access to updates and previous versions. Every feature works without it."
+msgstr ""
+
 #: admin/src/Core/License.php:318
 msgid "The license key was refused."
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:14
-msgid "The new admin panel is a Vue app fed by the account-genius/v1 REST API. Settings screens arrive in the next phases."
+#: app/src/admin/pages/LicensePage.vue:149
+msgid "The plugin files are replaced by this version. Settings are kept."
 msgstr ""
 
-#: admin/src/Rest/Routes/Admin/Settings_Module_Update.php:49
+#: app/src/admin/pages/LicensePage.vue:74
+msgid "The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Appearance_Update.php:50 admin/src/Rest/Routes/Admin/Settings_Module_Update.php:49 admin/src/Rest/Routes/Admin/Tools_Import.php:50
 msgid "The request body must be a JSON object."
 msgstr ""
 
@@ -392,40 +1562,200 @@ msgstr ""
 msgid "The value does not have the expected format."
 msgstr ""
 
+#: app/src/admin/components/TabEditor.vue:97
+msgid "The version 2 icon of this tab had no match in the new library:"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:175
+msgid "Theme"
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:142
+msgid "This cannot be undone. Export your settings first if you may need them."
+msgstr ""
+
 #: admin/src/Settings/Field_Types.php:49
 msgid "This field is required."
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:73
+msgid "This file is not an Account Genius export."
 msgstr ""
 
 #: app/src/customer/views/DashboardView.vue:13
 msgid "This is the Account Genius 3 customer panel foundation. Orders, addresses and account details arrive in the next phases."
 msgstr ""
 
+#: admin/src/Appearance/Component_Schema.php:74
+msgid "Title"
+msgstr ""
+
 #: admin/src/Rest/Middleware/Rate_Limit.php:42
 msgid "Too many attempts. Please wait a moment and try again."
+msgstr ""
+
+#: app/src/admin/router/index.ts:11
+msgid "Tools"
+msgstr ""
+
+#: admin/src/Appearance/Layout_Schema.php:43
+msgid "Top tabs"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:175
+msgid "Transition duration"
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:44
+msgid "Turn optional features on or off."
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:100
+msgid "Type"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:61
+msgid "Typography"
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:53
+msgid "Unavailable"
 msgstr ""
 
 #: admin/src/Rest/Routes/Admin/Settings_Module_Get.php:41 admin/src/Settings/Repository.php:166
 msgid "Unknown settings module."
 msgstr ""
 
+#: app/src/admin/pages/LicensePage.vue:122
+msgid "Update now"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:117
+msgid "Updates"
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Icons_Create.php:74
+msgid "Upload an icon file or paste SVG code."
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:84
+msgid "Upload file"
+msgstr ""
+
+#: app/src/admin/icons/IconPicker.vue:103
+msgid "Upload your own icons on the Icons screen."
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:31
+msgid "Uppercase"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:96
+msgid "Use {name} for the customer first name. Empty: \"Hello, {name}\"."
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:97
+msgid "Use them in the navigation and in the dashboard shortcuts."
+msgstr ""
+
 #: app/src/customer/views/EndpointView.vue:16
 msgid "Value: %s"
 msgstr ""
 
-#: app/src/admin/pages/OverviewPage.vue:12
-msgid "Version 3 foundation"
+#: app/src/admin/pages/LicensePage.vue:131
+msgid "Version"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:65
+msgid "Version %s installed. Reloading…"
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:121
+msgid "Version %s is available."
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:181
+msgid "Version 2 migration"
+msgstr ""
+
+#: app/src/shared/ui/AgPasswordInput.vue:29
+msgid "Very weak"
+msgstr ""
+
+#: app/src/admin/App.vue:35
+msgid "View customer panel"
 msgstr ""
 
 #: app/src/customer/views/DashboardView.vue:16
 msgid "View orders"
 msgstr ""
 
+#: app/src/admin/components/TabEditor.vue:156 app/src/admin/pages/NavigationPage.vue:144
+msgid "Visible"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:140
+msgid "Visible to"
+msgstr ""
+
+#: admin/src/Appearance/Token_Schema.php:90
+msgid "Warning"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:135
+msgid "Warning background"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:136
+msgid "Warning border"
+msgstr ""
+
+#: app/src/shared/ui/AgPasswordInput.vue:29
+msgid "Weak"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:166
+msgid "Weight"
+msgstr ""
+
 #: app/src/customer/views/DashboardView.vue:11
 msgid "Welcome"
 msgstr ""
 
+#: admin/src/Appearance/Layout_Schema.php:74 admin/src/Modules/Dashboard/Dashboard_Module.php:104
+msgid "Welcome message"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:95
+msgid "Welcome title"
+msgstr ""
+
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:58
+msgid "What customers see when they open their account."
+msgstr ""
+
 #: admin/src/Modules/General/General_Module.php:95
 msgid "Where and how the customer panel appears."
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:42
+msgid "Where and how the panel replaces the My Account page."
+msgstr ""
+
+#: app/src/admin/pages/DashboardPage.vue:68
+msgid "Widgets"
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:173
+msgid "WooCommerce"
+msgstr ""
+
+#: app/src/admin/components/TabEditor.vue:116
+msgid "WooCommerce endpoints keep their slug from the WooCommerce settings."
+msgstr ""
+
+#: admin/src/Tools/Tools_Service.php:172
+msgid "WordPress"
 msgstr ""
 
 #: admin/src/Rest/Middleware/Capability.php:37
@@ -438,6 +1768,18 @@ msgstr ""
 
 #: admin/src/Rest/Routes/Admin/Updates_Check.php:49
 msgid "You cannot update plugins."
+msgstr ""
+
+#: app/src/admin/pages/LicensePage.vue:121
+msgid "You have the latest version."
+msgstr ""
+
+#: app/src/admin/components/ModuleSettingsCard.vue:50 app/src/admin/pages/NavigationPage.vue:152
+msgid "You have unsaved changes."
+msgstr ""
+
+#: app/src/admin/pages/IconsPage.vue:97
+msgid "Your icons"
 msgstr ""
 
 #: admin/src/Core/License.php:673
@@ -458,4 +1800,8 @@ msgstr ""
 
 #: admin/src/Core/License.php:676
 msgid "Your license is not valid for this site. Check the key to receive updates again."
+msgstr ""
+
+#: app/src/admin/pages/GeneralPage.vue:38
+msgid "Your version 2 settings were imported"
 msgstr ""

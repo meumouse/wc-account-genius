@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Modules;
 
 use MeuMouse\Account_Genius\Core\Container;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
+use MeuMouse\Account_Genius\Modules\Dashboard\Dashboard_Module;
 use MeuMouse\Account_Genius\Modules\General\General_Module;
 use Throwable;
 use WP_Error;
@@ -191,6 +192,7 @@ class Module_Registry {
 	private function builtin_modules(): array {
 		return array(
 			General_Module::class,
+			Dashboard_Module::class,
 			Avatar_Module::class,
 		);
 	}

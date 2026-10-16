@@ -10,9 +10,13 @@ declare module '*.vue' {
 /** Data printed by PHP next to the admin app (Admin\Assets). */
 interface AccountGeniusAdminConfig {
   restUrl: string;
+  /** Root of the WordPress REST API (media uploads). */
+  wpRestUrl?: string;
   nonce: string;
   adminUrl: string;
   version: string;
+  /** URL of app/dist/icons/boxicons.json (icon picker). */
+  iconsCatalogUrl?: string;
 }
 
 /** Data printed by PHP next to the customer panel (Frontend\Assets). */
@@ -32,8 +36,19 @@ interface WpI18n {
   sprintf: (format: string, ...args: unknown[]) => string;
 }
 
+/** The media library modal (`wp_enqueue_media()`), as far as the image pickers use it. */
+interface WpMediaFrame {
+  on: (event: string, callback: () => void) => void;
+  open: () => void;
+  state: () => { get: (key: 'selection') => { first: () => { toJSON: () => { id: number; url: string; sizes?: Record<string, { url: string }> } } | undefined } };
+}
+
+interface WpMedia {
+  (options: { title?: string; button?: { text: string }; library?: { type?: string }; multiple?: boolean }): WpMediaFrame;
+}
+
 interface Window {
   accountGeniusAdmin?: AccountGeniusAdminConfig;
   accountGeniusCustomer?: AccountGeniusCustomerConfig;
-  wp?: { i18n?: WpI18n };
+  wp?: { i18n?: WpI18n; media?: WpMedia };
 }

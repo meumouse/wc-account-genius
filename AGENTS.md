@@ -135,6 +135,11 @@ Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
   and the tokens are scoped to it.
 - Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
   the hash.
+- **Admin panel** (`src/admin`): screens are listed once in `router/index.ts` (`screens`: menu and
+  routes). State comes from `stores/app.ts` (GET /admin/bootstrap); every route has a typed function
+  in `api.ts`. Module settings render from their PHP schema through `schema/SchemaForm.vue` and
+  `ModuleSettingsCard` (save, discard, 422 field errors): adding a setting needs no Vue code. Field
+  types map to components in `schema/registry.ts`.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them.
 - i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, always with the literal `'wc-account-genius'`
@@ -200,7 +205,8 @@ would deactivate the plugin on every 2.x site that updates.
 | `npm run test` | PHP harnesses (`tests/run.php`) inside the dev site through WP-CLI (`ACCOUNT_GENIUS_WP_CLI` in `.env`); `-- --only=settings,rest` filters files. Plugin options are backed up and restored around the run. |
 | `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). |
 | `npm run lint:php` | `php -l` on every source file with a PHP 8.1 binary (`PHP81_BIN` in `.env`). |
-| `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/`. |
+| `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/` (the build leaves `--no-dev` vendors). |
+| `npm run pot` / `npm run i18n:compile` | Regenerate `languages/wc-account-genius.pot` / compile the pt_BR and es_ES `.po` into `.mo`, `.l10n.php` and the JSON of both script handles (part of `npm run build`). `npm run translate:ai` fills missing strings with OpenAI (`OPENAI_API_KEY`). |
 
 - The build refuses to run when the plugin header, `$account_genius_plugin_version`, readme.txt
   `Stable tag` and `package.json` disagree (`scripts/version.mjs`).

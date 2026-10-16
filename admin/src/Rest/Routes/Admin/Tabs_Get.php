@@ -1,0 +1,56 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Rest\Routes\Admin;
+
+use MeuMouse\Account_Genius\Rest\Abstract_Route;
+use WP_REST_Request;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * GET /admin/tabs — the navigation tabs, the available endpoints and the render data of their icons.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Rest\Routes\Admin
+ * @author MeuMouse.com
+ */
+class Tabs_Get extends Abstract_Route {
+
+	/**
+	 * Route.
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	protected string $route = '/admin/tabs';
+
+	/**
+	 * Build the payload.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WP_REST_Request $request Request.
+	 * @return array
+	 */
+	public function handle( WP_REST_Request $request ) {
+		return self::payload( $this->container->get( 'tabs' )->all(), $this->container );
+	}
+
+	/**
+	 * Tabs with endpoints and icon data (shared with Tabs_Update).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array[]                                   $tabs Tabs.
+	 * @param \MeuMouse\Account_Genius\Core\Container $container Service container.
+	 * @return array
+	 */
+	public static function payload( array $tabs, $container ): array {
+		return array(
+			'tabs'      => $tabs,
+			'endpoints' => array_values( $container->get( 'endpoints' )->all() ),
+			'icons'     => (object) $container->get( 'icons.resolver' )->resolve( array_column( $tabs, 'icon' ) ),
+		);
+	}
+}

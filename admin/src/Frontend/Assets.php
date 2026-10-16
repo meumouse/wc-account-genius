@@ -98,6 +98,19 @@ class Assets {
 	}
 
 	/**
+	 * URL of the My Account page on this site (not filtered by link rewriters, see base_path()).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string Empty when the page is not set.
+	 */
+	public static function account_url(): string {
+		$page_id = function_exists( 'wc_get_page_id' ) ? wc_get_page_id( 'myaccount' ) : 0;
+
+		return $page_id > 0 ? trailingslashit( home_url( get_page_uri( $page_id ) ) ) : '';
+	}
+
+	/**
 	 * Path of the My Account page on this site, the base of the panel router.
 	 *
 	 * Built from the page URI instead of get_permalink(): link rewriters (headless setups, CDNs) filter

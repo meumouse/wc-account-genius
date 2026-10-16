@@ -1,0 +1,155 @@
+import type { IconData, IconRef } from '@/shared/icons/types';
+
+/** Settings field definition (Settings\Field::for_client()). */
+export interface FieldDefinition {
+  key: string;
+  type: 'text' | 'textarea' | 'number' | 'toggle' | 'select' | 'multiselect' | 'color' | 'url' | 'email' | 'icon' | 'list' | 'repeater' | 'object';
+  label: string;
+  description: string;
+  default: unknown;
+  visibility: 'public' | 'private';
+  required: boolean;
+  pattern: string;
+  placeholder: string;
+  options: { value: string; label: string }[];
+  fields: FieldDefinition[];
+  section: string;
+  depends_on: Record<string, unknown>;
+  min: number | null;
+  max: number | null;
+  step: number | null;
+  integer: boolean;
+  max_items: number | null;
+  item_label: string;
+}
+
+export interface ModuleSchema {
+  sections: { id: string; label: string; description: string }[];
+  fields: FieldDefinition[];
+}
+
+export interface ModuleInfo {
+  id: string;
+  label: string;
+  description: string;
+  icon: string;
+  is_core: boolean;
+  available: boolean;
+  enabled: boolean;
+  status: 'active' | 'inactive' | 'unavailable' | 'error';
+  unavailable_reason: string;
+  error: string | null;
+  has_settings: boolean;
+}
+
+export interface LicenseNotice {
+  code: string;
+  message: string;
+  link_text: string;
+  link_url: string;
+}
+
+export interface LicenseSummary {
+  available: boolean;
+  configured: boolean;
+  status: string;
+  active: boolean;
+  has_key: boolean;
+  key: string;
+  domain: string;
+  expires_at: string | null;
+  checked_at: string | null;
+  message: string;
+  plan: string | null;
+  renew_url: string;
+  activations: { used: number | null; max: number | null };
+  allows_updates: boolean;
+  allows_downloads: boolean;
+  notice: LicenseNotice | null;
+}
+
+export interface CustomIcon {
+  id: number;
+  name: string;
+  kind: 'svg' | 'image';
+  monochrome: boolean;
+  ref: IconRef;
+  data: IconData;
+}
+
+export interface Bootstrap {
+  version: string;
+  modules: ModuleInfo[];
+  schema: Record<string, ModuleSchema>;
+  settings: Record<string, { module: string; values: Record<string, unknown> }>;
+  license: LicenseSummary;
+  roles: { value: string; label: string }[];
+  icons: CustomIcon[];
+  migration: { migrated_at: string; tabs: number; unmapped_icons: string[] } | null;
+  environment: {
+    woocommerce_version: string | null;
+    my_account_url: string;
+    can_update_plugins: boolean;
+    locale: string;
+  };
+}
+
+export interface Tab {
+  id: string;
+  type: 'endpoint' | 'content' | 'link';
+  label: string;
+  icon: IconRef | [];
+  enabled: boolean;
+  native: boolean;
+  css_class: string;
+  roles: string[];
+  endpoint: string;
+  url: string;
+  new_tab: boolean;
+  content: string;
+  legacy_icon?: string;
+}
+
+export interface Endpoint {
+  key: string;
+  label: string;
+  slug: string;
+  native: boolean;
+}
+
+export interface TabsPayload {
+  tabs: Tab[];
+  endpoints: Endpoint[];
+  icons: Record<string, IconData>;
+}
+
+export interface VersionRow {
+  version: string;
+  channel: string;
+  published_at: string | null;
+  requires: string | null;
+  requires_php: string | null;
+  size: number | null;
+  is_latest: boolean;
+  is_installed: boolean;
+}
+
+export interface UpdateCheck {
+  current_version: string;
+  latest_version: string | null;
+  update_available: boolean;
+  package_available: boolean;
+  update_url: string | null;
+  notice: LicenseNotice | null;
+}
+
+export interface StatusRow {
+  label: string;
+  value: string;
+  status: 'ok' | 'warning' | 'error';
+}
+
+export interface ImportReport {
+  imported: string[];
+  errors: Record<string, unknown>;
+}

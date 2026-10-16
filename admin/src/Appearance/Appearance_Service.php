@@ -197,7 +197,8 @@ class Appearance_Service {
 		}
 
 		if ( isset( $input['layout'] ) ) {
-			$data['layout'] = array();
+			// Layout values are merged: screens save the options they show (the dashboard its widgets).
+			$data['layout'] = $this->repository->get()['layout'];
 			$options        = $this->layout->options();
 
 			foreach ( (array) $input['layout'] as $key => $value ) {
