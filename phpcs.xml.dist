@@ -42,6 +42,7 @@
 			<property name="custom_capabilities" type="array">
 				<element value="manage_account_genius"/>
 				<element value="manage_woocommerce"/>
+				<element value="view_order"/>
 			</property>
 		</properties>
 	</rule>

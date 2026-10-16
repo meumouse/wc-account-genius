@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Modules\Avatar;
 
 use MeuMouse\Account_Genius\Settings\Repository;
 use WP_Comment;
+use WP_Error;
 use WP_Post;
 use WP_User;
 
@@ -81,6 +82,86 @@ class Avatar_Service {
 	 */
 	public function max_bytes(): int {
 		return (int) $this->settings->get( Avatar_Module::ID, 'max_file_size', 2048 ) * 1024;
+	}
+
+	/**
+	 * Store an uploaded picture for the user and replace the previous one. Customers have no
+	 * `upload_files` capability, so the file goes through wp_handle_upload() with an image-only
+	 * MIME list and a size limit instead of the media REST routes.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int   $user_id User id.
+	 * @param array $file Uploaded file ($_FILES entry).
+	 * @return array|WP_Error `{ url }`, or 422 when the file is refused.
+	 */
+	public function upload( int $user_id, array $file ): array|WP_Error {
+		$mimes = array(
+			'jpg|jpeg|jpe' => 'image/jpeg',
+			'png'          => 'image/png',
+			'gif'          => 'image/gif',
+			'webp'         => 'image/webp',
+		);
+
+		if ( UPLOAD_ERR_OK !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) ) {
+			return new WP_Error( 'account_genius_invalid_file', __( 'The file could not be uploaded.', 'wc-account-genius' ), array( 'status' => 422 ) );
+		}
+
+		if ( (int) ( $file['size'] ?? 0 ) > $this->max_bytes() ) {
+			/* translators: %d: size limit in KB */
+			return new WP_Error( 'account_genius_invalid_file', sprintf( __( 'The picture must be smaller than %d KB.', 'wc-account-genius' ), (int) ( $this->max_bytes() / 1024 ) ), array( 'status' => 422 ) );
+		}
+
+		$check = wp_check_filetype_and_ext( (string) ( $file['tmp_name'] ?? '' ), (string) ( $file['name'] ?? '' ), $mimes );
+
+		if ( empty( $check['type'] ) || ! in_array( $check['type'], $mimes, true ) ) {
+			return new WP_Error( 'account_genius_invalid_file', __( 'Upload a JPG, PNG, GIF or WebP image.', 'wc-account-genius' ), array( 'status' => 422 ) );
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+
+		$upload = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => $mimes ) );
+
+		if ( isset( $upload['error'] ) ) {
+			return new WP_Error( 'account_genius_invalid_file', (string) $upload['error'], array( 'status' => 422 ) );
+		}
+
+		$attachment_id = wp_insert_attachment( array(
+			'post_mime_type' => (string) $upload['type'],
+			'post_title'     => sanitize_file_name( pathinfo( (string) $upload['file'], PATHINFO_FILENAME ) ),
+			'post_status'    => 'inherit',
+			'post_author'    => $user_id,
+		), (string) $upload['file'], 0, true );
+
+		if ( is_wp_error( $attachment_id ) ) {
+			return new WP_Error( 'account_genius_invalid_file', $attachment_id->get_error_message(), array( 'status' => 422 ) );
+		}
+
+		wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, (string) $upload['file'] ) );
+
+		$this->delete( $user_id );
+		update_user_meta( $user_id, self::META_KEY, $attachment_id );
+
+		return array( 'url' => $this->url( $user_id, 192 ) );
+	}
+
+	/**
+	 * Remove the user's picture (and its file, when the user uploaded it).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int $user_id User id.
+	 * @return void
+	 */
+	public function delete( int $user_id ): void {
+		$attachment_id = (int) get_user_meta( $user_id, self::META_KEY, true );
+
+		if ( $attachment_id > 0 && (int) get_post_field( 'post_author', $attachment_id ) === $user_id ) {
+			wp_delete_attachment( $attachment_id, true );
+		}
+
+		delete_user_meta( $user_id, self::META_KEY );
 	}
 
 	/**

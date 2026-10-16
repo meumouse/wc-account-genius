@@ -1,0 +1,86 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Rest\Routes\Customer;
+
+use MeuMouse\Account_Genius\Customer\Schemas;
+use MeuMouse\Account_Genius\Rest\Abstract_Route;
+use WP_REST_Request;
+use WP_REST_Response;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * GET /customer/orders — a page of the customer's orders (`X-WP-Total` and `X-WP-TotalPages` headers).
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Rest\Routes\Customer
+ * @author MeuMouse.com
+ */
+class Orders_List extends Abstract_Route {
+
+	/**
+	 * Route.
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	protected string $route = '/customer/orders';
+
+	/**
+	 * Scope.
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	protected string $scope = 'customer';
+
+	/**
+	 * Parameters.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public function args(): array {
+		return array(
+			'page'     => array( 'type' => 'integer', 'minimum' => 1, 'default' => 1 ),
+			'per_page' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 50, 'default' => 10 ),
+			'status'   => array( 'type' => 'string', 'pattern' => '^[a-z0-9-]*$', 'default' => '' ),
+		);
+	}
+
+	/**
+	 * Response schema.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public function schema(): array {
+		return array(
+			'$schema' => 'http://json-schema.org/draft-04/schema#',
+			'title'   => 'customer-orders',
+			'type'    => 'array',
+			'items'   => array( 'type' => 'object', 'properties' => Schemas::order_summary() ),
+		);
+	}
+
+	/**
+	 * Handle the request.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response
+	 */
+	public function handle( WP_REST_Request $request ) {
+		$page     = $this->container->get( 'customer.orders' )->list( get_current_user_id(), (int) $request['page'], (int) $request['per_page'], (string) $request['status'] );
+		$response = new WP_REST_Response( $page['items'] );
+
+		$response->header( 'X-WP-Total', (string) $page['total'] );
+		$response->header( 'X-WP-TotalPages', (string) max( 1, $page['pages'] ) );
+
+		return $response;
+	}
+}

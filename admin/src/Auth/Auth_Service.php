@@ -1,0 +1,225 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Auth;
+
+use MeuMouse\Account_Genius\Customer\Formatter;
+use MeuMouse\Account_Genius\Customer\Notices;
+use MeuMouse\Account_Genius\Frontend\Assets;
+use MeuMouse\Account_Genius\Security\Rate_Limiter;
+use WP_Error;
+use WP_User;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Login, registration and password recovery for the panel, following WooCommerce
+ * (`WC_Form_Handler::process_login()`, `wc_create_new_customer()`, `WC_Shortcode_My_Account`), so the
+ * same settings, hooks and e-mails apply: `authenticate` filters (captcha and 2FA plugins),
+ * `woocommerce_process_login_errors`, `woocommerce_registration_errors`, the "Reset password" e-mail.
+ *
+ * After a successful login or registration the client reloads the page: the new auth cookie needs a
+ * new REST nonce.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Auth
+ * @author MeuMouse.com
+ */
+class Auth_Service {
+
+	/**
+	 * What the login and registration screens need: WooCommerce registration settings and links.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public function settings(): array {
+		return array(
+			'registration_enabled' => 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ),
+			'generate_username'    => 'yes' === get_option( 'woocommerce_registration_generate_username' ),
+			'generate_password'    => 'yes' === get_option( 'woocommerce_registration_generate_password' ),
+			'privacy_text'         => function_exists( 'wc_get_privacy_policy_text' ) ? Formatter::text( (string) wc_get_privacy_policy_text( 'registration' ) ) : '',
+			'privacy_url'          => (string) get_privacy_policy_url(),
+		);
+	}
+
+	/**
+	 * Sign a user in.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $login Username or e-mail.
+	 * @param string $password Password.
+	 * @param bool   $remember Keep the session.
+	 * @return array|WP_Error `{ user_id }`, 401 on bad credentials, 429 when rate limited.
+	 */
+	public function login( string $login, string $password, bool $remember ): array|WP_Error {
+		$login = trim( wp_unslash( $login ) );
+
+		if ( ! Rate_Limiter::hit_subject( 'login_user', strtolower( $login ), 5, 15 * MINUTE_IN_SECONDS ) ) {
+			return new WP_Error( 'account_genius_rate_limited', __( 'Too many attempts. Please wait a moment and try again.', 'wc-account-genius' ), array( 'status' => 429 ) );
+		}
+
+		$validation = apply_filters( 'woocommerce_process_login_errors', new WP_Error(), $login, $password ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+
+		if ( is_wp_error( $validation ) && $validation->has_errors() ) {
+			return new WP_Error( 'account_genius_login_failed', Formatter::text( $validation->get_error_message() ), array( 'status' => 401 ) );
+		}
+
+		if ( '' === $login ) {
+			return new WP_Error( 'account_genius_validation_failed', __( 'Username is required.', 'wc-account-genius' ), array( 'status' => 422, 'fields' => array( 'login' => __( 'Username is required.', 'wc-account-genius' ) ) ) );
+		}
+
+		$credentials = array(
+			'user_login'    => $login,
+			'user_password' => $password,
+			'remember'      => $remember,
+		);
+
+		// An e-mail address signs in the user that owns it, as in WooCommerce.
+		if ( is_email( $login ) && (bool) apply_filters( 'woocommerce_get_username_from_email', true ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+			$user = get_user_by( 'email', $login );
+
+			if ( $user ) {
+				$credentials['user_login'] = $user->user_login;
+			}
+		}
+
+		$user = wp_signon( (array) apply_filters( 'woocommerce_login_credentials', $credentials ), is_ssl() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+
+		if ( is_wp_error( $user ) ) {
+			// WordPress messages may contain links (lost password); the panel shows plain text.
+			return new WP_Error( 'account_genius_login_failed', Formatter::text( $user->get_error_message() ), array( 'status' => 401 ) );
+		}
+
+		Rate_Limiter::clear( 'login' );
+
+		return array( 'user_id' => $user->ID );
+	}
+
+	/**
+	 * Create a customer account and sign it in.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $input email, username, password.
+	 * @return array|WP_Error `{ user_id }`, 403 when registration is closed, 422 on invalid data.
+	 */
+	public function register( array $input ): array|WP_Error {
+		if ( ! $this->settings()['registration_enabled'] ) {
+			return new WP_Error( 'account_genius_forbidden', __( 'Registration is not available.', 'wc-account-genius' ), array( 'status' => 403 ) );
+		}
+
+		$email    = sanitize_email( (string) ( $input['email'] ?? '' ) );
+		$username = $this->settings()['generate_username'] ? '' : sanitize_user( (string) ( $input['username'] ?? '' ) );
+		$password = $this->settings()['generate_password'] ? '' : (string) ( $input['password'] ?? '' );
+
+		$customer = wc_create_new_customer( $email, $username, $password );
+
+		if ( is_wp_error( $customer ) ) {
+			$field = match ( $customer->get_error_code() ) {
+				'registration-error-invalid-email', 'registration-error-email-exists' => 'email',
+				'registration-error-invalid-username', 'registration-error-username-exists' => 'username',
+				'registration-error-missing-password' => 'password',
+				default => 'form',
+			};
+
+			$message = Formatter::text( $customer->get_error_message() );
+
+			return new WP_Error( 'account_genius_validation_failed', $message, array( 'status' => 422, 'fields' => array( $field => $message ) ) );
+		}
+
+		/** WooCommerce signs new customers in unless told otherwise. */
+		if ( (bool) apply_filters( 'woocommerce_registration_auth_new_customer', true, $customer ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+			wc_set_customer_auth_cookie( $customer );
+		}
+
+		return array( 'user_id' => (int) $customer );
+	}
+
+	/**
+	 * Send the WooCommerce "Reset password" e-mail. Always answers the same way, whether the account
+	 * exists or not, so the form cannot be used to find out which e-mails are registered.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $login Username or e-mail.
+	 * @return array|WP_Error `{ sent: true }`, or 429 when rate limited.
+	 */
+	public function lost_password( string $login ): array|WP_Error {
+		$login = trim( wp_unslash( $login ) );
+
+		if ( ! Rate_Limiter::hit_subject( 'lost_password_user', strtolower( $login ), 3, HOUR_IN_SECONDS ) ) {
+			return new WP_Error( 'account_genius_rate_limited', __( 'Too many attempts. Please wait a moment and try again.', 'wc-account-genius' ), array( 'status' => 429 ) );
+		}
+
+		$user = is_email( $login ) ? get_user_by( 'email', $login ) : get_user_by( 'login', $login );
+
+		if ( $user instanceof WP_User && (bool) apply_filters( 'allow_password_reset', true, $user->ID ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook.
+			$key = get_password_reset_key( $user );
+
+			if ( ! is_wp_error( $key ) ) {
+				WC()->mailer();
+
+				do_action( 'woocommerce_reset_password_notification', $user->user_login, $key ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook that sends the e-mail.
+			}
+		}
+
+		Notices::take_all();
+
+		return array( 'sent' => true );
+	}
+
+	/**
+	 * Set a new password from a reset link (`?key=…&login=…` on the lost-password endpoint).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $login User login from the link.
+	 * @param string $key Reset key from the link.
+	 * @param string $password New password.
+	 * @return array|WP_Error `{ reset: true }`, 422 on an invalid link or password.
+	 */
+	public function reset_password( string $login, string $key, string $password ): array|WP_Error {
+		$user = check_password_reset_key( $key, $login );
+
+		if ( ! $user instanceof WP_User ) {
+			return new WP_Error( 'account_genius_invalid_key', __( 'This password reset link is invalid or has expired. Request a new one.', 'wc-account-genius' ), array( 'status' => 422 ) );
+		}
+
+		if ( '' === $password ) {
+			return new WP_Error( 'account_genius_validation_failed', __( 'Please enter your password.', 'wc-account-genius' ), array( 'status' => 422, 'fields' => array( 'password' => __( 'Please enter your password.', 'wc-account-genius' ) ) ) );
+		}
+
+		$errors = new WP_Error();
+
+		do_action( 'validate_password_reset', $errors, $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core hook.
+
+		if ( $errors->has_errors() ) {
+			return new WP_Error( 'account_genius_validation_failed', Formatter::text( $errors->get_error_message() ), array( 'status' => 422, 'fields' => array( 'password' => Formatter::text( $errors->get_error_message() ) ) ) );
+		}
+
+		reset_password( $user, $password );
+
+		do_action( 'woocommerce_customer_reset_password', $user ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+
+		return array( 'reset' => true );
+	}
+
+	/**
+	 * Sign the current user out.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array{redirect: string}
+	 */
+	public function logout(): array {
+		wp_logout();
+
+		/** WooCommerce's logout redirect (filterable). */
+		$redirect = (string) apply_filters( 'woocommerce_logout_default_redirect_url', Assets::account_url() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+
+		return array( 'redirect' => $redirect );
+	}
+}

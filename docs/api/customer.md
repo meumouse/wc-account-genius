@@ -1,0 +1,56 @@
+# Customer API — `account-genius/v1`
+
+Routes used by the customer panel. Authentication is the WordPress cookie plus the REST nonce
+(`X-WP-Nonce`, printed with the panel as `accountGeniusCustomer.nonce`). Every response is
+`Cache-Control: no-store, private` and `X-Robots-Tag: noindex`. Response schemas are served by
+`OPTIONS /wp-json/account-genius/v1/<route>`.
+
+Errors are `WP_Error` JSON: `{ code, message, data: { status, fields? } }`. Validation errors are
+`422 account_genius_validation_failed` with `data.fields` (field key → message). Objects of other
+customers answer `404 account_genius_not_found`, never `403`.
+
+## Shared shapes
+
+| Shape | Fields |
+|---|---|
+| money | `{ amount: number, formatted: string }` (store currency format, plain text) |
+| date | `{ iso: string, formatted: string } \| null` (site date format) |
+| status | `{ key, label, tone }`, tone ∈ neutral, success, info, warning, danger (`Account_Genius/Customer/Status_Tone`) |
+
+## Panel
+
+| Method | Route | Scope | Notes |
+|---|---|---|---|
+| GET | `/customer/bootstrap` | public | Boot payload: `user` (null for visitors), `navigation` (items with `path`, `url`, `renderer`: vue / server / link), `endpoints` (WooCommerce slugs), `modules` (public settings), `layout`, `icons` (render data keyed like `iconKey()`), `auth` (visitors), `notices` (queued WooCommerce notices), `store`, `urls`. Filter: `Account_Genius/Customer/Boot_Payload`. |
+| GET | `/customer/dashboard` | customer | `{ stats: { orders, total_spent: money, downloads }, recent_orders: OrderSummary[] }` |
+| GET | `/customer/orders` | customer | `page`, `per_page` (≤ 50), `status`. Returns `OrderSummary[]` with `X-WP-Total` / `X-WP-TotalPages`. Honors `woocommerce_my_account_my_orders_query`. |
+| GET | `/customer/orders/{id}` | customer | Order: summary + `items`, `totals`, `payment_method`, `customer_note`, `billing_address` / `shipping_address` (lines), `notes`, `downloads`. |
+| GET | `/customer/downloads` | customer | `Download[]`: `{ id, product: { id, name, url }, name, url, order_id, remaining, expires }` |
+| GET | `/customer/addresses` | customer | `{ billing: { type, title, lines }, shipping?: … }` (shipping only when the store ships to an address). |
+| GET | `/customer/addresses/{billing\|shipping}` | customer | `country` (optional) builds the fields for another country. Returns `{ type, country, fields: [{ key, label, type, required, placeholder, autocomplete, width, options, value, reload }] }`. Fields come from `WC_Countries::get_address_fields()` (plugins' fields included). |
+| PUT | `/customer/addresses/{billing\|shipping}` | customer | Body: values by field key. WooCommerce validation and hooks (`woocommerce_after_save_address_validation`, `woocommerce_customer_save_address`). Rate limit 30 / 10 min. |
+| GET | `/customer/account` | customer | `{ first_name, last_name, display_name, email }` |
+| PUT | `/customer/account` | customer | Same fields + `current_password`, `new_password`. Returns the details + `password_changed` (reload the page after a change: the cookie was renewed). Hooks: `woocommerce_save_account_details_errors`, `woocommerce_save_account_details`. Rate limit 10 / 10 min. |
+| POST | `/customer/avatar` | customer | Multipart `file` (JPG, PNG, GIF, WebP, size from the avatar settings). Returns `{ url }`. 403 when the module is off. Rate limit 10 / hour. |
+| DELETE | `/customer/avatar` | customer | Removes the picture. Returns `{ url }` (default avatar). |
+| GET | `/customer/payment-methods` | customer | `{ methods: [{ id, type, gateway, label, brand, last4, expires, is_default }], can_add, add_url }` |
+| DELETE | `/customer/payment-methods/{id}` | customer | Returns the remaining methods. Rate limit 20 / 10 min. |
+| POST | `/customer/payment-methods/{id}/default` | customer | Returns the methods. |
+| GET | `/customer/tabs/{id}` | customer | Content tab the user may see: `{ id, label, html }` (shortcodes rendered, `Account_Genius/Tabs/Content`). |
+
+Order actions (`actions: [{ id, label, url }]`) are the URLs WooCommerce builds
+(`wc_get_account_orders_actions()`: pay, cancel…, plus `order-again` for completed orders), nonces
+included: the panel follows them with a full page load.
+
+## Authentication
+
+Auth routes require the REST nonce even for visitors (login CSRF), are never cached and are rate
+limited per IP and per account.
+
+| Method | Route | Body | Notes |
+|---|---|---|---|
+| POST | `/auth/login` | `login`, `password`, `remember` | Username or e-mail. `woocommerce_process_login_errors` and `authenticate` filters apply. 401 on bad credentials, 429 after 10 / 5 min per IP or 5 / 15 min per account. Reload the page on success. |
+| POST | `/auth/register` | `email`, `username`, `password` | Follows the WooCommerce registration settings (generated username / password) and `wc_create_new_customer()`. 403 when registration is closed. 5 / hour per IP. |
+| POST | `/auth/lost-password` | `login` | Sends the WooCommerce "Reset password" e-mail. Same answer for unknown accounts. |
+| POST | `/auth/reset-password` | `login`, `key`, `password` | From the e-mail link (`?key=&login=` on the lost-password endpoint). `validate_password_reset` applies. |
+| POST | `/auth/logout` | — | Returns `{ redirect }` (`woocommerce_logout_default_redirect_url`). |

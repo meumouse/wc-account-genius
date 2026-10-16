@@ -1,0 +1,232 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Frontend;
+
+use MeuMouse\Account_Genius\Core\Container;
+use MeuMouse\Account_Genius\Customer\Notices;
+use MeuMouse\Account_Genius\Icons\Icon_Ref;
+use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
+use WP_User;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Everything the customer panel needs to render its first screen: the user, the navigation they may
+ * see, public settings of the active modules, layout, icon data, queued notices and store URLs.
+ * Printed inline with the panel script and served by GET /customer/bootstrap.
+ *
+ * Navigation items carry a renderer:
+ * - vue:    a panel view (WooCommerce core endpoints, content tabs);
+ * - server: a full page load where PHP renders the endpoint (endpoints added by other plugins);
+ * - link:   an external URL.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Frontend
+ * @author MeuMouse.com
+ */
+class Boot_Payload {
+
+	/**
+	 * Endpoints the panel renders with its own views.
+	 *
+	 * @since 3.0.0
+	 * @var string[]
+	 */
+	public const VUE_ENDPOINTS = array( 'dashboard', 'orders', 'downloads', 'edit-address', 'payment-methods', 'edit-account', 'customer-logout' );
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param Container $container Service container.
+	 */
+	public function __construct( private Container $container ) {}
+
+	/**
+	 * Build the payload for the current user.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public function build(): array {
+		$user       = wp_get_current_user();
+		$logged_in  = $user->exists();
+		$navigation = $logged_in ? $this->navigation( $user ) : array();
+		$modules    = $this->modules();
+		$icon_refs  = array_column( $navigation, 'icon' );
+
+		foreach ( (array) ( $modules['dashboard']['shortcuts'] ?? array() ) as $shortcut ) {
+			$icon_refs[] = $shortcut['icon'] ?? array();
+		}
+
+		$payload = array(
+			'user'       => $logged_in ? $this->user( $user ) : null,
+			'navigation' => $navigation,
+			'endpoints'  => $this->endpoints(),
+			'modules'    => (object) $modules,
+			'layout'     => $this->container->get( 'appearance' )->layout(),
+			'icons'      => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
+			'auth'       => $logged_in ? null : $this->container->get( 'auth' )->settings(),
+			'notices'    => Notices::take_all(),
+			'store'      => array(
+				'name' => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
+				'logo' => $this->logo(),
+			),
+			'urls'       => array(
+				'home'    => home_url( '/' ),
+				'shop'    => function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/' ),
+				'cart'    => function_exists( 'wc_get_cart_url' ) ? (string) wc_get_cart_url() : '',
+				'account' => Assets::account_url(),
+			),
+		);
+
+		/**
+		 * Filter the customer panel boot payload. Add-ons add their data here.
+		 *
+		 * @since 3.0.0
+		 * @param array        $payload Payload.
+		 * @param WP_User|null $user Current user, null for visitors.
+		 */
+		return (array) apply_filters( 'Account_Genius/Customer/Boot_Payload', $payload, $logged_in ? $user : null );
+	}
+
+	/**
+	 * The current user.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WP_User $user User.
+	 * @return array
+	 */
+	private function user( WP_User $user ): array {
+		$modules = $this->container->get( 'modules' );
+		$avatar  = $modules->is_active( Avatar_Module::ID ) ? $this->container->get( 'avatar' )->url( $user->ID, 192 ) : '';
+
+		return array(
+			'id'           => $user->ID,
+			'display_name' => $user->display_name,
+			'first_name'   => (string) $user->first_name,
+			'last_name'    => (string) $user->last_name,
+			'email'        => $user->user_email,
+			'avatar'       => '' !== $avatar ? $avatar : (string) get_avatar_url( $user->ID, array( 'size' => 192 ) ),
+			'has_avatar'   => '' !== $avatar,
+		);
+	}
+
+	/**
+	 * Tabs the user may see, with their path relative to the My Account page and their renderer.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WP_User $user User.
+	 * @return array[]
+	 */
+	public function navigation( WP_User $user ): array {
+		$endpoints = $this->container->get( 'endpoints' );
+		$available = $endpoints->all();
+		$items     = array();
+
+		foreach ( $this->container->get( 'tabs' )->all() as $tab ) {
+			if ( ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) ) {
+				continue;
+			}
+
+			$item = array(
+				'id'        => $tab['id'],
+				'label'     => $tab['label'],
+				'icon'      => Icon_Ref::sanitize( $tab['icon'] ),
+				'css_class' => $tab['css_class'],
+				'path'      => '',
+				'url'       => '',
+				'new_tab'   => false,
+				'renderer'  => 'vue',
+			);
+
+			if ( 'link' === $tab['type'] ) {
+				$item['url']      = $tab['url'];
+				$item['new_tab']  = $tab['new_tab'];
+				$item['renderer'] = 'link';
+			} elseif ( 'content' === $tab['type'] ) {
+				$item['path'] = $tab['id'];
+			} else {
+				// Third-party endpoints that no longer exist (plugin deactivated) are left out.
+				if ( ! isset( $available[ $tab['endpoint'] ] ) ) {
+					continue;
+				}
+
+				$item['path']     = $endpoints->slug( $tab['endpoint'] );
+				$item['endpoint'] = $tab['endpoint'];
+				$item['renderer'] = in_array( $tab['endpoint'], self::VUE_ENDPOINTS, true ) ? 'vue' : 'server';
+			}
+
+			$items[] = $item;
+		}
+
+		/**
+		 * Filter the navigation of the customer panel for a user.
+		 *
+		 * @since 3.0.0
+		 * @param array[] $items Navigation items.
+		 * @param WP_User $user User.
+		 */
+		return (array) apply_filters( 'Account_Genius/Customer/Navigation', $items, $user );
+	}
+
+	/**
+	 * URL slugs of the WooCommerce endpoints the panel routes (customizable in WooCommerce).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, string>
+	 */
+	private function endpoints(): array {
+		$endpoints = $this->container->get( 'endpoints' );
+		$slugs     = array();
+
+		foreach ( array( 'orders', 'view-order', 'downloads', 'edit-address', 'payment-methods', 'add-payment-method', 'edit-account', 'customer-logout', 'lost-password' ) as $key ) {
+			$slugs[ $key ] = $endpoints->slug( $key );
+		}
+
+		return $slugs;
+	}
+
+	/**
+	 * Public settings and computed values of the active modules.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, array>
+	 */
+	private function modules(): array {
+		$settings = $this->container->get( 'settings' );
+		$modules  = array();
+
+		foreach ( $this->container->get( 'modules' )->active() as $id => $module ) {
+			$modules[ $id ] = array_merge( $settings->public_values( $id ), $module->customer_config( $settings->all( $id ) ) );
+		}
+
+		return $modules;
+	}
+
+	/**
+	 * Canvas header logo URL, falling back to the site logo.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	private function logo(): string {
+		$id = (int) ( $this->container->get( 'appearance' )->layout()['canvas_logo'] ?? 0 );
+
+		if ( $id <= 0 ) {
+			$id = (int) get_theme_mod( 'custom_logo' );
+		}
+
+		$url = $id > 0 ? wp_get_attachment_image_url( $id, 'medium' ) : false;
+
+		return $url ? (string) $url : '';
+	}
+}

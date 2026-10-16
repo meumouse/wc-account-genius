@@ -7,6 +7,7 @@ use MeuMouse\Account_Genius\Rest\Middleware\Capability;
 use MeuMouse\Account_Genius\Rest\Middleware\Customer;
 use MeuMouse\Account_Genius\Rest\Middleware\Middleware_Interface;
 use MeuMouse\Account_Genius\Rest\Middleware\No_Cache;
+use MeuMouse\Account_Genius\Rest\Middleware\Nonce;
 use MeuMouse\Account_Genius\Rest\Middleware\Rate_Limit;
 use Throwable;
 use WP_Error;
@@ -250,7 +251,7 @@ abstract class Abstract_Route {
 
 		$defaults = match ( $this->scope ) {
 			'customer' => array( Customer::class, Rate_Limit::class ),
-			'auth'     => array( No_Cache::class, Rate_Limit::class ),
+			'auth'     => array( Nonce::class, No_Cache::class, Rate_Limit::class ),
 			'public'   => array(),
 			default    => array( Capability::class ),
 		};

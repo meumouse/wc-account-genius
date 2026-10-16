@@ -73,14 +73,19 @@ function account_genius_check_same( mixed $expected, mixed $actual, string $mess
  * @param string $route Route relative to the namespace, e.g. "/admin/bootstrap".
  * @param array  $body JSON body or query params.
  * @param int    $user_id User id (0: visitor).
+ * @param array  $headers Extra headers (e.g. X-WP-Nonce).
  * @return WP_REST_Response
  */
-function account_genius_rest( string $method, string $route, array $body = array(), int $user_id = 0 ): WP_REST_Response {
+function account_genius_rest( string $method, string $route, array $body = array(), int $user_id = 0, array $headers = array() ): WP_REST_Response {
 	$previous = get_current_user_id();
 
 	wp_set_current_user( $user_id );
 
 	$request = new WP_REST_Request( $method, '/' . ACCOUNT_GENIUS_REST_NAMESPACE . $route );
+
+	foreach ( $headers as $name => $value ) {
+		$request->set_header( $name, $value );
+	}
 
 	if ( 'GET' === $method ) {
 		$request->set_query_params( $body );
@@ -152,6 +157,22 @@ foreach ( $account_genius_test_options as $account_genius_test_option ) {
 	$account_genius_test_backup[ $account_genius_test_option ] = get_option( $account_genius_test_option, '__missing__' );
 }
 
+/**
+ * Forget every rate-limit counter (they live in transients and would carry over between runs).
+ *
+ * @since 3.0.0
+ * @return void
+ */
+function account_genius_test_clear_rate_limits(): void {
+	global $wpdb;
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test cleanup of the plugin's own transients.
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", '_transient_account_genius_rl_%', '_transient_timeout_account_genius_rl_%' ) );
+	wp_cache_flush();
+}
+
+account_genius_test_clear_rate_limits();
+
 $account_genius_test_files = glob( __DIR__ . '/*-test.php' );
 $account_genius_test_only  = array_filter( array_map( 'trim', explode( ',', (string) getenv( 'ACCOUNT_GENIUS_TEST_ONLY' ) ) ) );
 
@@ -199,6 +220,7 @@ try {
 	}
 
 	wp_clear_scheduled_hook( 'account_genius_activate_legacy_license' );
+	account_genius_test_clear_rate_limits();
 	remove_filter( 'determine_locale', $account_genius_test_locale, PHP_INT_MAX );
 }
 
