@@ -1,0 +1,219 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Appearance;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Component tokens: the per-component properties the visual editor exposes. Each property is a CSS
+ * variable `--ag-<component>-<property>` (dots become dashes) that the component reads, defaulting
+ * to a global token reference such as `{color.primary}`, so changing a global token restyles every
+ * component that did not override it.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Appearance
+ * @author MeuMouse.com
+ */
+class Component_Schema {
+
+	/**
+	 * Every component with its properties, keyed by component id.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, array{id: string, label: string, properties: array<string, array>}>
+	 */
+	public function components(): array {
+		$weights    = array( '400' => '400', '500' => '500', '600' => '600', '700' => '700' );
+		$transforms = array(
+			'none'       => __( 'None', 'wc-account-genius' ),
+			'uppercase'  => __( 'Uppercase', 'wc-account-genius' ),
+			'capitalize' => __( 'Capitalize', 'wc-account-genius' ),
+		);
+
+		$components = array(
+			'button'  => array(
+				'label'      => __( 'Buttons', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
+					$this->prop( 'font-weight', 'select', __( 'Font weight', 'wc-account-genius' ), '500', $weights ),
+					$this->prop( 'text-transform', 'select', __( 'Letter case', 'wc-account-genius' ), 'none', $transforms ),
+					$this->prop( 'primary.bg', 'color', __( 'Primary background', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'primary.text', 'color', __( 'Primary text', 'wc-account-genius' ), '{color.primary-contrast}' ),
+					$this->prop( 'primary.hover-bg', 'color', __( 'Primary background (hover)', 'wc-account-genius' ), '{color.primary-hover}' ),
+					$this->prop( 'secondary.bg', 'color', __( 'Secondary background', 'wc-account-genius' ), '{color.secondary}' ),
+					$this->prop( 'secondary.text', 'color', __( 'Secondary text', 'wc-account-genius' ), '{color.secondary-contrast}' ),
+					$this->prop( 'secondary.hover-bg', 'color', __( 'Secondary background (hover)', 'wc-account-genius' ), '{color.secondary-hover}' ),
+					$this->prop( 'outline.border', 'color', __( 'Outline border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'outline.text', 'color', __( 'Outline text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'outline.hover-border', 'color', __( 'Outline border (hover)', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'ghost.text', 'color', __( 'Ghost text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'ghost.hover-bg', 'color', __( 'Ghost background (hover)', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'danger.bg', 'color', __( 'Danger background', 'wc-account-genius' ), '{color.danger}' ),
+					$this->prop( 'danger.text', 'color', __( 'Danger text', 'wc-account-genius' ), '#ffffff' ),
+				),
+			),
+			'input'   => array(
+				'label'      => __( 'Form fields', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'focus-border', 'color', __( 'Border (focus)', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'placeholder', 'color', __( 'Placeholder', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'label', 'color', __( 'Labels', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
+				),
+			),
+			'card'    => array(
+				'label'      => __( 'Cards', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'title', 'color', __( 'Title', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
+					$this->prop( 'shadow', 'shadow', __( 'Shadow', 'wc-account-genius' ), '{shadow.card}' ),
+					$this->prop( 'padding', 'length', __( 'Padding', 'wc-account-genius' ), '1.5rem' ),
+				),
+			),
+			'nav'     => array(
+				'label'      => __( 'Navigation', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'item-text', 'color', __( 'Item text', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'item-hover-bg', 'color', __( 'Item background (hover)', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'item-hover-text', 'color', __( 'Item text (hover)', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'item-active-bg', 'color', __( 'Active item background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'item-active-text', 'color', __( 'Active item text', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'item-radius', 'length', __( 'Item corners', 'wc-account-genius' ), '{radius.control}' ),
+				),
+			),
+			'header'  => array(
+				'label'      => __( 'Canvas header', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+				),
+			),
+			'table'   => array(
+				'label'      => __( 'Tables', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'header-bg', 'color', __( 'Header background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'header-text', 'color', __( 'Header text', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'row-border', 'color', __( 'Row border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'row-hover-bg', 'color', __( 'Row background (hover)', 'wc-account-genius' ), '{color.surface-muted}' ),
+				),
+			),
+			'badge'   => array(
+				'label'      => __( 'Badges and order statuses', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.badge}' ),
+					$this->prop( 'neutral.bg', 'color', __( 'Neutral background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'neutral.text', 'color', __( 'Neutral text', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'success.bg', 'color', __( 'Completed background', 'wc-account-genius' ), '#dcfce7' ),
+					$this->prop( 'success.text', 'color', __( 'Completed text', 'wc-account-genius' ), '#166534' ),
+					$this->prop( 'info.bg', 'color', __( 'Processing background', 'wc-account-genius' ), '#e0f2fe' ),
+					$this->prop( 'info.text', 'color', __( 'Processing text', 'wc-account-genius' ), '#075985' ),
+					$this->prop( 'warning.bg', 'color', __( 'Pending / on hold background', 'wc-account-genius' ), '#fef3c7' ),
+					$this->prop( 'warning.text', 'color', __( 'Pending / on hold text', 'wc-account-genius' ), '#92400e' ),
+					$this->prop( 'danger.bg', 'color', __( 'Cancelled / failed background', 'wc-account-genius' ), '#fee2e2' ),
+					$this->prop( 'danger.text', 'color', __( 'Cancelled / failed text', 'wc-account-genius' ), '#991b1b' ),
+				),
+			),
+			'notice'  => array(
+				'label'      => __( 'Notices', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
+					$this->prop( 'success.bg', 'color', __( 'Success background', 'wc-account-genius' ), '#f0fdf4' ),
+					$this->prop( 'success.border', 'color', __( 'Success border', 'wc-account-genius' ), '{color.success}' ),
+					$this->prop( 'error.bg', 'color', __( 'Error background', 'wc-account-genius' ), '#fef2f2' ),
+					$this->prop( 'error.border', 'color', __( 'Error border', 'wc-account-genius' ), '{color.danger}' ),
+					$this->prop( 'info.bg', 'color', __( 'Information background', 'wc-account-genius' ), '#f0f9ff' ),
+					$this->prop( 'info.border', 'color', __( 'Information border', 'wc-account-genius' ), '{color.info}' ),
+					$this->prop( 'warning.bg', 'color', __( 'Warning background', 'wc-account-genius' ), '#fffbeb' ),
+					$this->prop( 'warning.border', 'color', __( 'Warning border', 'wc-account-genius' ), '{color.warning}' ),
+				),
+			),
+			'avatar'  => array(
+				'label'      => __( 'Avatar', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '9999px' ),
+					$this->prop( 'bg', 'color', __( 'Placeholder background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'text', 'color', __( 'Initials', 'wc-account-genius' ), '{color.muted}' ),
+				),
+			),
+			'modal'   => array(
+				'label'      => __( 'Dialogs', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'overlay', 'color', __( 'Overlay', 'wc-account-genius' ), 'rgb(15 23 42 / 0.5)' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
+				),
+			),
+			'link'    => array(
+				'label'      => __( 'Links', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'color', 'color', __( 'Color', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'hover-color', 'color', __( 'Color (hover)', 'wc-account-genius' ), '{color.primary-hover}' ),
+				),
+			),
+			'heading' => array(
+				'label'      => __( 'Headings', 'wc-account-genius' ),
+				'properties' => array(
+					$this->prop( 'color', 'color', __( 'Color', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'weight', 'select', __( 'Weight', 'wc-account-genius' ), '{font.heading-weight}', $weights ),
+				),
+			),
+		);
+
+		/**
+		 * Filter the component tokens. Add-ons add the properties of their components.
+		 *
+		 * @since 3.0.0
+		 * @param array $components Components keyed by id, each with label and properties.
+		 */
+		$components = (array) apply_filters( 'Account_Genius/Appearance/Components', $components );
+		$keyed      = array();
+
+		foreach ( $components as $id => $component ) {
+			$properties = array();
+
+			foreach ( (array) ( $component['properties'] ?? array() ) as $property ) {
+				$property['var']                = '--ag-' . $id . '-' . str_replace( '.', '-', $property['key'] );
+				$properties[ $property['key'] ] = $property;
+			}
+
+			$keyed[ $id ] = array(
+				'id'         => (string) $id,
+				'label'      => (string) ( $component['label'] ?? $id ),
+				'properties' => $properties,
+			);
+		}
+
+		return $keyed;
+	}
+
+	/**
+	 * Property definition.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $key Property key (dots group variants: "primary.bg").
+	 * @param string $type Token type.
+	 * @param string $label Label.
+	 * @param string $fallback Default value or global token reference.
+	 * @param array  $options Select options.
+	 * @return array
+	 */
+	private function prop( string $key, string $type, string $label, string $fallback, array $options = array() ): array {
+		return array(
+			'key'     => $key,
+			'type'    => $type,
+			'label'   => $label,
+			'default' => $fallback,
+			'options' => $options,
+		);
+	}
+}

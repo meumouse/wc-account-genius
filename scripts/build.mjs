@@ -7,11 +7,10 @@
  *   1. Build the Vue apps (app/ -> app/dist/ via vue-tsc + Vite): admin panel, customer panel and the
  *      Boxicons catalog.
  *   2. Install production PHP dependencies (admin/vendor via Composer, --no-dev).
- *   3. Stage only the runtime files into release/wc-account-genius/.
- *   4. Zip the staging dir into release/wc-account-genius-<version>.zip.
- *
- * The translation step (regenerate the .pot, compile the locales) joins in phase 2 with the i18n
- * pipeline.
+ *   3. Regenerate languages/wc-account-genius.pot from the PHP and Vue/TS sources and compile the
+ *      maintained locales (.po, .mo, .l10n.php and the JSON of both script handles).
+ *   4. Stage only the runtime files into release/wc-account-genius/.
+ *   5. Zip the staging dir into release/wc-account-genius-<version>.zip.
  *
  * Usage:
  *   node scripts/build.mjs [flags]
@@ -19,6 +18,7 @@
  * Flags:
  *   --skip-app        Reuse the existing app/dist.
  *   --skip-composer   Reuse the existing admin/vendor.
+ *   --skip-translations Reuse the existing .pot and compiled locales.
  *   --no-install      Skip `npm ci` in app/.
  *   --no-zip          Stage files without creating the .zip.
  */
@@ -46,6 +46,7 @@ const argv = process.argv.slice(2);
 const opts = {
 	skipApp: argv.includes('--skip-app'),
 	skipComposer: argv.includes('--skip-composer'),
+	skipTranslations: argv.includes('--skip-translations'),
 	install: !argv.includes('--no-install'),
 	zip: !argv.includes('--no-zip'),
 };
@@ -125,6 +126,17 @@ function buildApp() {
 	ok('Apps built (app/dist).');
 }
 
+function buildTranslations() {
+	if (opts.skipTranslations) {
+		log('Skipping translations (--skip-translations).');
+		return;
+	}
+
+	run('node', ['languages/generate-pot.mjs'], root);
+	run('node', ['languages/compile.mjs'], root);
+	ok('Translations regenerated and compiled (languages/).');
+}
+
 function installComposer() {
 	if (opts.skipComposer) {
 		log('Skipping Composer install (--skip-composer).');
@@ -198,6 +210,7 @@ async function main() {
 
 	buildApp();
 	installComposer();
+	buildTranslations();
 	await stage();
 	await packageZip(version);
 

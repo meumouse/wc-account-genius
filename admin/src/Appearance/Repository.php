@@ -10,12 +10,14 @@ defined( 'ABSPATH' ) || exit;
  *     array(
  *         'schema_version' => 1,
  *         'preset'         => 'default',
- *         'tokens'         => array( 'color.primary' => '#008aff', … ),   // global tokens
+ *         'tokens'         => array( 'color.primary' => '#008aff', … ),       // global tokens (light)
+ *         'tokens_dark'    => array( 'color.primary' => '#3ba2ff', … ),       // global tokens (dark)
  *         'components'     => array( 'button.primary.bg' => '{color.primary}', … ),
- *         'layout'         => array( 'canvas_background' => 'plain', … ),
+ *         'layout'         => array( 'color_scheme' => 'light', 'canvas_background' => 'plain', … ),
  *     )
  *
- * Only the values the merchant changed are stored; the token schema (phase 2) supplies the defaults.
+ * Only the values the merchant changed are stored; Token_Schema and Component_Schema supply the
+ * defaults, Layout_Schema the layout defaults.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -55,28 +57,30 @@ class Repository {
 			'schema_version' => (int) ( $stored['schema_version'] ?? self::SCHEMA_VERSION ),
 			'preset'         => (string) ( $stored['preset'] ?? 'default' ),
 			'tokens'         => (array) ( $stored['tokens'] ?? array() ),
+			'tokens_dark'    => (array) ( $stored['tokens_dark'] ?? array() ),
 			'components'     => (array) ( $stored['components'] ?? array() ),
 			'layout'         => (array) ( $stored['layout'] ?? array() ),
 		);
 	}
 
 	/**
-	 * Replace the stored appearance. Values are validated by the caller (token schema).
+	 * Replace the stored appearance (keys not given keep their value). Values are validated by the
+	 * caller (Appearance_Service).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @param array $appearance Appearance with tokens, components and layout.
+	 * @param array $appearance Appearance with preset, tokens, tokens_dark, components and layout.
 	 * @return array The stored appearance.
 	 */
 	public function put( array $appearance ): array {
 		$current = $this->get();
-		$data    = array(
-			'schema_version' => self::SCHEMA_VERSION,
-			'preset'         => sanitize_key( (string) ( $appearance['preset'] ?? $current['preset'] ) ),
-			'tokens'         => (array) ( $appearance['tokens'] ?? $current['tokens'] ),
-			'components'     => (array) ( $appearance['components'] ?? $current['components'] ),
-			'layout'         => (array) ( $appearance['layout'] ?? $current['layout'] ),
-		);
+		$data    = array( 'schema_version' => self::SCHEMA_VERSION );
+
+		foreach ( array( 'preset', 'tokens', 'tokens_dark', 'components', 'layout' ) as $key ) {
+			$data[ $key ] = array_key_exists( $key, $appearance ) ? $appearance[ $key ] : $current[ $key ];
+		}
+
+		$data['preset'] = sanitize_key( (string) $data['preset'] );
 
 		update_option( self::OPTION, $data, true );
 

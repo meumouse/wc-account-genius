@@ -47,7 +47,7 @@ class App_View {
 			);
 		}
 
-		echo '<div id="ag-admin" aria-busy="true"><span class="screen-reader-text">' . esc_html__( 'Loading Account Genius…', 'wc-account-genius' ) . '</span></div>';
+		echo '<div id="ag-admin" data-ag-theme="light" aria-busy="true"><span class="screen-reader-text">' . esc_html__( 'Loading Account Genius…', 'wc-account-genius' ) . '</span></div>';
 		echo '</div>';
 	}
 }

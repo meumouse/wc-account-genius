@@ -1,0 +1,93 @@
+<?php
+
+/**
+ * Appearance: token schema, compiled stylesheet, validation and the build defaults.
+ *
+ * @since 3.0.0
+ * @package MeuMouse\Account_Genius\Tests
+ */
+
+use MeuMouse\Account_Genius\Appearance\Token_Schema;
+
+defined( 'ABSPATH' ) || exit;
+
+$account_genius_container  = account_genius()->container();
+$account_genius_appearance = $account_genius_container->get( 'appearance' );
+$account_genius_tokens     = $account_genius_container->get( 'appearance.tokens' )->tokens();
+
+delete_option( 'account_genius_appearance' );
+
+// Schema.
+account_genius_check( isset( $account_genius_tokens['color.primary'] ), 'the primary color token exists' );
+account_genius_check_same( '--ag-color-primary', $account_genius_tokens['color.primary']['var'] ?? null, 'color tokens map to the Tailwind theme variables' );
+account_genius_check_same( '--ag-spacing', $account_genius_tokens['spacing.base']['var'] ?? null, 'the spacing token drives the Tailwind spacing scale' );
+
+// Build defaults (app/src/styles/tailwind.css @theme) match the schema.
+// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
+$account_genius_css_source = (string) file_get_contents( ACCOUNT_GENIUS_DIR . 'app/src/styles/tailwind.css' );
+
+foreach ( $account_genius_tokens as $account_genius_key => $account_genius_token ) {
+	if ( 'color' !== $account_genius_token['type'] ) {
+		continue;
+	}
+
+	$account_genius_theme_var = '--' . substr( $account_genius_token['var'], strlen( '--ag-' ) );
+
+	account_genius_check(
+		1 === preg_match( '/' . preg_quote( $account_genius_theme_var, '/' ) . ':\s*' . preg_quote( $account_genius_token['default'], '/' ) . ';/i', $account_genius_css_source ),
+		"tailwind.css @theme has {$account_genius_theme_var}: {$account_genius_token['default']}"
+	);
+}
+
+// Compiled stylesheet.
+$account_genius_css = $account_genius_appearance->customer_css();
+
+account_genius_check( str_starts_with( $account_genius_css, '#ag-customer{' ), 'the stylesheet is scoped to the customer mount point' );
+account_genius_check( str_contains( $account_genius_css, '--ag-color-primary:#008aff;' ), 'global tokens compile with their defaults' );
+account_genius_check( str_contains( $account_genius_css, '--ag-button-primary-bg:var(--ag-color-primary);' ), 'component tokens reference global tokens through var()' );
+account_genius_check( str_contains( $account_genius_css, '#ag-customer[data-ag-theme="dark"]{' ), 'dark colors compile for data-ag-theme="dark"' );
+account_genius_check( str_contains( $account_genius_css, '@media (prefers-color-scheme:dark){#ag-customer[data-ag-theme="auto"]' ), 'the auto scheme follows the device' );
+account_genius_check( str_contains( $account_genius_css, '--ag-card-shadow:var(--ag-shadow-card);' ), 'shadow references resolve to the shadow token' );
+account_genius_check( str_starts_with( $account_genius_appearance->admin_css(), '#ag-admin{' ), 'the admin stylesheet is scoped to the admin mount point' );
+
+// Saving.
+$account_genius_saved = $account_genius_appearance->save( array(
+	'tokens'     => array( 'color.primary' => '#FF5500', 'radius.card' => '0.75rem' ),
+	'components' => array( 'button.primary.bg' => '{color.secondary}', 'card.padding' => '2rem' ),
+	'layout'     => array( 'color_scheme' => 'dark', 'dashboard_widgets' => array( 'stats', 'nope', 'welcome' ) ),
+) );
+
+account_genius_check( is_array( $account_genius_saved ), 'valid appearance values save', $account_genius_saved );
+
+$account_genius_stored = $account_genius_appearance->get();
+account_genius_check_same( '#ff5500', $account_genius_stored['tokens']['color.primary'] ?? null, 'colors are normalized to lowercase' );
+account_genius_check( ! isset( $account_genius_stored['tokens']['radius.card'] ), 'values equal to the default are not stored' );
+account_genius_check_same( '{color.secondary}', $account_genius_stored['components']['button.primary.bg'] ?? null, 'component properties accept token references' );
+account_genius_check_same( array( 'stats', 'welcome' ), $account_genius_stored['layout']['dashboard_widgets'] ?? null, 'unknown dashboard widgets are dropped' );
+account_genius_check( str_contains( $account_genius_appearance->customer_css(), '--ag-color-primary:#ff5500;' ), 'the cached stylesheet refreshes after a save' );
+account_genius_check( str_contains( $account_genius_appearance->customer_css(), '--ag-button-primary-bg:var(--ag-color-secondary);' ), 'component overrides compile' );
+account_genius_check_same( 'dark', $account_genius_appearance->layout()['color_scheme'], 'layout values are read back with defaults' );
+
+$account_genius_invalid = $account_genius_appearance->save( array(
+	'tokens'     => array( 'color.primary' => 'red;}body{display:none' ),
+	'components' => array( 'button.nope' => '#fff' ),
+	'layout'     => array( 'nav_position' => 'diagonal' ),
+) );
+
+account_genius_check( is_wp_error( $account_genius_invalid ) && 422 === ( $account_genius_invalid->get_error_data()['status'] ?? 0 ), 'invalid appearance values answer 422' );
+account_genius_check_same(
+	array( 'tokens.color.primary', 'components.button.nope', 'layout.nav_position' ),
+	array_keys( $account_genius_invalid->get_error_data()['fields'] ?? array() ),
+	'every invalid value is named'
+);
+
+account_genius_check_same( null, Token_Schema::sanitize_value( array( 'type' => 'length' ), '10px; color: red' ), 'lengths reject extra declarations' );
+account_genius_check_same( 'rgb(0 0 0 / 0.5)', Token_Schema::sanitize_value( array( 'type' => 'color' ), 'rgb(0 0 0 / 0.5)' ), 'modern rgb() colors are accepted' );
+
+$account_genius_appearance->reset();
+account_genius_check_same( array(), $account_genius_appearance->get()['tokens'], 'reset clears every override' );
+
+// Payload for the editor.
+$account_genius_client = $account_genius_appearance->for_client();
+account_genius_check( ! empty( $account_genius_client['components'] ) && isset( $account_genius_client['components'][0]['properties'][0]['var'] ), 'the editor payload lists component properties with their variables' );
+account_genius_check( isset( $account_genius_client['variables']['light']['--ag-color-primary'] ), 'the editor payload carries the resolved variables' );

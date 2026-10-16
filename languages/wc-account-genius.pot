@@ -1,0 +1,461 @@
+# Copyright (C) 2026 MeuMouse.com
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Account Genius\n"
+"Report-Msgid-Bugs-To: https://github.com/meumouse/wc-account-genius/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: wc-account-genius\n"
+
+#. translators: separator between alternative plugin names, e.g. "WPML or Polylang".
+#: admin/src/Modules/Abstract_Module.php:81
+msgid " or "
+msgstr ""
+
+#: app/src/customer/components/PanelNav.vue:19
+msgid "Account"
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:62 app/src/customer/components/PanelNav.vue:14 app/src/customer/views/DashboardView.vue:17
+msgid "Account details"
+msgstr ""
+
+#: admin/src/Admin/Menu.php:83 app/src/admin/App.vue:11
+msgid "Account Genius"
+msgstr ""
+
+#: wc-account-genius.php:52
+msgid "Account Genius is missing its dependencies. Run \"composer install\" in the plugin admin directory or install a release package."
+msgstr ""
+
+#: wc-account-genius.php:39
+msgid "Account Genius requires PHP 8.1 or newer. The plugin is inactive until PHP is updated."
+msgstr ""
+
+#. translators: %s: minimum WooCommerce version
+#: admin/src/Core/Dependencies.php:42
+msgid "Account Genius requires WooCommerce %s or newer to be installed and active."
+msgstr ""
+
+#: admin/src/Admin/Menu.php:79 admin/src/Admin/Menu.php:82
+msgid "Account Genius settings"
+msgstr ""
+
+#: admin/src/Core/License.php:661
+msgid "Activate your license to receive updates and version downloads. Every feature keeps working without one."
+msgstr ""
+
+#. translators: %d: maximum number of items.
+#: admin/src/Settings/Field_Types.php:312
+msgid "Add at most %d items."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:60 app/src/customer/components/PanelNav.vue:12
+msgid "Addresses"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:102
+msgid "Advanced"
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:164
+msgid "Another tab already uses this id."
+msgstr ""
+
+#: admin/src/Rest/Middleware/Capability.php:38
+msgid "Authentication required."
+msgstr ""
+
+#: app/src/customer/views/EndpointView.vue:18
+msgid "Back to dashboard"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:135
+msgid "Canvas (without theme header and footer)"
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:62
+msgid "Choose a valid icon."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:286 admin/src/Settings/Field_Types.php:293
+msgid "Choose from the available options."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:55
+msgid "Choose one of the available options."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:259
+msgid "Choose the endpoint the tab opens."
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:134
+msgid "Classic (inside the theme)"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:130
+msgid "Classic keeps your theme header and footer. Canvas shows the panel on its own screen."
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:18
+msgid "Components"
+msgstr ""
+
+#: admin/src/Modules/Module_Registry.php:287
+msgid "Core modules cannot be disabled."
+msgstr ""
+
+#: admin/src/Core/License.php:585
+msgid "Could not reach the licensing server. Please try again."
+msgstr ""
+
+#: app/src/shared/api/client.ts:60
+msgid "Could not reach the server. Check your connection and try again."
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:24
+msgid "Danger"
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:57 app/src/customer/components/PanelNav.vue:9
+msgid "Dashboard"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:170
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:94
+msgid "Display"
+msgstr ""
+
+#: admin/src/Core/License.php:571
+msgid "Downloading versions needs an active license."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:59 app/src/customer/components/PanelNav.vue:11
+msgid "Downloads"
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:333
+msgid "Each item must be an object."
+msgstr ""
+
+#: admin/src/Frontend/Renderer.php:137
+msgid "Enable JavaScript to use your account."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:57
+msgid "Enter a hex color such as #008aff."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:251
+msgid "Enter a label for the tab."
+msgstr ""
+
+#: admin/src/Core/License.php:302
+msgid "Enter a license key."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:61
+msgid "Enter a list of items."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:60
+msgid "Enter a list of values."
+msgstr ""
+
+#. translators: %s: minimum value.
+#: admin/src/Settings/Field_Types.php:264
+msgid "Enter a number greater than or equal to %s."
+msgstr ""
+
+#. translators: %s: maximum value.
+#: admin/src/Settings/Field_Types.php:269
+msgid "Enter a number less than or equal to %s."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:53
+msgid "Enter a number."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:59
+msgid "Enter a valid email address."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:58
+msgid "Enter a valid URL, including https://."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:247
+msgid "Enter an id for the tab."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:63
+msgid "Enter an object."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:64
+msgid "Enter text."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:255
+msgid "Enter the link address."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:54
+msgid "Enter true or false."
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:143
+msgid "Full width"
+msgstr ""
+
+#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48
+msgid "General"
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:23
+msgid "Ghost"
+msgstr ""
+
+#: app/src/customer/views/DashboardView.vue:11
+msgid "Hello, %s"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:59
+msgid "How the customer panel replaces the My Account page."
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:144
+msgid "In Classic mode, let the panel use the full width of the page instead of the theme content column."
+msgstr ""
+
+#: admin/src/Modules/Avatar/Avatar_Module.php:58
+msgid "Let customers upload their own profile picture."
+msgstr ""
+
+#: admin/src/Core/License.php:658
+msgid "Licensing is unavailable on this site, so updates are paused. Every feature keeps working."
+msgstr ""
+
+#: admin/src/Core/License.php:560
+msgid "Licensing is unavailable on this site."
+msgstr ""
+
+#: admin/src/Admin/Views/App_View.php:50
+msgid "Loading Account Genius…"
+msgstr ""
+
+#: admin/src/Rest/Middleware/Customer.php:33
+msgid "Log in to continue."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:63
+msgid "Log out"
+msgstr ""
+
+#: admin/src/Core/License.php:684
+msgid "Manage license"
+msgstr ""
+
+#: admin/src/Modules/Avatar/Avatar_Module.php:95
+msgid "Maximum file size (KB)"
+msgstr ""
+
+#: admin/src/Modules/Module_Registry.php:283
+msgid "Module not found."
+msgstr ""
+
+#: app/src/customer/layouts/CanvasLayout.vue:11
+msgid "My account"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:98
+msgid "Navigation"
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:58 app/src/customer/components/PanelNav.vue:10
+msgid "Orders"
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:22
+msgid "Outline"
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:61 app/src/customer/components/PanelNav.vue:13
+msgid "Payment methods"
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:20
+msgid "Primary"
+msgstr ""
+
+#: admin/src/Modules/Avatar/Avatar_Module.php:47
+msgid "Profile picture"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:171
+msgid "Remove every Account Genius setting, tab and uploaded icon when the plugin is deleted."
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:129
+msgid "Render mode"
+msgstr ""
+
+#: app/src/customer/views/DashboardView.vue:20
+msgid "Render mode: %s"
+msgstr ""
+
+#: admin/src/Core/License.php:684
+msgid "Renew license"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:121
+msgid "Replace the My Account page"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:153
+msgid "Replace WooCommerce notices"
+msgstr ""
+
+#. translators: %s: comma-separated list of required plugins.
+#: admin/src/Modules/Abstract_Module.php:88
+msgid "Requires: %s."
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:21
+msgid "Secondary"
+msgstr ""
+
+#: admin/src/Admin/Menu.php:103
+msgid "Settings"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:162
+msgid "Show icons in the navigation"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:154
+msgid "Show success and error messages with the panel style."
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:122
+msgid "Show the Account Genius panel instead of the WooCommerce templates."
+msgstr ""
+
+#: admin/src/Settings/Repository.php:198
+msgid "Some settings are invalid."
+msgstr ""
+
+#: admin/src/Account/Tab_Repository.php:184
+msgid "Some tabs are invalid."
+msgstr ""
+
+#: admin/src/Rest/Abstract_Route.php:221
+msgid "Something went wrong while handling the request."
+msgstr ""
+
+#: app/src/customer/views/EndpointView.vue:15
+msgid "The \"%s\" screen is not built yet."
+msgstr ""
+
+#. translators: %s: tab label
+#: admin/src/Account/Tab_Repository.php:179
+msgid "The \"%s\" tab can be hidden but not removed."
+msgstr ""
+
+#: admin/src/Admin/Views/App_View.php:46
+msgid "The Account Genius admin app has not been built. Run \"npm run build:app\" in the plugin directory, or install a release package."
+msgstr ""
+
+#: admin/src/Core/License.php:318
+msgid "The license key was refused."
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:14
+msgid "The new admin panel is a Vue app fed by the account-genius/v1 REST API. Settings screens arrive in the next phases."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Settings_Module_Update.php:49
+msgid "The request body must be a JSON object."
+msgstr ""
+
+#: app/src/shared/api/client.ts:71
+msgid "The request failed."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:72
+msgid "The value does not have the expected format."
+msgstr ""
+
+#: admin/src/Settings/Field_Types.php:49
+msgid "This field is required."
+msgstr ""
+
+#: app/src/customer/views/DashboardView.vue:13
+msgid "This is the Account Genius 3 customer panel foundation. Orders, addresses and account details arrive in the next phases."
+msgstr ""
+
+#: admin/src/Rest/Middleware/Rate_Limit.php:42
+msgid "Too many attempts. Please wait a moment and try again."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Settings_Module_Get.php:41 admin/src/Settings/Repository.php:166
+msgid "Unknown settings module."
+msgstr ""
+
+#: app/src/customer/views/EndpointView.vue:16
+msgid "Value: %s"
+msgstr ""
+
+#: app/src/admin/pages/OverviewPage.vue:12
+msgid "Version 3 foundation"
+msgstr ""
+
+#: app/src/customer/views/DashboardView.vue:16
+msgid "View orders"
+msgstr ""
+
+#: app/src/customer/views/DashboardView.vue:11
+msgid "Welcome"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:95
+msgid "Where and how the customer panel appears."
+msgstr ""
+
+#: admin/src/Rest/Middleware/Capability.php:37
+msgid "You are not allowed to manage Account Genius."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/License_Rollback.php:66
+msgid "You cannot install plugin versions."
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Updates_Check.php:49
+msgid "You cannot update plugins."
+msgstr ""
+
+#: admin/src/Core/License.php:673
+msgid "Your license could not be verified. Updates are paused until the next successful check."
+msgstr ""
+
+#: admin/src/Core/License.php:666
+msgid "Your license has expired, but this site is still receiving updates. Renew it to keep them coming."
+msgstr ""
+
+#: admin/src/Core/License.php:667
+msgid "Your license has expired. New versions are still announced here, but installing them needs an active license."
+msgstr ""
+
+#: admin/src/Core/License.php:670
+msgid "Your license has expired. Renew it to receive updates again; every feature keeps working."
+msgstr ""
+
+#: admin/src/Core/License.php:676
+msgid "Your license is not valid for this site. Check the key to receive updates again."
+msgstr ""

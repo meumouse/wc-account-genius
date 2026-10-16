@@ -8,3 +8,6 @@ export type IconRef = { source: 'boxicons'; name: string; pack?: IconPack } | { 
 
 /** Raw SVG data: the viewBox and the inner markup (already sanitized by the server for custom icons). */
 export type IconSvg = [viewBox: string, content: string];
+
+/** Data of an icon resolved by the server: SVG data, or an image URL (PNG/WebP uploads). */
+export type IconData = IconSvg | { url: string };

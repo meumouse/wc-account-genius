@@ -15,8 +15,9 @@
 @import "tailwindcss/utilities.css" layer(utilities) important source(none);
 
 /*
- * Design tokens. Defaults only: the appearance settings (phase 6) print overrides of these
- * variables on the mount point, e.g. `#ag-customer { --ag-color-primary: #111; }`.
+ * Design tokens. The source of truth is Appearance\Token_Schema (PHP): it prints every variable on
+ * the mount point (`#ag-customer { --ag-color-primary: …; }`), overriding these build defaults.
+ * tests/appearance-test.php keeps the light colors below in sync with the schema.
  */
 @theme {
   --color-primary: #008aff;
@@ -25,8 +26,9 @@
   --color-secondary: #1f2937;
   --color-secondary-hover: #111827;
   --color-secondary-contrast: #ffffff;
-  --color-surface: #ffffff;
   --color-background: #f5f7fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f3f4f6;
   --color-text: #1f2937;
   --color-muted: #6b7280;
   --color-border: #e5e7eb;
@@ -37,8 +39,30 @@
 
   --radius-control: 0.5rem;
   --radius-card: 0.75rem;
+  --radius-badge: 9999px;
 
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.1);
+
+  --animate-ag-spin: ag-spin 0.8s linear infinite;
+  --animate-ag-pulse: ag-pulse 1.6s ease-in-out infinite;
+  --animate-ag-fade-in: ag-fade-in var(--ag-duration, 150ms) ease-out;
+  --animate-ag-slide-up: ag-slide-up 200ms ease-out;
+
+  @keyframes ag-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes ag-pulse {
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes ag-fade-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes ag-slide-up {
+    from { opacity: 0; transform: translateY(0.5rem); }
+  }
 }
 
 /*

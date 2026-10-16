@@ -95,6 +95,16 @@ Planned folders (see the roadmap): `Customer/`, `Auth/`, `Integrations/`.
   and options `mds_account_genius_*`). The public product keys are bundled in `Core\License` or set in
   wp-config.php (`ACCOUNT_GENIUS_MDS_API_KEY`, `ACCOUNT_GENIUS_MDS_PUBLIC_KEY`); without them the SDK
   is not registered and the license screen says licensing is unavailable.
+- **Appearance**: `Appearance\Token_Schema` (global tokens) and `Component_Schema` (per-component
+  properties, `--ag-<component>-<property>`, defaulting to `{global.token}` references) are the source
+  of truth; `Css_Compiler` emits every variable on `#ag-customer` (light, `[data-ag-theme=dark]`,
+  `auto` media query), cached by `Appearance_Service::customer_css()` and printed inline. Only
+  overrides are stored (`account_genius_appearance`). Components read their properties with
+  arbitrary-value utilities: `ag:bg-(--ag-button-primary-bg)`, `ag:[font-weight:var(--ag-button-font-weight)]`.
+  A new visual property means: a Component_Schema entry + the utility in the component.
+- **Icons**: uploads are sanitized (`Icons\Svg_Sanitizer`, enshrined/svg-sanitize) and stored as the
+  private post type `ag_icon`; `Icons\Icon_Resolver` turns references into payload data (Boxicons
+  data cached in `account_genius_icon_cache`, so front-end requests never read the catalog).
 - **Version 2 migration** (`Migration\V2_Migrator`) runs once on `admin_init` when 2.x options exist,
   writes the report to `account_genius_v2_migration`, queues the old license key for one MDS activation
   and never deletes the 2.x options (rollback safety; removal planned for 3.1).

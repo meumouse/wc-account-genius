@@ -130,10 +130,14 @@ class Renderer {
 	 * @return string
 	 */
 	public static function mount_markup( bool $full_width = false ): string {
+		$appearance = account_genius()?->container()->get( 'appearance' );
+		$scheme     = $appearance ? (string) ( $appearance->layout()['color_scheme'] ?? 'light' ) : 'light';
+
 		return sprintf(
-			'<div id="%1$s" class="%2$s" aria-busy="true"><noscript>%3$s</noscript></div>',
+			'<div id="%1$s" class="%2$s" data-ag-theme="%3$s" aria-busy="true"><noscript>%4$s</noscript></div>',
 			esc_attr( self::MOUNT_ID ),
 			esc_attr( $full_width ? 'ag-root ag-full-width alignfull' : 'ag-root' ),
+			esc_attr( $scheme ),
 			esc_html__( 'Enable JavaScript to use your account.', 'wc-account-genius' )
 		);
 	}

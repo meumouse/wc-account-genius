@@ -8,6 +8,8 @@ export function createAdminRouter() {
     history: createWebHashHistory(),
     routes: [
       { path: '/', name: 'overview', component: () => import('../pages/OverviewPage.vue') },
+      // Internal component catalog: not in the menu, for visual review.
+      { path: '/components', name: 'components', component: () => import('../pages/ComponentCatalogPage.vue') },
       { path: '/:pathMatch(.*)*', redirect: '/' },
     ],
   });

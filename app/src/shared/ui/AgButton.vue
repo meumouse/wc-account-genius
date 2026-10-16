@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 import AgIcon from '@/shared/icons/AgIcon.vue';
+import AgSpinner from './AgSpinner.vue';
 import type { IconRef } from '@/shared/icons/types';
 import { buttonClasses, type ButtonSize, type ButtonVariant } from './button';
 
@@ -14,27 +15,56 @@ const props = withDefaults(
     to?: string;
     /** Renders a plain link instead of a button. */
     href?: string;
+    target?: string;
     icon?: IconRef | string;
+    iconEnd?: IconRef | string;
     disabled?: boolean;
+    loading?: boolean;
+    block?: boolean;
   }>(),
-  { variant: 'primary', size: 'md', type: 'button', to: undefined, href: undefined, icon: undefined, disabled: false },
+  {
+    variant: 'primary',
+    size: 'md',
+    type: 'button',
+    to: undefined,
+    href: undefined,
+    target: undefined,
+    icon: undefined,
+    iconEnd: undefined,
+    disabled: false,
+    loading: false,
+    block: false,
+  },
 );
 
-const classes = computed(() => buttonClasses(props.variant, props.size));
-const iconSize = computed(() => (props.size === 'lg' ? 20 : 18));
+const classes = computed(() => buttonClasses(props.variant, props.size, props.block));
+const iconSize = computed(() => (props.size === 'lg' ? 20 : props.size === 'sm' ? 16 : 18));
+const tag = computed(() => (props.to ? RouterLink : props.href ? 'a' : 'button'));
+const attrs = computed(() => {
+  if (props.to) {
+    return { to: props.to };
+  }
+
+  if (props.href) {
+    return { href: props.href, target: props.target, rel: props.target === '_blank' ? 'noopener' : undefined };
+  }
+
+  return { type: props.type, disabled: props.disabled || props.loading };
+});
 </script>
 
 <template>
-  <RouterLink v-if="to" :to="to" :class="classes" data-ag-component="button" :data-ag-variant="variant">
-    <AgIcon v-if="icon" :icon="icon" :size="iconSize" />
+  <component
+    :is="tag"
+    v-bind="attrs"
+    :class="classes"
+    :aria-busy="loading || undefined"
+    data-ag-component="button"
+    :data-ag-variant="variant"
+  >
+    <AgSpinner v-if="loading" :size="iconSize" />
+    <AgIcon v-else-if="icon" :icon="icon" :size="iconSize" />
     <slot />
-  </RouterLink>
-  <a v-else-if="href" :href="href" :class="classes" data-ag-component="button" :data-ag-variant="variant">
-    <AgIcon v-if="icon" :icon="icon" :size="iconSize" />
-    <slot />
-  </a>
-  <button v-else :type="type" :disabled="disabled" :class="classes" data-ag-component="button" :data-ag-variant="variant">
-    <AgIcon v-if="icon" :icon="icon" :size="iconSize" />
-    <slot />
-  </button>
+    <AgIcon v-if="iconEnd" :icon="iconEnd" :size="iconSize" />
+  </component>
 </template>

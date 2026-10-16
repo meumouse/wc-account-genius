@@ -5,11 +5,19 @@ namespace MeuMouse\Account_Genius\Core;
 use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
 use MeuMouse\Account_Genius\Admin\Menu;
+use MeuMouse\Account_Genius\Appearance\Appearance_Service;
+use MeuMouse\Account_Genius\Appearance\Component_Schema;
+use MeuMouse\Account_Genius\Appearance\Css_Compiler;
+use MeuMouse\Account_Genius\Appearance\Layout_Schema;
 use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
+use MeuMouse\Account_Genius\Appearance\Token_Schema;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
 use MeuMouse\Account_Genius\Frontend\Renderer;
+use MeuMouse\Account_Genius\Icons\Custom_Icon_Repository;
 use MeuMouse\Account_Genius\Icons\Icon_Catalog;
+use MeuMouse\Account_Genius\Icons\Icon_Resolver;
+use MeuMouse\Account_Genius\Icons\Svg_Sanitizer;
 use MeuMouse\Account_Genius\Migration\Legacy_Icon_Map;
 use MeuMouse\Account_Genius\Migration\V2_Migrator;
 use MeuMouse\Account_Genius\Modules\Module_Registry;
@@ -159,12 +167,23 @@ final class Plugin {
 		$c->set( 'vite', fn() => new Vite_Manifest( ACCOUNT_GENIUS_DIR . 'app/dist/', ACCOUNT_GENIUS_URL . 'app/dist/' ) );
 		$c->set( 'icons.catalog', fn() => new Icon_Catalog( ACCOUNT_GENIUS_DIR . 'app/dist/icons/boxicons.json' ) );
 		$c->set( 'tabs', fn() => new Tab_Repository() );
-		$c->set( 'appearance', fn() => new Appearance_Repository() );
+		$c->set( 'icons.custom', fn() => new Custom_Icon_Repository( new Svg_Sanitizer() ) );
+		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );
+		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
+		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
+		$c->set( 'appearance.components', fn() => new Component_Schema() );
+		$c->set( 'appearance', fn( Container $c ) => new Appearance_Service(
+			$c->get( 'appearance.repository' ),
+			$c->get( 'appearance.tokens' ),
+			$c->get( 'appearance.components' ),
+			new Layout_Schema(),
+			new Css_Compiler( $c->get( 'appearance.tokens' ), $c->get( 'appearance.components' ) )
+		) );
 		$c->set( 'migration.v2', fn( Container $c ) => new V2_Migrator(
 			$c->get( 'settings' ),
 			$c->get( 'modules' ),
 			$c->get( 'tabs' ),
-			$c->get( 'appearance' ),
+			$c->get( 'appearance.repository' ),
 			new Legacy_Icon_Map( $c->get( 'icons.catalog' ) ),
 			$c->get( 'logger' )
 		) );
@@ -202,6 +221,11 @@ final class Plugin {
 		add_action( 'admin_init', fn() => $c->get( 'migration.v2' )->maybe_run(), 20 );
 
 		$c->get( 'rest' )->register_hooks();
+
+		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
+
+		// The Boxicons catalog may change with an update: resolved icons are cached from it.
+		add_action( 'Account_Genius/Core/Upgraded', fn() => $c->get( 'icons.resolver' )->flush() );
 
 		// The customer panel needs WooCommerce, which loads after this plugin (alphabetical order).
 		add_action( 'plugins_loaded', function() use ( $c ) {

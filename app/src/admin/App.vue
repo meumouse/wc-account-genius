@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
+import AgToastStack from '@/shared/ui/AgToastStack.vue';
 import { __ } from '@/shared/i18n';
 
 const version = window.accountGeniusAdmin?.version ?? '';
@@ -12,5 +13,6 @@ const version = window.accountGeniusAdmin?.version ?? '';
       <span class="ag:rounded-full ag:bg-surface ag:px-3 ag:py-1 ag:text-xs ag:text-muted ag:shadow-card">v{{ version }}</span>
     </header>
     <RouterView />
+    <AgToastStack />
   </div>
 </template>

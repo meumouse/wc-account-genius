@@ -67,12 +67,22 @@ class Assets {
 
 		wp_set_script_translations( self::HANDLE, 'wc-account-genius', ACCOUNT_GENIUS_DIR . 'languages' );
 
-		// Deliberately minimal: everything else comes from GET /admin/bootstrap (phase 1).
+		// The admin uses the default tokens, never the merchant's appearance.
+		wp_register_style( self::HANDLE . '-tokens', false, array(), ACCOUNT_GENIUS_VERSION );
+		wp_add_inline_style( self::HANDLE . '-tokens', account_genius()->container()->get( 'appearance' )->admin_css() );
+		wp_enqueue_style( self::HANDLE . '-tokens' );
+
+		// The media library modal (logo and image pickers).
+		wp_enqueue_media();
+
+		// Deliberately minimal: everything else comes from GET /admin/bootstrap.
 		wp_localize_script( self::HANDLE, 'accountGeniusAdmin', array(
-			'restUrl'  => esc_url_raw( rest_url( ACCOUNT_GENIUS_REST_NAMESPACE . '/' ) ),
-			'nonce'    => wp_create_nonce( 'wp_rest' ),
-			'adminUrl' => esc_url_raw( admin_url() ),
-			'version'  => ACCOUNT_GENIUS_VERSION,
+			'restUrl'         => esc_url_raw( rest_url( ACCOUNT_GENIUS_REST_NAMESPACE . '/' ) ),
+			'wpRestUrl'       => esc_url_raw( rest_url() ),
+			'nonce'           => wp_create_nonce( 'wp_rest' ),
+			'adminUrl'        => esc_url_raw( admin_url() ),
+			'version'         => ACCOUNT_GENIUS_VERSION,
+			'iconsCatalogUrl' => esc_url_raw( ACCOUNT_GENIUS_URL . 'app/dist/icons/boxicons.json' ),
 		) );
 
 		/**

@@ -5,15 +5,24 @@
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "node scripts/build.mjs",
-		"build:fast": "node scripts/build.mjs --skip-app --skip-composer --no-install",
+		"build:fast": "node scripts/build.mjs --skip-app --skip-composer --skip-translations --no-install",
 		"build:app": "npm run build --prefix app",
 		"dev": "npm run dev --prefix app",
 		"test:app": "npm run test --prefix app",
 		"lint:php": "node scripts/lint-php.mjs",
 		"lint:phpcs": "composer --working-dir=admin run phpcs",
-		"test": "node scripts/test.mjs"
+		"test": "node scripts/test.mjs",
+		"pot": "node languages/generate-pot.mjs",
+		"pretranslate": "npm run pot",
+		"translate": "node languages/translate.mjs",
+		"translate:lang": "node languages/translate.mjs --lang",
+		"pretranslate:ai": "npm run pot",
+		"translate:ai": "node languages/translate.mjs --engine=openai",
+		"translate:ai:lang": "node languages/translate.mjs --engine=openai --lang",
+		"i18n:compile": "node languages/compile.mjs"
 	},
 	"devDependencies": {
-		"archiver": "^8.0.0"
+		"archiver": "^8.0.0",
+		"gettext-parser": "^8.0.0"
 	}
 }

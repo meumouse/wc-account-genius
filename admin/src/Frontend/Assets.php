@@ -67,6 +67,11 @@ class Assets {
 
 		wp_set_script_translations( self::HANDLE, 'wc-account-genius', ACCOUNT_GENIUS_DIR . 'languages' );
 
+		// Design tokens inline in the head: no flash of unstyled components, no extra request.
+		wp_register_style( self::HANDLE . '-tokens', false, array(), ACCOUNT_GENIUS_VERSION );
+		wp_add_inline_style( self::HANDLE . '-tokens', account_genius()->container()->get( 'appearance' )->customer_css() );
+		wp_enqueue_style( self::HANDLE . '-tokens' );
+
 		$user = wp_get_current_user();
 
 		// Inline, so the first paint needs no extra request. The full payload (navigation, appearance

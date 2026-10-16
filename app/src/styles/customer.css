@@ -6,6 +6,14 @@
 /* The panel inherits the theme typography unless the appearance settings pick a font. */
 #ag-customer {
   font-family: var(--ag-font-panel, inherit);
+  font-size: var(--ag-font-size-base, 15px);
   color: var(--ag-color-text);
   line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Classic mode, full width: break out of the theme content column on classic themes too. */
+#ag-customer.ag-full-width {
+  width: 100%;
+  max-width: none;
 }

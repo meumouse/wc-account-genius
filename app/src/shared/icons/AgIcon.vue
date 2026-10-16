@@ -32,6 +32,15 @@ const a11y = computed(() => (props.label ? { role: 'img', 'aria-label': props.la
     v-bind="a11y"
     v-html="resolved.svg[1]"
   />
+  <img
+    v-else-if="resolved && 'url' in resolved"
+    :src="resolved.url"
+    :width="size"
+    :height="size"
+    :alt="label ?? ''"
+    class="ag:shrink-0 ag:object-contain"
+    data-ag-component="icon"
+  />
   <component
     :is="resolved && 'component' in resolved ? resolved.component : fallbackIcon"
     v-else

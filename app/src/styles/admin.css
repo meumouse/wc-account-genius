@@ -4,8 +4,10 @@
 @source "../shared";
 
 #ag-admin {
-  font-family: var(--ag-font-sans);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
   color: var(--ag-color-text);
   line-height: 1.5;
   margin-top: 1rem;
+  -webkit-font-smoothing: antialiased;
 }

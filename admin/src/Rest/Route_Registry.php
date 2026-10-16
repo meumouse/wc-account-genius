@@ -73,6 +73,9 @@ class Route_Registry {
 			Routes\Admin\License_Versions::class,
 			Routes\Admin\License_Rollback::class,
 			Routes\Admin\Updates_Check::class,
+			Routes\Admin\Icons_List::class,
+			Routes\Admin\Icons_Create::class,
+			Routes\Admin\Icons_Delete::class,
 		);
 	}
 
