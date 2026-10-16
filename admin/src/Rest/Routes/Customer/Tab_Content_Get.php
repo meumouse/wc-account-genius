@@ -60,7 +60,7 @@ class Tab_Content_Get extends Abstract_Route {
 	 * @return array|WP_Error
 	 */
 	public function handle( WP_REST_Request $request ) {
-		$tab  = $this->container->get( 'tabs' )->get( (string) $request['id'] );
+		$tab  = $this->container->get( 'tabs' )->display_one( (string) $request['id'] );
 		$user = wp_get_current_user();
 
 		if ( ! $tab || 'content' !== $tab['type'] || ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) ) {

@@ -169,7 +169,7 @@ class Renderer {
 			return '';
 		}
 
-		$tab = account_genius()?->container()->get( 'tabs' )->get( $current );
+		$tab = account_genius()?->container()->get( 'tabs' )->display_one( $current );
 
 		/**
 		 * Filter the endpoint rendered by PHP for the current request ('' lets the panel render it).

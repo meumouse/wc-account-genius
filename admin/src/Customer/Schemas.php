@@ -238,4 +238,44 @@ class Schemas {
 			'add_url' => array( 'type' => 'string' ),
 		);
 	}
+
+	/**
+	 * Subscription list shape (WooCommerce Subscriptions).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public static function subscription_summary(): array {
+		$summary = self::order_summary();
+
+		unset( $summary['date'] );
+
+		return array_merge( $summary, array(
+			'recurring'    => array( 'type' => 'string' ),
+			'start'        => self::date(),
+			'next_payment' => self::date(),
+			'end'          => self::date(),
+		) );
+	}
+
+	/**
+	 * Subscription detail shape.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public static function subscription(): array {
+		$order = self::order();
+
+		return array_merge( self::subscription_summary(), array(
+			'items'            => $order['items'],
+			'totals'           => $order['totals'],
+			'payment_method'   => $order['payment_method'],
+			'billing_address'  => $order['billing_address'],
+			'shipping_address' => $order['shipping_address'],
+			'related_orders'   => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => self::order_summary() ) ),
+		) );
+	}
 }

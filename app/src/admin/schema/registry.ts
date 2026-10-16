@@ -13,7 +13,7 @@ import ObjectField from './fields/ObjectField.vue';
 
 /**
  * Component of each settings field type. Add-ons register their own types through
- * `window.accountGenius.registerFieldComponent()` (phase 7).
+ * `window.accountGeniusAdminApi.registerFieldComponent()`.
  */
 const components = shallowReactive<Record<string, Component>>({
   text: TextField,

@@ -61,7 +61,7 @@ class Tab_Endpoints {
 	 * @return array[]
 	 */
 	public function content_tabs(): array {
-		return array_values( array_filter( $this->tabs->all(), fn( $tab ) => 'content' === $tab['type'] && $tab['enabled'] ) );
+		return array_values( array_filter( $this->tabs->display(), fn( $tab ) => 'content' === $tab['type'] && $tab['enabled'] ) );
 	}
 
 	/**
@@ -133,7 +133,7 @@ class Tab_Endpoints {
 		$items  = (array) $items;
 		$sorted = array();
 
-		foreach ( $this->tabs->all() as $tab ) {
+		foreach ( $this->tabs->display() as $tab ) {
 			$key = 'endpoint' === $tab['type'] ? $tab['endpoint'] : $tab['id'];
 
 			if ( ! $tab['enabled'] ) {
@@ -160,7 +160,7 @@ class Tab_Endpoints {
 	 * @return string
 	 */
 	public function link_url( $url, $endpoint ): string {
-		foreach ( $this->tabs->all() as $tab ) {
+		foreach ( $this->tabs->display() as $tab ) {
 			if ( 'link' === $tab['type'] && $tab['id'] === $endpoint ) {
 				return $tab['url'];
 			}

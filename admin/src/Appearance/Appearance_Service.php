@@ -77,7 +77,8 @@ class Appearance_Service {
 	}
 
 	/**
-	 * Compiled stylesheet of the customer panel (cached until the appearance or the plugin changes).
+	 * Compiled stylesheet of the customer panel (cached until the appearance, the schemas — add-ons
+	 * add tokens and components — or the plugin change).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -85,7 +86,8 @@ class Appearance_Service {
 	 */
 	public function customer_css(): string {
 		$appearance = $this->repository->get();
-		$hash       = md5( (string) wp_json_encode( $appearance ) . ACCOUNT_GENIUS_VERSION . determine_locale() );
+		$schemas    = wp_json_encode( array( $this->tokens->tokens(), $this->components->components() ) );
+		$hash       = md5( (string) wp_json_encode( $appearance ) . $schemas . ACCOUNT_GENIUS_VERSION . determine_locale() );
 		$cache      = get_option( self::CSS_CACHE_OPTION, array() );
 
 		if ( is_array( $cache ) && ( $cache['hash'] ?? '' ) === $hash ) {

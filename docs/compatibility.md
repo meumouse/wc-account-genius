@@ -1,0 +1,53 @@
+# Compatibility
+
+How Account Genius 3 works with themes and plugins. "Verified" means checked on a real site during
+development; "Handled" means code targets it but it was not run against that product yet (please
+report problems); "Works as-is" means nothing specific is needed.
+
+## How the panel coexists with the site
+
+- **Classic mode** replaces the output of the `[woocommerce_my_account]` shortcode, so the theme
+  header, footer and page template stay. The panel adapts to the width the theme gives it
+  (container queries), from a narrow column to the full screen. "Full width" breaks out of the
+  content column (`alignfull`) and turns the theme sidebar off where the theme has a filter for it.
+- **Canvas mode** renders its own document (with `wp_head()` and `wp_footer()`), without the theme
+  header or footer.
+- The "Account Genius" block places the panel in a block layout (Site Editor templates).
+- Endpoints added by other plugins render their own HTML inside the panel (`server` renderer) until
+  an integration renders them in Vue, so their scripts and forms keep working.
+
+## Themes
+
+| Theme | Status | Notes |
+|-------|--------|-------|
+| Twenty Twenty-Five / block themes | Verified | Classic and Canvas modes, narrow content column and phone widths. |
+| Astra | Handled | Sidebar off in full width (`astra_page_layout`). |
+| GeneratePress | Handled | Sidebar off in full width (`generate_sidebar_layout`). |
+| Kadence | Handled | Full-width layout (`kadence_post_layout`). |
+| OceanWP | Handled | Full-width layout (`ocean_post_layout_class`). |
+| Neve, Blocksy | Handled | Sidebar position filters. |
+| Storefront | Handled | `storefront-full-width-content` body class. |
+| Woodmart, Flatsome, Divi, Avada | Works as-is (expected) | Their My Account templates are replaced by the shortcode output; use Canvas mode if the theme adds its own account navigation around it. Theme-specific tweaks can hook `Account_Genius/Integrations/Full_Width_Page`. |
+
+## Plugins
+
+| Plugin | Status | Notes |
+|--------|--------|-------|
+| WooCommerce (HPOS and legacy storage) | Verified | Orders through the CRUD API only. |
+| Brazilian Market on WooCommerce | Verified | CPF/CNPJ and person type fields in the address forms (WooCommerce address fields). |
+| Headpress | Verified | Account pages reachable for administrators with `admin_bypass`; customers are sent to the headless front end by Headpress itself. |
+| WooCommerce Subscriptions | Handled | Native Vue views (Subscriptions module): list, detail, related orders and every customer action Subscriptions offers. |
+| WooCommerce Memberships, LearnDash, Dokan and other endpoint plugins | Works as-is | Their endpoints render their HTML inside the panel (`server`). |
+| Payment gateways (Stripe, Pagar.me, Mercado Pago…) | Works as-is | "Add payment method" is rendered by WooCommerce (`server`); saved cards are listed and managed by the panel. |
+| WPML (+ WooCommerce Multilingual) | Handled | Tab labels, content and link URLs are registered in String Translation; endpoint slugs and the My Account page follow WCML. |
+| Polylang (+ Polylang for WooCommerce) | Handled | Tab texts registered with `pll_register_string()`; slugs and pages follow Polylang. |
+| WP Rocket | Handled | My Account never cached; panel scripts excluded from combine, defer and delay. |
+| LiteSpeed Cache | Handled | No-cache on panel pages; scripts excluded from optimization. |
+| WP Super Cache, W3 Total Cache, WP Fastest Cache, Cache Enabler | Handled | `DONOTCACHEPAGE` on panel pages. |
+| SiteGround Optimizer, Autoptimize | Handled | Panel scripts excluded from combining and minification. |
+| Query Monitor | Verified | No conflicts. |
+
+## Requirements
+
+WordPress 6.8+, WooCommerce 9.0+, PHP 8.1+. The panels need JavaScript modules (all current
+browsers).

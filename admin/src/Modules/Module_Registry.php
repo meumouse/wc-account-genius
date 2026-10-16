@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Modules;
 
 use MeuMouse\Account_Genius\Core\Container;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
+use MeuMouse\Account_Genius\Modules\Subscriptions\Subscriptions_Module;
 use MeuMouse\Account_Genius\Modules\Dashboard\Dashboard_Module;
 use MeuMouse\Account_Genius\Modules\General\General_Module;
 use Throwable;
@@ -194,6 +195,7 @@ class Module_Registry {
 			General_Module::class,
 			Dashboard_Module::class,
 			Avatar_Module::class,
+			Subscriptions_Module::class,
 		);
 	}
 

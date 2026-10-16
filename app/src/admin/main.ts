@@ -1,6 +1,8 @@
+import * as Vue from 'vue';
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
 import App from './App.vue';
+import { setupAdminExtensions } from './extensions';
 import { createAdminRouter } from './router';
 import '@/styles/admin.css';
 
@@ -12,5 +14,6 @@ if (mount && !mount.dataset.agMounted) {
   mount.dataset.agMounted = '1';
   mount.removeAttribute('aria-busy');
   mount.replaceChildren();
+  setupAdminExtensions(Vue);
   createApp(App).use(createPinia()).use(createAdminRouter()).mount(mount);
 }

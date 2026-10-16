@@ -144,6 +144,51 @@ class Tab_Repository {
 	}
 
 	/**
+	 * Every tab as customers see it: label and content pass through `Account_Genius/Tabs/Localize`
+	 * (multilingual plugins translate them there).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array[]
+	 */
+	public function display(): array {
+		return array_map( array( $this, 'localize' ), $this->all() );
+	}
+
+	/**
+	 * One tab as customers see it.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $id Tab id.
+	 * @return array|null
+	 */
+	public function display_one( string $id ): ?array {
+		$tab = $this->get( $id );
+
+		return $tab ? $this->localize( $tab ) : null;
+	}
+
+	/**
+	 * Localize a tab.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $tab Tab.
+	 * @return array
+	 */
+	public function localize( array $tab ): array {
+		/**
+		 * Filter a tab before it reaches customers (label, content, url). Multilingual integrations
+		 * translate the merchant's texts here.
+		 *
+		 * @since 3.0.0
+		 * @param array $tab Tab.
+		 */
+		return array_merge( $tab, (array) apply_filters( 'Account_Genius/Tabs/Localize', $tab ) );
+	}
+
+	/**
 	 * Validate and replace the whole list (order included).
 	 *
 	 * @since 3.0.0

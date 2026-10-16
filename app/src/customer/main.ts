@@ -22,12 +22,14 @@ if (config && mount && !mount.dataset.agMounted) {
 
   const router = createCustomerRouter(config.baseUrl, config.boot, isPreview);
   const pinia = createPinia();
-  const app = createApp(App).use(pinia).use(router);
+  const app = createApp(App).use(pinia);
+  const session = useSession(pinia);
 
   if (isPreview) {
-    setupPreview(router, useSession(pinia));
+    setupPreview(router, session);
   }
 
-  setupCustomerExtensions(app, router, Vue);
-  app.mount(mount);
+  // Add-on routes must exist before the router is installed: installing it resolves the current URL.
+  setupCustomerExtensions(app, router, Vue, session);
+  app.use(router).mount(mount);
 }

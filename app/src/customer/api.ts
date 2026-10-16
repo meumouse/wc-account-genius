@@ -1,7 +1,7 @@
 import { createApiClient } from '@/shared/api/client';
 import { __ } from '@/shared/i18n';
 import { isPreview, previewTransport } from './preview';
-import type { AccountDetails, Address, AddressOverview, BootPayload, Download, Order, OrderSummary, PaymentMethods } from './types';
+import type { AccountDetails, Address, AddressOverview, BootPayload, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
 
 const config = window.accountGeniusCustomer;
 
@@ -27,6 +27,9 @@ export const customerApi = {
   paymentMethods: () => client.request<PaymentMethods>('GET', 'customer/payment-methods'),
   deletePaymentMethod: (id: number) => client.request<PaymentMethods>('DELETE', `customer/payment-methods/${id}`),
   defaultPaymentMethod: (id: number) => client.request<PaymentMethods>('POST', `customer/payment-methods/${id}/default`),
+
+  subscriptions: () => client.request<SubscriptionSummary[]>('GET', 'customer/subscriptions'),
+  subscription: (id: number) => client.request<Subscription>('GET', `customer/subscriptions/${id}`),
 
   tabContent: (id: string) => client.request<{ id: string; label: string; html: string }>('GET', `customer/tabs/${id}`),
 

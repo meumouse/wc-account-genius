@@ -37,10 +37,14 @@ customers answer `404 account_genius_not_found`, never `403`.
 | DELETE | `/customer/payment-methods/{id}` | customer | Returns the remaining methods. Rate limit 20 / 10 min. |
 | POST | `/customer/payment-methods/{id}/default` | customer | Returns the methods. |
 | GET | `/customer/tabs/{id}` | customer | Content tab the user may see: `{ id, label, html }` (shortcodes rendered, `Account_Genius/Tabs/Content`). |
+| GET | `/customer/subscriptions` | customer | Subscriptions module (WooCommerce Subscriptions): `[{ id, number, status, total, recurring, start, next_payment, end, item_count, actions }]`. |
+| GET | `/customer/subscriptions/{id}` | customer | Summary plus `items`, `totals`, `payment_method`, `billing_address`, `shipping_address`, `related_orders` (order list shape). 404 for subscriptions of other users. |
 
 Order actions (`actions: [{ id, label, url }]`) are the URLs WooCommerce builds
 (`wc_get_account_orders_actions()`: pay, cancel…, plus `order-again` for completed orders), nonces
-included: the panel follows them with a full page load.
+included: the panel follows them with a full page load. Subscription actions work the same way
+(`wcs_get_all_user_actions_for_subscription()`: cancel, suspend, reactivate, renew early, change
+payment method); WooCommerce Subscriptions processes them and redirects back with a notice.
 
 ## Authentication
 

@@ -33,6 +33,14 @@ export function createCustomerRouter(baseUrl: string, boot: BootPayload, preview
       { path: `/${slug('customer-logout')}/`, name: 'logout', component: () => import('../views/LogoutView.vue'), meta: { nav: 'customer-logout' } },
     );
 
+    // WooCommerce Subscriptions (Subscriptions module).
+    if ('subscriptions' in boot.modules) {
+      routes.push(
+        { path: `/${slug('subscriptions')}/`, name: 'subscriptions', component: () => import('../views/SubscriptionsView.vue'), meta: { nav: 'subscriptions' } },
+        { path: `/${slug('view-subscription')}/:id(\\d+)/`, name: 'subscription', component: () => import('../views/SubscriptionView.vue'), props: (route) => ({ id: Number(route.params.id) }), meta: { nav: 'subscriptions' } },
+      );
+    }
+
     for (const item of boot.navigation) {
       if (item.renderer === 'vue' && !item.endpoint && item.path) {
         routes.push({ path: `/${item.path}/`, name: `tab-${item.id}`, component: () => import('../views/ContentView.vue'), props: { id: item.id }, meta: { nav: item.id } });

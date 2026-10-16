@@ -3,11 +3,40 @@ import type { App, Component } from 'vue';
 import type { Router } from 'vue-router';
 import { reactive } from 'vue';
 import { client } from './api';
+import ViewState from './components/ViewState.vue';
+import type { useSession } from './stores/session';
+import type { NavItem } from './types';
+import { useResource } from '@/shared/composables/useResource';
+import { useToasts } from '@/shared/composables/useToasts';
+import AgIcon from '@/shared/icons/AgIcon.vue';
 import { registerIconComponent } from '@/shared/icons/registry';
+import type { IconRef } from '@/shared/icons/types';
 import { __, _n, sprintf } from '@/shared/i18n';
+import AgBadge from '@/shared/ui/AgBadge.vue';
+import AgButton from '@/shared/ui/AgButton.vue';
+import AgCard from '@/shared/ui/AgCard.vue';
+import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
+import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
+import AgNotice from '@/shared/ui/AgNotice.vue';
+import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
+import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import AgStatTile from '@/shared/ui/AgStatTile.vue';
 
 /** Dashboard widgets added by add-ons, keyed by widget id. */
 export const extraWidgets = reactive<Record<string, Component>>({});
+
+/** A navigation item added from JavaScript (server-side items come from the Navigation screen). */
+export interface ExtensionNavItem {
+  id: string;
+  label: string;
+  /** Path inside the panel, e.g. "rewards" (a view registered with registerRoute). */
+  path?: string;
+  /** External or full-page URL instead of a panel path. */
+  url?: string;
+  icon?: IconRef | string;
+  /** Position in the menu (default: before the logout item). */
+  position?: number;
+}
 
 /** Global API the customer panel exposes to add-ons (`window.accountGenius`). */
 export interface CustomerExtensionApi {
@@ -15,13 +44,23 @@ export interface CustomerExtensionApi {
   vue: typeof VueModule;
   app: App;
   router: Router;
-  /** Panel view for a content path: `registerRoute('/rewards/', Component)`. */
+  /** Session store: user, navigation, layout, module settings, endpoint paths. */
+  session: ReturnType<typeof useSession>;
+  /** Panel view for a path: `registerRoute('rewards', Component)`. */
   registerRoute: (path: string, component: Component, nav?: string) => void;
-  /** Dashboard widget; enable its id in the appearance layout (`dashboard_widgets`). */
+  /** Dashboard widget; enable its id in the layout (`dashboard_widgets`). */
   registerWidget: (id: string, component: Component) => void;
+  /** Navigation item; pair it with registerRoute for a panel view. */
+  registerNavItem: (item: ExtensionNavItem) => void;
   registerIconComponent: typeof registerIconComponent;
+  /** JSON request to a route of the account-genius/v1 namespace (nonce included). */
   request: typeof client.request;
+  /** Load data with loading and error state: `const { data, loading, error, reload } = useResource(loader)`. */
+  useResource: typeof useResource;
+  toasts: ReturnType<typeof useToasts>;
   i18n: { __: typeof __; _n: typeof _n; sprintf: typeof sprintf };
+  /** Components of the panel, so add-on views look native and follow the appearance. */
+  ui: Record<string, Component>;
 }
 
 type AddonCallback = (api: CustomerExtensionApi) => void;
@@ -37,22 +76,54 @@ declare global {
  * Expose the extension API and run the add-on callbacks queued before the panel loaded:
  * `(window.accountGeniusAddons = window.accountGeniusAddons || []).push( api => … )`.
  */
-export function setupCustomerExtensions(app: App, router: Router, vue: typeof VueModule): void {
+export function setupCustomerExtensions(app: App, router: Router, vue: typeof VueModule, session: ReturnType<typeof useSession>): void {
   const api: CustomerExtensionApi = {
     version: window.accountGeniusCustomer?.version ?? '',
     vue,
     app,
     router,
+    session,
     registerRoute: (path, component, nav) => {
-      // Before the catch-all server route, so the add-on view wins.
-      router.addRoute({ path: `/${path.replace(/^\/|\/$/g, '')}/`, component, meta: { nav: nav ?? path.replace(/\//g, '') } });
+      const clean = path.replace(/^\/|\/$/g, '');
+
+      // Static paths outrank the catch-all server route, so the add-on view wins.
+      router.addRoute({ path: `/${clean}/`, component, meta: { nav: nav ?? clean } });
+
+      // Registered after the panel started on this path: show the view instead of the server one.
+      if (router.currentRoute.value.name === 'server' && router.currentRoute.value.path === `/${clean}/`) {
+        void router.replace(router.currentRoute.value.fullPath);
+      }
     },
     registerWidget: (id, component) => {
       extraWidgets[id] = component;
     },
+    registerNavItem: (item) => {
+      if (session.navigation.some((entry) => entry.id === item.id)) {
+        return;
+      }
+
+      const icon: IconRef | [] = typeof item.icon === 'string' ? { source: 'boxicons', name: item.icon } : (item.icon ?? []);
+      const entry: NavItem = {
+        id: item.id,
+        label: item.label,
+        icon,
+        css_class: '',
+        path: item.url ? '' : (item.path ?? item.id).replace(/^\/|\/$/g, ''),
+        url: item.url ?? '',
+        new_tab: false,
+        renderer: item.url ? 'link' : 'vue',
+      };
+      const logout = session.navigation.findIndex((nav) => nav.endpoint === 'customer-logout');
+      const position = item.position ?? (logout === -1 ? session.navigation.length : logout);
+
+      session.boot.navigation.splice(Math.max(0, Math.min(position, session.navigation.length)), 0, entry);
+    },
     registerIconComponent,
     request: client.request,
+    useResource,
+    toasts: useToasts(),
     i18n: { __, _n, sprintf },
+    ui: { AgBadge, AgButton, AgCard, AgDescriptionList, AgEmptyState, AgIcon, AgNotice, AgPageHeader, AgSkeleton, AgStatTile, ViewState },
   };
 
   window.accountGenius = api;

@@ -1,0 +1,126 @@
+# Extending Account Genius
+
+Account Genius is API-first: PHP owns the data and the REST routes, the Vue panels render them.
+Add-ons extend both sides without a build step. A complete working add-on is in
+[`examples/account-genius-loyalty`](../examples/account-genius-loyalty/README.md).
+
+## Adding a screen to the customer panel
+
+1. **An endpoint** so `/my-account/<slug>/` resolves to the My Account page (reloads and links work):
+   add it to `woocommerce_get_query_vars` and `woocommerce_account_menu_items`. The panel lists new
+   menu items on its own (before "Log out") until the merchant places them on the Navigation screen.
+2. **A Vue view for it**: add the endpoint to `Account_Genius/Customer/Vue_Endpoints`, then register
+   the view from JavaScript with `registerRoute()`. Without this, the panel shows the HTML your
+   `woocommerce_account_<endpoint>_endpoint` action prints (the `server` renderer), so existing
+   plugins keep working untouched.
+3. **Data**: a route class under `account-genius/v1` (`Account_Genius/Rest/Routes`, extending
+   `Rest\Abstract_Route` with the `customer` scope) or your own REST namespace.
+4. **Preview**: sample answers for your routes in `Account_Genius/Preview/Data`, so the appearance
+   editor shows your screen with data.
+
+## JavaScript API — customer panel
+
+Push a callback to `window.accountGeniusAddons`; it runs when the panel starts (or at once if it
+already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Scripts` action.
+
+```js
+( window.accountGeniusAddons = window.accountGeniusAddons || [] ).push( function ( ag ) {
+	ag.registerRoute( 'rewards', { setup: () => () => ag.vue.h( ag.ui.AgCard, { title: 'Rewards' } ) } );
+} );
+```
+
+| Member | Description |
+|--------|-------------|
+| `version` | Plugin version. |
+| `vue` | The panel's Vue (runtime only: use render functions, `vue.h`). |
+| `app`, `router` | The Vue app and router. |
+| `session` | Session store: `user`, `navigation`, `layout`, `settings(module)`, `endpointPath(key, value)`, `url(path)`. |
+| `registerRoute(path, component, nav?)` | A view for a path inside the panel. `nav` names the navigation item to highlight. |
+| `registerWidget(id, component)` | A dashboard widget; add the id to the layout options (`Account_Genius/Appearance/Layout`, `dashboard_widgets`) so the merchant can turn it on. |
+| `registerNavItem({ id, label, path?, url?, icon?, position? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. |
+| `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
+| `request(method, path, body?)` | JSON request to `account-genius/v1` (nonce included); throws `ApiError` with `fields` for 422 answers. |
+| `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
+| `toasts` | `success()`, `error()`, `info()`. |
+| `i18n` | `__`, `_n`, `sprintf` (wp.i18n). |
+| `ui` | Panel components: `AgBadge`, `AgButton`, `AgCard`, `AgDescriptionList`, `AgEmptyState`, `AgIcon`, `AgNotice`, `AgPageHeader`, `AgSkeleton`, `AgStatTile`, `ViewState`. |
+
+Styling: `ag:*` utility classes exist only when the panel itself uses them. Use the `ui` components
+and the CSS variables (`var(--ag-color-primary)`, `var(--ag-card-radius)`…), which follow the
+appearance. Your own variables come from `Account_Genius/Appearance/Components` (see below). Give
+your root elements `data-ag-component="<target>"` so click-to-edit finds them.
+
+## JavaScript API — admin panel
+
+Same pattern with `window.accountGeniusAdminAddons`, enqueued on `Account_Genius/Admin/Enqueue_Scripts`.
+
+| Member | Description |
+|--------|-------------|
+| `version`, `vue` | Plugin version, Vue. |
+| `registerFieldComponent(type, component)` | Component for a settings field type an add-on declares in PHP (receives `field` and `v-model`). |
+| `request(method, path, body?)` | JSON request to `account-genius/v1`. |
+| `i18n` | `__`, `_n`, `sprintf`. |
+
+## Modules
+
+A module is a feature the merchant can turn on or off (Account Genius → Features), with its own
+settings rendered from a schema (no Vue code). Implement `Modules\Module_Interface` (usually by
+extending `Modules\Abstract_Module`) and register it:
+
+```php
+add_action( 'Account_Genius/Modules/Register', function( $registry ) {
+	$registry->add( new My_Module() );
+} );
+```
+
+`requirements()` takes integration keys (`woocommerce-subscriptions`, `woocommerce-memberships`,
+`wpml`, `polylang`, or your own through `Account_Genius/Dependencies`); `routes()` lists route
+classes registered while the module is on; `boot()` runs only when it is available and enabled.
+
+## PHP hooks
+
+### Filters
+
+| Hook | Arguments | Use |
+|------|-----------|-----|
+| `Account_Genius/Capability` | `$capability` | Capability that manages the plugin (default `manage_account_genius`). |
+| `Account_Genius/Dependencies` | `$known` | Integration keys modules may require (`label`, `check`). |
+| `Account_Genius/Rest/Routes` | `$classes` | Route classes under `account-genius/v1`. |
+| `Account_Genius/Admin/Bootstrap` | `$payload` | Admin bootstrap payload. |
+| `Account_Genius/Settings/Fields/{module}` | `$fields`, `$module` | Settings fields of a module (extend an existing module). |
+| `Account_Genius/Modules/Validate_Toggle` | `$error`, `$id`, `$enabled` | Refuse turning a module on or off (return a `WP_Error`). |
+| `Account_Genius/Frontend/Is_Panel_Request` | `$is_panel` | Whether the request renders the panel. |
+| `Account_Genius/Frontend/Render_Mode` | `$mode` | `canvas` or `classic`. |
+| `Account_Genius/Frontend/Base_Path` | `$path` | Path the panel router is mounted on. |
+| `Account_Genius/Frontend/Server_Endpoint` | `$endpoint` | Endpoint rendered by PHP for the request. |
+| `Account_Genius/Customer/Boot_Payload` | `$payload`, `$user` | Data printed with the panel (add yours here). |
+| `Account_Genius/Customer/Navigation` | `$items`, `$user` | Navigation items of a user. |
+| `Account_Genius/Customer/Vue_Endpoints` | `$endpoints` | Endpoints the panel renders in Vue. |
+| `Account_Genius/Customer/Endpoint_Keys` | `$keys` | Endpoints whose slug the panel needs. |
+| `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status. |
+| `Account_Genius/Tabs/Localize` | `$tab` | A tab before it reaches customers (translations). |
+| `Account_Genius/Tabs/Content` | `$html`, `$tab` | Rendered HTML of a content tab. |
+| `Account_Genius/Appearance/Tokens` | `$tokens` | Global design tokens. |
+| `Account_Genius/Appearance/Components` | `$components` | Styleable components: `label`, `targets`, `properties` (`--ag-<id>-<key>`). |
+| `Account_Genius/Appearance/Layout` | `$options` | Layout options (e.g. dashboard widgets). |
+| `Account_Genius/Appearance/Presets` | `$presets` | Ready-made looks. |
+| `Account_Genius/Preview/Data` | `$data` | Sample answers of the appearance preview, keyed by route path. |
+| `Account_Genius/Security/Client_IP` | `$ip` | Client IP for rate limits (behind proxies). |
+
+### Actions
+
+| Hook | Arguments | When |
+|------|-----------|------|
+| `Account_Genius/Modules/Register` | `$registry` | Register modules. |
+| `Account_Genius/Modules/Loaded` | `$registry` | Every module registered, active ones booted. |
+| `Account_Genius/Modules/Toggled` | `$id`, `$enabled` | A module was turned on or off. |
+| `Account_Genius/Settings/Saved` | `$module`, `$new`, `$old`, `$changed` | Module settings changed. |
+| `Account_Genius/Settings/Reset` | `$module` | Settings reset. |
+| `Account_Genius/Tabs/Saved` | `$tabs` | Navigation saved. |
+| `Account_Genius/Appearance/Saved` | `$appearance` | Appearance saved. |
+| `Account_Genius/Frontend/Enqueue_Scripts` | `$handle` | Customer panel enqueued: enqueue add-on scripts. |
+| `Account_Genius/Admin/Enqueue_Scripts` | `$handle` | Admin panel enqueued. |
+| `Account_Genius/Integrations/Full_Width_Page` | — | A full-width My Account page was requested from the theme (Classic mode). |
+| `Account_Genius/Core/Upgraded` | `$from`, `$to` | Plugin data installed or upgraded. |
+| `Account_Genius/Core/Deactivated` | — | Plugin deactivated. |
+| `Account_Genius/Migration/V2_Migrated` | `$report` | Version 2 data migrated. |

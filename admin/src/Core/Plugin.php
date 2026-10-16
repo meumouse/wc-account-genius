@@ -29,6 +29,10 @@ use MeuMouse\Account_Genius\Frontend\Preview_Data;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
 use MeuMouse\Account_Genius\Frontend\Renderer;
 use MeuMouse\Account_Genius\Icons\Custom_Icon_Repository;
+use MeuMouse\Account_Genius\Integrations\Block;
+use MeuMouse\Account_Genius\Integrations\Cache;
+use MeuMouse\Account_Genius\Integrations\Multilingual;
+use MeuMouse\Account_Genius\Integrations\Theme_Compatibility;
 use MeuMouse\Account_Genius\Icons\Icon_Catalog;
 use MeuMouse\Account_Genius\Icons\Icon_Resolver;
 use MeuMouse\Account_Genius\Icons\Svg_Sanitizer;
@@ -251,6 +255,7 @@ final class Plugin {
 
 		$c->get( 'rest' )->register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
+		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 
 		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
 
@@ -269,6 +274,9 @@ final class Plugin {
 			$c->get( 'frontend.renderer' )->register_hooks();
 			$c->get( 'frontend.assets' )->register_hooks();
 			( new Preview() )->register_hooks();
+			( new Block() )->register_hooks();
+			( new Cache() )->register_hooks();
+			( new Theme_Compatibility( $c->get( 'frontend.mode' ) ) )->register_hooks();
 		}, 20 );
 
 		if ( is_admin() ) {

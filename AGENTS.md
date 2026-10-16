@@ -53,7 +53,8 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Core/                Plugin (kernel), Container, Activator/Deactivator/Upgrader, Capabilities,
                            Compatibility, Dependencies, License (MDS), Logger, Vite_Manifest, Functions.php
   src/Settings/            Field, Field_Types, Schema_Registry, Repository (schema-driven settings)
-  src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General, Avatar…)
+  src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General,
+                           Dashboard, Avatar, Subscriptions)
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
   src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
@@ -61,6 +62,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
                            Preset_Registry, History (saved versions)
   src/Icons/               Icon_Ref, Icon_Catalog, Svg_Sanitizer, Custom_Icon_Repository, Icon_Resolver
   src/Customer/            Orders, Downloads, Address, Account, Payment_Methods, Dashboard services
+  src/Integrations/        Block (account-genius/panel), Theme_Compatibility, Cache, Multilingual
   src/Auth/                Auth_Service (login, register, lost/reset password, logout)
   src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
@@ -81,7 +83,8 @@ docs/                      Roadmap, spikes, API docs
 legacy/v2/                 Version 2 source, migration reference only
 ```
 
-Planned folders (see the roadmap): `Integrations/`.
+examples/ holds a complete add-on (`account-genius-loyalty`, not shipped in the zip); docs/extending.md
+lists every hook and the JavaScript APIs, docs/compatibility.md the theme and plugin matrix.
 
 ### 2.1 Core contracts
 
@@ -168,7 +171,13 @@ Planned folders (see the roadmap): `Integrations/`.
   `useResource()` and show loading/empty/error states through `ViewState`. Guests get `GuestLayout`
   (login, register, lost and reset password through the auth routes). Add-ons extend the panel with
   `window.accountGenius.registerRoute()` / `registerWidget()` (or queue calls in
-  `window.accountGeniusAddons` before the app loads).
+  `window.accountGeniusAddons` before the app loads). Add-on routes are registered before the router
+  is installed (installing it resolves the URL). Endpoints added by other plugins without a tab show
+  up in the navigation before "Log out" (`server` renderer unless listed in
+  `Account_Genius/Customer/Vue_Endpoints`). Tabs reach customers through `Tab_Repository::display()`
+  (`Account_Genius/Tabs/Localize`, where WPML/Polylang translate them); `all()` is the raw list.
+- **Admin extensions**: `window.accountGeniusAdminApi` (`registerFieldComponent`, `request`) and
+  the `window.accountGeniusAdminAddons` queue.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them.
 - i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, always with the literal `'wc-account-genius'`

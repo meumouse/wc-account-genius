@@ -75,3 +75,27 @@ export interface PaymentMethod {
   expires: string;
   is_default: boolean;
 }
+
+/** WooCommerce Subscriptions (Subscriptions module). */
+export interface SubscriptionSummary {
+  id: number;
+  number: string;
+  status: OrderStatus;
+  total: Money;
+  /** Price with the billing period, e.g. "R$ 49,90 / month". */
+  recurring: string;
+  start: DateValue | null;
+  next_payment: DateValue | null;
+  end: DateValue | null;
+  item_count: number;
+  actions: OrderAction[];
+}
+
+export interface Subscription extends SubscriptionSummary {
+  items: Order['items'];
+  totals: Order['totals'];
+  payment_method: string;
+  billing_address: string[];
+  shipping_address: string[];
+  related_orders: OrderSummary[];
+}

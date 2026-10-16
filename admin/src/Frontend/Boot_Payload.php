@@ -132,8 +132,16 @@ class Boot_Payload {
 		$endpoints = $this->container->get( 'endpoints' );
 		$available = $endpoints->all();
 		$items     = array();
+		$tabs      = $this->container->get( 'tabs' )->display();
+		$covered   = array();
 
-		foreach ( $this->container->get( 'tabs' )->all() as $tab ) {
+		foreach ( $tabs as $tab ) {
+			$covered[ $tab['id'] ] = true;
+
+			if ( 'endpoint' === $tab['type'] ) {
+				$covered[ $tab['endpoint'] ] = true;
+			}
+
 			if ( ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) ) {
 				continue;
 			}
@@ -163,11 +171,43 @@ class Boot_Payload {
 
 				$item['path']     = $endpoints->slug( $tab['endpoint'] );
 				$item['endpoint'] = $tab['endpoint'];
-				$item['renderer'] = in_array( $tab['endpoint'], self::VUE_ENDPOINTS, true ) ? 'vue' : 'server';
+				$item['renderer'] = in_array( $tab['endpoint'], $this->vue_endpoints(), true ) ? 'vue' : 'server';
 			}
 
 			$items[] = $item;
 		}
+
+		// Endpoints other plugins added after the navigation was saved show up (before "Log out") until
+		// the merchant places them on the Navigation screen.
+		$extra = array();
+
+		foreach ( $available as $key => $endpoint ) {
+			if ( isset( $covered[ $key ] ) || $endpoint['native'] ) {
+				continue;
+			}
+
+			$extra[] = array(
+				'id'        => $key,
+				'label'     => $endpoint['label'],
+				'icon'      => array(),
+				'css_class' => '',
+				'path'      => $endpoint['slug'],
+				'url'       => '',
+				'new_tab'   => false,
+				'renderer'  => in_array( $key, $this->vue_endpoints(), true ) ? 'vue' : 'server',
+				'endpoint'  => $key,
+			);
+		}
+
+		$position = count( $items );
+
+		foreach ( $items as $index => $item ) {
+			if ( 'customer-logout' === ( $item['endpoint'] ?? '' ) ) {
+				$position = $index;
+			}
+		}
+
+		array_splice( $items, $position, 0, $extra );
 
 		/**
 		 * Filter the navigation of the customer panel for a user.
@@ -177,6 +217,24 @@ class Boot_Payload {
 		 * @param WP_User $user User.
 		 */
 		return (array) apply_filters( 'Account_Genius/Customer/Navigation', $items, $user );
+	}
+
+	/**
+	 * Endpoints the panel renders in Vue (the others are rendered by PHP: `server`).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string[]
+	 */
+	public function vue_endpoints(): array {
+		/**
+		 * Filter the endpoints the panel renders itself. Integrations and add-ons that register a Vue
+		 * view for an endpoint add it here.
+		 *
+		 * @since 3.0.0
+		 * @param string[] $endpoints Endpoint keys.
+		 */
+		return array_values( (array) apply_filters( 'Account_Genius/Customer/Vue_Endpoints', self::VUE_ENDPOINTS ) );
 	}
 
 	/**
@@ -190,7 +248,15 @@ class Boot_Payload {
 		$endpoints = $this->container->get( 'endpoints' );
 		$slugs     = array();
 
-		foreach ( array( 'orders', 'view-order', 'downloads', 'edit-address', 'payment-methods', 'add-payment-method', 'edit-account', 'customer-logout', 'lost-password' ) as $key ) {
+		$keys = array( 'orders', 'view-order', 'downloads', 'edit-address', 'payment-methods', 'add-payment-method', 'edit-account', 'customer-logout', 'lost-password' );
+
+		/**
+		 * Filter the endpoints whose URL slug the panel needs (its own routes are built from them).
+		 *
+		 * @since 3.0.0
+		 * @param string[] $keys Endpoint keys (query vars).
+		 */
+		foreach ( (array) apply_filters( 'Account_Genius/Customer/Endpoint_Keys', $keys ) as $key ) {
 			$slugs[ $key ] = $endpoints->slug( $key );
 		}
 
