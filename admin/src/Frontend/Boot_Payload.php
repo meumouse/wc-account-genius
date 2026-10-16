@@ -62,16 +62,19 @@ class Boot_Payload {
 			$icon_refs[] = $shortcut['icon'] ?? array();
 		}
 
+		$preview = Preview::is_active();
+
 		$payload = array(
-			'user'       => $logged_in ? $this->user( $user ) : null,
+			'user'       => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
 			'navigation' => $navigation,
 			'endpoints'  => $this->endpoints(),
 			'modules'    => (object) $modules,
 			'layout'     => $this->container->get( 'appearance' )->layout(),
 			'icons'      => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
-			'auth'       => $logged_in ? null : $this->container->get( 'auth' )->settings(),
+			// The preview may switch to the guest screens.
+			'auth'       => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
 			'reset'      => $logged_in ? null : $this->reset_link(),
-			'notices'    => Notices::take_all(),
+			'notices'    => $preview ? array() : Notices::take_all(),
 			'store'      => array(
 				'name' => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 				'logo' => $this->logo(),

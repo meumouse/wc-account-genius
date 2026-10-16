@@ -12,8 +12,17 @@ export interface SelectOption {
 const model = defineModel<string>({ default: '' });
 
 const props = withDefaults(
-  defineProps<{ options: SelectOption[]; placeholder?: string; size?: ControlSize; disabled?: boolean; id?: string; autocomplete?: string }>(),
-  { placeholder: undefined, size: 'md', disabled: false, id: undefined, autocomplete: undefined },
+  defineProps<{
+    options: SelectOption[];
+    placeholder?: string;
+    size?: ControlSize;
+    disabled?: boolean;
+    id?: string;
+    autocomplete?: string;
+    /** Accessible name when there is no visible label (AgFormField). */
+    ariaLabel?: string;
+  }>(),
+  { placeholder: undefined, size: 'md', disabled: false, id: undefined, autocomplete: undefined, ariaLabel: undefined },
 );
 
 const field = useFieldContext();
@@ -30,6 +39,7 @@ const inputId = computed(() => props.id ?? field?.id);
       :required="field?.required.value || undefined"
       :aria-invalid="field?.invalid.value || undefined"
       :aria-describedby="field?.describedBy.value"
+      :aria-label="ariaLabel"
       :class="[controlBase, controlSizes[size], 'ag:pr-9 ag:cursor-pointer']"
     >
       <option v-if="placeholder" value="" disabled>{{ placeholder }}</option>

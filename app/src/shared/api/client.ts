@@ -21,10 +21,17 @@ export class ApiError extends Error {
 
 export type Method = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
+/**
+ * Answers requests without the network (the appearance preview serves sample data). Returning
+ * undefined sends the request to the server; throwing an ApiError fails it.
+ */
+export type Transport = (method: Method, path: string, body?: unknown) => Promise<{ data: unknown; total?: number; totalPages?: number } | undefined>;
+
 /** Where the account-genius/v1 namespace lives and the REST nonce of the current user. */
 export interface ApiConfig {
   restUrl: string;
   nonce: string;
+  transport?: Transport;
 }
 
 /** A page of a list route, with the totals from X-WP-Total and X-WP-TotalPages. */
@@ -41,6 +48,14 @@ export interface Page<T> {
  */
 export function createApiClient(config: ApiConfig) {
   async function send<T>(method: Method, path: string, body?: unknown): Promise<{ data: T; response: Response }> {
+    const local = config.transport ? await config.transport(method, path, body) : undefined;
+
+    if (local) {
+      const headers = { 'X-WP-Total': String(local.total ?? 0), 'X-WP-TotalPages': String(local.totalPages ?? 1) };
+
+      return { data: local.data as T, response: new Response(null, { status: 200, headers }) };
+    }
+
     const url = config.restUrl.replace(/\/?$/, '/') + path.replace(/^\//, '');
 
     let response: Response;

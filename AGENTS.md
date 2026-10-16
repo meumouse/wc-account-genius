@@ -57,14 +57,16 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
   src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
-  src/Appearance/          Repository (tokens, components, layout)
+  src/Appearance/          Token/Component/Layout_Schema, Css_Compiler, Repository, Appearance_Service,
+                           Preset_Registry, History (saved versions)
   src/Icons/               Icon_Ref, Icon_Catalog, Svg_Sanitizer, Custom_Icon_Repository, Icon_Resolver
   src/Customer/            Orders, Downloads, Address, Account, Payment_Methods, Dashboard services
   src/Auth/                Auth_Service (login, register, lost/reset password, logout)
   src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
   src/Admin/               Menu (WooCommerce submenu), Assets, Views/App_View (mount point)
-  src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Views/canvas.php
+  src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Preview,
+                           Preview_Data, Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
 tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4
@@ -105,7 +107,15 @@ Planned folders (see the roadmap): `Integrations/`.
   `auto` media query), cached by `Appearance_Service::customer_css()` and printed inline. Only
   overrides are stored (`account_genius_appearance`). Components read their properties with
   arbitrary-value utilities: `ag:bg-(--ag-button-primary-bg)`, `ag:[font-weight:var(--ag-button-font-weight)]`.
-  A new visual property means: a Component_Schema entry + the utility in the component.
+  A new visual property means: a Component_Schema entry + the utility in the component. Each
+  component lists its `targets` (the `data-ag-component` names it styles) for click-to-edit.
+- **Visual customizer** (admin `#/appearance`): presets (`Preset_Registry`, filter
+  `Account_Genius/Appearance/Presets`) replace the overrides; every save is a version
+  (`History`, last 20, `account_genius_appearance_history`). The preview is the real My Account page in
+  an iframe (`?ag_preview=<nonce>`, `FrontendPreview`) with sample data (`Preview_Data`, same shapes
+  as the customer routes; tests/customizer-test.php checks them) driven over postMessage
+  (`shared/preview/protocol.ts`, docs/api/admin.md). The editor compiles the stylesheet in the
+  browser with `compileCss()` (`shared/tokens`), which must stay identical to `Css_Compiler`.
 - **Icons**: uploads are sanitized (`Icons\Svg_Sanitizer`, enshrined/svg-sanitize) and stored as the
   private post type `ag_icon`; `Icons\Icon_Resolver` turns references into payload data (Boxicons
   data cached in `account_genius_icon_cache`, so front-end requests never read the catalog).
@@ -139,6 +149,7 @@ Planned folders (see the roadmap): `Integrations/`.
   Fixed overlays (modals, drawers, the bottom bar) teleport to that portal (`<Teleport defer
   to="[data-ag-portal]">`): it stays inside the mount point, so the reset and the tokens apply, but
   outside the container, which would otherwise become their containing block. Never teleport to `body`.
+  Inside teleported overlays container variants never match: use viewport ones (`ag:sm:`).
 - **Container queries, not breakpoints.** The panel may live in a narrow theme column on a wide
   screen, so layout utilities use the container variants (`ag:@3xl:grid-cols-2`), not `ag:md:`.
   Only things tied to the device itself (the phone bottom bar) read the viewport.

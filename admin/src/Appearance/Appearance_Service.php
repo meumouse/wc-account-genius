@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Appearance;
 
+use MeuMouse\Account_Genius\Frontend\Preview;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
@@ -42,13 +43,15 @@ class Appearance_Service {
 	 * @param Component_Schema $components Component tokens.
 	 * @param Layout_Schema    $layout Layout options.
 	 * @param Css_Compiler     $compiler Stylesheet compiler.
+	 * @param Preset_Registry  $presets Ready-made looks.
 	 */
 	public function __construct(
 		private Repository $repository,
 		private Token_Schema $tokens,
 		private Component_Schema $components,
 		private Layout_Schema $layout,
-		private Css_Compiler $compiler
+		private Css_Compiler $compiler,
+		private Preset_Registry $presets
 	) {}
 
 	/**
@@ -108,7 +111,8 @@ class Appearance_Service {
 	}
 
 	/**
-	 * Everything the editor needs: schemas, groups, stored values and the resolved variables.
+	 * Everything the editor needs: schemas, groups, presets, stored values, the resolved variables, the
+	 * CSS of the shadow and font presets (to compile the live preview) and the preview URL.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -126,6 +130,11 @@ class Appearance_Service {
 				return $component;
 			}, $this->components->components() ) ),
 			'layout'     => array_values( $this->layout->options() ),
+			'presets'    => array_values( $this->presets->presets() ),
+			'css'        => array(
+				'shadow' => Token_Schema::SHADOWS,
+				'font'   => Token_Schema::FONTS,
+			),
 			'values'     => array(
 				'preset'      => $appearance['preset'],
 				'tokens'      => (object) $appearance['tokens'],
@@ -134,6 +143,10 @@ class Appearance_Service {
 				'layout'      => (object) $this->layout->values( $appearance['layout'] ),
 			),
 			'variables'  => $this->compiler->variables( $appearance ),
+			'preview'    => array(
+				'url'      => Preview::url(),
+				'selector' => self::CUSTOMER_SELECTOR,
+			),
 		);
 	}
 

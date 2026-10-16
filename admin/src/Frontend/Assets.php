@@ -84,6 +84,13 @@ class Assets {
 			'boot'          => account_genius()->container()->get( 'boot_payload' )->build(),
 		);
 
+		// Appearance editor preview: sample data answers the customer routes, changes are disabled.
+		if ( Preview::is_active() ) {
+			$config['preview'] = array(
+				'data' => account_genius()->container()->get( 'preview.data' )->get(),
+			);
+		}
+
 		wp_add_inline_script( self::HANDLE, 'window.accountGeniusCustomer = ' . wp_json_encode( $config ) . ';', 'before' );
 
 		/**

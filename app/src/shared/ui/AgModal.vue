@@ -79,7 +79,7 @@ onBeforeUnmount(() => {
   <!-- Into the portal of the app ([data-ag-portal], inside the mount point: the reset and the tokens
        still apply), outside the container-query wrapper that would trap fixed positioning. -->
   <Teleport defer to="[data-ag-portal]">
-  <div v-if="open" class="ag:fixed ag:inset-0 ag:z-[99999] ag:flex ag:items-end ag:justify-center ag:p-4 ag:@2xl:items-center" data-ag-component="modal">
+  <div v-if="open" class="ag:fixed ag:inset-0 ag:z-[99999] ag:flex ag:items-end ag:justify-center ag:p-4 ag:sm:items-center" data-ag-component="modal">
     <div class="ag:absolute ag:inset-0 ag:bg-(--ag-modal-overlay) ag:animate-ag-fade-in" @click="close" />
     <div
       ref="dialog"

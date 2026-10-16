@@ -8,7 +8,8 @@ defined( 'ABSPATH' ) || exit;
  * Component tokens: the per-component properties the visual editor exposes. Each property is a CSS
  * variable `--ag-<component>-<property>` (dots become dashes) that the component reads, defaulting
  * to a global token reference such as `{color.primary}`, so changing a global token restyles every
- * component that did not override it.
+ * component that did not override it. `targets` lists the `data-ag-component` names the component
+ * styles: the editor highlights them and maps a click in the preview back to the component.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -22,7 +23,7 @@ class Component_Schema {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return array<string, array{id: string, label: string, properties: array<string, array>}>
+	 * @return array<string, array{id: string, label: string, targets: string[], properties: array<string, array>}>
 	 */
 	public function components(): array {
 		$weights    = array( '400' => '400', '500' => '500', '600' => '600', '700' => '700' );
@@ -35,6 +36,7 @@ class Component_Schema {
 		$components = array(
 			'button'  => array(
 				'label'      => __( 'Buttons', 'wc-account-genius' ),
+				'targets'    => array( 'button', 'icon-button' ),
 				'properties' => array(
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
 					$this->prop( 'font-weight', 'select', __( 'Font weight', 'wc-account-genius' ), '500', $weights ),
@@ -56,6 +58,7 @@ class Component_Schema {
 			),
 			'input'   => array(
 				'label'      => __( 'Form fields', 'wc-account-genius' ),
+				'targets'    => array( 'input', 'select', 'textarea', 'password-input' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
@@ -68,6 +71,7 @@ class Component_Schema {
 			),
 			'card'    => array(
 				'label'      => __( 'Cards', 'wc-account-genius' ),
+				'targets'    => array( 'card', 'stat-tile', 'order-card', 'address-card', 'payment-method-card' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
@@ -79,6 +83,7 @@ class Component_Schema {
 			),
 			'nav'     => array(
 				'label'      => __( 'Navigation', 'wc-account-genius' ),
+				'targets'    => array( 'nav-menu', 'nav-item', 'mobile-nav' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'item-text', 'color', __( 'Item text', 'wc-account-genius' ), '{color.muted}' ),
@@ -91,6 +96,7 @@ class Component_Schema {
 			),
 			'header'  => array(
 				'label'      => __( 'Canvas header', 'wc-account-genius' ),
+				'targets'    => array( 'header' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
@@ -99,6 +105,7 @@ class Component_Schema {
 			),
 			'table'   => array(
 				'label'      => __( 'Tables', 'wc-account-genius' ),
+				'targets'    => array( 'table' ),
 				'properties' => array(
 					$this->prop( 'header-bg', 'color', __( 'Header background', 'wc-account-genius' ), '{color.surface-muted}' ),
 					$this->prop( 'header-text', 'color', __( 'Header text', 'wc-account-genius' ), '{color.muted}' ),
@@ -108,6 +115,7 @@ class Component_Schema {
 			),
 			'badge'   => array(
 				'label'      => __( 'Badges and order statuses', 'wc-account-genius' ),
+				'targets'    => array( 'badge' ),
 				'properties' => array(
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.badge}' ),
 					$this->prop( 'neutral.bg', 'color', __( 'Neutral background', 'wc-account-genius' ), '{color.surface-muted}' ),
@@ -124,6 +132,7 @@ class Component_Schema {
 			),
 			'notice'  => array(
 				'label'      => __( 'Notices', 'wc-account-genius' ),
+				'targets'    => array( 'notice', 'notice-area' ),
 				'properties' => array(
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
 					$this->prop( 'success.bg', 'color', __( 'Success background', 'wc-account-genius' ), '#f0fdf4' ),
@@ -138,6 +147,7 @@ class Component_Schema {
 			),
 			'avatar'  => array(
 				'label'      => __( 'Avatar', 'wc-account-genius' ),
+				'targets'    => array( 'avatar', 'user-card' ),
 				'properties' => array(
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '9999px' ),
 					$this->prop( 'bg', 'color', __( 'Placeholder background', 'wc-account-genius' ), '{color.surface-muted}' ),
@@ -146,6 +156,7 @@ class Component_Schema {
 			),
 			'modal'   => array(
 				'label'      => __( 'Dialogs', 'wc-account-genius' ),
+				'targets'    => array( 'modal' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'overlay', 'color', __( 'Overlay', 'wc-account-genius' ), 'rgb(15 23 42 / 0.5)' ),
@@ -154,6 +165,7 @@ class Component_Schema {
 			),
 			'link'    => array(
 				'label'      => __( 'Links', 'wc-account-genius' ),
+				'targets'    => array( 'link' ),
 				'properties' => array(
 					$this->prop( 'color', 'color', __( 'Color', 'wc-account-genius' ), '{color.primary}' ),
 					$this->prop( 'hover-color', 'color', __( 'Color (hover)', 'wc-account-genius' ), '{color.primary-hover}' ),
@@ -161,6 +173,7 @@ class Component_Schema {
 			),
 			'heading' => array(
 				'label'      => __( 'Headings', 'wc-account-genius' ),
+				'targets'    => array( 'page-header' ),
 				'properties' => array(
 					$this->prop( 'color', 'color', __( 'Color', 'wc-account-genius' ), '{color.text}' ),
 					$this->prop( 'weight', 'select', __( 'Weight', 'wc-account-genius' ), '{font.heading-weight}', $weights ),
@@ -172,7 +185,7 @@ class Component_Schema {
 		 * Filter the component tokens. Add-ons add the properties of their components.
 		 *
 		 * @since 3.0.0
-		 * @param array $components Components keyed by id, each with label and properties.
+		 * @param array $components Components keyed by id, each with label, targets and properties.
 		 */
 		$components = (array) apply_filters( 'Account_Genius/Appearance/Components', $components );
 		$keyed      = array();
@@ -188,6 +201,7 @@ class Component_Schema {
 			$keyed[ $id ] = array(
 				'id'         => (string) $id,
 				'label'      => (string) ( $component['label'] ?? $id ),
+				'targets'    => array_values( array_map( 'strval', (array) ( $component['targets'] ?? array( $id ) ) ) ),
 				'properties' => $properties,
 			);
 		}

@@ -21,6 +21,8 @@ const props = withDefaults(
     maxlength?: number;
     /** Id override when used outside AgFormField. */
     id?: string;
+    /** Accessible name when there is no visible label (AgFormField). */
+    ariaLabel?: string;
   }>(),
   {
     type: 'text',
@@ -35,6 +37,7 @@ const props = withDefaults(
     step: undefined,
     maxlength: undefined,
     id: undefined,
+    ariaLabel: undefined,
   },
 );
 
@@ -60,6 +63,7 @@ const inputId = computed(() => props.id ?? field?.id);
       :required="field?.required.value || undefined"
       :aria-invalid="field?.invalid.value || undefined"
       :aria-describedby="field?.describedBy.value"
+      :aria-label="ariaLabel"
       :class="[controlBase, controlSizes[size], icon ? 'ag:pl-10' : '', $slots.end ? 'ag:pr-11' : '']"
     />
     <div v-if="$slots.end" class="ag:absolute ag:right-1 ag:top-1/2 ag:-translate-y-1/2">

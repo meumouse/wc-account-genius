@@ -153,3 +153,14 @@ export interface ImportReport {
   imported: string[];
   errors: Record<string, unknown>;
 }
+
+/** A saved version of the appearance (GET /admin/appearance/history). */
+export interface AppearanceVersion {
+  id: string;
+  date: { iso: string; formatted: string };
+  user: string;
+  preset: string;
+  /** Number of token and component overrides. */
+  changes: number;
+  current: boolean;
+}

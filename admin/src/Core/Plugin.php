@@ -10,7 +10,9 @@ use MeuMouse\Account_Genius\Admin\Menu;
 use MeuMouse\Account_Genius\Appearance\Appearance_Service;
 use MeuMouse\Account_Genius\Appearance\Component_Schema;
 use MeuMouse\Account_Genius\Appearance\Css_Compiler;
+use MeuMouse\Account_Genius\Appearance\History as Appearance_History;
 use MeuMouse\Account_Genius\Appearance\Layout_Schema;
+use MeuMouse\Account_Genius\Appearance\Preset_Registry;
 use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
 use MeuMouse\Account_Genius\Appearance\Token_Schema;
 use MeuMouse\Account_Genius\Auth\Auth_Service;
@@ -22,6 +24,8 @@ use MeuMouse\Account_Genius\Customer\Orders_Service;
 use MeuMouse\Account_Genius\Customer\Payment_Methods_Service;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Boot_Payload;
+use MeuMouse\Account_Genius\Frontend\Preview;
+use MeuMouse\Account_Genius\Frontend\Preview_Data;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
 use MeuMouse\Account_Genius\Frontend\Renderer;
 use MeuMouse\Account_Genius\Icons\Custom_Icon_Repository;
@@ -193,12 +197,15 @@ final class Plugin {
 		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
 		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
 		$c->set( 'appearance.components', fn() => new Component_Schema() );
+		$c->set( 'appearance.presets', fn() => new Preset_Registry() );
+		$c->set( 'appearance.history', fn( Container $c ) => new Appearance_History( $c->get( 'appearance.repository' ) ) );
 		$c->set( 'appearance', fn( Container $c ) => new Appearance_Service(
 			$c->get( 'appearance.repository' ),
 			$c->get( 'appearance.tokens' ),
 			$c->get( 'appearance.components' ),
 			new Layout_Schema(),
-			new Css_Compiler( $c->get( 'appearance.tokens' ), $c->get( 'appearance.components' ) )
+			new Css_Compiler( $c->get( 'appearance.tokens' ), $c->get( 'appearance.components' ) ),
+			$c->get( 'appearance.presets' )
 		) );
 		$c->set( 'migration.v2', fn( Container $c ) => new V2_Migrator(
 			$c->get( 'settings' ),
@@ -211,6 +218,7 @@ final class Plugin {
 		$c->set( 'frontend.mode', fn( Container $c ) => new Render_Mode( $c->get( 'settings' ) ) );
 		$c->set( 'frontend.assets', fn( Container $c ) => new Frontend_Assets( $c->get( 'vite' ), $c->get( 'frontend.mode' ) ) );
 		$c->set( 'frontend.renderer', fn( Container $c ) => new Renderer( $c->get( 'frontend.mode' ) ) );
+		$c->set( 'preview.data', fn( Container $c ) => new Preview_Data( $c->get( 'customer.addresses' ), $c->get( 'settings' ) ) );
 	}
 
 	/**
@@ -246,6 +254,9 @@ final class Plugin {
 
 		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
 
+		// Every saved appearance becomes a version the editor can restore.
+		add_action( 'Account_Genius/Appearance/Saved', fn( $appearance ) => $c->get( 'appearance.history' )->record( (array) $appearance ) );
+
 		// The Boxicons catalog may change with an update: resolved icons are cached from it.
 		add_action( 'Account_Genius/Core/Upgraded', fn() => $c->get( 'icons.resolver' )->flush() );
 
@@ -257,6 +268,7 @@ final class Plugin {
 
 			$c->get( 'frontend.renderer' )->register_hooks();
 			$c->get( 'frontend.assets' )->register_hooks();
+			( new Preview() )->register_hooks();
 		}, 20 );
 
 		if ( is_admin() ) {

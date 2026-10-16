@@ -23,7 +23,7 @@ onMounted(() => store.load());
 
 <template>
   <div class="ag:@container">
-  <div class="ag:mx-auto ag:flex ag:max-w-6xl ag:flex-col ag:gap-6 ag:pr-5 ag:pb-10">
+  <div :class="['ag:mx-auto ag:flex ag:flex-col ag:gap-6 ag:pr-5 ag:pb-10', route.meta.wide ? 'ag:max-w-[110rem]' : 'ag:max-w-6xl']">
     <header class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-4">
       <div class="ag:flex ag:items-center ag:gap-3">
         <span class="ag:flex ag:size-10 ag:items-center ag:justify-center ag:rounded-control ag:bg-primary ag:text-lg ag:font-bold ag:text-primary-contrast">AG</span>

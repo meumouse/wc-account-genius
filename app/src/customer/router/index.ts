@@ -9,8 +9,9 @@ import type { BootPayload } from '../types';
  *
  * @param baseUrl Path of the My Account page, e.g. "/my-account/".
  * @param boot Boot payload.
+ * @param preview Appearance preview: the guest screens are available next to the customer ones.
  */
-export function createCustomerRouter(baseUrl: string, boot: BootPayload) {
+export function createCustomerRouter(baseUrl: string, boot: BootPayload, preview = false) {
   const slug = (key: string) => boot.endpoints[key] ?? key;
   const routes: RouteRecordRaw[] = [];
 
@@ -36,6 +37,13 @@ export function createCustomerRouter(baseUrl: string, boot: BootPayload) {
       if (item.renderer === 'vue' && !item.endpoint && item.path) {
         routes.push({ path: `/${item.path}/`, name: `tab-${item.id}`, component: () => import('../views/ContentView.vue'), props: { id: item.id }, meta: { nav: item.id } });
       }
+    }
+
+    if (preview) {
+      routes.push(
+        { path: `/${slug('lost-password')}/`, name: 'lost-password', component: () => import('../views/auth/LostPasswordView.vue') },
+        { path: '/ag-preview-login/', name: 'login', component: () => import('../views/auth/LoginView.vue') },
+      );
     }
 
     // Endpoints rendered by PHP (other plugins, "add payment method") and unknown paths.

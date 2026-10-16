@@ -1,6 +1,6 @@
 import { createApiClient } from '@/shared/api/client';
 import type { AppearancePayload, AppearanceValues } from '@/shared/tokens';
-import type { Bootstrap, CustomIcon, ImportReport, LicenseSummary, ModuleInfo, StatusRow, Tab, TabsPayload, UpdateCheck, VersionRow } from './types';
+import type { AppearanceVersion, Bootstrap, CustomIcon, ImportReport, LicenseSummary, ModuleInfo, StatusRow, Tab, TabsPayload, UpdateCheck, VersionRow } from './types';
 
 const config = window.accountGeniusAdmin ?? { restUrl: '/wp-json/account-genius/v1/', nonce: '', adminUrl: '/wp-admin/', version: '' };
 
@@ -26,6 +26,8 @@ export const adminApi = {
   appearance: () => client.request<AppearancePayload>('GET', 'admin/appearance'),
   saveAppearance: (values: Partial<AppearanceValues>) => client.request<AppearancePayload>('PUT', 'admin/appearance', values),
   resetAppearance: () => client.request<AppearancePayload>('POST', 'admin/appearance/reset'),
+  appearanceHistory: () => client.request<AppearanceVersion[]>('GET', 'admin/appearance/history'),
+  restoreAppearance: (id: string) => client.request<AppearancePayload>('POST', `admin/appearance/history/${id}/restore`),
 
   license: () => client.request<LicenseSummary>('GET', 'admin/license'),
   activateLicense: (key: string) => client.request<LicenseSummary>('POST', 'admin/license/activate', { key }),

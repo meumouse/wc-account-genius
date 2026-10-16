@@ -1,9 +1,11 @@
 import { createApiClient } from '@/shared/api/client';
+import { __ } from '@/shared/i18n';
+import { isPreview, previewTransport } from './preview';
 import type { AccountDetails, Address, AddressOverview, BootPayload, Download, Order, OrderSummary, PaymentMethods } from './types';
 
 const config = window.accountGeniusCustomer;
 
-export const client = createApiClient({ restUrl: config?.restUrl ?? '/wp-json/account-genius/v1/', nonce: config?.nonce ?? '' });
+export const client = createApiClient({ restUrl: config?.restUrl ?? '/wp-json/account-genius/v1/', nonce: config?.nonce ?? '', transport: previewTransport });
 
 /** One typed function per customer and auth route of account-genius/v1. */
 export const customerApi = {
@@ -41,6 +43,10 @@ export const customerApi = {
  * @param file Image file.
  */
 export async function uploadAvatar(file: File): Promise<{ url: string }> {
+  if (isPreview) {
+    throw new Error(__('Changes are disabled in the preview.', 'wc-account-genius'));
+  }
+
   const body = new FormData();
 
   body.append('file', file);

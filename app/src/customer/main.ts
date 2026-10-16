@@ -5,6 +5,8 @@ import App from './App.vue';
 import { createCustomerRouter } from './router';
 import { registerIconData } from '@/shared/icons/registry';
 import { setupCustomerExtensions } from './extensions';
+import { isPreview, setupPreview } from './preview';
+import { useSession } from './stores/session';
 import '@/styles/customer.css';
 
 const config = window.accountGeniusCustomer;
@@ -18,8 +20,13 @@ if (config && mount && !mount.dataset.agMounted) {
 
   registerIconData(config.boot.icons);
 
-  const router = createCustomerRouter(config.baseUrl, config.boot);
-  const app = createApp(App).use(createPinia()).use(router);
+  const router = createCustomerRouter(config.baseUrl, config.boot, isPreview);
+  const pinia = createPinia();
+  const app = createApp(App).use(pinia).use(router);
+
+  if (isPreview) {
+    setupPreview(router, useSession(pinia));
+  }
 
   setupCustomerExtensions(app, router, Vue);
   app.mount(mount);

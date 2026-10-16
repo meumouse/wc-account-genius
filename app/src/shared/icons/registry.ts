@@ -53,6 +53,11 @@ import {
   Key,
   Clock,
   UserCircle,
+  CursorClick,
+  History,
+  Swatch,
+  Layout,
+  Brush,
 } from '@boxicons/vue';
 import type { IconData, IconPack, IconRef } from './types';
 
@@ -114,6 +119,11 @@ const components: Record<string, Component> = {
   'key': Key,
   'clock': Clock,
   'user-circle': UserCircle,
+  'cursor-click': CursorClick,
+  history: History,
+  swatch: Swatch,
+  layout: Layout,
+  brush: Brush,
 };
 
 /**

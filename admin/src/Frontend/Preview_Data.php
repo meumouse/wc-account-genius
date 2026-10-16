@@ -1,0 +1,394 @@
+<?php
+
+namespace MeuMouse\Account_Genius\Frontend;
+
+use DateTimeZone;
+use MeuMouse\Account_Genius\Customer\Address_Service;
+use MeuMouse\Account_Genius\Customer\Downloads_Service;
+use MeuMouse\Account_Genius\Customer\Formatter;
+use MeuMouse\Account_Genius\Modules\Dashboard\Dashboard_Module;
+use MeuMouse\Account_Genius\Settings\Repository;
+use WC_DateTime;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Sample customer data for the appearance preview: a customer with orders in every status tone,
+ * downloads, addresses and saved cards, in the exact shapes of the customer routes (prices in the
+ * store currency, statuses and address formats of the store), so every view and component can be
+ * styled without real orders.
+ *
+ * The data is keyed by customer route path; the preview client answers those requests from it.
+ *
+ * @since 3.0.0
+ * @version 3.0.0
+ * @package MeuMouse\Account_Genius\Frontend
+ * @author MeuMouse.com
+ */
+class Preview_Data {
+
+	/**
+	 * Keys of the order list shape (Orders_Service::summary()).
+	 *
+	 * @since 3.0.0
+	 * @var string[]
+	 */
+	public const SUMMARY_KEYS = array( 'id', 'number', 'date', 'status', 'total', 'item_count', 'actions' );
+
+	/**
+	 * Constructor.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param Address_Service $addresses Address fields.
+	 * @param Repository      $settings Settings.
+	 */
+	public function __construct( private Address_Service $addresses, private Repository $settings ) {}
+
+	/**
+	 * The sample customer and the answer of each customer route.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array{user: array, routes: array<string, mixed>}
+	 */
+	public function get(): array {
+		$orders    = $this->orders();
+		$summaries = array_map( fn( $order ) => array_intersect_key( $order, array_flip( self::SUMMARY_KEYS ) ), $orders );
+		$downloads = array_merge( ...array_column( $orders, 'downloads' ) );
+		$spent     = array_sum( array_map( fn( $order ) => 'danger' === $order['status']['tone'] ? 0 : $order['total']['amount'], $orders ) );
+		$recent    = max( 1, (int) $this->settings->get( Dashboard_Module::ID, 'recent_orders', 3 ) );
+
+		$routes = array(
+			'customer/dashboard'       => array(
+				'stats'         => array(
+					'orders'      => count( $orders ),
+					'total_spent' => Formatter::money( $spent ),
+					'downloads'   => count( $downloads ),
+				),
+				'recent_orders' => array_slice( $summaries, 0, $recent ),
+			),
+			'customer/orders'          => $summaries,
+			'customer/downloads'       => $downloads,
+			'customer/addresses'       => $this->address_overview(),
+			'customer/account'         => array(
+				'first_name'   => 'Alex',
+				'last_name'    => 'Morgan',
+				'display_name' => 'Alex Morgan',
+				'email'        => 'alex.morgan@example.com',
+			),
+			'customer/payment-methods' => array(
+				'methods' => array(
+					$this->card( 1, 'visa', '4242', '12/28', true ),
+					$this->card( 2, 'mastercard', '4444', '08/27', false ),
+				),
+				'can_add' => true,
+				'add_url' => '#',
+			),
+		);
+
+		foreach ( $orders as $order ) {
+			$routes[ 'customer/orders/' . $order['id'] ] = $order;
+		}
+
+		foreach ( $this->addresses->enabled_types() as $type ) {
+			$routes[ 'customer/addresses/' . $type ] = $this->address_form( $type );
+		}
+
+		$data = array(
+			'user'   => array(
+				'id'           => 0,
+				'display_name' => 'Alex Morgan',
+				'first_name'   => 'Alex',
+				'last_name'    => 'Morgan',
+				'email'        => 'alex.morgan@example.com',
+				'avatar'       => (string) get_avatar_url( 'alex.morgan@example.com', array( 'size' => 192, 'default' => 'mystery' ) ),
+				'has_avatar'   => false,
+			),
+			'routes' => $routes,
+		);
+
+		/**
+		 * Filter the sample data of the appearance preview. Add-ons add the answers of their routes
+		 * (keyed by path relative to the REST namespace, e.g. "customer/subscriptions").
+		 *
+		 * @since 3.0.0
+		 * @param array $data Sample user and route answers.
+		 */
+		return (array) apply_filters( 'Account_Genius/Preview/Data', $data );
+	}
+
+	/**
+	 * Sample orders in the detail shape (Orders_Service::detail()), newest first.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array[]
+	 */
+	private function orders(): array {
+		$billing  = $this->address_lines( 'billing' );
+		$shipping = $this->address_lines( 'shipping' );
+
+		$card     = __( 'Credit card', 'wc-account-genius' );
+		$transfer = __( 'Bank transfer', 'wc-account-genius' );
+		$color    = __( 'Color', 'wc-account-genius' );
+
+		$items = array(
+			1042 => array(
+				array( __( 'Linen shirt', 'wc-account-genius' ), 1, 129.9, array( __( 'Size', 'wc-account-genius' ) => 'M', $color => __( 'Sand', 'wc-account-genius' ) ) ),
+				array( __( 'Canvas tote bag', 'wc-account-genius' ), 2, 79.8, array() ),
+			),
+			1038 => array(
+				array( __( 'Leather wallet', 'wc-account-genius' ), 1, 89.0, array() ),
+			),
+			1021 => array(
+				array( __( 'Wool scarf', 'wc-account-genius' ), 1, 59.0, array( $color => __( 'Gray', 'wc-account-genius' ) ) ),
+				array( __( 'Cotton socks (3 pairs)', 'wc-account-genius' ), 1, 35.0, array() ),
+			),
+			1009 => array(
+				array( __( 'Sunglasses', 'wc-account-genius' ), 1, 149.0, array() ),
+			),
+		);
+
+		$order_again = array( array( 'action' => 'order-again', 'label' => __( 'Order again', 'wc-account-genius' ) ) );
+
+		return array(
+			$this->order( 1042, 'completed', 3, $items[1042], 15.0, $card, $billing, $shipping, $order_again, array( __( 'Your order is on its way.', 'wc-account-genius' ) ), true ),
+			$this->order( 1038, 'processing', 12, $items[1038], 0.0, $transfer, $billing, $shipping, array(), array( __( 'We are preparing your order.', 'wc-account-genius' ) ) ),
+			$this->order( 1021, 'on-hold', 30, $items[1021], 12.0, $transfer, $billing, $shipping, array() ),
+			$this->order( 1009, 'cancelled', 64, $items[1009], 0.0, $card, $billing, $shipping, array() ),
+		);
+	}
+
+	/**
+	 * One sample order.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int      $id Order id (also its number).
+	 * @param string   $status Status key.
+	 * @param int      $days_ago Age.
+	 * @param array[]  $lines Items: name, quantity, line total, meta (label => value).
+	 * @param float    $shipping Shipping total.
+	 * @param string   $payment Payment method title.
+	 * @param string[] $billing Billing address lines.
+	 * @param string[] $shipping_address Shipping address lines.
+	 * @param array[]  $actions Actions: action id and label.
+	 * @param string[] $notes Customer notes.
+	 * @param bool     $downloads Whether the order has a downloadable file.
+	 * @return array
+	 */
+	private function order( int $id, string $status, int $days_ago, array $lines, float $shipping, string $payment, array $billing, array $shipping_address, array $actions, array $notes = array(), bool $downloads = false ): array {
+		$date     = $this->date( $days_ago );
+		$items    = array();
+		$subtotal = 0.0;
+		$count    = 0;
+
+		foreach ( $lines as $index => $line ) {
+			[ $name, $quantity, $total, $meta ] = $line;
+
+			$subtotal += $total;
+			$count    += $quantity;
+			$items[]   = array(
+				'id'        => $id * 10 + $index,
+				'name'      => $name,
+				'quantity'  => $quantity,
+				'total'     => Formatter::money( $total ),
+				'image'     => function_exists( 'wc_placeholder_img_src' ) ? (string) wc_placeholder_img_src( 'thumbnail' ) : '',
+				'permalink' => '',
+				'meta'      => array_map( fn( $label, $value ) => array( 'label' => $label, 'value' => $value ), array_keys( $meta ), $meta ),
+			);
+		}
+
+		$total = $subtotal + $shipping;
+
+		return array(
+			'id'               => $id,
+			'number'           => (string) $id,
+			'date'             => Formatter::date( $date ),
+			'status'           => array(
+				'key'   => $status,
+				'label' => wc_get_order_status_name( $status ),
+				'tone'  => Formatter::STATUS_TONES[ $status ] ?? 'neutral',
+			),
+			'total'            => Formatter::money( $total ),
+			'item_count'       => $count,
+			'actions'          => array_map( fn( $action ) => array( 'id' => $action['action'], 'label' => $action['label'], 'url' => '#' ), $actions ),
+			'items'            => $items,
+			'totals'           => array(
+				array( 'key' => 'cart_subtotal', 'label' => __( 'Subtotal:', 'wc-account-genius' ), 'value' => Formatter::money( $subtotal )['formatted'] ),
+				array( 'key' => 'shipping', 'label' => __( 'Shipping:', 'wc-account-genius' ), 'value' => $shipping > 0 ? Formatter::money( $shipping )['formatted'] : __( 'Free shipping', 'wc-account-genius' ) ),
+				array( 'key' => 'payment_method', 'label' => __( 'Payment method:', 'wc-account-genius' ), 'value' => $payment ),
+				array( 'key' => 'order_total', 'label' => __( 'Total:', 'wc-account-genius' ), 'value' => Formatter::money( $total )['formatted'] ),
+			),
+			'payment_method'   => $payment,
+			'customer_note'    => '',
+			'billing_address'  => $billing,
+			'shipping_address' => $shipping_address,
+			'billing_email'    => 'alex.morgan@example.com',
+			'billing_phone'    => '(555) 010-2030',
+			'notes'            => array_map( fn( $content, $index ) => array(
+				'id'      => $id * 100 + $index,
+				'date'    => Formatter::date( $date ),
+				'content' => $content,
+			), $notes, array_keys( $notes ) ),
+			'downloads'        => $downloads ? array(
+				Downloads_Service::shape( array(
+					'download_id'         => 'preview-' . $id,
+					'product_id'          => 0,
+					'product_name'        => __( 'Care guide (e-book)', 'wc-account-genius' ),
+					'product_url'         => '',
+					'download_name'       => 'care-guide.pdf',
+					'download_url'        => '#',
+					'order_id'            => $id,
+					'downloads_remaining' => 3,
+					'access_expires'      => $this->date( -30 ),
+				) ),
+			) : array(),
+		);
+	}
+
+	/**
+	 * Sample saved card (Payment_Methods_Service shape).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int    $id Token id.
+	 * @param string $brand Card brand.
+	 * @param string $last4 Last digits.
+	 * @param string $expires MM/YY.
+	 * @param bool   $is_default Default method.
+	 * @return array
+	 */
+	private function card( int $id, string $brand, string $last4, string $expires, bool $is_default ): array {
+		return array(
+			'id'         => $id,
+			'type'       => 'CC',
+			'gateway'    => __( 'Credit card', 'wc-account-genius' ),
+			/* translators: 1: card brand, 2: last digits */
+			'label'      => sprintf( __( '%1$s ending in %2$s', 'wc-account-genius' ), ucfirst( $brand ), $last4 ),
+			'brand'      => $brand,
+			'last4'      => $last4,
+			'expires'    => $expires,
+			'is_default' => $is_default,
+		);
+	}
+
+	/**
+	 * Sample address values, keyed by field name without the type prefix.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, string>
+	 */
+	private function sample_address(): array {
+		$country = function_exists( 'WC' ) && WC()->countries ? (string) WC()->countries->get_base_country() : 'US';
+
+		return array(
+			'first_name' => 'Alex',
+			'last_name'  => 'Morgan',
+			'company'    => '',
+			'address_1'  => '123 Market Street',
+			'address_2'  => __( 'Apartment 4B', 'wc-account-genius' ),
+			'city'       => 'Springfield',
+			'state'      => function_exists( 'WC' ) && WC()->countries ? (string) WC()->countries->get_base_state() : '',
+			'postcode'   => '12345-678',
+			'country'    => $country,
+			'email'      => 'alex.morgan@example.com',
+			'phone'      => '(555) 010-2030',
+		);
+	}
+
+	/**
+	 * Formatted sample address lines in the store's address format.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $type billing or shipping.
+	 * @return string[]
+	 */
+	private function address_lines( string $type ): array {
+		if ( ! function_exists( 'WC' ) || ! WC()->countries ) {
+			return array();
+		}
+
+		$address = $this->sample_address();
+
+		unset( $address['email'], $address['phone'] );
+
+		if ( 'shipping' === $type ) {
+			$address['address_2'] = '';
+		}
+
+		$formatted = (string) WC()->countries->get_formatted_address( $address, '<br/>' );
+
+		return array_values( array_filter( array_map( array( Formatter::class, 'text' ), preg_split( '/<br\s*\/?>/i', $formatted ) ) ) );
+	}
+
+	/**
+	 * Address overview (Address_Service::overview() shape).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	private function address_overview(): array {
+		$overview = array();
+
+		foreach ( $this->addresses->enabled_types() as $type ) {
+			$overview[ $type ] = array(
+				'type'  => $type,
+				'title' => 'billing' === $type ? __( 'Billing address', 'wc-account-genius' ) : __( 'Shipping address', 'wc-account-genius' ),
+				'lines' => $this->address_lines( $type ),
+			);
+		}
+
+		return $overview;
+	}
+
+	/**
+	 * Address form with the store's fields and the sample values (Address_Service::get() shape).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $type billing or shipping.
+	 * @return array
+	 */
+	private function address_form( string $type ): array {
+		$sample = $this->sample_address();
+		$form   = $this->addresses->get( 0, $type, $sample['country'] );
+
+		if ( is_wp_error( $form ) ) {
+			return array( 'type' => $type, 'country' => $sample['country'], 'fields' => array() );
+		}
+
+		foreach ( $form['fields'] as &$field ) {
+			$name = substr( $field['key'], strlen( $type ) + 1 );
+
+			if ( isset( $sample[ $name ] ) && ( empty( $field['options'] ) || in_array( $sample[ $name ], array_column( $field['options'], 'value' ), true ) ) ) {
+				$field['value'] = $sample[ $name ];
+			}
+		}
+
+		unset( $field );
+
+		return $form;
+	}
+
+	/**
+	 * Date some days ago (negative: in the future), in the site time zone.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int $days_ago Days.
+	 * @return WC_DateTime
+	 */
+	private function date( int $days_ago ): WC_DateTime {
+		$date = new WC_DateTime( 'now', new DateTimeZone( 'UTC' ) );
+
+		$date->modify( sprintf( '%+d days', -$days_ago ) );
+		$date->setTimezone( new DateTimeZone( wc_timezone_string() ) );
+
+		return $date;
+	}
+}

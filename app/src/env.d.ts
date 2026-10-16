@@ -30,6 +30,8 @@ interface AccountGeniusCustomerConfig {
   /** The page carries HTML rendered by PHP for a third-party endpoint (#ag-server-content). */
   serverContent: boolean;
   boot: import('./customer/types').BootPayload;
+  /** Appearance editor preview (Frontend\Preview): sample user and route answers. */
+  preview?: { data: import('./customer/types').PreviewData };
 }
 
 interface WpI18n {

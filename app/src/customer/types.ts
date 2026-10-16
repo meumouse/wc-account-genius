@@ -72,6 +72,13 @@ export interface Layout {
   dashboard_widgets: string[];
 }
 
+/** Sample data of the appearance preview (Frontend\Preview_Data). */
+export interface PreviewData {
+  user: CustomerUser;
+  /** Answer of each customer route, keyed by path relative to the namespace. */
+  routes: Record<string, unknown>;
+}
+
 export interface BootPayload {
   user: CustomerUser | null;
   navigation: NavItem[];
