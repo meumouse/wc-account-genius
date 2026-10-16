@@ -12,7 +12,15 @@ export interface TabItem {
 
 const model = defineModel<string>({ required: true });
 
-const props = withDefaults(defineProps<{ tabs: TabItem[]; variant?: 'underline' | 'pills' }>(), { variant: 'underline' });
+const props = withDefaults(
+  defineProps<{
+    tabs: TabItem[];
+    variant?: 'underline' | 'pills';
+    /** Tabs share the whole width (narrow sidebars). */
+    stretch?: boolean;
+  }>(),
+  { variant: 'underline', stretch: false },
+);
 
 const id = `ag-tabs-${useId()}`;
 
@@ -37,8 +45,9 @@ function onKeydown(event: KeyboardEvent, index: number): void {
     <div
       role="tablist"
       :class="[
-        'ag:flex ag:gap-1 ag:overflow-x-auto ag:overflow-y-hidden',
-        variant === 'underline' ? 'ag:border-b ag:border-border' : 'ag:rounded-control ag:bg-surface-muted ag:p-1 ag:self-start',
+        'ag:flex ag:max-w-full ag:gap-1 ag:overflow-x-auto ag:overflow-y-hidden',
+        variant === 'underline' ? 'ag:border-b ag:border-border' : 'ag:rounded-control ag:bg-surface-muted ag:p-1',
+        variant === 'pills' && !stretch ? 'ag:self-start' : '',
       ]"
     >
       <button
@@ -51,7 +60,8 @@ function onKeydown(event: KeyboardEvent, index: number): void {
         :aria-controls="`${id}-panel`"
         :tabindex="model === tab.value ? 0 : -1"
         :class="[
-          'ag:inline-flex ag:items-center ag:gap-2 ag:whitespace-nowrap ag:px-3 ag:py-2 ag:text-sm ag:font-medium ag:transition-colors ag:duration-(--ag-duration)',
+          'ag:inline-flex ag:items-center ag:gap-2 ag:whitespace-nowrap ag:py-2 ag:text-sm ag:font-medium ag:transition-colors ag:duration-(--ag-duration)',
+          stretch ? 'ag:flex-1 ag:justify-center ag:px-1.5' : 'ag:px-3',
           'ag:focus-visible:outline-2 ag:focus-visible:outline-offset-[-2px] ag:focus-visible:outline-primary',
           variant === 'underline'
             ? model === tab.value

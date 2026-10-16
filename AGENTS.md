@@ -244,9 +244,12 @@ would deactivate the plugin on every 2.x site that updates.
 | `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). |
 | `npm run lint:php` | `php -l` on every source file with a PHP 8.1 binary (`PHP81_BIN` in `.env`). |
 | `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/` (the build leaves `--no-dev` vendors). |
-| `npm run pot` / `npm run i18n:compile` | Regenerate `languages/wc-account-genius.pot` / compile the pt_BR and es_ES `.po` into `.mo`, `.l10n.php` and the JSON of both script handles (part of `npm run build`). `npm run translate:ai` fills missing strings with OpenAI (`OPENAI_API_KEY`). |
+| `npm run pot` / `npm run i18n:compile` | Regenerate `languages/wc-account-genius.pot` / compile the pt_BR and es_ES `.po` into `.mo`, `.l10n.php` and the JSON of both script handles (part of `npm run build`). `npm run translate:ai` fills missing strings with OpenAI (`OPENAI_API_KEY`); `npm run translate:file` applies the hand translations in `languages/manual/<locale>.json` (the shipped pt_BR and es_ES come from there; add new strings to those files). |
 
 - The build refuses to run when the plugin header, `$account_genius_plugin_version`, readme.txt
   `Stable tag` and `package.json` disagree (`scripts/version.mjs`).
 - Not versioned: `app/dist/`, `admin/vendor/`, `node_modules/`, `release/`, `.env`.
-- The package never contains `legacy/`, `docs/`, `scripts/`, tests, dotfiles or agent docs.
+- The package never contains `legacy/`, `docs/`, `scripts/`, tests, dotfiles or agent docs, `examples/` or `languages/manual/`.
+- Plugin Check (`wp plugin check <path to release/wc-account-genius>`) reports only WordPress.org
+  hosting rules that do not apply to an MDS-distributed plugin: the updater (MDS), the legacy `wc-`
+  slug (kept for 2.x upgrades) and `load_plugin_textdomain()` (no language packs). Anything else is a bug.

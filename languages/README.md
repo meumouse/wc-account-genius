@@ -63,6 +63,7 @@ GOOGLE_TRANSLATE_API_KEY=AIza...
 | `npm run translate:ai:retry` | Re-translates with AI the entries whose translation equals the source (see below). |
 | `npm run translate` | Translates every locale with **Google Cloud Translation**. |
 | `npm run translate:lang -- <locale>` | Translates one locale with Google. |
+| `npm run translate:file` | Applies hand translations from `manual/<locale>.json` (no API key). `node languages/translate.mjs --engine=file --export` writes `manual/source.json`, the strings to translate with their notes. |
 | `npm run i18n:compile` | Merges the `.pot` into each `.po` and compiles the `.mo`, `.l10n.php` and JSON. No network. |
 | `npm run build:translate` | Release build with the AI translation step (`scripts/build.mjs --translate`). |
 

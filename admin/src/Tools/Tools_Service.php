@@ -166,6 +166,12 @@ class Tools_Service {
 		$migration = get_option( V2_Migrator::REPORT_OPTION, null );
 		$hpos      = class_exists( '\Automattic\WooCommerce\Utilities\OrderUtil' ) && \Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled();
 		$built     = $this->container->get( 'vite' )->is_built( 'src/customer/main.ts' );
+		$migrated  = __( 'Not needed', 'wc-account-genius' );
+
+		if ( is_array( $migration ) ) {
+			/* translators: %s: date */
+			$migrated = sprintf( __( 'Done on %s', 'wc-account-genius' ), (string) ( $migration['migrated_at'] ?? '' ) );
+		}
 
 		$rows = array(
 			array( __( 'Account Genius', 'wc-account-genius' ), ACCOUNT_GENIUS_VERSION, 'ok' ),
@@ -178,7 +184,7 @@ class Tools_Service {
 			array( __( 'Order storage', 'wc-account-genius' ), $hpos ? __( 'High-performance order storage', 'wc-account-genius' ) : __( 'Posts', 'wc-account-genius' ), 'ok' ),
 			array( __( 'App build', 'wc-account-genius' ), $built ? __( 'Present', 'wc-account-genius' ) : __( 'Missing', 'wc-account-genius' ), $built ? 'ok' : 'error' ),
 			array( __( 'Licensing', 'wc-account-genius' ), $license->is_configured() ? ( $license->is_active() ? __( 'Active', 'wc-account-genius' ) : __( 'Not active', 'wc-account-genius' ) ) : __( 'Not configured', 'wc-account-genius' ), $license->is_active() ? 'ok' : 'warning' ),
-			array( __( 'Version 2 migration', 'wc-account-genius' ), is_array( $migration ) ? sprintf( /* translators: %s: date */ __( 'Done on %s', 'wc-account-genius' ), (string) ( $migration['migrated_at'] ?? '' ) ) : __( 'Not needed', 'wc-account-genius' ), 'ok' ),
+			array( __( 'Version 2 migration', 'wc-account-genius' ), $migrated, 'ok' ),
 		);
 
 		return array_map( fn( $row ) => array( 'label' => $row[0], 'value' => $row[1], 'status' => $row[2] ), $rows );

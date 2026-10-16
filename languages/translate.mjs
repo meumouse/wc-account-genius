@@ -7,6 +7,8 @@
  * Engines:
  *   openai   AI translation (openai-translate.mjs): gets each string's context and translators note.
  *   google   Google Cloud Translation (google-translate.mjs). The default, as in the other plugins.
+ *   file     Hand translations in languages/manual/<locale>.json (file-translate.mjs); --export
+ *            writes languages/manual/source.json with every string to translate.
  *
  * Incremental: only empty entries are sent, so translations already in wc-account-genius-<locale>.po
  * (machine or edited by hand) are kept. A translation that does not give back every placeholder
@@ -26,6 +28,7 @@ import { fileURLToPath } from 'node:url';
 
 import { loadEnv } from '../scripts/env.mjs';
 import { LOCALES, TEMPLATE, entriesOf, languagesDir, mergeTemplate, poDate, poPath, readPo, selectLocales, writeLocale } from './compile.mjs';
+import { exportSource, translateWithFile } from './file-translate.mjs';
 import { translateWithGoogle } from './google-translate.mjs';
 import { translateWithOpenAI } from './openai-translate.mjs';
 import { samePlaceholders } from './placeholders.mjs';
@@ -37,6 +40,7 @@ loadEnv(path.resolve(languagesDir, '..'));
 const ENGINES = {
 	google: { label: 'Google Cloud Translation', translate: translateWithGoogle },
 	openai: { label: 'OpenAI (AI)', translate: translateWithOpenAI },
+	file: { label: 'Hand translations (languages/manual)', translate: translateWithFile },
 };
 
 // Suffix of the queue key under which an entry's plural form is translated.
@@ -131,6 +135,12 @@ async function main() {
 		throw new Error(`${path.basename(TEMPLATE)} not found. Run "npm run pot" first.`);
 	}
 
+	if (argv.includes('--export')) {
+		console.log(`Wrote ${path.relative(languagesDir, exportSource(entriesOf(template)))}.`);
+
+		return;
+	}
+
 	console.log(`Account Genius translations (${ENGINES[engine].label})${retranslateIdentical ? ', re-translating entries equal to their source' : ''}${dryRun ? ', dry run' : ''}`);
 
 	for (const locale of selectLocales(argv)) {
@@ -144,7 +154,7 @@ async function main() {
 		}
 
 		if (items.length) {
-			const { stored, rejected } = apply(items, await ENGINES[engine].translate(items, LOCALES[locale]));
+			const { stored, rejected } = apply(items, await ENGINES[engine].translate(items, { ...LOCALES[locale], locale }));
 
 			for (const text of rejected) {
 				console.warn(`    ! Placeholders changed, left untranslated: ${JSON.stringify(text)}`);

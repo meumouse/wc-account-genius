@@ -193,7 +193,7 @@ watch(component, () => (inspect.value = false));
   <div class="ag:flex ag:flex-col ag:gap-4" data-ag-page="appearance">
     <AgNotice v-if="store.error" tone="error" :title="__('Could not load the appearance', 'wc-account-genius')">{{ store.error }}</AgNotice>
 
-    <div v-else-if="!store.payload || !store.values" class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[22rem_1fr]">
+    <div v-else-if="!store.payload || !store.values" class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[24rem_1fr]">
       <AgSkeleton height="36rem" rounded="card" />
       <AgSkeleton height="36rem" rounded="card" />
     </div>
@@ -224,10 +224,10 @@ watch(component, () => (inspect.value = false));
         </div>
       </div>
 
-      <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-15rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[22rem_minmax(0,1fr)]">
+      <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-15rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]">
         <!-- Controls -->
         <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4 ag:shadow-card" :aria-label="__('Appearance settings', 'wc-account-genius')">
-          <AgTabs v-model="tab" :tabs="tabs" variant="pills">
+          <AgTabs v-model="tab" :tabs="tabs" variant="pills" stretch>
             <template #default="{ active }">
               <PresetsPanel v-if="active === 'presets'" />
               <TokensPanel v-else-if="active === 'tokens'" v-model:scheme="scheme" />

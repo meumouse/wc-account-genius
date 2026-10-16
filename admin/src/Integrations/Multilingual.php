@@ -105,7 +105,8 @@ class Multilingual {
 	}
 
 	/**
-	 * Translate the tab texts to the current language.
+	 * Translate the tab texts to the current language. Translations come from translators who may
+	 * not be allowed unfiltered HTML, so a translated value is sanitized like its field.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -117,10 +118,20 @@ class Multilingual {
 
 		foreach ( self::strings( $tab ) as $name => $string ) {
 			if ( function_exists( 'pll__' ) ) {
-				$tab[ $string['field'] ] = pll__( $string['value'] );
+				$translated = (string) pll__( $string['value'] );
 			} else {
-				$tab[ $string['field'] ] = (string) apply_filters( 'wpml_translate_single_string', $string['value'], self::CONTEXT, $name ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
+				$translated = (string) apply_filters( 'wpml_translate_single_string', $string['value'], self::CONTEXT, $name ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML hook.
 			}
+
+			if ( $translated === $string['value'] || '' === $translated ) {
+				continue;
+			}
+
+			$tab[ $string['field'] ] = match ( $string['field'] ) {
+				'content' => wp_kses_post( $translated ),
+				'url'     => esc_url_raw( $translated ),
+				default   => sanitize_text_field( $translated ),
+			};
 		}
 
 		return $tab;

@@ -19,6 +19,7 @@
 		"pretranslate:ai": "npm run pot",
 		"translate:ai": "node languages/translate.mjs --engine=openai",
 		"translate:ai:lang": "node languages/translate.mjs --engine=openai --lang",
+		"translate:file": "node languages/translate.mjs --engine=file",
 		"i18n:compile": "node languages/compile.mjs"
 	},
 	"devDependencies": {
