@@ -14,7 +14,18 @@ export const customerApi = {
 
   navigationCounts: () => client.request<{ counts: Record<string, number> }>('GET', 'customer/navigation/counts'),
 
-  orders: (page = 1, status = '', perPage = 10) => client.requestPage<OrderSummary>(`customer/orders?page=${page}&per_page=${perPage}${status ? `&status=${encodeURIComponent(status)}` : ''}`),
+  orders: (page = 1, status = '', perPage = 10, filters: { search?: string; period?: string; order?: string } = {}) => {
+    const query = new URLSearchParams({ page: String(page), per_page: String(perPage) });
+
+    for (const [key, value] of Object.entries({ status, ...filters })) {
+      if (value) {
+        query.set(key, value);
+      }
+    }
+
+    return client.requestPage<OrderSummary>(`customer/orders?${query.toString()}`);
+  },
+  orderStatuses: () => client.request<{ statuses: (OrderSummary['status'] & { count: number })[]; total: number }>('GET', 'customer/orders/statuses'),
   order: (id: number) => client.request<Order>('GET', `customer/orders/${id}`),
   downloads: () => client.request<Download[]>('GET', 'customer/downloads'),
 

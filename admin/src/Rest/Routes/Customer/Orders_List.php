@@ -46,7 +46,10 @@ class Orders_List extends Abstract_Route {
 		return array(
 			'page'     => array( 'type' => 'integer', 'minimum' => 1, 'default' => 1 ),
 			'per_page' => array( 'type' => 'integer', 'minimum' => 1, 'maximum' => 50, 'default' => 10 ),
-			'status'   => array( 'type' => 'string', 'pattern' => '^[a-z0-9-]*$', 'default' => '' ),
+			'status'   => array( 'type' => 'string', 'pattern' => '^[a-z0-9,-]*$', 'default' => '' ),
+			'search'   => array( 'type' => 'string', 'maxLength' => 100, 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ),
+			'period'   => array( 'type' => 'string', 'enum' => array( '', '30d', '90d', '1y' ), 'default' => '' ),
+			'order'    => array( 'type' => 'string', 'enum' => array( 'desc', 'asc' ), 'default' => 'desc' ),
 		);
 	}
 
@@ -75,7 +78,17 @@ class Orders_List extends Abstract_Route {
 	 * @return WP_REST_Response
 	 */
 	public function handle( WP_REST_Request $request ) {
-		$page     = $this->container->get( 'customer.orders' )->list( get_current_user_id(), (int) $request['page'], (int) $request['per_page'], (string) $request['status'] );
+		$page     = $this->container->get( 'customer.orders' )->list(
+			get_current_user_id(),
+			(int) $request['page'],
+			(int) $request['per_page'],
+			(string) $request['status'],
+			array(
+				'search' => (string) $request['search'],
+				'period' => (string) $request['period'],
+				'order'  => (string) $request['order'],
+			)
+		);
 		$response = new WP_REST_Response( $page['items'] );
 
 		$response->header( 'X-WP-Total', (string) $page['total'] );

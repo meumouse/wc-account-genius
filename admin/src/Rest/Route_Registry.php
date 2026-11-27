@@ -92,6 +92,7 @@ class Route_Registry {
 			Routes\Customer\Dashboard_Get::class,
 			Routes\Customer\Navigation_Counts_Get::class,
 			Routes\Customer\Orders_List::class,
+			Routes\Customer\Order_Statuses_Get::class,
 			Routes\Customer\Order_Get::class,
 			Routes\Customer\Downloads_List::class,
 			Routes\Customer\Addresses_List::class,

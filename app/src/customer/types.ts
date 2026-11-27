@@ -109,7 +109,8 @@ export interface Layout {
   nav_style: 'list' | 'pills' | 'icons' | 'divided';
   mobile_nav: 'drawer' | 'bottom_bar' | 'scroll';
   canvas_background: 'plain' | 'slanted' | 'gradient';
-  orders_layout: 'table' | 'cards';
+  orders_layout: 'rows' | 'table' | 'cards';
+  list_pagination: 'load_more' | 'pages';
   toast_position: ToastPosition;
   toast_style: ToastStyle;
   /** Milliseconds before success and information toasts close ("0": only when closed). */

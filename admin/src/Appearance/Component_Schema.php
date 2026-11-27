@@ -249,6 +249,24 @@ class Component_Schema {
 					$this->prop( 'separator', 'color', __( 'Separators', 'wc-account-genius' ), '{color.border}' ),
 				),
 			),
+			'order-row'  => array(
+				'label'      => __( 'Order rows', 'wc-account-genius' ),
+				'targets'    => array( 'order-row' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'hover-border', 'color', __( 'Border (hover)', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
+				),
+			),
+			'tracker'    => array(
+				'label'      => __( 'Order progress', 'wc-account-genius' ),
+				'targets'    => array( 'order-tracker' ),
+				'properties' => array(
+					$this->prop( 'done', 'color', __( 'Steps done', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'pending', 'color', __( 'Steps ahead', 'wc-account-genius' ), '{color.border}' ),
+				),
+			),
 			'metric'     => array(
 				'label'      => __( 'Metric cards', 'wc-account-genius' ),
 				'targets'    => array( 'metric-card' ),

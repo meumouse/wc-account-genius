@@ -142,9 +142,14 @@ class Layout_Schema {
 			$this->option( 'classic_band_height', 'length', __( 'Band height', 'wc-account-genius' ), '22rem', 'classic' ),
 
 			// Lists.
-			$this->select( 'orders_layout', __( 'Orders list', 'wc-account-genius' ), 'table', array(
+			$this->select( 'orders_layout', __( 'Orders list', 'wc-account-genius' ), 'rows', array(
+				'rows'  => __( 'Rows', 'wc-account-genius' ),
 				'table' => __( 'Table', 'wc-account-genius' ),
 				'cards' => __( 'Cards', 'wc-account-genius' ),
+			), 'lists' ),
+			$this->select( 'list_pagination', __( 'Long lists', 'wc-account-genius' ), 'load_more', array(
+				'load_more' => __( '"Load more" button', 'wc-account-genius' ),
+				'pages'     => __( 'Page numbers', 'wc-account-genius' ),
 			), 'lists' ),
 
 			// Notices.

@@ -42,10 +42,15 @@ export const previewTransport: Transport | undefined = preview
 
       if (route === 'customer/orders' && Array.isArray(data)) {
         const params = new URLSearchParams(search);
-        const status = (params.get('status') ?? '').replace(/^wc-/, '');
+        const statuses = (params.get('status') ?? '').split(',').map((key) => key.replace(/^wc-/, '')).filter(Boolean);
+        const term = (params.get('search') ?? '').replace(/^#/, '').toLowerCase();
         const perPage = Number(params.get('per_page') ?? 10);
         const page = Number(params.get('page') ?? 1);
-        const items = status ? (data as OrderSummary[]).filter((order) => order.status.key === status) : data;
+        let items = (data as OrderSummary[]).filter((order) => (!statuses.length || statuses.includes(order.status.key)) && (!term || order.number.toLowerCase().includes(term)));
+
+        if (params.get('order') === 'asc') {
+          items = [...items].reverse();
+        }
 
         return { data: items.slice((page - 1) * perPage, page * perPage), total: items.length, totalPages: Math.max(1, Math.ceil(items.length / perPage)) };
       }

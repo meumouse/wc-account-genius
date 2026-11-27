@@ -57,6 +57,17 @@ export interface Order extends OrderSummary {
   billing_phone: string;
   notes: { id: number; date: DateValue; content: string }[];
   downloads: Download[];
+  tracker: OrderTracker;
+  /** Shipment tracking numbers (WooCommerce Shipment Tracking, Account_Genius/Orders/Tracking). */
+  tracking: { carrier: string; number: string; url: string; date: DateValue | null }[];
+  /** Invoices and other documents (Account_Genius/Orders/Documents). */
+  documents: { label: string; url: string }[];
+}
+
+/** Steps of an order and its state: active, completed, cancelled, refunded or failed. */
+export interface OrderTracker {
+  state: string;
+  steps: { key: string; label: string; date: DateValue | null; done: boolean }[];
 }
 
 export interface AddressOverview {

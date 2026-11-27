@@ -93,6 +93,10 @@ account_genius_check_same( 'app', $account_genius_appearance->layout()['canvas_s
 account_genius_check_same( 'cards', $account_genius_appearance->layout()['classic_shell'], 'Classic mode defaults to the cards layout' );
 account_genius_check_same( 'divided', $account_genius_appearance->layout()['nav_style'], 'the navigation defaults to rows with dividers' );
 account_genius_check( str_contains( $account_genius_appearance->customer_css(), '--ag-panel-sidebar-width:' ), 'the Classic panel tokens compile' );
+account_genius_check(
+	array() === array_filter( array_keys( account_genius()->container()->get( 'appearance.components' )->components() ), fn( $id ) => ! preg_match( '/^[a-z0-9-]+$/', (string) $id ) ),
+	'component ids are kebab-case (they become --ag-<id>-<property> variables)'
+);
 
 $account_genius_appearance->save( array(
 	'layout' => array(

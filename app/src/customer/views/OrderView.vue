@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
 import AgAddressCard from '@/shared/ui/AgAddressCard.vue';
+import AgCopyField from '@/shared/ui/AgCopyField.vue';
 import AgDownloadItem from '@/shared/ui/AgDownloadItem.vue';
 import AgOrderItems from '@/shared/ui/AgOrderItems.vue';
 import AgOrderTotals from '@/shared/ui/AgOrderTotals.vue';
+import AgOrderTracker from '@/shared/ui/AgOrderTracker.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgTimeline from '@/shared/ui/AgTimeline.vue';
 import ViewState from '../components/ViewState.vue';
@@ -15,11 +18,21 @@ import { useResource } from '@/shared/composables/useResource';
 import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 
+/**
+ * One order: its progress, the actions WooCommerce offers (pay, cancel, order again, invoices from
+ * plugins), items and totals, addresses, shipment tracking, downloads and the updates the store sent.
+ */
 const props = defineProps<{ id: number }>();
 
 const session = useSession();
 const router = useRouter();
 const { data: order, loading, error, reload } = useResource(() => customerApi.order(props.id), [() => props.id]);
+
+const stopped = computed(() => {
+  const state = order.value?.tracker?.state ?? '';
+
+  return ['cancelled', 'refunded', 'failed'].includes(state) ? sprintf(__('This order is %s.', 'wc-account-genius'), order.value?.status.label.toLowerCase() ?? '') : '';
+});
 </script>
 
 <template>
@@ -37,7 +50,11 @@ const { data: order, loading, error, reload } = useResource(() => customerApi.or
 
     <ViewState :loading="loading" :error="error" :lines="3" @retry="reload">
       <template v-if="order">
-        <div v-if="order.actions.length" class="ag:flex ag:flex-wrap ag:gap-2">
+        <AgCard v-if="order.tracker?.steps?.length" data-ag-widget="order-progress">
+          <AgOrderTracker :tracker="order.tracker" :state-label="stopped" />
+        </AgCard>
+
+        <div v-if="order.actions.length || order.documents.length" class="ag:flex ag:flex-wrap ag:gap-2">
           <AgButton
             v-for="action in order.actions"
             :key="action.id"
@@ -47,9 +64,10 @@ const { data: order, loading, error, reload } = useResource(() => customerApi.or
           >
             {{ action.label }}
           </AgButton>
+          <AgButton v-for="document in order.documents" :key="document.url" :href="document.url" variant="outline" size="sm" icon="file-detail">{{ document.label }}</AgButton>
         </div>
 
-        <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div class="ag:grid ag:gap-6 ag:@4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <AgCard :title="__('Items', 'wc-account-genius')">
             <AgOrderItems :items="order.items" />
             <div class="ag:mt-6 ag:border-t ag:border-border ag:pt-4">
@@ -58,6 +76,18 @@ const { data: order, loading, error, reload } = useResource(() => customerApi.or
           </AgCard>
 
           <div class="ag:flex ag:flex-col ag:gap-6">
+            <AgCard v-if="order.tracking.length" :title="__('Shipment tracking', 'wc-account-genius')">
+              <ul class="ag:flex ag:flex-col ag:gap-3">
+                <li v-for="item in order.tracking" :key="item.number" class="ag:flex ag:flex-col ag:gap-2">
+                  <p class="ag:flex ag:items-center ag:justify-between ag:gap-2 ag:text-sm">
+                    <span class="ag:font-medium ag:text-text">{{ item.carrier || __('Carrier', 'wc-account-genius') }}</span>
+                    <span v-if="item.date" class="ag:text-xs ag:text-muted">{{ sprintf(__('Shipped on %s', 'wc-account-genius'), item.date.formatted) }}</span>
+                  </p>
+                  <AgCopyField :value="item.number" />
+                  <AgButton v-if="item.url" :href="item.url" target="_blank" variant="outline" size="sm" icon-end="arrow-up-right">{{ __('Track shipment', 'wc-account-genius') }}</AgButton>
+                </li>
+              </ul>
+            </AgCard>
             <AgAddressCard :title="__('Billing address', 'wc-account-genius')" :lines="[...order.billing_address, order.billing_phone, order.billing_email].filter(Boolean)" />
             <AgAddressCard v-if="order.shipping_address.length" :title="__('Shipping address', 'wc-account-genius')" :lines="order.shipping_address" />
             <AgCard v-if="order.customer_note" :title="__('Note', 'wc-account-genius')">

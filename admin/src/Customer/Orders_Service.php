@@ -21,6 +21,26 @@ defined( 'ABSPATH' ) || exit;
 class Orders_Service {
 
 	/**
+	 * Periods the order list can be filtered by, in days.
+	 *
+	 * @since 3.0.0
+	 * @var array<string, int>
+	 */
+	public const PERIODS = array(
+		'30d' => 30,
+		'90d' => 90,
+		'1y'  => 365,
+	);
+
+	/**
+	 * Orders searched in PHP (by number or product name) when the list is filtered by a search term.
+	 *
+	 * @since 3.0.0
+	 * @var int
+	 */
+	public const SEARCH_LIMIT = 500;
+
+	/**
 	 * A page of the customer's orders.
 	 *
 	 * @since 3.0.0
@@ -28,10 +48,13 @@ class Orders_Service {
 	 * @param int    $user_id User id.
 	 * @param int    $page Page (1-based).
 	 * @param int    $per_page Orders per page.
-	 * @param string $status Status filter without "wc-", or '' for every status shown in My Account.
+	 * @param string $status Status filter without "wc-" (comma-separated for several), or '' for every
+	 *                       status shown in My Account.
+	 * @param array  $filters `search` (order number or product name), `period` (a PERIODS key) and
+	 *                        `order` (desc, the default, or asc by date).
 	 * @return array{items: array[], total: int, pages: int}
 	 */
-	public function list( int $user_id, int $page = 1, int $per_page = 10, string $status = '' ): array {
+	public function list( int $user_id, int $page = 1, int $per_page = 10, string $status = '', array $filters = array() ): array {
 		/** This filter is documented in woocommerce/includes/wc-template-functions.php. */
 		$args = (array) apply_filters( 'woocommerce_my_account_my_orders_query', array( // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook, so My Account customizations apply to the panel too.
 			'customer' => $user_id,
@@ -44,8 +67,25 @@ class Orders_Service {
 		$args['page']     = max( 1, $page );
 		$args['paginate'] = true;
 
-		if ( '' !== $status && wc_is_order_status( 'wc-' . $status ) ) {
-			$args['status'] = array( 'wc-' . $status );
+		$statuses = array_values( array_filter( array_map( fn( $key ) => 'wc-' . sanitize_key( $key ), explode( ',', $status ) ), 'wc_is_order_status' ) );
+
+		if ( ! empty( $statuses ) ) {
+			$args['status'] = $statuses;
+		}
+
+		$period = (string) ( $filters['period'] ?? '' );
+
+		if ( isset( self::PERIODS[ $period ] ) ) {
+			$args['date_created'] = '>' . ( time() - self::PERIODS[ $period ] * DAY_IN_SECONDS );
+		}
+
+		$args['orderby'] = 'date';
+		$args['order']   = 'asc' === ( $filters['order'] ?? '' ) ? 'ASC' : 'DESC';
+
+		$search = trim( (string) ( $filters['search'] ?? '' ) );
+
+		if ( '' !== $search ) {
+			return $this->search( $args, $search );
 		}
 
 		$result = wc_get_orders( $args );
@@ -54,6 +94,50 @@ class Orders_Service {
 			'items' => array_values( array_map( array( $this, 'summary' ), array_filter( (array) $result->orders, fn( $order ) => $order instanceof WC_Order ) ) ),
 			'total' => (int) $result->total,
 			'pages' => (int) $result->max_num_pages,
+		);
+	}
+
+	/**
+	 * Orders whose number or product names contain a term, paginated in PHP (WooCommerce has no
+	 * product-name search for a customer's orders that works with both order storages).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array  $args Query arguments of list().
+	 * @param string $search Term.
+	 * @return array{items: array[], total: int, pages: int}
+	 */
+	private function search( array $args, string $search ): array {
+		$per_page = (int) $args['limit'];
+		$page     = (int) $args['page'];
+		$needle   = mb_strtolower( ltrim( $search, '#' ) );
+
+		$args['limit']    = self::SEARCH_LIMIT;
+		$args['page']     = 1;
+		$args['paginate'] = false;
+
+		$matches = array_values( array_filter( (array) wc_get_orders( $args ), function( $order ) use ( $needle ) {
+			if ( ! $order instanceof WC_Order ) {
+				return false;
+			}
+
+			if ( str_contains( mb_strtolower( (string) $order->get_order_number() ), $needle ) ) {
+				return true;
+			}
+
+			foreach ( $order->get_items() as $item ) {
+				if ( str_contains( mb_strtolower( $item->get_name() ), $needle ) ) {
+					return true;
+				}
+			}
+
+			return false;
+		} ) );
+
+		return array(
+			'items' => array_map( array( $this, 'summary' ), array_slice( $matches, ( $page - 1 ) * $per_page, $per_page ) ),
+			'total' => count( $matches ),
+			'pages' => (int) ceil( count( $matches ) / max( 1, $per_page ) ),
 		);
 	}
 
@@ -176,7 +260,133 @@ class Orders_Service {
 			'billing_phone'    => (string) $order->get_billing_phone(),
 			'notes'            => $notes,
 			'downloads'        => $order->is_download_permitted() ? $this->downloads( $order ) : array(),
+			'tracker'          => $this->tracker( $order ),
+			'tracking'         => $this->tracking( $order ),
+			'documents'        => $this->documents( $order ),
 		) );
+	}
+
+	/**
+	 * Steps of the order (placed, paid, processing, completed) with the current one, or the final
+	 * state of an order that stopped (cancelled, refunded, failed).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WC_Order $order Order.
+	 * @return array{state: string, steps: array[]}
+	 */
+	public function tracker( WC_Order $order ): array {
+		$status  = $order->get_status();
+		$paid    = null !== $order->get_date_paid() || $order->has_status( (array) wc_get_is_paid_statuses() );
+		$stopped = in_array( $status, array( 'cancelled', 'refunded', 'failed' ), true );
+		$reached = array(
+			'placed'     => true,
+			'paid'       => $paid,
+			'processing' => $order->has_status( array( 'processing', 'completed' ) ),
+			'completed'  => $order->has_status( 'completed' ),
+		);
+
+		$steps = array(
+			array( 'key' => 'placed', 'label' => __( 'Order placed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_created() ) ),
+			array( 'key' => 'paid', 'label' => __( 'Payment confirmed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_paid() ) ),
+			array( 'key' => 'processing', 'label' => __( 'Being prepared', 'wc-account-genius' ), 'date' => null ),
+			array( 'key' => 'completed', 'label' => __( 'Completed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_completed() ) ),
+		);
+
+		foreach ( $steps as $index => $step ) {
+			$steps[ $index ]['done'] = (bool) ( $reached[ $step['key'] ] ?? false );
+		}
+
+		$tracker = array(
+			'state' => $stopped ? $status : ( $reached['completed'] ? 'completed' : 'active' ),
+			'steps' => $steps,
+		);
+
+		/**
+		 * Filter the steps shown at the top of an order (add "Shipped", "Delivered"… from a shipping
+		 * plugin). Each step: key, label, date (Formatter::date() or null) and done.
+		 *
+		 * @since 3.0.0
+		 * @param array    $tracker State (active, completed, cancelled, refunded, failed) and steps.
+		 * @param WC_Order $order Order.
+		 */
+		return (array) apply_filters( 'Account_Genius/Orders/Tracker', $tracker, $order );
+	}
+
+	/**
+	 * Shipment tracking numbers: WooCommerce Shipment Tracking items when present, and whatever
+	 * other plugins add through the filter.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WC_Order $order Order.
+	 * @return array<int, array{carrier: string, number: string, url: string, date: array|null}>
+	 */
+	public function tracking( WC_Order $order ): array {
+		$tracking = array();
+
+		foreach ( (array) $order->get_meta( '_wc_shipment_tracking_items' ) as $item ) {
+			if ( ! is_array( $item ) || empty( $item['tracking_number'] ) ) {
+				continue;
+			}
+
+			$date    = ! empty( $item['date_shipped'] ) ? (int) $item['date_shipped'] : 0;
+			$carrier = (string) ( $item['custom_tracking_provider'] ?? '' );
+
+			if ( '' === $carrier ) {
+				$carrier = (string) ( $item['tracking_provider'] ?? '' );
+			}
+
+			$tracking[] = array(
+				'carrier' => sanitize_text_field( $carrier ),
+				'number'  => sanitize_text_field( (string) $item['tracking_number'] ),
+				'url'     => esc_url_raw( (string) ( $item['custom_tracking_link'] ?? '' ) ),
+				'date'    => $date > 0 ? array( 'iso' => gmdate( DATE_ATOM, $date ), 'formatted' => date_i18n( (string) get_option( 'date_format' ), $date ) ) : null,
+			);
+		}
+
+		/**
+		 * Filter the tracking numbers of an order (shipping and tracking plugins).
+		 *
+		 * @since 3.0.0
+		 * @param array[]  $tracking Items: carrier, number, url, date.
+		 * @param WC_Order $order Order.
+		 */
+		return array_values( (array) apply_filters( 'Account_Genius/Orders/Tracking', $tracking, $order ) );
+	}
+
+	/**
+	 * Documents of an order (invoices, receipts) that plugins offer.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WC_Order $order Order.
+	 * @return array<int, array{label: string, url: string}>
+	 */
+	public function documents( WC_Order $order ): array {
+		/**
+		 * Filter the documents of an order: `array( 'label' => 'Invoice', 'url' => … )`.
+		 *
+		 * @since 3.0.0
+		 * @param array[]  $documents Documents.
+		 * @param WC_Order $order Order.
+		 */
+		return array_values( (array) apply_filters( 'Account_Genius/Orders/Documents', array(), $order ) );
+	}
+
+	/**
+	 * Number of orders per status (every status the customer has), from the dashboard aggregates.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $breakdown Dashboard status breakdown.
+	 * @return array{statuses: array[], total: int}
+	 */
+	public static function status_counts( array $breakdown ): array {
+		return array(
+			'statuses' => array_values( $breakdown ),
+			'total'    => array_sum( array_column( $breakdown, 'count' ) ),
+		);
 	}
 
 	/**

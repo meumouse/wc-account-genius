@@ -6,6 +6,7 @@ use DateTimeZone;
 use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Downloads_Service;
 use MeuMouse\Account_Genius\Customer\Formatter;
+use MeuMouse\Account_Genius\Customer\Orders_Service;
 use MeuMouse\Account_Genius\Modules\Dashboard\Dashboard_Module;
 use MeuMouse\Account_Genius\Settings\Repository;
 use WC_DateTime;
@@ -70,6 +71,14 @@ class Preview_Data {
 				),
 			),
 			'customer/orders'            => $summaries,
+			'customer/orders/statuses'   => Orders_Service::status_counts( array_values( array_reduce( $orders, function( $carry, $order ) {
+				$key = $order['status']['key'];
+
+				$carry[ $key ]           = $carry[ $key ] ?? array_merge( $order['status'], array( 'count' => 0 ) );
+				$carry[ $key ]['count'] += 1;
+
+				return $carry;
+			}, array() ) ) ),
 			'customer/downloads'         => $downloads,
 			'customer/addresses'         => $this->address_overview(),
 			'customer/account'           => array(
@@ -333,6 +342,50 @@ class Preview_Data {
 					'access_expires'      => $this->date( -30 ),
 				) ),
 			) : array(),
+			'tracker'          => $this->tracker( $status, $date ),
+			'tracking'         => 'completed' === $status ? array(
+				array( 'carrier' => 'Correios', 'number' => 'AB123456789BR', 'url' => '#', 'date' => Formatter::date( $date ) ),
+			) : array(),
+			'documents'        => array(),
+		);
+	}
+
+	/**
+	 * Sample order steps (Orders_Service::tracker() shape).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string      $status Status key.
+	 * @param WC_DateTime $date Order date.
+	 * @return array
+	 */
+	private function tracker( string $status, $date ): array {
+		$reached = array(
+			'placed'     => true,
+			'paid'       => in_array( $status, array( 'processing', 'completed' ), true ),
+			'processing' => in_array( $status, array( 'processing', 'completed' ), true ),
+			'completed'  => 'completed' === $status,
+		);
+		$labels  = array(
+			'placed'     => __( 'Order placed', 'wc-account-genius' ),
+			'paid'       => __( 'Payment confirmed', 'wc-account-genius' ),
+			'processing' => __( 'Being prepared', 'wc-account-genius' ),
+			'completed'  => __( 'Completed', 'wc-account-genius' ),
+		);
+		$steps   = array();
+
+		foreach ( $labels as $key => $label ) {
+			$steps[] = array(
+				'key'   => $key,
+				'label' => $label,
+				'date'  => $reached[ $key ] && 'processing' !== $key ? Formatter::date( $date ) : null,
+				'done'  => $reached[ $key ],
+			);
+		}
+
+		return array(
+			'state' => in_array( $status, array( 'cancelled', 'refunded', 'failed' ), true ) ? $status : ( 'completed' === $status ? 'completed' : 'active' ),
+			'steps' => $steps,
 		);
 	}
 

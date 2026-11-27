@@ -45,7 +45,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
     <div
       role="tablist"
       :class="[
-        'ag:flex ag:max-w-full ag:gap-1 ag:overflow-x-auto ag:overflow-y-hidden',
+        'ag:flex ag:max-w-full ag:gap-1 ag:overflow-x-auto ag:[scrollbar-width:none] ag:overflow-y-hidden',
         variant === 'underline' ? 'ag:border-b ag:border-border' : 'ag:rounded-control ag:bg-surface-muted ag:p-1',
         variant === 'pills' && !stretch ? 'ag:self-start' : '',
       ]"

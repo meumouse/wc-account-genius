@@ -210,6 +210,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `AgProgress` (bar or ring), `AgSegmented`, `AgList`. Charts are SVG drawn at the measured width
   (`shared/charts/scale.ts`), colored by `--ag-chart-1…6`, with a visually hidden data table; no chart
   library.
+- **Purchases**: the order list (`OrdersView`) keeps its filters in the URL query (`tab`, `q`, `period`,
+  `order`), shows `AgOrderRow` rows, `AgOrderCard` cards or an `AgTable` (`orders_layout`) and pages
+  with `AgLoadMore` or `AgPagination` (`list_pagination`). The order view adds `AgOrderTracker`, tracking
+  numbers (`AgCopyField`) and documents. Downloads are grouped by product; saved cards show a card face
+  in the brand's colors (`AgPaymentMethodCard`).
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
   full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →

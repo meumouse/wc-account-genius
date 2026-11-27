@@ -1,17 +1,45 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue';
+import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
-import AgDownloadItem from '@/shared/ui/AgDownloadItem.vue';
 import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
+import AgIcon from '@/shared/icons/AgIcon.vue';
+import AgInput from '@/shared/ui/AgInput.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
-import { __ } from '@/shared/i18n';
+import { __, _n, sprintf } from '@/shared/i18n';
 import { useSession } from '../stores/session';
+import type { Download } from '../types';
 
+/** Downloads grouped by product, with what is left of each file and when it expires; searchable. */
 const session = useSession();
 const { data, loading, error, reload } = useResource(() => customerApi.downloads());
+const search = ref('');
+
+const groups = computed(() => {
+  const term = search.value.trim().toLowerCase();
+  const map = new Map<string, { key: string; name: string; url: string; files: Download[] }>();
+
+  for (const download of data.value ?? []) {
+    if (term && !`${download.product.name} ${download.name}`.toLowerCase().includes(term)) {
+      continue;
+    }
+
+    const key = `${download.product.id}-${download.product.name}`;
+    const group = map.get(key) ?? { key, name: download.product.name, url: download.product.url, files: [] };
+
+    group.files.push(download);
+    map.set(key, group);
+  }
+
+  return [...map.values()];
+});
+
+/** Expired or used up: still listed (WooCommerce lists them), with the reason. */
+const unavailable = (download: Download) => download.remaining === 0 || (download.expires !== null && new Date(download.expires.iso).getTime() < Date.now());
 </script>
 
 <template>
@@ -21,11 +49,36 @@ const { data, loading, error, reload } = useResource(() => customerApi.downloads
       <AgEmptyState v-if="data && data.length === 0" icon="arrow-in-down-square-half" :title="__('No downloads available yet', 'wc-account-genius')">
         <AgButton :href="session.boot.urls.shop" size="sm">{{ __('Browse products', 'wc-account-genius') }}</AgButton>
       </AgEmptyState>
-      <AgCard v-else-if="data">
-        <div class="ag:-my-4 ag:divide-y ag:divide-border">
-          <AgDownloadItem v-for="download in data" :key="download.id + download.order_id" :download="download" />
+
+      <template v-else-if="data">
+        <div v-if="data.length > 4" role="search">
+          <AgInput v-model="search" type="search" icon="search" size="sm" :placeholder="__('Search downloads', 'wc-account-genius')" :aria-label="__('Search downloads', 'wc-account-genius')" />
         </div>
-      </AgCard>
+
+        <AgEmptyState v-if="groups.length === 0" icon="search" :title="__('No downloads match your search', 'wc-account-genius')" />
+
+        <AgCard v-for="group in groups" :key="group.key" :title="group.name" data-ag-component="download-group">
+          <template v-if="group.url" #actions>
+            <AgButton :href="group.url" variant="ghost" size="sm" icon-end="arrow-up-right">{{ __('Product page', 'wc-account-genius') }}</AgButton>
+          </template>
+          <ul class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
+            <li v-for="file in group.files" :key="file.id + file.order_id" class="ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:py-3 ag:first:pt-0 ag:last:pb-0">
+              <span class="ag:flex ag:size-10 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-control ag:bg-primary/10 ag:text-primary">
+                <AgIcon icon="file" :size="20" />
+              </span>
+              <div class="ag:min-w-0 ag:flex-1">
+                <p class="ag:truncate ag:text-sm ag:font-medium ag:text-text">{{ file.name }}</p>
+                <p class="ag:mt-0.5 ag:flex ag:flex-wrap ag:items-center ag:gap-x-3 ag:gap-y-1 ag:text-xs ag:text-muted">
+                  <span>{{ file.remaining === null ? __('Unlimited downloads', 'wc-account-genius') : sprintf(_n('%d download left', '%d downloads left', file.remaining, 'wc-account-genius'), file.remaining) }}</span>
+                  <span>{{ file.expires ? sprintf(__('Expires on %s', 'wc-account-genius'), file.expires.formatted) : __('Never expires', 'wc-account-genius') }}</span>
+                </p>
+              </div>
+              <AgBadge v-if="unavailable(file)" tone="danger">{{ __('Unavailable', 'wc-account-genius') }}</AgBadge>
+              <AgButton v-else :href="file.url" size="sm" icon="arrow-in-down-square-half">{{ __('Download', 'wc-account-genius') }}</AgButton>
+            </li>
+          </ul>
+        </AgCard>
+      </template>
     </ViewState>
   </div>
 </template>
