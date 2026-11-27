@@ -179,6 +179,20 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   up in the navigation before "Log out" (`server` renderer unless listed in
   `Account_Genius/Customer/Vue_Endpoints`). Tabs reach customers through `Tab_Repository::display()`
   (`Account_Genius/Tabs/Localize`, where WPML/Polylang translate them); `all()` is the raw list.
+- **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
+  `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs` (one tab per
+  entry of `screens`) → `ui/SettingsPanel` holding the routed screen → `ui/SettingsActionBar`.
+  Screens group content in `ui/SectionCard` (`plain` inside the panel, carded for tools) and settings
+  in `ui/FieldRow` (title and description left, control right; the field renderer uses it). The
+  customer components (`Ag*`) take the admin look from `Appearance\Admin_Theme`, compiled on
+  `#ag-admin` (filter `Account_Genius/Admin/Theme`), never from the merchant's appearance; the admin
+  palette utilities (`ag:bg-primary-700`, `ag:text-ink`, `ag:bg-shell-50`, `ag:shadow-soft`, brand
+  colors) live in `styles/admin.css`. `ui/BrandMark` is the logo, inline (source: `brand/`).
+- **One save bar per screen**: a screen's forms register with `useScreenForm({ dirty, save, discard })`
+  (`composables/useSettingsScreen.ts`); the shell's sticky bar saves every dirty form in turn, shows
+  one success toast and asks before leaving a screen with drafts. `save()` reports failures itself and
+  returns `false`. `ModuleSettingsCard` does this already; outside the shell it keeps its own buttons.
+  The appearance editor (`wide` screen) lays out its own panels and save button.
 - **Admin extensions**: `window.accountGeniusAdminApi` (`registerFieldComponent`, `request`) and
   the `window.accountGeniusAdminAddons` queue.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual

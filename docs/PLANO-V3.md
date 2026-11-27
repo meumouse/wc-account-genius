@@ -236,7 +236,12 @@ Não usamos a WC REST API v3 no cliente: ela exige chaves ou capabilities de ges
 
 ## 7. Painel de configurações (admin)
 
-Uma app Vue montada em `Account Genius` no menu do WooCommerce, com rotas por hash, como no Headpress:
+Uma app Vue montada em `Account Genius` no menu do WooCommerce, com rotas por hash, como no Headpress.
+O visual segue o design system de admin da MeuMouse (o mesmo do Joinotify): cabeçalho com a logo do
+Account Genius, abas segmentadas, painel branco com linhas de configuração (título e descrição à
+esquerda, controle à direita) e uma barra de salvar fixa por tela. Os componentes do cliente recebem
+esse visual pelo tema fixo `Appearance\Admin_Theme`, sem tocar na aparência configurada pela loja.
+Ferramentas: um único `npm` na raiz (`app/` é um npm workspace, um só `package-lock.json`).
 
 | Tela | Conteúdo |
 |---|---|
@@ -279,16 +284,18 @@ O schema dos tokens fica em PHP (`Appearance\Token_Schema` + `Component_Schema`)
 
 ## 9. Distribuição via MDS
 
-- `admin/composer.json` com `meumouse/mds-php-sdk ^1.3`. **Sem Strauss:** o loader do SDK já escolhe a versão mais nova entre os plugins que o embutem (validado no spike 5, `docs/spikes/05-mds-coexistence.md`).
+- `admin/composer.json` com `meumouse/mds-php-sdk ^1.4` (a 1.4 explica ao admin por que uma ativação falhou). **Sem Strauss:** o loader do SDK já escolhe a versão mais nova entre os plugins que o embutem (validado no spike 5, `docs/spikes/05-mds-coexistence.md`).
 - `Core\License` registra no `mds_sdk_loaded` (`product_slug: 'account-genius'`, `mode: full`, `api_base_url: https://cloud.meumouse.com`) e desativa a UI nativa do SDK (`admin_menu`, painéis). A tela de licença é Vue e usa as rotas `/admin/license/*`, que chamam `license()->activate()`, `rollback()->list_versions()` etc. com checagem de capability (o SDK não checa no rollback).
 - Header `Update URI: https://cloud.meumouse.com/account-genius`, `shutdown()` no hook de desativação e canal `beta` para a fase de testes.
-- **Remover:** `includes/classes/class-license.php`, `class-updater.php`, `updater/plugin-update-checker.json`, `dist/versions/*` (o MDS passa a hospedar as versões e o rollback).
+- **Removido:** `dist/versions/*` (o MDS hospeda as versões e o rollback). `updater/plugin-update-checker.json` e `dist/wc-account-genius.zip` ficam na `main` só para a release ponte (9.1) e saem na 3.1.
+- **Publicação:** uma tag `vX.Y.Z` dispara `.github/workflows/release.yml`: confere a tag com a versão, gera o zip, cria a GitHub Release (corpo = changelog do readme.txt) e chama `POST /v2/github/sync` no MDS. Passo a passo, secrets e configuração do produto em `docs/distribution.md`.
+- **Pendente (produto no MDS):** criar o produto `account-genius`, colar a API key pública e a chave pública ed25519 em `Core\License`, criar a chave `github:sync` e os secrets `MDS_API_URL`/`MDS_API_KEY` no GitHub.
 
 ### 9.1 Caminho de atualização v2 → v3 (crítico)
 
 Sites na v2 só enxergam o `plugin-update-checker.json`. Plano:
 
-1. Publicar a v3 **também** pelo JSON antigo (último uso desse canal). A partir da v3, o MDS assume.
+1. Publicar a v3 **também** pelo JSON antigo (último uso desse canal) com `npm run build && npm run release:bridge`, que copia o zip para `dist/` e atualiza o JSON com os requisitos da v3 (o updater da v2 já respeita `requires` e `requires_php`). A partir da v3, o MDS assume.
 2. No upgrade, `V2_Migrator` tenta reativar a licença antiga (`wc_account_genius_license_key`) via `license()->activate()`, desde que as chaves tenham sido importadas no MDS. Se falhar, mostra um aviso pedindo reativação.
 3. Declarar `Requires PHP`/`Requires at least` na resposta do MDS, para sites incompatíveis não receberem o update.
 

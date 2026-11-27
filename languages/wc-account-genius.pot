@@ -80,7 +80,7 @@ msgstr ""
 msgid "Account details changed successfully."
 msgstr ""
 
-#: admin/src/Admin/Menu.php:83 admin/src/Integrations/Block.php:63 admin/src/Integrations/Block.php:116 admin/src/Tools/Tools_Service.php:177 app/src/admin/App.vue:31
+#: admin/src/Admin/Menu.php:83 admin/src/Integrations/Block.php:63 admin/src/Integrations/Block.php:116 admin/src/Tools/Tools_Service.php:177 app/src/admin/ui/BrandMark.vue:23 app/src/admin/ui/PageHeader.vue:24
 msgid "Account Genius"
 msgstr ""
 
@@ -101,7 +101,7 @@ msgstr ""
 msgid "Account Genius requires WooCommerce %s or newer to be installed and active."
 msgstr ""
 
-#: admin/src/Admin/Menu.php:79 admin/src/Admin/Menu.php:82 app/src/admin/App.vue:40
+#: admin/src/Admin/Menu.php:79 admin/src/Admin/Menu.php:82 app/src/admin/App.vue:63
 msgid "Account Genius settings"
 msgstr ""
 
@@ -121,7 +121,11 @@ msgstr ""
 msgid "Activate"
 msgstr ""
 
-#: admin/src/Core/License.php:661
+#: app/src/admin/router/index.ts:19
+msgid "Activate your license to receive updates and earlier versions."
+msgstr ""
+
+#: admin/src/Core/License.php:666
 msgid "Activate your license to receive updates and version downloads. Every feature keeps working without one."
 msgstr ""
 
@@ -166,7 +170,7 @@ msgstr ""
 msgid "Add payment method"
 msgstr ""
 
-#: app/src/admin/components/TabEditor.vue:94 app/src/admin/components/TabEditor.vue:163 app/src/admin/pages/NavigationPage.vue:112
+#: app/src/admin/components/TabEditor.vue:94 app/src/admin/components/TabEditor.vue:163 app/src/admin/pages/NavigationPage.vue:118
 msgid "Add tab"
 msgstr ""
 
@@ -214,7 +218,7 @@ msgstr ""
 msgid "App build"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:115 app/src/admin/router/index.ts:9
+#: app/src/admin/pages/ToolsPage.vue:115 app/src/admin/router/index.ts:17
 msgid "Appearance"
 msgstr ""
 
@@ -470,8 +474,12 @@ msgstr ""
 msgid "Choose the endpoint the tab opens."
 msgstr ""
 
-#: app/src/admin/pages/DashboardPage.vue:68
+#: app/src/admin/pages/DashboardPage.vue:73
 msgid "Choose which blocks the dashboard shows, and their order."
+msgstr ""
+
+#: app/src/admin/router/index.ts:15
+msgid "Choose, order and rename the tabs customers see in the My Account panel."
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:134
@@ -530,7 +538,7 @@ msgstr ""
 msgid "Completed text"
 msgstr ""
 
-#: app/src/admin/appearance/ComponentsPanel.vue:68 app/src/admin/pages/AppearancePage.vue:46
+#: app/src/admin/App.vue:49 app/src/admin/appearance/ComponentsPanel.vue:68 app/src/admin/pages/AppearancePage.vue:46
 msgid "Components"
 msgstr ""
 
@@ -546,7 +554,7 @@ msgstr ""
 msgid "Confirm new password"
 msgstr ""
 
-#: app/src/admin/components/TabEditor.vue:125 app/src/admin/pages/DashboardPage.vue:82 app/src/admin/pages/NavigationPage.vue:33
+#: app/src/admin/components/TabEditor.vue:125 app/src/admin/pages/DashboardPage.vue:84 app/src/admin/pages/NavigationPage.vue:34
 msgid "Content"
 msgstr ""
 
@@ -582,11 +590,11 @@ msgstr ""
 msgid "Could not load the appearance"
 msgstr ""
 
-#: app/src/admin/App.vue:47
+#: app/src/admin/App.vue:70
 msgid "Could not load the settings"
 msgstr ""
 
-#: admin/src/Core/License.php:585
+#: admin/src/Core/License.php:589
 msgid "Could not reach the licensing server. Please try again."
 msgstr ""
 
@@ -622,10 +630,6 @@ msgstr ""
 msgid "Customer panel"
 msgstr ""
 
-#: app/src/admin/App.vue:32
-msgid "Customer panel for WooCommerce"
-msgstr ""
-
 #: app/src/admin/appearance/AppearancePreview.vue:124
 msgid "Customer panel preview"
 msgstr ""
@@ -658,12 +662,8 @@ msgstr ""
 msgid "Dark colors apply when the color scheme is Dark, or Follow the device on a device in dark mode."
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:57 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:51 app/src/admin/router/index.ts:8
+#: admin/src/Account/Tab_Repository.php:57 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:51 app/src/admin/router/index.ts:16
 msgid "Dashboard"
-msgstr ""
-
-#: app/src/admin/pages/DashboardPage.vue:57
-msgid "Dashboard saved."
 msgstr ""
 
 #: admin/src/Appearance/Layout_Schema.php:71
@@ -718,8 +718,12 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:51 app/src/admin/pages/NavigationPage.vue:153
+#: app/src/admin/components/ModuleSettingsCard.vue:68
 msgid "Discard"
+msgstr ""
+
+#: app/src/admin/ui/SettingsActionBar.vue:29
+msgid "Discard changes"
 msgstr ""
 
 #: app/src/shared/ui/AgNotice.vue:35
@@ -759,7 +763,7 @@ msgstr ""
 msgid "Downloads"
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:110
+#: app/src/admin/pages/NavigationPage.vue:116
 msgid "Drag to reorder. WooCommerce tabs can be hidden but not removed."
 msgstr ""
 
@@ -767,7 +771,7 @@ msgstr ""
 msgid "Each item must be an object."
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:145 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/pages/NavigationPage.vue:151 app/src/customer/views/AddressesView.vue:23
 msgid "Edit"
 msgstr ""
 
@@ -791,7 +795,7 @@ msgstr ""
 msgid "End date"
 msgstr ""
 
-#: app/src/admin/components/TabEditor.vue:107 app/src/admin/components/TabEditor.vue:136 app/src/admin/pages/NavigationPage.vue:32
+#: app/src/admin/components/TabEditor.vue:107 app/src/admin/components/TabEditor.vue:136 app/src/admin/pages/NavigationPage.vue:33
 msgid "Endpoint"
 msgstr ""
 
@@ -905,6 +909,10 @@ msgstr ""
 msgid "Export settings"
 msgstr ""
 
+#: app/src/admin/router/index.ts:20
+msgid "Export, import or reset the settings and review the system status."
+msgstr ""
+
 #: app/src/shared/ui/AgPasswordInput.vue:29
 msgid "Fair"
 msgstr ""
@@ -957,7 +965,7 @@ msgstr ""
 msgid "Full width"
 msgstr ""
 
-#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:6
+#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:14
 msgid "General"
 msgstr ""
 
@@ -1049,7 +1057,7 @@ msgstr ""
 msgid "Icon not found."
 msgstr ""
 
-#: app/src/admin/router/index.ts:10
+#: app/src/admin/router/index.ts:18
 msgid "Icons"
 msgstr ""
 
@@ -1127,6 +1135,10 @@ msgstr ""
 
 #: app/src/admin/pages/LicensePage.vue:119
 msgid "Installed version: %s"
+msgstr ""
+
+#: app/src/admin/App.vue:50
+msgid "Internal catalog of the customer panel components."
 msgstr ""
 
 #: admin/src/Appearance/Appearance_Service.php:181 admin/src/Appearance/Appearance_Service.php:204 admin/src/Appearance/Appearance_Service.php:224
@@ -1209,7 +1221,7 @@ msgstr ""
 msgid "Letter case"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:77 app/src/admin/router/index.ts:11
+#: app/src/admin/pages/LicensePage.vue:77 app/src/admin/router/index.ts:19
 msgid "License"
 msgstr ""
 
@@ -1229,7 +1241,7 @@ msgstr ""
 msgid "Licensing is not configured"
 msgstr ""
 
-#: admin/src/Core/License.php:658
+#: admin/src/Core/License.php:663
 msgid "Licensing is unavailable on this site, so updates are paused. Every feature keeps working."
 msgstr ""
 
@@ -1249,7 +1261,7 @@ msgstr ""
 msgid "Linen shirt"
 msgstr ""
 
-#: admin/src/Modules/Dashboard/Dashboard_Module.php:136 app/src/admin/components/TabEditor.vue:106 app/src/admin/pages/NavigationPage.vue:34
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:136 app/src/admin/components/TabEditor.vue:106 app/src/admin/pages/NavigationPage.vue:35
 msgid "Link"
 msgstr ""
 
@@ -1297,7 +1309,7 @@ msgstr ""
 msgid "Make default"
 msgstr ""
 
-#: admin/src/Core/License.php:684
+#: admin/src/Core/License.php:689
 msgid "Manage license"
 msgstr ""
 
@@ -1349,7 +1361,7 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
-#: app/src/admin/pages/DashboardPage.vue:74 app/src/admin/pages/NavigationPage.vue:143 app/src/admin/schema/fields/RepeaterField.vue:40
+#: app/src/admin/pages/DashboardPage.vue:79 app/src/admin/pages/NavigationPage.vue:149 app/src/admin/schema/fields/RepeaterField.vue:40
 msgid "Move down"
 msgstr ""
 
@@ -1357,7 +1369,7 @@ msgstr ""
 msgid "Move the settings, navigation and appearance between sites."
 msgstr ""
 
-#: app/src/admin/pages/DashboardPage.vue:73 app/src/admin/pages/NavigationPage.vue:142 app/src/admin/schema/fields/RepeaterField.vue:39
+#: app/src/admin/pages/DashboardPage.vue:78 app/src/admin/pages/NavigationPage.vue:148 app/src/admin/schema/fields/RepeaterField.vue:39
 msgid "Move up"
 msgstr ""
 
@@ -1385,7 +1397,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:85 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:114 app/src/admin/router/index.ts:7
+#: admin/src/Appearance/Component_Schema.php:85 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:114 app/src/admin/router/index.ts:15
 msgid "Navigation"
 msgstr ""
 
@@ -1397,15 +1409,11 @@ msgstr ""
 msgid "Navigation position"
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:97
-msgid "Navigation saved."
-msgstr ""
-
 #: admin/src/Appearance/Layout_Schema.php:45
 msgid "Navigation style"
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:110
+#: app/src/admin/pages/NavigationPage.vue:116
 msgid "Navigation tabs"
 msgstr ""
 
@@ -1697,6 +1705,10 @@ msgstr ""
 msgid "Pick a component, or turn on \"Select in preview\" and click it in the preview."
 msgstr ""
 
+#: app/src/admin/router/index.ts:16
+msgid "Pick the widgets shown on the customer dashboard."
+msgstr ""
+
 #: admin/src/Appearance/Layout_Schema.php:47
 msgid "Pills"
 msgstr ""
@@ -1865,7 +1877,7 @@ msgstr ""
 msgid "Remember me"
 msgstr ""
 
-#: app/src/admin/appearance/MediaControl.vue:78 app/src/admin/pages/NavigationPage.vue:146 app/src/admin/pages/NavigationPage.vue:165 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
+#: app/src/admin/appearance/MediaControl.vue:78 app/src/admin/pages/NavigationPage.vue:152 app/src/admin/pages/NavigationPage.vue:166 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
 msgid "Remove"
 msgstr ""
 
@@ -1877,7 +1889,7 @@ msgstr ""
 msgid "Remove picture"
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:162
+#: app/src/admin/pages/NavigationPage.vue:163
 msgid "Remove this tab?"
 msgstr ""
 
@@ -1889,7 +1901,7 @@ msgstr ""
 msgid "Renew"
 msgstr ""
 
-#: admin/src/Core/License.php:684
+#: admin/src/Core/License.php:689
 msgid "Renew license"
 msgstr ""
 
@@ -1938,7 +1950,7 @@ msgstr ""
 msgid "Restoring a version discards your unsaved changes (you can still undo)."
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:136
+#: app/src/admin/pages/NavigationPage.vue:142
 msgid "Review icon"
 msgstr ""
 
@@ -1946,7 +1958,7 @@ msgstr ""
 msgid "Right sidebar"
 msgstr ""
 
-#: app/src/admin/pages/NavigationPage.vue:137
+#: app/src/admin/pages/NavigationPage.vue:143
 msgid "roles"
 msgstr ""
 
@@ -1974,7 +1986,7 @@ msgstr ""
 msgid "Save address"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:52 app/src/admin/pages/DashboardPage.vue:78 app/src/admin/pages/NavigationPage.vue:154 app/src/customer/views/AccountView.vue:163
+#: app/src/admin/components/ModuleSettingsCard.vue:69 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:163
 msgid "Save changes"
 msgstr ""
 
@@ -2038,7 +2050,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:33
+#: app/src/admin/components/ModuleSettingsCard.vue:41 app/src/admin/composables/useSettingsScreen.ts:64
 msgid "Settings saved."
 msgstr ""
 
@@ -2170,6 +2182,10 @@ msgstr ""
 msgid "Strong"
 msgstr ""
 
+#: app/src/admin/router/index.ts:17
+msgid "Style the customer panel with presets, colors and components, previewed live."
+msgstr ""
+
 #: app/src/admin/pages/AppearancePage.vue:45
 msgid "Styles"
 msgstr ""
@@ -2274,7 +2290,7 @@ msgstr ""
 msgid "Text, HTML or shortcodes"
 msgstr ""
 
-#: app/src/admin/pages/DashboardPage.vue:82
+#: app/src/admin/pages/DashboardPage.vue:84
 msgid "Texts and shortcuts of the dashboard widgets."
 msgstr ""
 
@@ -2416,7 +2432,7 @@ msgstr ""
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
-#: app/src/admin/router/index.ts:12
+#: app/src/admin/router/index.ts:20
 msgid "Tools"
 msgstr ""
 
@@ -2450,6 +2466,10 @@ msgstr ""
 
 #: app/src/admin/pages/GeneralPage.vue:44
 msgid "Turn optional features on or off."
+msgstr ""
+
+#: app/src/admin/router/index.ts:14
+msgid "Turn the customer panel on, choose how it renders and enable optional features."
 msgstr ""
 
 #: app/src/admin/components/TabEditor.vue:100
@@ -2502,6 +2522,10 @@ msgstr ""
 
 #: app/src/admin/icons/IconPicker.vue:103
 msgid "Upload your own icons on the Icons screen."
+msgstr ""
+
+#: app/src/admin/router/index.ts:18
+msgid "Upload your own SVG icons for tabs and widgets."
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:32
@@ -2592,11 +2616,11 @@ msgstr ""
 msgid "View all"
 msgstr ""
 
-#: app/src/admin/App.vue:36
+#: app/src/admin/App.vue:57
 msgid "View customer panel"
 msgstr ""
 
-#: app/src/admin/components/TabEditor.vue:156 app/src/admin/pages/NavigationPage.vue:144
+#: app/src/admin/components/TabEditor.vue:156 app/src/admin/pages/NavigationPage.vue:150
 msgid "Visible"
 msgstr ""
 
@@ -2652,7 +2676,7 @@ msgstr ""
 msgid "Where and how the panel replaces the My Account page."
 msgstr ""
 
-#: app/src/admin/pages/DashboardPage.vue:68
+#: app/src/admin/pages/DashboardPage.vue:73
 msgid "Widgets"
 msgstr ""
 
@@ -2700,8 +2724,12 @@ msgstr ""
 msgid "You have unsaved appearance changes. Leave without saving?"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:50 app/src/admin/pages/NavigationPage.vue:152
+#: app/src/admin/components/ModuleSettingsCard.vue:67 app/src/admin/ui/SettingsActionBar.vue:30
 msgid "You have unsaved changes."
+msgstr ""
+
+#: app/src/admin/App.vue:33
+msgid "You have unsaved changes. Leave this screen and discard them?"
 msgstr ""
 
 #: admin/src/Customer/Account_Service.php:104
@@ -2712,23 +2740,23 @@ msgstr ""
 msgid "Your icons"
 msgstr ""
 
-#: admin/src/Core/License.php:673
+#: admin/src/Core/License.php:678
 msgid "Your license could not be verified. Updates are paused until the next successful check."
 msgstr ""
 
-#: admin/src/Core/License.php:666
+#: admin/src/Core/License.php:671
 msgid "Your license has expired, but this site is still receiving updates. Renew it to keep them coming."
 msgstr ""
 
-#: admin/src/Core/License.php:667
+#: admin/src/Core/License.php:672
 msgid "Your license has expired. New versions are still announced here, but installing them needs an active license."
 msgstr ""
 
-#: admin/src/Core/License.php:670
+#: admin/src/Core/License.php:675
 msgid "Your license has expired. Renew it to receive updates again; every feature keeps working."
 msgstr ""
 
-#: admin/src/Core/License.php:676
+#: admin/src/Core/License.php:681
 msgid "Your license is not valid for this site. Check the key to receive updates again."
 msgstr ""
 
