@@ -187,7 +187,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →
   `ui/SettingsActionBar`. Tools, License and the appearance editor render their own cards without
   the panel. Toasts are `ui/ToastStack` (colored header, close button, countdown bar), fed by the
-  shared `useToasts()`. No hover shadows on admin components.
+  shared `useToasts()`. No shadows on sections, panels or cards, and none on hover (only toasts and
+  the active tab keep one).
   Screens group content in `ui/SectionCard` (`plain` inside the panel, carded for tools) and settings
   in `ui/FieldRow` (title and description left, control right; the field renderer uses it). The
   customer components (`Ag*`) take the admin look from `Appearance\Admin_Theme`, compiled on

@@ -8,7 +8,7 @@ withDefaults(defineProps<{ flush?: boolean }>(), { flush: false });
 
 <template>
   <section
-    :class="['ag:rounded-lg ag:bg-white ag:shadow-[0_1px_0_rgb(0_0_0/0.02)] ag:ring-1 ag:ring-slate-100', flush ? '' : 'ag:px-5 ag:py-6 ag:@3xl:px-10 ag:@3xl:py-10']"
+    :class="['ag:rounded-lg ag:bg-white ag:ring-1 ag:ring-slate-100', flush ? '' : 'ag:px-5 ag:py-6 ag:@3xl:px-10 ag:@3xl:py-10']"
     data-ag-component="admin-settings-panel"
   >
     <slot />

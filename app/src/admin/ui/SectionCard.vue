@@ -22,7 +22,7 @@ withDefaults(
   <section
     :class="[
       'ag:flex ag:min-w-0 ag:flex-col ag:gap-4',
-      plain ? '' : 'ag:overflow-hidden ag:rounded-lg ag:border ag:bg-white/90 ag:shadow-soft',
+      plain ? '' : 'ag:overflow-hidden ag:rounded-lg ag:border ag:bg-white',
       plain ? '' : tone === 'danger' ? 'ag:border-red-200' : 'ag:border-slate-200',
       plain || flush ? '' : 'ag:p-5',
     ]"

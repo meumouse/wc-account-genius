@@ -47,7 +47,7 @@ class Admin_Theme {
 		'radius.control'           => '0.5rem',
 		'radius.card'              => '0.5rem',
 		'radius.badge'             => '9999px',
-		'shadow.card'              => '0 1px 0 rgb(0 0 0 / 0.02)',
+		'shadow.card'              => 'none',
 	);
 
 	/**
