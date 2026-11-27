@@ -12,8 +12,13 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Classic mode, full width: break out of the theme content column on classic themes too. */
+/*
+ * Classic mode, full width: no max-width from the theme; block themes widen `alignfull` with negative
+ * margins, so the width stays automatic (100% plus those margins would push the panel off-center).
+ */
 #ag-customer.ag-full-width {
-  width: 100%;
+  width: auto;
   max-width: none;
+  box-sizing: border-box;
+  padding-inline: clamp(1rem, 4vw, 2rem);
 }

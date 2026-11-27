@@ -71,7 +71,7 @@ export interface CustomerUser {
 export interface Layout {
   color_scheme: 'light' | 'dark' | 'auto';
   nav_position: 'left' | 'right' | 'top';
-  nav_style: 'list' | 'pills' | 'icons';
+  nav_style: 'list' | 'pills' | 'icons' | 'divided';
   mobile_nav: 'drawer' | 'bottom_bar' | 'scroll';
   canvas_background: 'plain' | 'slanted' | 'gradient';
   orders_layout: 'table' | 'cards';
@@ -95,6 +95,10 @@ export interface Layout {
   sidebar_card_label: string;
   sidebar_card_url: string;
   canvas_footer_text: string;
+  /** Classic mode: "cards" (customer card + page card) or "flat" (straight on the theme page). */
+  classic_shell: 'cards' | 'flat';
+  classic_band: 'none' | 'slanted' | 'gradient' | 'solid';
+  classic_band_height: string;
 }
 
 /** Sample data of the appearance preview (Frontend\Preview_Data). */

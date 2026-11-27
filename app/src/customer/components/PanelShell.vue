@@ -18,7 +18,7 @@ const { tree, activeId, showIcons } = useNavigation();
 usePageTrail();
 
 const position = computed(() => session.layout.nav_position);
-const variant = computed(() => session.layout.nav_style);
+const variant = computed(() => (session.layout.nav_style === 'divided' ? 'list' : session.layout.nav_style));
 
 /** Static class names only: Tailwind scans the source and can't see classes built at runtime. */
 const grid = computed(() => {

@@ -66,10 +66,11 @@ class Layout_Schema {
 				'right' => __( 'Right sidebar', 'wc-account-genius' ),
 				'top'   => __( 'Top tabs', 'wc-account-genius' ),
 			), 'navigation' ),
-			$this->select( 'nav_style', __( 'Navigation style', 'wc-account-genius' ), 'list', array(
-				'list'  => __( 'List', 'wc-account-genius' ),
-				'pills' => __( 'Pills', 'wc-account-genius' ),
-				'icons' => __( 'Icons only', 'wc-account-genius' ),
+			$this->select( 'nav_style', __( 'Navigation style', 'wc-account-genius' ), 'divided', array(
+				'divided' => __( 'Rows with dividers', 'wc-account-genius' ),
+				'list'    => __( 'List', 'wc-account-genius' ),
+				'pills'   => __( 'Pills', 'wc-account-genius' ),
+				'icons'   => __( 'Icons only', 'wc-account-genius' ),
 			), 'navigation' ),
 			$this->select( 'mobile_nav', __( 'Navigation on phones', 'wc-account-genius' ), 'drawer', array(
 				'drawer'     => __( 'Menu button', 'wc-account-genius' ),
@@ -101,6 +102,19 @@ class Layout_Schema {
 				'slanted'  => __( 'Slanted band', 'wc-account-genius' ),
 				'gradient' => __( 'Gradient', 'wc-account-genius' ),
 			), 'canvas' ),
+
+			// Classic mode.
+			$this->select( 'classic_shell', __( 'Classic layout', 'wc-account-genius' ), 'cards', array(
+				'cards' => __( 'Cards: customer and navigation card next to the page card', 'wc-account-genius' ),
+				'flat'  => __( 'Flat: navigation and content straight on the theme page', 'wc-account-genius' ),
+			), 'classic' ),
+			$this->select( 'classic_band', __( 'Band behind the panel', 'wc-account-genius' ), 'none', array(
+				'none'     => __( 'None', 'wc-account-genius' ),
+				'slanted'  => __( 'Slanted band', 'wc-account-genius' ),
+				'gradient' => __( 'Gradient', 'wc-account-genius' ),
+				'solid'    => __( 'Solid band', 'wc-account-genius' ),
+			), 'classic' ),
+			$this->option( 'classic_band_height', 'length', __( 'Band height', 'wc-account-genius' ), '22rem', 'classic' ),
 
 			// Lists.
 			$this->select( 'orders_layout', __( 'Orders list', 'wc-account-genius' ), 'table', array(

@@ -10,8 +10,12 @@ const props = withDefaults(
     maxBytes?: number;
     disabled?: boolean;
     hint?: string;
+    /** "bare": only the slot (e.g. an icon), styled by the parent; the default is a drop zone. */
+    variant?: 'dropzone' | 'bare';
+    /** Accessible name of a bare trigger. */
+    label?: string;
   }>(),
-  { accept: undefined, maxBytes: 0, disabled: false, hint: '' },
+  { accept: undefined, maxBytes: 0, disabled: false, hint: '', variant: 'dropzone', label: undefined },
 );
 
 const emit = defineEmits<{ select: [file: File]; error: [message: string] }>();
@@ -46,6 +50,18 @@ function onDrop(event: DragEvent): void {
 
 <template>
   <label
+    v-if="variant === 'bare'"
+    :for="id"
+    :title="label"
+    :class="['ag:cursor-pointer', disabled ? 'ag:pointer-events-none ag:opacity-60' : '']"
+    data-ag-component="file-upload"
+  >
+    <slot />
+    <span v-if="label" class="ag:sr-only">{{ label }}</span>
+    <input :id="id" type="file" class="ag:sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+  </label>
+  <label
+    v-else
     :for="id"
     :class="[
       'ag:flex ag:cursor-pointer ag:flex-col ag:items-center ag:justify-center ag:gap-2 ag:rounded-card ag:border-2 ag:border-dashed ag:p-6 ag:text-center ag:transition-colors',

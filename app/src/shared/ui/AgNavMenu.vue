@@ -29,8 +29,11 @@ const props = withDefaults(
     items: NavMenuItem[];
     activeId?: string;
     orientation?: 'vertical' | 'horizontal';
-    /** "icons": a rail of icons; groups become dividers and submenus stay hidden. */
-    variant?: 'list' | 'pills' | 'icons';
+    /**
+     * "icons": a rail of icons; groups become dividers and submenus stay hidden. "divided": full-width
+     * rows separated by lines, group titles on a tinted row (the Classic panel card).
+     */
+    variant?: 'list' | 'pills' | 'icons' | 'divided';
     showIcons?: boolean;
     /** Show the group titles (vertical menus). */
     groups?: boolean;
@@ -121,17 +124,24 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
         :role="section.title ? 'group' : undefined"
         :aria-labelledby="section.title && variant !== 'icons' && groups ? `${uid}-group-${index}` : undefined"
         :aria-label="section.title && (variant === 'icons' || !groups) ? section.title : undefined"
-        :class="index > 0 ? (variant === 'icons' ? 'ag:mt-2 ag:border-t ag:border-(--ag-nav-group-divider) ag:pt-2' : section.title && groups ? 'ag:mt-4' : 'ag:mt-1') : ''"
+        :class="
+          variant === 'divided'
+            ? index > 0 ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : ''
+            : index > 0 ? (variant === 'icons' ? 'ag:mt-2 ag:border-t ag:border-(--ag-nav-group-divider) ag:pt-2' : section.title && groups ? 'ag:mt-4' : 'ag:mt-1') : ''
+        "
       >
         <p
           v-if="section.title && groups && variant !== 'icons'"
           :id="`${uid}-group-${index}`"
-          class="ag:px-3 ag:pb-2 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-wider ag:text-(--ag-nav-group-text)"
+:class="[
+            'ag:text-xs ag:font-semibold ag:uppercase ag:tracking-wider ag:text-(--ag-nav-group-text)',
+            variant === 'divided' ? 'ag:border-b ag:border-(--ag-nav-group-divider) ag:bg-(--ag-nav-group-bg) ag:px-5 ag:py-3' : 'ag:px-3 ag:pb-2',
+          ]"
           data-ag-component="nav-group"
         >
           {{ section.title }}
         </p>
-        <ul :class="['ag:flex ag:flex-col ag:gap-1', variant === 'icons' ? 'ag:items-center' : '']">
+        <ul :class="['ag:flex ag:flex-col', variant === 'divided' ? 'ag:divide-y ag:divide-(--ag-nav-group-divider)' : 'ag:gap-1', variant === 'icons' ? 'ag:items-center' : '']">
           <li v-for="item in section.items" :key="item.id">
             <div class="ag:relative">
               <AgNavItem
@@ -161,7 +171,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
                 <AgIcon icon="chevron-down" :size="18" :class="['ag:transition-transform ag:duration-(--ag-duration)', expanded.has(item.id) ? 'ag:rotate-180' : '']" />
               </button>
             </div>
-            <ul v-if="item.children?.length && variant !== 'icons'" v-show="expanded.has(item.id)" :id="`${uid}-sub-${item.id}`" class="ag:mt-1 ag:flex ag:flex-col ag:gap-0.5">
+            <ul v-if="item.children?.length && variant !== 'icons'" v-show="expanded.has(item.id)" :id="`${uid}-sub-${item.id}`" :class="['ag:flex ag:flex-col', variant === 'divided' ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : 'ag:mt-1 ag:gap-0.5']">
               <li v-for="child in item.children" :key="child.id">
                 <AgNavItem
                   :label="child.label"
@@ -172,7 +182,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
                   :count="child.count"
                   :highlight="child.highlight"
                   :active="child.id === activeId"
-                  :variant="variant === 'pills' ? 'list' : variant"
+:variant="variant === 'pills' ? 'list' : variant"
                   :level="1"
                   :css-class="child.cssClass"
                 />

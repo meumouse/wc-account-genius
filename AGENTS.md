@@ -284,7 +284,12 @@ would deactivate the plugin on every 2.x site that updates.
   `canvas_shell: app`, the default: `shell/AppSidebar` expanded, as a rail that widens on hover, or in a
   drawer below 1024px; sticky `shell/AppTopbar` with the store link, the light/dark switch
   (`useColorScheme`, remembered in localStorage) and `shell/UserMenu`; optional footer and sidebar card)
-  or `CanvasLayout` (`simple`: header and centered `PanelShell`). Classic uses `ClassicLayout`. Every
+  or `CanvasLayout` (`simple`: header and centered `PanelShell`). Classic uses `ClassicLayout`:
+  `classic_shell: cards` (default) puts `shell/ProfileSummary` (large avatar with change/remove
+  buttons, `useAvatar`) and the `divided` navigation in a sticky card next to a page card, over an
+  optional full-width band (`shell/ClassicBand`, measured in JS: never `100vw`); `flat` or a top
+  navigation fall back to `PanelShell`. Both size to the theme column (container queries); the
+  "full width" setting lets block themes widen the panel through `alignfull`. Every
   shell calls `usePageTrail()`, which provides the breadcrumb `AgPageHeader` shows (`show_breadcrumb`).
   The content column of the Canvas dashboard is its own `@container`, so views size to it.
 - **Layout options** (`Appearance\Layout_Schema`) belong to a `group` (general, navigation, canvas,

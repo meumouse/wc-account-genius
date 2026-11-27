@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import AgAvatar from '@/shared/ui/AgAvatar.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
@@ -9,7 +9,8 @@ import AgInput from '@/shared/ui/AgInput.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
 import ViewState from '../components/ViewState.vue';
-import { customerApi, uploadAvatar } from '../api';
+import { customerApi } from '../api';
+import { useAvatar } from '../composables/useAvatar';
 import { ApiError } from '@/shared/api/client';
 import { useResource } from '@/shared/composables/useResource';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -22,7 +23,6 @@ const form = ref({ first_name: '', last_name: '', display_name: '', email: '' })
 const password = ref({ current_password: '', new_password: '', confirm: '' });
 const errors = ref<Record<string, string>>({});
 const saving = ref(false);
-const avatarBusy = ref(false);
 
 const { loading, error, reload } = useResource(async () => {
   const details = await customerApi.account();
@@ -32,8 +32,7 @@ const { loading, error, reload } = useResource(async () => {
   return details;
 });
 
-const avatarEnabled = computed(() => session.isModuleActive('avatar'));
-const maxAvatarBytes = computed(() => Number(session.settings('avatar').max_file_size ?? 2048) * 1024);
+const avatar = useAvatar();
 
 async function save(): Promise<void> {
   errors.value = {};
@@ -74,49 +73,21 @@ async function save(): Promise<void> {
   }
 }
 
-async function changeAvatar(file: File): Promise<void> {
-  avatarBusy.value = true;
-
-  try {
-    const { url } = await uploadAvatar(file);
-
-    session.setUser({ avatar: url, has_avatar: true });
-    toasts.success(__('Profile picture updated.', 'wc-account-genius'));
-  } catch (reason) {
-    toasts.error(reason instanceof Error ? reason.message : String(reason));
-  } finally {
-    avatarBusy.value = false;
-  }
-}
-
-async function removeAvatar(): Promise<void> {
-  avatarBusy.value = true;
-
-  try {
-    const { url } = await customerApi.deleteAvatar();
-
-    session.setUser({ avatar: url, has_avatar: false });
-  } catch (reason) {
-    toasts.error(reason instanceof Error ? reason.message : String(reason));
-  } finally {
-    avatarBusy.value = false;
-  }
-}
 </script>
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="account">
     <AgPageHeader :title="__('Account details', 'wc-account-genius')" />
 
-    <AgCard v-if="avatarEnabled && session.user" :title="__('Profile picture', 'wc-account-genius')">
+    <AgCard v-if="avatar.enabled.value && session.user" :title="__('Profile picture', 'wc-account-genius')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-6">
         <AgAvatar :src="session.user.avatar" :name="session.user.display_name" :size="88" />
         <div class="ag:min-w-56 ag:flex-1">
-          <AgFileUpload accept="image/jpeg,image/png,image/gif,image/webp" :max-bytes="maxAvatarBytes" :disabled="avatarBusy" @select="changeAvatar" @error="toasts.error($event)">
+          <AgFileUpload :accept="avatar.accept" :max-bytes="avatar.maxBytes.value" :disabled="avatar.busy.value" @select="avatar.change" @error="toasts.error($event)">
             {{ __('Choose a picture or drag it here', 'wc-account-genius') }}
           </AgFileUpload>
         </div>
-        <AgButton v-if="session.user.has_avatar" variant="ghost" size="sm" icon="trash" :loading="avatarBusy" @click="removeAvatar">{{ __('Remove picture', 'wc-account-genius') }}</AgButton>
+        <AgButton v-if="session.user.has_avatar" variant="ghost" size="sm" icon="trash" :loading="avatar.busy.value" @click="avatar.remove">{{ __('Remove picture', 'wc-account-genius') }}</AgButton>
       </div>
     </AgCard>
 

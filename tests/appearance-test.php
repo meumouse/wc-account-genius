@@ -90,6 +90,9 @@ $account_genius_layout_groups = array_unique( array_column( $account_genius_layo
 account_genius_check( isset( $account_genius_layout_schema['layout_groups']['canvas'], $account_genius_layout_schema['layout_groups']['general'] ), 'the editor receives the layout groups' );
 account_genius_check( ! in_array( null, $account_genius_layout_groups, true ) && in_array( 'canvas', $account_genius_layout_groups, true ), 'every layout option belongs to a group' );
 account_genius_check_same( 'app', $account_genius_appearance->layout()['canvas_shell'], 'Canvas mode defaults to the dashboard layout' );
+account_genius_check_same( 'cards', $account_genius_appearance->layout()['classic_shell'], 'Classic mode defaults to the cards layout' );
+account_genius_check_same( 'divided', $account_genius_appearance->layout()['nav_style'], 'the navigation defaults to rows with dividers' );
+account_genius_check( str_contains( $account_genius_appearance->customer_css(), '--ag-panel-sidebar-width:' ), 'the Classic panel tokens compile' );
 
 $account_genius_appearance->save( array(
 	'layout' => array(

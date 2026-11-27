@@ -22,8 +22,11 @@ const props = withDefaults(
     count?: number | null;
     /** Accent style for an item the merchant wants to stand out. */
     highlight?: boolean;
-    /** "icons" shows only the icon (label stays for assistive technology and as a tooltip). */
-    variant?: 'list' | 'pills' | 'icons';
+    /**
+     * "icons" shows only the icon (label stays for assistive technology and as a tooltip); "divided"
+     * is a full-width row between dividers (the Classic panel card).
+     */
+    variant?: 'list' | 'pills' | 'icons' | 'divided';
     /** 1 for the items of a submenu. */
     level?: number;
     cssClass?: string;
@@ -60,8 +63,17 @@ const compact = computed(() => props.variant === 'icons');
     :title="compact ? label : undefined"
     :class="[
       'ag:relative ag:flex ag:items-center ag:gap-3 ag:whitespace-nowrap ag:transition-colors ag:duration-(--ag-duration)',
-      'ag:focus-visible:outline-2 ag:focus-visible:outline-offset-[-2px] ag:focus-visible:outline-primary ag:rounded-(--ag-nav-item-radius)',
-      compact ? 'ag:justify-center ag:size-11' : level > 0 ? 'ag:min-h-10 ag:py-2 ag:pl-11 ag:pr-3 ag:text-[0.8125rem]' : 'ag:min-h-11 ag:px-3 ag:py-2.5 ag:text-sm',
+      'ag:focus-visible:outline-2 ag:focus-visible:outline-offset-[-2px] ag:focus-visible:outline-primary',
+      variant === 'divided' ? '' : 'ag:rounded-(--ag-nav-item-radius)',
+      compact
+        ? 'ag:justify-center ag:size-11'
+        : variant === 'divided'
+          ? level > 0
+            ? 'ag:min-h-11 ag:py-2.5 ag:pl-14 ag:pr-5 ag:text-[0.8125rem]'
+            : 'ag:min-h-12 ag:px-5 ag:py-3 ag:text-[0.9375rem]'
+          : level > 0
+            ? 'ag:min-h-10 ag:py-2 ag:pl-11 ag:pr-3 ag:text-[0.8125rem]'
+            : 'ag:min-h-11 ag:px-3 ag:py-2.5 ag:text-sm',
       variant === 'pills' && active ? 'ag:bg-primary ag:text-primary-contrast ag:font-medium' : '',
       variant !== 'pills' && active ? 'ag:bg-(--ag-nav-item-active-bg) ag:text-(--ag-nav-item-active-text) ag:font-medium' : '',
       !active && branchActive ? 'ag:text-(--ag-nav-item-active-text) ag:font-medium ag:hover:bg-(--ag-nav-item-hover-bg)' : '',
