@@ -1,7 +1,7 @@
 import { createApiClient } from '@/shared/api/client';
 import { __ } from '@/shared/i18n';
 import { isPreview, previewTransport } from './preview';
-import type { AccountDetails, Address, AddressOverview, BootPayload, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
+import type { AccountDetails, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
 
 const config = window.accountGeniusCustomer;
 
@@ -10,7 +10,7 @@ export const client = createApiClient({ restUrl: config?.restUrl ?? '/wp-json/ac
 /** One typed function per customer and auth route of account-genius/v1. */
 export const customerApi = {
   bootstrap: () => client.request<BootPayload>('GET', 'customer/bootstrap'),
-  dashboard: () => client.request<{ stats: { orders: number; total_spent: { amount: number; formatted: string }; downloads: number }; recent_orders: OrderSummary[] }>('GET', 'customer/dashboard'),
+  dashboard: () => client.request<DashboardData>('GET', 'customer/dashboard'),
 
   navigationCounts: () => client.request<{ counts: Record<string, number> }>('GET', 'customer/navigation/counts'),
 

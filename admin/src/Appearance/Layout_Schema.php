@@ -22,7 +22,32 @@ class Layout_Schema {
 	 * @since 3.0.0
 	 * @var string[]
 	 */
-	public const WIDGETS = array( 'welcome', 'stats', 'recent_orders', 'shortcuts' );
+	public const WIDGETS = array( 'welcome', 'stats', 'attention', 'spending', 'status_breakdown', 'recent_orders', 'next_renewal', 'shortcuts' );
+
+	/**
+	 * Default width of each dashboard widget in the grid.
+	 *
+	 * @since 3.0.0
+	 * @var array<string, string>
+	 */
+	public const WIDGET_SIZES = array(
+		'welcome'          => 'full',
+		'stats'            => 'full',
+		'attention'        => 'full',
+		'spending'         => 'two_thirds',
+		'status_breakdown' => 'third',
+		'recent_orders'    => 'two_thirds',
+		'next_renewal'     => 'third',
+		'shortcuts'        => 'full',
+	);
+
+	/**
+	 * Widths a dashboard widget can take.
+	 *
+	 * @since 3.0.0
+	 * @var string[]
+	 */
+	public const SIZES = array( 'full', 'two_thirds', 'half', 'third' );
 
 	/**
 	 * Groups the layout editor shows the options in.
@@ -150,10 +175,27 @@ class Layout_Schema {
 				'default' => self::WIDGETS,
 				'group'   => 'dashboard',
 				'options' => array(
-					'welcome'       => __( 'Welcome message', 'wc-account-genius' ),
-					'stats'         => __( 'Order statistics', 'wc-account-genius' ),
-					'recent_orders' => __( 'Recent orders', 'wc-account-genius' ),
-					'shortcuts'     => __( 'Shortcuts', 'wc-account-genius' ),
+					'welcome'          => __( 'Welcome message', 'wc-account-genius' ),
+					'stats'            => __( 'Statistics', 'wc-account-genius' ),
+					'attention'        => __( 'Needs your attention', 'wc-account-genius' ),
+					'spending'         => __( 'Spending per month', 'wc-account-genius' ),
+					'status_breakdown' => __( 'Orders by status', 'wc-account-genius' ),
+					'recent_orders'    => __( 'Recent orders', 'wc-account-genius' ),
+					'next_renewal'     => __( 'Next renewal (subscriptions)', 'wc-account-genius' ),
+					'shortcuts'        => __( 'Shortcuts', 'wc-account-genius' ),
+				),
+			),
+			array(
+				'key'     => 'dashboard_sizes',
+				'type'    => 'sizes',
+				'label'   => __( 'Widget widths', 'wc-account-genius' ),
+				'default' => self::WIDGET_SIZES,
+				'group'   => 'dashboard',
+				'options' => array(
+					'full'       => __( 'Full width', 'wc-account-genius' ),
+					'two_thirds' => __( 'Two thirds', 'wc-account-genius' ),
+					'half'       => __( 'Half', 'wc-account-genius' ),
+					'third'      => __( 'One third', 'wc-account-genius' ),
 				),
 			),
 		);
@@ -189,6 +231,10 @@ class Layout_Schema {
 
 		foreach ( $this->options() as $key => $option ) {
 			$values[ $key ] = array_key_exists( $key, $stored ) ? $stored[ $key ] : $option['default'];
+
+			if ( 'sizes' === $option['type'] && is_array( $values[ $key ] ) ) {
+				$values[ $key ] = array_merge( (array) $option['default'], $values[ $key ] );
+			}
 		}
 
 		return $values;
@@ -212,8 +258,31 @@ class Layout_Schema {
 			'text'    => ( is_scalar( $value ) ? mb_substr( sanitize_text_field( (string) $value ), 0, 300 ) : null ),
 			'url'     => ( is_scalar( $value ) ? esc_url_raw( trim( (string) $value ) ) : null ),
 			'widgets' => ( is_array( $value ) ? array_values( array_unique( array_filter( array_map( 'strval', $value ), fn( $id ) => array_key_exists( $id, $option['options'] ) ) ) ) : null ),
+			'sizes'   => ( is_array( $value ) ? self::sanitize_sizes( $value ) : null ),
 			default   => null,
 		};
+	}
+
+	/**
+	 * Widget widths: widget id (a slug) => one of SIZES. Unknown widths are dropped.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $value Raw map.
+	 * @return array<string, string>
+	 */
+	private static function sanitize_sizes( array $value ): array {
+		$sizes = array();
+
+		foreach ( $value as $id => $size ) {
+			$id = sanitize_key( (string) $id );
+
+			if ( '' !== $id && is_string( $size ) && in_array( $size, self::SIZES, true ) ) {
+				$sizes[ $id ] = $size;
+			}
+		}
+
+		return $sizes;
 	}
 
 	/**
@@ -238,7 +307,7 @@ class Layout_Schema {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param string $key Key.
-	 * @param string $type Type: select, toggle, length, media, text, url, widgets.
+	 * @param string $type Type: select, toggle, length, media, text, url, widgets, sizes.
 	 * @param string $label Label.
 	 * @param mixed  $fallback Default.
 	 * @param string $group Editor group.

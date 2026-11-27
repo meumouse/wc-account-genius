@@ -100,6 +100,7 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Navigation/Conditions` | `$conditions` | Visibility rules a tab can require: `key => array( 'label', 'callback' => fn( WP_User $user ): bool )`. |
 | `Account_Genius/Customer/Endpoint_Keys` | `$keys` | Endpoints whose slug the panel needs. |
 | `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status. |
+| `Account_Genius/Customer/Dashboard` | `$data`, `$user_id` | Data of GET /customer/dashboard (add the data your widget reads). |
 | `Account_Genius/Tabs/Localize` | `$tab` | A tab before it reaches customers (translations). |
 | `Account_Genius/Tabs/Content` | `$html`, `$tab` | Rendered HTML of a content tab. |
 | `Account_Genius/Appearance/Tokens` | `$tokens` | Global design tokens. |

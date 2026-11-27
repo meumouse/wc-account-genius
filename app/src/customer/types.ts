@@ -1,5 +1,5 @@
 import type { IconData, IconRef } from '@/shared/icons/types';
-import type { PaymentMethod } from '@/shared/commerce';
+import type { DateValue, Money, OrderSummary, PaymentMethod } from '@/shared/commerce';
 import type { ToastPosition, ToastStyle } from '@/shared/composables/useToasts';
 
 export * from '@/shared/commerce';
@@ -35,6 +35,41 @@ export interface PaymentMethods {
   methods: PaymentMethod[];
   can_add: boolean;
   add_url: string;
+}
+
+/** Change between the last 30 days and the 30 before (percent, null without a base). */
+export interface Trend {
+  current: number;
+  previous: number;
+  change: number | null;
+}
+
+/** Something the customer should act on (an unpaid order, an expiring card…). */
+export interface AttentionItem {
+  id: string;
+  type: string;
+  tone: 'info' | 'success' | 'warning' | 'danger' | 'neutral';
+  title: string;
+  text: string;
+  action: { label: string; url: string } | null;
+}
+
+export interface DashboardData {
+  stats: {
+    orders: number;
+    total_spent: Money;
+    downloads: number;
+    pending_payment: number;
+    subscriptions?: number;
+    trends: { orders: Trend; spent: Trend };
+  };
+  spending: { month: string; label: string; total: number; formatted: string; orders: number }[];
+  /** Spending of the whole chart period. */
+  spending_total: Money;
+  status_breakdown: (OrderSummary['status'] & { count: number })[];
+  attention: AttentionItem[];
+  next_renewal: { id: number; number: string; name: string; date: DateValue; days: number; total: Money; url: string } | null;
+  recent_orders: OrderSummary[];
 }
 
 export interface NavItem {
@@ -84,6 +119,8 @@ export interface Layout {
   canvas_logo: number;
   show_store_link: boolean;
   dashboard_widgets: string[];
+  /** Width of each dashboard widget in the grid. */
+  dashboard_sizes: Record<string, 'full' | 'two_thirds' | 'half' | 'third'>;
   show_breadcrumb: boolean;
   /** Canvas mode: "app" (sidebar + top bar) or "simple" (header + centered panel). */
   canvas_shell: 'app' | 'simple';

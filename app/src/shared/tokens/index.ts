@@ -34,7 +34,7 @@ export interface ComponentDefinition {
 
 export interface LayoutOption {
   key: string;
-  type: 'select' | 'toggle' | 'length' | 'media' | 'text' | 'url' | 'widgets';
+  type: 'select' | 'toggle' | 'length' | 'media' | 'text' | 'url' | 'widgets' | 'sizes';
   label: string;
   default: unknown;
   options: Record<string, string> | [];

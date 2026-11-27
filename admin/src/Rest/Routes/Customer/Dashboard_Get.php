@@ -9,7 +9,8 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * GET /customer/dashboard — statistics and recent orders of the dashboard widgets.
+ * GET /customer/dashboard — data of the dashboard widgets: statistics with trends, spending per month,
+ * orders per status, items that need attention, the next renewal and the recent orders.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -43,8 +44,13 @@ class Dashboard_Get extends Abstract_Route {
 	 */
 	public function schema(): array {
 		return Schemas::object( 'customer-dashboard', array(
-			'stats'         => array( 'type' => 'object' ),
-			'recent_orders' => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::order_summary() ) ),
+			'stats'            => array( 'type' => 'object' ),
+			'spending'         => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
+			'spending_total'   => array( 'type' => 'object', 'properties' => Schemas::money() ),
+			'status_breakdown' => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
+			'attention'        => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
+			'next_renewal'     => array( 'type' => array( 'object', 'null' ) ),
+			'recent_orders'    => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::order_summary() ) ),
 		) );
 	}
 

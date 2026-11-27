@@ -203,6 +203,13 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   visibility `condition` and a `highlight`. `useNavigation()` returns `tree` (vertical menus: groups and
   submenus) and `items` (flat, children after their parent: bottom bar, scrolling tabs). Every menu
   renders through `AgNavMenu`.
+- **Dashboard** (`views/DashboardView.vue`): the widgets of `dashboard_widgets`, in order, on a grid
+  of 12 columns (6 on medium containers, 1 on phones); each takes its width from `dashboard_sizes`
+  (full, two_thirds, half, third: set on the Dashboard screen). Data components: `AgMetricCard`
+  (+ `AgTrendBadge`, `AgSparkline`), `AgChartBar`, `AgChartArea`, `AgChartDonut` (own container),
+  `AgProgress` (bar or ring), `AgSegmented`, `AgList`. Charts are SVG drawn at the measured width
+  (`shared/charts/scale.ts`), colored by `--ag-chart-1…6`, with a visually hidden data table; no chart
+  library.
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
   full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →

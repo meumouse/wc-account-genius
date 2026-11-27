@@ -16,7 +16,7 @@ const store = useAppearanceStore();
 const errors = ref<Record<string, string>>({});
 
 const sections = computed(() => {
-  const options = (store.payload?.layout ?? []).filter((option) => option.type !== 'widgets');
+  const options = (store.payload?.layout ?? []).filter((option) => option.type !== 'widgets' && option.type !== 'sizes');
   const labels = store.payload?.layout_groups ?? {};
   const order = [...Object.keys(labels), ...new Set(options.map((option) => option.group ?? 'general'))];
   const seen = new Set<string>();

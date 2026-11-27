@@ -249,6 +249,58 @@ class Component_Schema {
 					$this->prop( 'separator', 'color', __( 'Separators', 'wc-account-genius' ), '{color.border}' ),
 				),
 			),
+			'metric'     => array(
+				'label'      => __( 'Metric cards', 'wc-account-genius' ),
+				'targets'    => array( 'metric-card' ),
+				'properties' => array(
+					$this->prop( 'icon-bg', 'color', __( 'Icon background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'icon-color', 'color', __( 'Icon color', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'icon-radius', 'length', __( 'Icon corners', 'wc-account-genius' ), '{radius.control}' ),
+					$this->prop( 'hover-border', 'color', __( 'Border (hover, linked cards)', 'wc-account-genius' ), '{color.primary}' ),
+				),
+			),
+			'trend'      => array(
+				'label'      => __( 'Trend badges', 'wc-account-genius' ),
+				'targets'    => array( 'trend-badge' ),
+				'properties' => array(
+					$this->prop( 'up-bg', 'color', __( 'Up background', 'wc-account-genius' ), 'rgb(22 163 74 / 0.12)' ),
+					$this->prop( 'up-text', 'color', __( 'Up text', 'wc-account-genius' ), '{color.success}' ),
+					$this->prop( 'down-bg', 'color', __( 'Down background', 'wc-account-genius' ), 'rgb(220 38 38 / 0.12)' ),
+					$this->prop( 'down-text', 'color', __( 'Down text', 'wc-account-genius' ), '{color.danger}' ),
+				),
+			),
+			'chart'      => array(
+				'label'      => __( 'Charts', 'wc-account-genius' ),
+				'targets'    => array( 'chart', 'sparkline' ),
+				'properties' => array(
+					$this->prop( '1', 'color', __( 'Color 1', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( '2', 'color', __( 'Color 2', 'wc-account-genius' ), '#12b76a' ),
+					$this->prop( '3', 'color', __( 'Color 3', 'wc-account-genius' ), '#f79009' ),
+					$this->prop( '4', 'color', __( 'Color 4', 'wc-account-genius' ), '#f04438' ),
+					$this->prop( '5', 'color', __( 'Color 5', 'wc-account-genius' ), '#7a5af8' ),
+					$this->prop( '6', 'color', __( 'Color 6', 'wc-account-genius' ), '#98a2b3' ),
+					$this->prop( 'grid', 'color', __( 'Grid lines', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'axis', 'color', __( 'Axis labels', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'tooltip-bg', 'color', __( 'Tooltip background', 'wc-account-genius' ), '#101828' ),
+					$this->prop( 'tooltip-text', 'color', __( 'Tooltip text', 'wc-account-genius' ), '#ffffff' ),
+				),
+			),
+			'progress'   => array(
+				'label'      => __( 'Progress', 'wc-account-genius' ),
+				'targets'    => array( 'progress' ),
+				'properties' => array(
+					$this->prop( 'track', 'color', __( 'Track', 'wc-account-genius' ), '{color.surface-muted}' ),
+				),
+			),
+			'segmented'  => array(
+				'label'      => __( 'Segmented controls', 'wc-account-genius' ),
+				'targets'    => array( 'segmented' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'active-bg', 'color', __( 'Chosen background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'active-text', 'color', __( 'Chosen text', 'wc-account-genius' ), '{color.text}' ),
+				),
+			),
 			'link'       => array(
 				'label'      => __( 'Links', 'wc-account-genius' ),
 				'targets'    => array( 'link' ),

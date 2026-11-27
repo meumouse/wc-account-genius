@@ -256,6 +256,7 @@ final class Plugin {
 		add_action( 'admin_init', fn() => $c->get( 'migration.v2' )->maybe_run(), 20 );
 
 		$c->get( 'rest' )->register_hooks();
+		$c->get( 'customer.dashboard' )->register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 

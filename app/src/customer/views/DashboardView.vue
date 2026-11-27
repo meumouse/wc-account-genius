@@ -1,20 +1,31 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
+import AgChartArea from '@/shared/ui/AgChartArea.vue';
+import AgChartBar from '@/shared/ui/AgChartBar.vue';
+import AgChartDonut from '@/shared/ui/AgChartDonut.vue';
 import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
+import AgList, { type ListItem } from '@/shared/ui/AgList.vue';
+import AgMetricCard from '@/shared/ui/AgMetricCard.vue';
 import AgOrderCard from '@/shared/ui/AgOrderCard.vue';
+import AgProgress from '@/shared/ui/AgProgress.vue';
+import AgSegmented from '@/shared/ui/AgSegmented.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgStatTile from '@/shared/ui/AgStatTile.vue';
+import { TONE_COLORS } from '@/shared/charts/scale';
 import { customerApi } from '../api';
 import { extraWidgets } from '../extensions';
 import { useNavigation } from '../composables/useNavigation';
 import { useResource } from '@/shared/composables/useResource';
 import type { IconRef } from '@/shared/icons/types';
-import { __ } from '@/shared/i18n';
+import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 
+/**
+ * Dashboard: the widgets the merchant enabled, in their order, on a 12-column grid (6 columns on
+ * medium widths, one column on phones). Each widget takes the width set on the Dashboard screen.
+ */
 const session = useSession();
 const { items } = useNavigation();
 const { data, loading } = useResource(() => customerApi.dashboard());
@@ -23,6 +34,18 @@ const settings = computed(() => session.settings('dashboard') as { welcome_title
 const widgets = computed(() => session.layout.dashboard_widgets);
 const name = computed(() => session.user?.first_name || session.user?.display_name || '');
 const title = computed(() => (settings.value.welcome_title || __('Hello, {name}', 'wc-account-genius')).replace('{name}', name.value));
+
+/** Static class names only: Tailwind scans the source and can't see classes built at runtime. */
+const spans: Record<string, string> = {
+  full: 'ag:@2xl:col-span-6 ag:@4xl:col-span-12',
+  two_thirds: 'ag:@2xl:col-span-6 ag:@4xl:col-span-8',
+  half: 'ag:@2xl:col-span-3 ag:@4xl:col-span-6',
+  third: 'ag:@2xl:col-span-3 ag:@4xl:col-span-4',
+};
+const span = (widget: string) => spans[session.layout.dashboard_sizes?.[widget] ?? 'full'] ?? spans.full;
+
+/** Path of a navigation item, when the customer has it. */
+const pathOf = (id: string) => items.value.find((item) => item.id === id)?.to;
 
 /** Configured shortcuts, or the first navigation tabs after the dashboard. */
 const shortcuts = computed(() => {
@@ -34,28 +57,94 @@ const shortcuts = computed(() => {
 
   return items.value.filter((item) => item.id !== 'dashboard' && item.id !== 'customer-logout').slice(0, 4);
 });
+
+const chartType = ref<'bar' | 'area'>('bar');
+const spending = computed(() => (data.value?.spending ?? []).map((month) => ({ label: month.label, value: month.total, formatted: month.formatted })));
+const statuses = computed(() => (data.value?.status_breakdown ?? []).map((status) => ({ label: status.label, value: status.count, color: TONE_COLORS[status.tone] })));
+
+const attention = computed<ListItem[]>(() =>
+  (data.value?.attention ?? []).map((item) => ({
+    id: item.id,
+    title: item.title,
+    description: item.text,
+    tone: item.tone,
+    icon: { pay_order: 'credit-card', card_expiring: 'credit-card', address_missing: 'map', subscription_on_hold: 'repeat' }[item.type] ?? 'alert-circle',
+    action: item.action ? { label: item.action.label, href: item.action.url } : undefined,
+  })),
+);
+
+const trendLabel = __('vs. previous 30 days', 'wc-account-genius');
 </script>
 
 <template>
-  <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="dashboard">
+  <div class="ag:grid ag:grid-cols-1 ag:gap-6 ag:@2xl:grid-cols-6 ag:@4xl:grid-cols-12" data-ag-view="dashboard">
     <template v-for="widget in widgets" :key="widget">
-      <AgCard v-if="widget === 'welcome'" data-ag-widget="welcome">
-        <h1 class="ag:text-2xl ag:leading-tight ag:text-(--ag-heading-color) ag:[font-weight:var(--ag-heading-weight)]">{{ title }}</h1>
+      <AgCard v-if="widget === 'welcome'" :class="span(widget)" data-ag-widget="welcome">
+        <h1 class="ag:text-xl ag:leading-tight ag:text-(--ag-heading-color) ag:[font-weight:var(--ag-heading-weight)] ag:@2xl:text-2xl">{{ title }}</h1>
         <p class="ag:mt-2 ag:whitespace-pre-line ag:text-muted">
           {{ settings.welcome_text || __('From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details.', 'wc-account-genius') }}
         </p>
       </AgCard>
 
-      <div v-else-if="widget === 'stats'" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-3" data-ag-widget="stats">
-        <template v-if="loading || !data"><AgSkeleton v-for="n in 3" :key="n" height="5rem" rounded="card" /></template>
+      <div v-else-if="widget === 'stats'" :class="['ag:grid ag:grid-cols-1 ag:gap-4 ag:@md:grid-cols-2 ag:@4xl:grid-cols-4', span(widget)]" data-ag-widget="stats">
+        <template v-if="loading || !data"><AgSkeleton v-for="n in 4" :key="n" height="8.5rem" rounded="card" /></template>
         <template v-else>
-          <AgStatTile :label="__('Orders', 'wc-account-genius')" :value="data.stats.orders" icon="cart" />
-          <AgStatTile :label="__('Total spent', 'wc-account-genius')" :value="data.stats.total_spent.formatted" icon="receipt" />
-          <AgStatTile :label="__('Downloads', 'wc-account-genius')" :value="data.stats.downloads" icon="arrow-in-down-square-half" />
+          <AgMetricCard :label="__('Orders', 'wc-account-genius')" :value="data.stats.orders" icon="cart" :trend="data.stats.trends.orders.change" :trend-label="trendLabel" :to="pathOf('orders')" />
+          <AgMetricCard
+            :label="__('Total spent', 'wc-account-genius')"
+            :value="data.stats.total_spent.formatted"
+            icon="wallet"
+            :trend="data.stats.trends.spent.change"
+            :trend-label="trendLabel"
+            :sparkline="data.spending.map((month) => month.total)"
+          />
+          <AgMetricCard
+            v-if="data.stats.subscriptions !== undefined"
+            :label="__('Active subscriptions', 'wc-account-genius')"
+            :value="data.stats.subscriptions"
+            icon="repeat"
+            :to="pathOf('subscriptions')"
+          />
+          <AgMetricCard v-else :label="__('Downloads', 'wc-account-genius')" :value="data.stats.downloads" icon="arrow-in-down-square-half" :to="pathOf('downloads')" />
+          <AgMetricCard
+            :label="__('Awaiting payment', 'wc-account-genius')"
+            :value="data.stats.pending_payment"
+            icon="clock"
+            :hint="data.stats.pending_payment ? __('Orders you can still pay', 'wc-account-genius') : __('Nothing pending', 'wc-account-genius')"
+          />
         </template>
       </div>
 
-      <AgCard v-else-if="widget === 'recent_orders'" :title="__('Recent orders', 'wc-account-genius')" data-ag-widget="recent-orders">
+      <AgCard v-else-if="widget === 'attention' && data && data.attention.length" :class="span(widget)" :title="__('Needs your attention', 'wc-account-genius')" data-ag-widget="attention">
+        <AgList :items="attention" />
+      </AgCard>
+
+      <AgCard v-else-if="widget === 'spending'" :class="span(widget)" :title="__('Spending', 'wc-account-genius')" :description="__('Paid orders in the last 12 months', 'wc-account-genius')" data-ag-widget="spending">
+        <template #actions>
+          <AgSegmented
+            v-model="chartType"
+            :label="__('Chart type', 'wc-account-genius')"
+            :options="[
+              { value: 'bar', label: __('Bars', 'wc-account-genius') },
+              { value: 'area', label: __('Line', 'wc-account-genius') },
+            ]"
+          />
+        </template>
+        <AgSkeleton v-if="loading || !data" height="220px" rounded="card" />
+        <template v-else>
+          <p class="ag:mb-4 ag:text-2xl ag:font-semibold ag:text-text">{{ data.spending_total.formatted }}</p>
+          <AgChartBar v-if="chartType === 'bar'" :data="spending" :label="__('Spending per month', 'wc-account-genius')" />
+          <AgChartArea v-else :data="spending" :label="__('Spending per month', 'wc-account-genius')" />
+        </template>
+      </AgCard>
+
+      <AgCard v-else-if="widget === 'status_breakdown'" :class="span(widget)" :title="__('Orders by status', 'wc-account-genius')" data-ag-widget="status-breakdown">
+        <AgSkeleton v-if="loading || !data" height="168px" rounded="card" />
+        <AgEmptyState v-else-if="statuses.length === 0" icon="pie-chart" :title="__('No orders yet', 'wc-account-genius')" />
+        <AgChartDonut v-else :segments="statuses" :label="__('Orders by status', 'wc-account-genius')" :total-label="__('orders', 'wc-account-genius')" />
+      </AgCard>
+
+      <AgCard v-else-if="widget === 'recent_orders'" :class="span(widget)" :title="__('Recent orders', 'wc-account-genius')" data-ag-widget="recent-orders">
         <template #actions>
           <AgButton :to="session.endpointPath('orders')" variant="ghost" size="sm" icon-end="chevron-right">{{ __('View all', 'wc-account-genius') }}</AgButton>
         </template>
@@ -68,14 +157,31 @@ const shortcuts = computed(() => {
         </div>
       </AgCard>
 
-      <AgCard v-else-if="widget === 'shortcuts' && shortcuts.length" :title="__('Shortcuts', 'wc-account-genius')" data-ag-widget="shortcuts">
+      <AgCard v-else-if="widget === 'next_renewal' && data && data.next_renewal" :class="span(widget)" :title="__('Next renewal', 'wc-account-genius')" data-ag-widget="next-renewal">
+        <div class="ag:flex ag:flex-col ag:items-center ag:gap-4 ag:text-center">
+          <AgProgress
+            variant="ring"
+            :value="Math.max(0, 100 - (data.next_renewal.days / 30) * 100)"
+            :display="sprintf(__('%d days', 'wc-account-genius'), data.next_renewal.days)"
+            :label="__('Days until the next renewal', 'wc-account-genius')"
+            :size="112"
+          />
+          <div>
+            <p class="ag:font-medium ag:text-text">{{ data.next_renewal.name }}</p>
+            <p class="ag:text-sm ag:text-muted">{{ data.next_renewal.date.formatted }} · {{ data.next_renewal.total.formatted }}</p>
+          </div>
+          <AgButton :href="data.next_renewal.url" variant="outline" size="sm" block>{{ __('View subscription', 'wc-account-genius') }}</AgButton>
+        </div>
+      </AgCard>
+
+      <AgCard v-else-if="widget === 'shortcuts' && shortcuts.length" :class="span(widget)" :title="__('Shortcuts', 'wc-account-genius')" data-ag-widget="shortcuts">
         <div class="ag:grid ag:grid-cols-2 ag:gap-3 ag:@2xl:grid-cols-4">
           <component
             :is="shortcut.to ? 'router-link' : 'a'"
             v-for="shortcut in shortcuts"
             :key="shortcut.id"
             v-bind="shortcut.to ? { to: shortcut.to } : { href: shortcut.href }"
-            class="ag:flex ag:flex-col ag:items-center ag:gap-2 ag:rounded-control ag:border ag:border-border ag:p-4 ag:text-center ag:text-sm ag:text-text ag:transition-colors ag:hover:border-primary ag:hover:text-primary"
+            class="ag:flex ag:min-h-11 ag:flex-col ag:items-center ag:gap-2 ag:rounded-control ag:border ag:border-border ag:p-4 ag:text-center ag:text-sm ag:text-text ag:transition-colors ag:hover:border-primary ag:hover:text-primary"
           >
             <AgIcon :icon="shortcut.icon ?? 'extension'" :size="26" />
             {{ shortcut.label }}
@@ -83,7 +189,9 @@ const shortcuts = computed(() => {
         </div>
       </AgCard>
 
-      <component :is="extraWidgets[widget]" v-else-if="extraWidgets[widget]" :data-ag-widget="widget" />
+      <div v-else-if="extraWidgets[widget]" :class="span(widget)">
+        <component :is="extraWidgets[widget]" :data-ag-widget="widget" />
+      </div>
     </template>
   </div>
 </template>

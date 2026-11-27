@@ -60,14 +60,7 @@ class Preview_Data {
 		$recent    = max( 1, (int) $this->settings->get( Dashboard_Module::ID, 'recent_orders', 3 ) );
 
 		$routes = array(
-			'customer/dashboard'         => array(
-				'stats'         => array(
-					'orders'      => count( $orders ),
-					'total_spent' => Formatter::money( $spent ),
-					'downloads'   => count( $downloads ),
-				),
-				'recent_orders' => array_slice( $summaries, 0, $recent ),
-			),
+			'customer/dashboard'         => $this->dashboard( $orders, $summaries, $downloads, $spent, $recent ),
 			'customer/navigation/counts' => array(
 				'counts' => array(
 					'orders'         => count( $orders ),
@@ -133,6 +126,93 @@ class Preview_Data {
 	 * @version 3.0.0
 	 * @return array[]
 	 */
+	/**
+	 * Sample answer of GET /customer/dashboard.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array[] $orders Sample orders.
+	 * @param array[] $summaries Their summaries.
+	 * @param array[] $downloads Sample downloads.
+	 * @param float   $spent Total spent.
+	 * @param int     $recent Recent orders to show.
+	 * @return array
+	 */
+	private function dashboard( array $orders, array $summaries, array $downloads, float $spent, int $recent ): array {
+		$amounts  = array( 89.9, 0, 149.9, 59.8, 0, 210.5, 129.9, 39.9, 0, 179.7, 99.9, 249.8 );
+		$spending = array();
+		$first    = strtotime( gmdate( 'Y-m-01' ) );
+
+		foreach ( $amounts as $index => $amount ) {
+			$time       = strtotime( '-' . ( count( $amounts ) - 1 - $index ) . ' months', $first );
+			$spending[] = array(
+				'month'     => gmdate( 'Y-m', $time ),
+				'label'     => date_i18n( 'M', $time ),
+				'total'     => $amount,
+				'formatted' => Formatter::money( $amount )['formatted'],
+				'orders'    => $amount > 0 ? 1 + $index % 2 : 0,
+			);
+		}
+
+		$statuses = array();
+
+		foreach ( $orders as $order ) {
+			$key = $order['status']['key'];
+
+			$statuses[ $key ]           = $statuses[ $key ] ?? array_merge( $order['status'], array( 'count' => 0 ) );
+			$statuses[ $key ]['count'] += 1;
+		}
+
+		$pending = array_values( array_filter( $orders, fn( $order ) => in_array( $order['status']['key'], array( 'pending', 'failed' ), true ) ) );
+		$renewal = strtotime( '+9 days' );
+
+		$subscriptions = function_exists( 'wcs_get_users_subscriptions' );
+		$stats         = array(
+			'orders'          => count( $orders ),
+			'total_spent'     => Formatter::money( $spent ),
+			'downloads'       => count( $downloads ),
+			'pending_payment' => count( $pending ),
+			'trends'          => array(
+				'orders' => array( 'current' => 3, 'previous' => 2, 'change' => 50.0 ),
+				'spent'  => array( 'current' => 349.7, 'previous' => 389.6, 'change' => -10.2 ),
+			),
+		);
+
+		// Same shape as the real answer: subscriptions only with WooCommerce Subscriptions.
+		if ( $subscriptions ) {
+			$stats['subscriptions'] = 1;
+		}
+
+		return array(
+			'stats'            => $stats,
+			'spending'         => $spending,
+			'spending_total'   => Formatter::money( array_sum( $amounts ) ),
+			'status_breakdown' => array_values( $statuses ),
+			'attention'        => array_map( fn( $order ) => array(
+				'id'     => 'pay-order-' . $order['id'],
+				'type'   => 'pay_order',
+				'tone'   => 'failed' === $order['status']['key'] ? 'danger' : 'warning',
+				/* translators: %s: order number */
+				'title'  => sprintf( __( 'Order #%s is waiting for payment', 'wc-account-genius' ), $order['number'] ),
+				'text'   => $order['total']['formatted'],
+				'action' => array( 'label' => __( 'Pay now', 'wc-account-genius' ), 'url' => '#' ),
+			), array_slice( $pending, 0, 2 ) ),
+			'next_renewal'     => ! $subscriptions ? null : array(
+				'id'     => 4120,
+				'number' => '4120',
+				'name'   => __( 'Monthly coffee box', 'wc-account-genius' ),
+				'date'   => array(
+					'iso'       => gmdate( DATE_ATOM, $renewal ),
+					'formatted' => date_i18n( (string) get_option( 'date_format' ), $renewal ),
+				),
+				'days'   => 9,
+				'total'  => Formatter::money( 59.9 ),
+				'url'    => '#',
+			),
+			'recent_orders'    => array_slice( $summaries, 0, $recent ),
+		);
+	}
+
 	private function orders(): array {
 		$billing  = $this->address_lines( 'billing' );
 		$shipping = $this->address_lines( 'shipping' );
