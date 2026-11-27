@@ -22,7 +22,7 @@ const inputId = computed(() => props.id ?? field?.id);
     :class="[
       'ag:relative ag:inline-flex ag:h-6 ag:w-11 ag:shrink-0 ag:items-center ag:rounded-full ag:transition-colors ag:duration-(--ag-duration)',
       'ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ag:disabled:cursor-not-allowed ag:disabled:opacity-60',
-      model ? 'ag:bg-primary' : 'ag:bg-border',
+      model ? 'ag:bg-primary' : 'ag:bg-(--ag-switch-off-bg,var(--ag-color-border))',
     ]"
     data-ag-component="switch"
     @click="model = !model"

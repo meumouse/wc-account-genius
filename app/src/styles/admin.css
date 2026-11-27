@@ -44,6 +44,8 @@
 }
 
 #ag-admin {
+  /* Off switch track: the border color is too faint on white for a control. */
+  --ag-switch-off-bg: #cbd5e1;
   font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 14px;
   color: var(--ag-color-text);

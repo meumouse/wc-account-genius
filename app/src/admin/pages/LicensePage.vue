@@ -82,7 +82,8 @@ const rollback = () =>
       </template>
 
       <div class="ag:grid ag:gap-5">
-        <AgNotice v-if="license.notice" :tone="license.notice.code === 'invalid' ? 'error' : 'warning'">{{ license.notice.message }}</AgNotice>
+        <!-- Without product keys the "not configured" notice above already explains it. -->
+        <AgNotice v-if="license.notice && license.configured" :tone="license.notice.code === 'invalid' ? 'error' : 'warning'">{{ license.notice.message }}</AgNotice>
 
         <AgDescriptionList
           v-if="license.has_key"
