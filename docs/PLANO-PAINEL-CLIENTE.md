@@ -1,6 +1,6 @@
 # Painel do cliente no formato dashboard — Plano de implementação
 
-> Status: proposta para revisão · 27/11/2026
+> Status: implementado (PC1–PC8, commits na branch `v3`) · 27/11/2026 — ver a seção 13 para o que foi entregue e o que ficou pendente
 > Referências: **TailAdmin** (demo.tailadmin.com) como linguagem visual e catálogo de padrões de interface;
 > captura do painel atual em modo Clássico na meumouse.com como alvo do modo Clássico.
 > Complementa o [PLANO-V3.md](PLANO-V3.md) (seções 4, 6 e 8). Nada aqui muda as regras do AGENTS.md:
@@ -431,14 +431,14 @@ status chega ao sino sem recarregar a página após a próxima navegação.
 
 ---
 
-## 11. Decisões a confirmar
+## 11. Decisões tomadas na implementação
 
-1. **Versão alvo:** PC1–PC3 entram na 3.0 (o shell novo vira padrão) e PC4–PC7 na 3.1? Ou tudo na 3.1?
-2. **Preset padrão:** o "Moderno" vira o visual padrão de instalações novas? Sites migrados da v2 mantêm o visual atual?
-3. **Notificações em tabela própria** (escala melhor) ou user meta limitado a N itens (mais simples, sem migração de banco)?
-4. **Zona de perigo:** oferecer "solicitar exclusão de conta" (pedido de privacidade do WordPress) ou não oferecer?
-5. **Mini-carrinho na topbar** usa a Store API do WooCommerce (sem jQuery dos fragments). Confirmar que entra no escopo.
-6. **Licenças, pontos e afiliados** ficam como add-ons (recomendado) ou algum deles vira módulo do core?
+1. **Versão:** tudo entrou na **3.0.0**, que ainda não foi publicada (nenhuma tag `v3.*`): os docblocks usam `@since 3.0.0`.
+2. **Preset:** o "Moderno" está disponível no customizer, mas **não** é o padrão; o padrão "Genius" continua. O shell do Canvas (`canvas_shell: app`), o Clássico em cards (`classic_shell: cards`), a navegação em linhas com divisórias, a lista de pedidos em linhas e o "carregar mais" viraram padrão (sites com o layout já salvo mantêm o que salvaram).
+3. **Notificações:** guardadas em **user meta** (50 por cliente), sem tabela nova e sem migração; a troca para tabela fica para quando houver volume que justifique.
+4. **Exclusão de dados:** oferecida como **pedido de privacidade do WordPress**, **desligada por padrão** (General → `privacy_erasure`); a cópia dos dados vem ligada. Nada é apagado sem a loja concluir o pedido em Ferramentas.
+5. **Carrinho na barra superior:** ícone com a **contagem** (lida no boot) e link para o carrinho; um mini-carrinho com itens e Store API ficou de fora.
+6. **Licenças, pontos e afiliados:** continuam como **add-ons**; o core oferece os componentes (`AgCopyField`, `AgMetricCard`, `AgList`…) e os pontos de extensão (contadores, condições, widgets, notificações).
 
 ## 12. Riscos
 
@@ -451,3 +451,23 @@ status chega ao sino sem recarregar a página após a próxima navegação.
 | Consultas pesadas (série de gastos, contadores) em clientes com muitos pedidos | agregação com `wc_get_orders` limitada a 12 meses, cache por usuário invalidado por hook de status |
 | Plugins de terceiros com HTML na Minha Conta destoando do visual | renderer `server` dentro do card de conteúdo, `.ag-raw` mantém o estilo do terceiro |
 | Configuração demais para o lojista | presets prontos e padrões bons; opções avançadas recolhidas no customizer |
+
+## 13. Entregue e pendências
+
+| Fase | Commit | Entregue |
+|---|---|---|
+| PC1 | `95f77f5` | Navegação com grupos, submenus, contadores, selos e condições; AgDrawer, AgPopover, AgBreadcrumb, AgDropdown com links; modal vira bottom sheet; preset "Moderno"; CSS global do Tailwind escopado no build; reduced motion |
+| PC2 | `81bc338` | Shell do Canvas: sidebar (expandida, trilho com hover, drawer), barra superior, breadcrumb, tema claro/escuro/auto, card e rodapé opcionais; opções de layout agrupadas |
+| PC3 | `a564dd8` | Shell Clássico em cards (captura de referência): card do cliente com ações do avatar, navegação em linhas, faixa de largura total sem rolagem lateral, sidebar fixa |
+| PC4 | `1d8bed5` | Dashboard em grade de 12 colunas com larguras por widget; métricas com tendência, gráficos SVG (barras, linha, rosca), pendências, próxima renovação |
+| PC5 | `a72fef4` | Pedidos com abas e contagens, busca, período, ordem, linhas/cards/tabela, carregar mais; detalhe com etapas, rastreio e documentos; downloads agrupados; cartões com a cara da bandeira |
+| PC6 | `54ddfe7` | Perfil com conclusão, dados e senha em modais, dispositivos conectados, pedidos de privacidade; login dividido no Canvas |
+| PC7 | `a4db208` | Notificações (sino), busca Ctrl K, carrinho, comunicado, "compre de novo", abas do tipo "seções" (texto, cards, FAQ, chamada, links) |
+| PC8 | — | Varredura responsiva no Chrome com viewport emulada (Canvas em 320, 768, 1024, 1280 e 1440 px; Clássico em 375 e 1366 px, sem rolagem lateral), auditoria de acessibilidade básica, orçamento de bundle no teste (`app/build/bundle-budget.test.ts`, 105 KB de 150 KB), documentação |
+
+**Pendente (não dá para fazer só com este ambiente):**
+- Matriz de temas: só o Twenty Twenty-Five está instalado no site de desenvolvimento; Storefront, Astra, Kadence, Blocksy, Woodmart, Flatsome, Hello e Divi precisam ser testados.
+- Dispositivos reais (Safari iOS, Samsung Internet) e leitores de tela; a varredura foi feita no Chrome com viewport emulada.
+- Regressão visual automatizada dos presets e testes E2E (Playwright) continuam no plano da Fase 8 do PLANO-V3.
+- Tradução das strings das abas de seções pelo WPML/Polylang (os blocos ainda não passam pelo `Account_Genius/Tabs/Localize` campo a campo).
+

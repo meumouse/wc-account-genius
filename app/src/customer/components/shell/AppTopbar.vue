@@ -50,7 +50,7 @@ const schemeLabel = computed(
       :aria-expanded="navigationOpen"
       @click="$emit('toggle-navigation')"
     />
-    <span class="ag:contents ag:lg:hidden"><StoreBrand class="ag:max-w-[40vw]" /></span>
+    <span class="ag:contents ag:lg:hidden ag:max-[359px]:hidden"><StoreBrand class="ag:max-w-[40vw]" /></span>
 
     <div class="ag:flex ag:min-w-0 ag:flex-1 ag:items-center ag:justify-end ag:md:justify-start">
       <SearchPalette v-if="general.search !== false" :compact="!wide" />

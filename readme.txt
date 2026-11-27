@@ -110,3 +110,9 @@ automatically and kept for rollback.
 * New: extension APIs for add-ons (PHP hooks and JavaScript).
 * New: distribution through the Modular Distribution Service (MDS).
 * Version 2 settings are migrated automatically.
+* New: dashboard layout for Canvas mode (collapsible sidebar, top bar with search, cart, notifications, light/dark switch and account menu) and a cards layout for Classic mode.
+* New: navigation groups, submenus, counters, badges and visibility conditions.
+* New: dashboard widgets on a grid with per-widget widths: metrics with trends, spending chart, orders by status, items that need attention, next renewal, buy again.
+* New: order list with status tabs, search, period and sort; order progress, shipment tracking and documents.
+* New: profile page with signed-in devices and personal data requests.
+* New: notifications, Ctrl K search, store announcements and pages built from blocks.

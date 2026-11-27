@@ -16,6 +16,16 @@ report problems); "Works as-is" means nothing specific is needed.
 - Endpoints added by other plugins render their own HTML inside the panel (`server` renderer) until
   an integration renders them in Vue, so their scripts and forms keep working.
 
+## Screens
+
+The Canvas dashboard reads the viewport (sidebar from 1024 px, a rail of icons until 1280 px, a
+drawer below 1024 px); everything inside the panel reads the width the panel gets (container
+queries), so the Classic panel adapts to the theme column. Checked without horizontal scrolling in
+Chrome with emulated viewports: Canvas at 320 px (dashboard, orders, order, account, downloads,
+addresses, payment methods), 768 and 1024 px (dashboard, orders, order, account, downloads) and
+1280–1440 px; Classic in Twenty Twenty-Five at 375 and 1366 px. Still to check on real devices:
+Safari on iOS and Samsung Internet.
+
 ## Themes
 
 | Theme | Status | Notes |
