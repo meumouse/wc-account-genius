@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b17aa440ded49596501e730bd11820a9",
+    "content-hash": "e6a727faad256e9928e94d215da9b9d8",
     "packages": [
         {
             "name": "enshrined/svg-sanitize",
@@ -53,16 +53,16 @@
         },
         {
             "name": "meumouse/mds-php-sdk",
-            "version": "v1.3.0",
+            "version": "v1.4.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/meumouse/mds-php-sdk.git",
-                "reference": "fdf8d1dd6741ee133c2d8f22fd16ca68e99e542d"
+                "reference": "b10ca35f5e638a67e2898f17fc7bd2ca431c0f28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/meumouse/mds-php-sdk/zipball/fdf8d1dd6741ee133c2d8f22fd16ca68e99e542d",
-                "reference": "fdf8d1dd6741ee133c2d8f22fd16ca68e99e542d",
+                "url": "https://api.github.com/repos/meumouse/mds-php-sdk/zipball/b10ca35f5e638a67e2898f17fc7bd2ca431c0f28",
+                "reference": "b10ca35f5e638a67e2898f17fc7bd2ca431c0f28",
                 "shasum": ""
             },
             "require": {
@@ -108,7 +108,7 @@
                 "issues": "https://github.com/meumouse/mds-php-sdk/issues",
                 "source": "https://github.com/meumouse/mds-php-sdk"
             },
-            "time": "2026-08-27T15:40:15+00:00"
+            "time": "2026-11-25T01:32:47+00:00"
         }
     ],
     "packages-dev": [

@@ -103,7 +103,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **License (MDS)** gates updates and version downloads only. Product slug `account-genius` (SDK hooks
   and options `mds_account_genius_*`). The public product keys are bundled in `Core\License` or set in
   wp-config.php (`ACCOUNT_GENIUS_MDS_API_KEY`, `ACCOUNT_GENIUS_MDS_PUBLIC_KEY`); without them the SDK
-  is not registered and the license screen says licensing is unavailable.
+  is not registered and the license screen says licensing is unavailable. SDK `^1.4`: activation
+  failures carry the SDK's diagnosis (`ApiException::user_message()`: blocked HTTP, site clock, CA
+  certificates, timeout) to the license screen.
 - **Appearance**: `Appearance\Token_Schema` (global tokens) and `Component_Schema` (per-component
   properties, `--ag-<component>-<property>`, defaulting to `{global.token}` references) are the source
   of truth; `Css_Compiler` emits every variable on `#ag-customer` (light, `[data-ag-theme=dark]`,

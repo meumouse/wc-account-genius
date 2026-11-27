@@ -572,7 +572,9 @@ class License {
 	}
 
 	/**
-	 * 502: the licensing server could not be reached.
+	 * 502: the licensing server could not be reached or its answer could not be trusted. The message
+	 * names the likely cause (blocked HTTP, wrong site clock, missing CA certificates, timeout…), as
+	 * the SDK words it since 1.4.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -580,12 +582,15 @@ class License {
 	 * @return WP_Error
 	 */
 	private static function upstream_error( ApiException $e ): WP_Error {
+		$message = method_exists( $e, 'user_message' ) ? (string) $e->user_message() : '';
+
 		return new WP_Error(
 			'account_genius_upstream_error',
-			__( 'Could not reach the licensing server. Please try again.', 'wc-account-genius' ),
+			'' !== $message ? $message : __( 'Could not reach the licensing server. Please try again.', 'wc-account-genius' ),
 			array(
 				'status' => 502,
-				'reason' => $e->error_code(),
+				'reason' => method_exists( $e, 'reason' ) ? $e->reason() : $e->error_code(),
+				'code'   => $e->error_code(),
 			)
 		);
 	}
