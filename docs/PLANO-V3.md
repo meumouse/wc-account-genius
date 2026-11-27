@@ -236,7 +236,9 @@ Não usamos a WC REST API v3 no cliente: ela exige chaves ou capabilities de ges
 
 ## 7. Painel de configurações (admin)
 
-Uma app Vue montada em `Account Genius` no menu do WooCommerce, com rotas por hash, como no Headpress.
+Uma app Vue montada no menu próprio **Account Genius** (fora do menu do WooCommerce), com as
+subpáginas Configurações, Ferramentas e Licença e rotas por hash, como no Headpress. As abas
+(Geral, Navegação, Painel, Aparência, Ícones) ficam só em Configurações.
 O visual segue o design system de admin da MeuMouse (o mesmo do Joinotify): cabeçalho com a logo do
 Account Genius, abas segmentadas, painel branco com linhas de configuração (título e descrição à
 esquerda, controle à direita) e uma barra de salvar fixa por tela. Os componentes do cliente recebem

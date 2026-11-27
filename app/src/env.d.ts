@@ -17,6 +17,10 @@ interface AccountGeniusAdminConfig {
   version: string;
   /** URL of app/dist/icons/boxicons.json (icon picker). */
   iconsCatalogUrl?: string;
+  /** Screen of the Account Genius menu this page renders (Admin\Menu). */
+  page?: string;
+  /** Title and URL of every screen of the menu, keyed by screen id. */
+  pages?: Record<string, { title: string; url: string }>;
 }
 
 /** Data printed by PHP next to the customer panel (Frontend\Assets). */

@@ -82,8 +82,13 @@ async function reset(): Promise<void> {
 }
 
 async function copyStatus(): Promise<void> {
-  await navigator.clipboard.writeText((status.value ?? []).map((row) => `${row.label}: ${row.value}`).join('\n'));
-  toasts.success(__('Copied to the clipboard.', 'wc-account-genius'));
+  try {
+    await navigator.clipboard.writeText((status.value ?? []).map((row) => `${row.label}: ${row.value}`).join('\n'));
+    toasts.success(__('Copied to the clipboard.', 'wc-account-genius'));
+  } catch {
+    // No clipboard access (insecure origin, denied permission): the rows stay on screen to copy by hand.
+    toasts.error(__('The browser did not allow copying. Select the rows and copy them by hand.', 'wc-account-genius'));
+  }
 }
 </script>
 

@@ -80,7 +80,7 @@ msgstr ""
 msgid "Account details changed successfully."
 msgstr ""
 
-#: admin/src/Admin/Menu.php:83 admin/src/Integrations/Block.php:63 admin/src/Integrations/Block.php:116 admin/src/Tools/Tools_Service.php:177 app/src/admin/ui/BrandMark.vue:23 app/src/admin/ui/PageHeader.vue:24
+#: admin/src/Admin/Menu.php:157 admin/src/Admin/Menu.php:158 admin/src/Integrations/Block.php:63 admin/src/Integrations/Block.php:116 admin/src/Tools/Tools_Service.php:177 app/src/admin/ui/BrandMark.vue:23 app/src/admin/ui/PageHeader.vue:24 app/src/admin/ui/ToastStack.vue:60
 msgid "Account Genius"
 msgstr ""
 
@@ -92,6 +92,10 @@ msgstr ""
 msgid "Account Genius is missing its dependencies. Run \"composer install\" in the plugin admin directory or install a release package."
 msgstr ""
 
+#: admin/src/Admin/Menu.php:73
+msgid "Account Genius license"
+msgstr ""
+
 #: wc-account-genius.php:39
 msgid "Account Genius requires PHP 8.1 or newer. The plugin is inactive until PHP is updated."
 msgstr ""
@@ -101,8 +105,12 @@ msgstr ""
 msgid "Account Genius requires WooCommerce %s or newer to be installed and active."
 msgstr ""
 
-#: admin/src/Admin/Menu.php:79 admin/src/Admin/Menu.php:82 app/src/admin/App.vue:63
+#: admin/src/Admin/Menu.php:63 app/src/admin/App.vue:76
 msgid "Account Genius settings"
+msgstr ""
+
+#: admin/src/Admin/Menu.php:68
+msgid "Account Genius tools"
 msgstr ""
 
 #: app/src/customer/components/MobileNav.vue:79
@@ -113,15 +121,15 @@ msgstr ""
 msgid "Account not found."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:131 app/src/customer/views/OrdersView.vue:76
+#: app/src/admin/pages/LicensePage.vue:132 app/src/customer/views/OrdersView.vue:76
 msgid "Actions"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:106
+#: app/src/admin/pages/LicensePage.vue:107
 msgid "Activate"
 msgstr ""
 
-#: app/src/admin/router/index.ts:19
+#: app/src/admin/router/index.ts:29
 msgid "Activate your license to receive updates and earlier versions."
 msgstr ""
 
@@ -129,7 +137,7 @@ msgstr ""
 msgid "Activate your license to receive updates and version downloads. Every feature keeps working without one."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:94
+#: app/src/admin/pages/LicensePage.vue:95
 msgid "Activations"
 msgstr ""
 
@@ -218,7 +226,7 @@ msgstr ""
 msgid "App build"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:115 app/src/admin/router/index.ts:17
+#: app/src/admin/pages/ToolsPage.vue:120 app/src/admin/router/index.ts:22
 msgid "Appearance"
 msgstr ""
 
@@ -410,15 +418,15 @@ msgstr ""
 msgid "Changes are disabled in the preview."
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:133
+#: app/src/admin/pages/ToolsPage.vue:138
 msgid "Check"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:125
+#: app/src/admin/pages/LicensePage.vue:126
 msgid "Check for updates"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:113
+#: app/src/admin/pages/LicensePage.vue:114
 msgid "Check now"
 msgstr ""
 
@@ -442,7 +450,7 @@ msgstr ""
 msgid "Choose an endpoint"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:96
+#: app/src/admin/pages/ToolsPage.vue:101
 msgid "Choose an export file to import"
 msgstr ""
 
@@ -478,10 +486,6 @@ msgstr ""
 msgid "Choose which blocks the dashboard shows, and their order."
 msgstr ""
 
-#: app/src/admin/router/index.ts:15
-msgid "Choose, order and rename the tabs customers see in the My Account panel."
-msgstr ""
-
 #: admin/src/Modules/General/General_Module.php:134
 msgid "Classic (inside the theme)"
 msgstr ""
@@ -494,7 +498,7 @@ msgstr ""
 msgid "Clean and bright, with a blue accent. The default look."
 msgstr ""
 
-#: app/src/customer/components/MobileNav.vue:84 app/src/shared/ui/AgModal.vue:99
+#: app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:84 app/src/shared/ui/AgModal.vue:99
 msgid "Close"
 msgstr ""
 
@@ -538,8 +542,12 @@ msgstr ""
 msgid "Completed text"
 msgstr ""
 
-#: app/src/admin/App.vue:49 app/src/admin/appearance/ComponentsPanel.vue:68 app/src/admin/pages/AppearancePage.vue:46
+#: app/src/admin/appearance/ComponentsPanel.vue:68 app/src/admin/pages/AppearancePage.vue:46
 msgid "Components"
+msgstr ""
+
+#: app/src/admin/App.vue:32
+msgid "Configure the customer panel that replaces the WooCommerce My Account page: how it renders, its navigation, dashboard, appearance and icons."
 msgstr ""
 
 #: app/src/shared/ui/AgConfirmDialog.vue:23
@@ -562,11 +570,11 @@ msgstr ""
 msgid "Control corners"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:86
+#: app/src/admin/pages/ToolsPage.vue:87
 msgid "Copied to the clipboard."
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:125
+#: app/src/admin/pages/ToolsPage.vue:130
 msgid "Copy"
 msgstr ""
 
@@ -590,7 +598,7 @@ msgstr ""
 msgid "Could not load the appearance"
 msgstr ""
 
-#: app/src/admin/App.vue:70
+#: app/src/admin/App.vue:74
 msgid "Could not load the settings"
 msgstr ""
 
@@ -662,7 +670,7 @@ msgstr ""
 msgid "Dark colors apply when the color scheme is Dark, or Follow the device on a device in dark mode."
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:57 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:51 app/src/admin/router/index.ts:16
+#: admin/src/Account/Tab_Repository.php:57 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:51 app/src/admin/router/index.ts:21
 msgid "Dashboard"
 msgstr ""
 
@@ -674,7 +682,7 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:112
+#: app/src/admin/pages/LicensePage.vue:113
 msgid "Deactivate on this site"
 msgstr ""
 
@@ -742,7 +750,7 @@ msgstr ""
 msgid "Display name cannot be changed to email address due to privacy concern."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:96
+#: app/src/admin/pages/LicensePage.vue:97
 msgid "Domain"
 msgstr ""
 
@@ -881,11 +889,11 @@ msgstr ""
 msgid "Every save is kept (the last 20). Restoring a version saves it as the current appearance."
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:111
+#: app/src/admin/pages/ToolsPage.vue:116
 msgid "Everything"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:93
+#: app/src/admin/pages/LicensePage.vue:94
 msgid "Expires"
 msgstr ""
 
@@ -897,7 +905,7 @@ msgstr ""
 msgid "Expires on %s"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:92
+#: app/src/admin/pages/ToolsPage.vue:97
 msgid "Export and import"
 msgstr ""
 
@@ -905,11 +913,11 @@ msgstr ""
 msgid "Export appearance"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:94
+#: app/src/admin/pages/ToolsPage.vue:99
 msgid "Export settings"
 msgstr ""
 
-#: app/src/admin/router/index.ts:20
+#: app/src/admin/router/index.ts:28
 msgid "Export, import or reset the settings and review the system status."
 msgstr ""
 
@@ -917,7 +925,7 @@ msgstr ""
 msgid "Fair"
 msgstr ""
 
-#: app/src/admin/pages/GeneralPage.vue:44 app/src/admin/pages/ToolsPage.vue:113
+#: app/src/admin/pages/GeneralPage.vue:44 app/src/admin/pages/ToolsPage.vue:118
 msgid "Features"
 msgstr ""
 
@@ -965,7 +973,7 @@ msgstr ""
 msgid "Full width"
 msgstr ""
 
-#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:14
+#: admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:19
 msgid "General"
 msgstr ""
 
@@ -981,7 +989,7 @@ msgstr ""
 msgid "Ghost text"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:105
+#: app/src/admin/pages/ToolsPage.vue:110
 msgid "Go back to the default configuration."
 msgstr ""
 
@@ -1057,7 +1065,7 @@ msgstr ""
 msgid "Icon not found."
 msgstr ""
 
-#: app/src/admin/router/index.ts:18
+#: app/src/admin/router/index.ts:23
 msgid "Icons"
 msgstr ""
 
@@ -1093,7 +1101,7 @@ msgstr ""
 msgid "Import finished."
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:99
+#: app/src/admin/pages/ToolsPage.vue:104
 msgid "Imported:"
 msgstr ""
 
@@ -1121,24 +1129,20 @@ msgstr ""
 msgid "Initials"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:140
+#: app/src/admin/pages/LicensePage.vue:141
 msgid "Install"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:148
+#: app/src/admin/pages/LicensePage.vue:149
 msgid "Install version %s?"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:136
+#: app/src/admin/pages/LicensePage.vue:137
 msgid "Installed"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:119
+#: app/src/admin/pages/LicensePage.vue:120
 msgid "Installed version: %s"
-msgstr ""
-
-#: app/src/admin/App.vue:50
-msgid "Internal catalog of the customer panel components."
 msgstr ""
 
 #: admin/src/Appearance/Appearance_Service.php:181 admin/src/Appearance/Appearance_Service.php:204 admin/src/Appearance/Appearance_Service.php:224
@@ -1173,7 +1177,7 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:91
+#: app/src/admin/pages/LicensePage.vue:92
 msgid "Key"
 msgstr ""
 
@@ -1189,7 +1193,7 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:95
+#: app/src/admin/pages/LicensePage.vue:96
 msgid "Last check"
 msgstr ""
 
@@ -1221,7 +1225,7 @@ msgstr ""
 msgid "Letter case"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:77 app/src/admin/router/index.ts:19
+#: admin/src/Admin/Menu.php:72 app/src/admin/pages/LicensePage.vue:77 app/src/admin/router/index.ts:29
 msgid "License"
 msgstr ""
 
@@ -1229,7 +1233,7 @@ msgstr ""
 msgid "License activated."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:102
+#: app/src/admin/pages/LicensePage.vue:103
 msgid "License key"
 msgstr ""
 
@@ -1273,7 +1277,7 @@ msgstr ""
 msgid "List"
 msgstr ""
 
-#: admin/src/Admin/Views/App_View.php:50
+#: admin/src/Admin/Views/App_View.php:51
 msgid "Loading Account Genius…"
 msgstr ""
 
@@ -1365,7 +1369,7 @@ msgstr ""
 msgid "Move down"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:92
+#: app/src/admin/pages/ToolsPage.vue:97
 msgid "Move the settings, navigation and appearance between sites."
 msgstr ""
 
@@ -1397,7 +1401,7 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:85 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:114 app/src/admin/router/index.ts:15
+#: admin/src/Appearance/Component_Schema.php:85 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:119 app/src/admin/router/index.ts:20
 msgid "Navigation"
 msgstr ""
 
@@ -1705,10 +1709,6 @@ msgstr ""
 msgid "Pick a component, or turn on \"Select in preview\" and click it in the preview."
 msgstr ""
 
-#: app/src/admin/router/index.ts:16
-msgid "Pick the widgets shown on the customer dashboard."
-msgstr ""
-
 #: admin/src/Appearance/Layout_Schema.php:47
 msgid "Pills"
 msgstr ""
@@ -1729,7 +1729,7 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:92
+#: app/src/admin/pages/LicensePage.vue:93
 msgid "Plan"
 msgstr ""
 
@@ -1769,7 +1769,7 @@ msgstr ""
 msgid "Previous page"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:126
+#: app/src/admin/pages/LicensePage.vue:127
 msgid "Previous versions"
 msgstr ""
 
@@ -1797,7 +1797,7 @@ msgstr ""
 msgid "Privacy policy"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:133
+#: app/src/admin/pages/ToolsPage.vue:138
 msgid "Problem"
 msgstr ""
 
@@ -1825,7 +1825,7 @@ msgstr ""
 msgid "Profile pictures are disabled."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:131
+#: app/src/admin/pages/LicensePage.vue:132
 msgid "Published"
 msgstr ""
 
@@ -1897,7 +1897,7 @@ msgstr ""
 msgid "Render mode"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:111
+#: app/src/admin/pages/LicensePage.vue:112
 msgid "Renew"
 msgstr ""
 
@@ -1922,7 +1922,7 @@ msgstr ""
 msgid "Requires: %s."
 msgstr ""
 
-#: app/src/admin/appearance/ComponentsPanel.vue:69 app/src/admin/pages/ToolsPage.vue:105 app/src/admin/pages/ToolsPage.vue:119 app/src/admin/pages/ToolsPage.vue:145
+#: app/src/admin/appearance/ComponentsPanel.vue:69 app/src/admin/pages/ToolsPage.vue:110 app/src/admin/pages/ToolsPage.vue:124 app/src/admin/pages/ToolsPage.vue:150
 msgid "Reset"
 msgstr ""
 
@@ -1934,7 +1934,7 @@ msgstr ""
 msgid "Reset password"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:141
+#: app/src/admin/pages/ToolsPage.vue:146
 msgid "Reset the configuration?"
 msgstr ""
 
@@ -2046,7 +2046,7 @@ msgstr ""
 msgid "Set a new password"
 msgstr ""
 
-#: admin/src/Admin/Menu.php:103 app/src/admin/pages/ToolsPage.vue:112
+#: admin/src/Admin/Menu.php:62 admin/src/Admin/Menu.php:186 app/src/admin/App.vue:31 app/src/admin/pages/ToolsPage.vue:117
 msgid "Settings"
 msgstr ""
 
@@ -2114,7 +2114,7 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:100
+#: app/src/admin/pages/ToolsPage.vue:105
 msgid "Skipped (invalid):"
 msgstr ""
 
@@ -2180,10 +2180,6 @@ msgstr ""
 
 #: app/src/shared/ui/AgPasswordInput.vue:29
 msgid "Strong"
-msgstr ""
-
-#: app/src/admin/router/index.ts:17
-msgid "Style the customer panel with presets, colors and components, previewed live."
 msgstr ""
 
 #: app/src/admin/pages/AppearancePage.vue:45
@@ -2254,7 +2250,7 @@ msgstr ""
 msgid "System sans-serif"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:123
+#: app/src/admin/pages/ToolsPage.vue:128
 msgid "System status"
 msgstr ""
 
@@ -2299,8 +2295,12 @@ msgstr ""
 msgid "The \"%s\" tab can be hidden but not removed."
 msgstr ""
 
-#: admin/src/Admin/Views/App_View.php:46
+#: admin/src/Admin/Views/App_View.php:47
 msgid "The Account Genius admin app has not been built. Run \"npm run build:app\" in the plugin directory, or install a release package."
+msgstr ""
+
+#: app/src/admin/pages/ToolsPage.vue:90
+msgid "The browser did not allow copying. Select the rows and copy them by hand."
 msgstr ""
 
 #: admin/src/Integrations/Block.php:117
@@ -2348,7 +2348,7 @@ msgstr ""
 msgid "The picture must be smaller than %d KB."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:149
+#: app/src/admin/pages/LicensePage.vue:150
 msgid "The plugin files are replaced by this version. Settings are kept."
 msgstr ""
 
@@ -2380,7 +2380,7 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: app/src/admin/pages/ToolsPage.vue:142
+#: app/src/admin/pages/ToolsPage.vue:147
 msgid "This cannot be undone. Export your settings first if you may need them."
 msgstr ""
 
@@ -2432,7 +2432,7 @@ msgstr ""
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
-#: app/src/admin/router/index.ts:20
+#: admin/src/Admin/Menu.php:67 app/src/admin/router/index.ts:28
 msgid "Tools"
 msgstr ""
 
@@ -2468,10 +2468,6 @@ msgstr ""
 msgid "Turn optional features on or off."
 msgstr ""
 
-#: app/src/admin/router/index.ts:14
-msgid "Turn the customer panel on, choose how it renders and enable optional features."
-msgstr ""
-
 #: app/src/admin/components/TabEditor.vue:100
 msgid "Type"
 msgstr ""
@@ -2500,11 +2496,11 @@ msgstr ""
 msgid "Unlimited downloads"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:122
+#: app/src/admin/pages/LicensePage.vue:123
 msgid "Update now"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:117
+#: app/src/admin/pages/LicensePage.vue:118
 msgid "Updates"
 msgstr ""
 
@@ -2522,10 +2518,6 @@ msgstr ""
 
 #: app/src/admin/icons/IconPicker.vue:103
 msgid "Upload your own icons on the Icons screen."
-msgstr ""
-
-#: app/src/admin/router/index.ts:18
-msgid "Upload your own SVG icons for tabs and widgets."
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:32
@@ -2576,7 +2568,7 @@ msgstr ""
 msgid "Value source"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:131
+#: app/src/admin/pages/LicensePage.vue:132
 msgid "Version"
 msgstr ""
 
@@ -2584,7 +2576,7 @@ msgstr ""
 msgid "Version %s installed. Reloading…"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:121
+#: app/src/admin/pages/LicensePage.vue:122
 msgid "Version %s is available."
 msgstr ""
 
@@ -2616,7 +2608,7 @@ msgstr ""
 msgid "View all"
 msgstr ""
 
-#: app/src/admin/App.vue:57
+#: app/src/admin/App.vue:64
 msgid "View customer panel"
 msgstr ""
 
@@ -2716,7 +2708,7 @@ msgstr ""
 msgid "You have not set up this address yet."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:121
+#: app/src/admin/pages/LicensePage.vue:122
 msgid "You have the latest version."
 msgstr ""
 
@@ -2728,7 +2720,7 @@ msgstr ""
 msgid "You have unsaved changes."
 msgstr ""
 
-#: app/src/admin/App.vue:33
+#: app/src/admin/App.vue:43
 msgid "You have unsaved changes. Leave this screen and discard them?"
 msgstr ""
 

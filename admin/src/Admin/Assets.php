@@ -53,7 +53,7 @@ class Assets {
 	}
 
 	/**
-	 * Enqueue the app on the Account Genius screen only.
+	 * Enqueue the app on the Account Genius screens only.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -61,7 +61,9 @@ class Assets {
 	 * @return void
 	 */
 	public function enqueue( $hook_suffix ): void {
-		if ( ! Menu::is_screen( (string) $hook_suffix ) || ! $this->vite->enqueue( self::ENTRY, self::HANDLE, array( 'wp-i18n' ) ) ) {
+		$screen = Menu::screen( (string) $hook_suffix );
+
+		if ( null === $screen || ! $this->vite->enqueue( self::ENTRY, self::HANDLE, array( 'wp-i18n' ) ) ) {
 			return;
 		}
 
@@ -83,6 +85,8 @@ class Assets {
 			'adminUrl'        => esc_url_raw( admin_url() ),
 			'version'         => ACCOUNT_GENIUS_VERSION,
 			'iconsCatalogUrl' => esc_url_raw( ACCOUNT_GENIUS_URL . 'app/dist/icons/boxicons.json' ),
+			'page'            => $screen,
+			'pages'           => Menu::client_pages(),
 		) );
 
 		/**

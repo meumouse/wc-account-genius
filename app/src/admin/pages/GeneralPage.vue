@@ -43,7 +43,7 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
 
     <SectionCard v-if="optional.length" plain :title="__('Features', 'wc-account-genius')" :description="__('Turn optional features on or off.', 'wc-account-genius')">
       <ul class="ag:grid ag:gap-3 ag:@3xl:grid-cols-2">
-        <li v-for="module in optional" :key="module.id" class="ag:flex ag:items-center ag:gap-4 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:p-4 ag:transition-shadow ag:hover:shadow-soft">
+        <li v-for="module in optional" :key="module.id" class="ag:flex ag:items-center ag:gap-4 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:p-4">
           <span class="ag:flex ag:size-11 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
             <AgIcon :icon="module.icon" :size="22" />
           </span>

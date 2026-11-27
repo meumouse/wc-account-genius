@@ -49,9 +49,9 @@ theme header and footer (Canvas), and restyle every component visually to match 
 == Installation ==
 
 1. Upload the plugin and activate it (WooCommerce must be active).
-2. Go to WooCommerce → Account Genius to choose the render mode, arrange the navigation and design the
+2. Go to Account Genius → Settings to choose the render mode, arrange the navigation and design the
    panel in Appearance.
-3. Enter your license key under License to receive updates.
+3. Enter your license key under Account Genius → License to receive updates.
 
 == Frequently Asked Questions ==
 

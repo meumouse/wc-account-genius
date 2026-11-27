@@ -41,6 +41,15 @@
   --color-brand-ink: #1c2a39;
 
   --shadow-soft: 0 18px 50px rgb(16 32 51 / 0.12);
+  --shadow-toast: 0 0.275rem 1.25rem rgb(11 15 25 / 0.05), 0 0.25rem 0.5625rem rgb(11 15 25 / 0.03);
+
+  /* Toast countdown bar; the duration is set per toast (its timeout). */
+  --animate-ag-toast-progress: ag-toast-progress 4s linear forwards;
+
+  @keyframes ag-toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
 }
 
 #ag-admin {

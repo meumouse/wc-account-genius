@@ -66,7 +66,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Auth/                Auth_Service (login, register, lost/reset password, logout)
   src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
-  src/Admin/               Menu (WooCommerce submenu), Assets, Views/App_View (mount point)
+  src/Admin/               Menu (top-level menu: Settings, Tools, License), Assets, Views/App_View (mount point)
   src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Preview,
                            Preview_Data, Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
@@ -161,8 +161,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   Only things tied to the device itself (the phone bottom bar) read the viewport.
 - Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
   the hash.
-- **Admin panel** (`src/admin`): screens are listed once in `router/index.ts` (`screens`: menu and
-  routes). State comes from `stores/app.ts` (GET /admin/bootstrap); every route has a typed function
+- **Admin panel** (`src/admin`): `Admin\Menu` registers the top-level **Account Genius** menu with
+  three wp-admin screens (Settings `account-genius`, Tools `account-genius-tools`, License
+  `account-genius-license`). Each mounts the same app with `data-page`; `screen.ts` reads it
+  (`currentPage`, `pageUrl()`). The Settings sections are listed once in `router/index.ts`
+  (`screens`: tabs and routes); Tools and License are `pageScreens`. State comes from `stores/app.ts` (GET /admin/bootstrap); every route has a typed function
   in `api.ts`. Module settings render from their PHP schema through `schema/SchemaForm.vue` and
   `ModuleSettingsCard` (save, discard, 422 field errors): adding a setting needs no Vue code. Field
   types map to components in `schema/registry.ts`.
@@ -180,8 +183,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `Account_Genius/Customer/Vue_Endpoints`). Tabs reach customers through `Tab_Repository::display()`
   (`Account_Genius/Tabs/Localize`, where WPML/Polylang translate them); `all()` is the raw list.
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
-  `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs` (one tab per
-  entry of `screens`) → `ui/SettingsPanel` holding the routed screen → `ui/SettingsActionBar`.
+  full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
+  (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →
+  `ui/SettingsActionBar`. Tools, License and the appearance editor render their own cards without
+  the panel. Toasts are `ui/ToastStack` (colored header, close button, countdown bar), fed by the
+  shared `useToasts()`. No hover shadows on admin components.
   Screens group content in `ui/SectionCard` (`plain` inside the panel, carded for tools) and settings
   in `ui/FieldRow` (title and description left, control right; the field renderer uses it). The
   customer components (`Ag*`) take the admin look from `Appearance\Admin_Theme`, compiled on
@@ -232,7 +238,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 | Constants | `ACCOUNT_GENIUS_*` | `ACCOUNT_GENIUS_VERSION`, `ACCOUNT_GENIUS_REST_NAMESPACE` |
 | Options / transients | `account_genius_*` | `account_genius_settings`, `account_genius_db_version` |
 | Capability | `manage_account_genius` | granted to administrator and shop_manager |
-| Admin page slug | `account-genius` | WooCommerce → Account Genius |
+| Admin page slugs | `account-genius`, `account-genius-tools`, `account-genius-license` | Account Genius → Settings, Tools, License |
 | Script handles | `account-genius-admin`, `account-genius-customer` | |
 | JS globals | `accountGeniusAdmin`, `accountGeniusCustomer` | |
 | CSS | prefix `ag:`, variables `--ag-*`, ids `#ag-admin`, `#ag-customer` | |

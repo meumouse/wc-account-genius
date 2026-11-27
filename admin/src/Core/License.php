@@ -723,7 +723,7 @@ class License {
 	 * @return string
 	 */
 	public function settings_url(): string {
-		return Menu::url() . '#/license';
+		return Menu::url( 'license' );
 	}
 
 	/**

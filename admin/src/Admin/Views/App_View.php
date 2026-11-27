@@ -21,9 +21,10 @@ class App_View {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
+	 * @param string $page Screen id rendered by the app (settings, tools or license).
 	 * @param string $title Screen title for assistive technology.
 	 */
-	public function __construct( private string $title ) {}
+	public function __construct( private string $page, private string $title ) {}
 
 	/**
 	 * Print the mount point.
@@ -47,7 +48,7 @@ class App_View {
 			);
 		}
 
-		echo '<div id="ag-admin" data-ag-theme="light" aria-busy="true"><span class="screen-reader-text">' . esc_html__( 'Loading Account Genius…', 'wc-account-genius' ) . '</span></div>';
+		echo '<div id="ag-admin" data-page="' . esc_attr( $this->page ) . '" data-ag-theme="light" aria-busy="true"><span class="screen-reader-text">' . esc_html__( 'Loading Account Genius…', 'wc-account-genius' ) . '</span></div>';
 		echo '</div>';
 	}
 }

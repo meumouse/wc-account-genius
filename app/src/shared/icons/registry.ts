@@ -59,6 +59,7 @@ import {
   Layout,
   Brush,
   Save,
+  AlertCircle,
 } from '@boxicons/vue';
 import type { IconData, IconPack, IconRef } from './types';
 
@@ -126,6 +127,7 @@ const components: Record<string, Component> = {
   layout: Layout,
   brush: Brush,
   save: Save,
+  'alert-circle': AlertCircle,
 };
 
 /**

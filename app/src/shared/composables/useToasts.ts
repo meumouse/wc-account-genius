@@ -6,6 +6,8 @@ export interface Toast {
   tone: NoticeTone;
   message: string;
   title?: string;
+  /** Milliseconds before it closes on its own; 0 stays until dismissed. */
+  timeout: number;
 }
 
 const state = reactive<{ toasts: Toast[] }>({ toasts: [] });
@@ -28,7 +30,7 @@ export function useToasts() {
     const id = next++;
     const timeout = options.timeout ?? (tone === 'error' ? 0 : 4000);
 
-    state.toasts.push({ id, tone, message, title: options.title });
+    state.toasts.push({ id, tone, message, title: options.title, timeout });
 
     if (timeout > 0) {
       window.setTimeout(() => dismiss(id), timeout);
