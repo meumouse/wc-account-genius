@@ -9,6 +9,8 @@ export interface BreadcrumbItem {
   to?: string;
   /** Full URL. */
   href?: string;
+  /** The page itself (its own navigation item): a page header shows its title in this step. */
+  current?: boolean;
 }
 
 /** Trail of the current page: every item links back except the last one (the current page). */

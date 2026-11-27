@@ -7,6 +7,7 @@ import { registerIconData } from '@/shared/icons/registry';
 import { setupCustomerExtensions } from './extensions';
 import { isPreview, setupPreview } from './preview';
 import { useSession } from './stores/session';
+import { applyStoredColorScheme } from './composables/useColorScheme';
 import '@/styles/customer.css';
 
 const config = window.accountGeniusCustomer;
@@ -19,6 +20,7 @@ if (config && mount && !mount.dataset.agMounted) {
   mount.replaceChildren();
 
   registerIconData(config.boot.icons);
+  applyStoredColorScheme();
 
   const router = createCustomerRouter(config.baseUrl, config.boot, isPreview);
   const pinia = createPinia();

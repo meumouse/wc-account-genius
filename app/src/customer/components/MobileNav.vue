@@ -10,7 +10,12 @@ import { __ } from '@/shared/i18n';
 import { useNavigation } from '../composables/useNavigation';
 import { useSession } from '../stores/session';
 
-/** Navigation on phones: a menu button with a drawer, a bottom bar, or scrolling tabs. */
+/**
+ * Navigation on phones: a menu button with a drawer, a bottom bar, or scrolling tabs. `barOnly` (Canvas
+ * dashboard, whose top bar already opens the navigation) renders the bottom bar alone.
+ */
+const props = withDefaults(defineProps<{ barOnly?: boolean }>(), { barOnly: false });
+
 const session = useSession();
 const route = useRoute();
 const { tree, activeId, active, showIcons } = useNavigation();
@@ -27,7 +32,13 @@ const onQuery = (event: MediaQueryListEvent) => (isPhone.value = event.matches);
 phoneQuery.addEventListener('change', onQuery);
 onBeforeUnmount(() => phoneQuery.removeEventListener('change', onQuery));
 
-const style = computed(() => (session.layout.mobile_nav === 'bottom_bar' && !isPhone.value ? 'drawer' : session.layout.mobile_nav));
+const style = computed(() => {
+  if (props.barOnly) {
+    return isPhone.value ? 'bottom_bar' : 'none';
+  }
+
+  return session.layout.mobile_nav === 'bottom_bar' && !isPhone.value ? 'drawer' : session.layout.mobile_nav;
+});
 /** The bottom bar shows four top-level items; the others live in the drawer behind "More". */
 const barItems = computed(() => tree.value.slice(0, 4));
 
@@ -35,10 +46,10 @@ watch(() => route.fullPath, () => (open.value = false));
 </script>
 
 <template>
-  <div class="ag:@3xl:hidden" data-ag-component="mobile-nav">
+  <div :class="barOnly ? 'ag:contents' : 'ag:@3xl:hidden'" data-ag-component="mobile-nav">
     <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
 
-    <template v-else>
+    <template v-else-if="style !== 'none'">
       <div v-if="style === 'drawer'" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-3 ag:py-2">
         <span class="ag:flex ag:min-w-0 ag:items-center ag:gap-2 ag:text-sm ag:font-medium ag:text-text">
           <AgIcon v-if="active?.icon" :icon="active.icon" :size="20" />

@@ -100,8 +100,29 @@ class Component_Schema {
 					$this->prop( 'badge-text', 'color', __( 'Label text ("New")', 'wc-account-genius' ), '{color.primary-contrast}' ),
 				),
 			),
+			'sidebar'    => array(
+				'label'      => __( 'Sidebar (Canvas dashboard)', 'wc-account-genius' ),
+				'targets'    => array( 'sidebar', 'sidebar-card', 'brand' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'width', 'length', __( 'Width', 'wc-account-genius' ), '17.5rem' ),
+					$this->prop( 'collapsed-width', 'length', __( 'Width when collapsed', 'wc-account-genius' ), '5rem' ),
+					$this->prop( 'card-bg', 'color', __( 'Card background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'card-title', 'color', __( 'Card title', 'wc-account-genius' ), '{color.text}' ),
+				),
+			),
+			'topbar'     => array(
+				'label'      => __( 'Top bar (Canvas dashboard)', 'wc-account-genius' ),
+				'targets'    => array( 'topbar', 'user-menu', 'footer' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+				),
+			),
 			'header'     => array(
-				'label'      => __( 'Canvas header', 'wc-account-genius' ),
+				'label'      => __( 'Canvas header (simple layout)', 'wc-account-genius' ),
 				'targets'    => array( 'header' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),

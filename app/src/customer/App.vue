@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watchEffect } from 'vue';
+import CanvasAppLayout from './layouts/CanvasAppLayout.vue';
 import CanvasLayout from './layouts/CanvasLayout.vue';
 import ClassicLayout from './layouts/ClassicLayout.vue';
 import GuestLayout from './layouts/GuestLayout.vue';
@@ -10,7 +11,17 @@ import { useSession } from './stores/session';
 const session = useSession();
 const toasts = useToasts();
 
-const layout = computed(() => (!session.user ? GuestLayout : session.mode === 'canvas' ? CanvasLayout : ClassicLayout));
+const layout = computed(() => {
+  if (!session.user) {
+    return GuestLayout;
+  }
+
+  if (session.mode === 'canvas') {
+    return session.layout.canvas_shell === 'simple' ? CanvasLayout : CanvasAppLayout;
+  }
+
+  return ClassicLayout;
+});
 
 /** Bottom toasts clear the phone bottom bar while it shows. */
 const raised = computed(() => Boolean(session.user) && session.layout.mobile_nav === 'bottom_bar');

@@ -65,7 +65,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick, tru
 const triggerAttrs = computed(() => ({
   'aria-expanded': open.value,
   'aria-controls': id,
-  'aria-haspopup': props.role === 'dialog' ? 'dialog' : props.role,
+  'aria-haspopup': props.role as 'dialog' | 'menu' | 'listbox',
 }));
 </script>
 

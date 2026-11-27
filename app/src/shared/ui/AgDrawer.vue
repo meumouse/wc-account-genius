@@ -7,7 +7,8 @@ import { __ } from '@/shared/i18n';
 /**
  * Off-canvas panel (the navigation on phones, filters, the search on small screens): slides in from
  * a side, over an overlay, with the focus kept inside until it closes (Escape, the overlay, the close
- * button). Rendered in the portal of the mount point, so the reset and the tokens still apply.
+ * button). Rendered in the portal of the mount point, so the reset and the tokens still apply. Side
+ * panels start below the WordPress toolbar when it shows.
  */
 const open = defineModel<boolean>('open', { default: false });
 
@@ -32,8 +33,8 @@ const { onKeydown } = useFocusTrap(open, panel, () => (open.value = false));
 const placement = computed(
   () =>
     ({
-      left: 'ag:inset-y-0 ag:left-0 ag:h-dvh ag:animate-ag-slide-right',
-      right: 'ag:inset-y-0 ag:right-0 ag:h-dvh ag:animate-ag-slide-left',
+      left: 'ag:bottom-0 ag:left-0 ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:animate-ag-slide-right',
+      right: 'ag:bottom-0 ag:right-0 ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:animate-ag-slide-left',
       bottom: 'ag:inset-x-0 ag:bottom-0 ag:max-h-[92dvh] ag:rounded-t-(--ag-drawer-radius) ag:animate-ag-slide-up ag:pb-[env(safe-area-inset-bottom)]',
     })[props.side],
 );

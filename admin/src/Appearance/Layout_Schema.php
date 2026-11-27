@@ -6,7 +6,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Layout options of the customer panel (structure rather than style): color scheme, navigation
- * placement, Canvas header and background, container width, list layouts, toasts and dashboard widgets.
+ * placement, the Canvas shell (sidebar, top bar, footer), the Classic shell, container width, list
+ * layouts, toasts and dashboard widgets. Each option belongs to a group of the layout editor.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -24,43 +25,90 @@ class Layout_Schema {
 	public const WIDGETS = array( 'welcome', 'stats', 'recent_orders', 'shortcuts' );
 
 	/**
+	 * Groups the layout editor shows the options in.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, string> Group id => label.
+	 */
+	public function groups(): array {
+		return array(
+			'general'    => __( 'General', 'wc-account-genius' ),
+			'navigation' => __( 'Navigation', 'wc-account-genius' ),
+			'canvas'     => __( 'Canvas mode', 'wc-account-genius' ),
+			'classic'    => __( 'Classic mode', 'wc-account-genius' ),
+			'lists'      => __( 'Lists', 'wc-account-genius' ),
+			'notices'    => __( 'Notices', 'wc-account-genius' ),
+		);
+	}
+
+	/**
 	 * Every option, keyed by key.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return array<string, array{key: string, type: string, label: string, default: mixed, options: array}>
+	 * @return array<string, array{key: string, type: string, label: string, default: mixed, options: array, group: string}>
 	 */
 	public function options(): array {
 		$options = array(
+			// General.
 			$this->select( 'color_scheme', __( 'Color scheme', 'wc-account-genius' ), 'light', array(
 				'light' => __( 'Light', 'wc-account-genius' ),
 				'dark'  => __( 'Dark', 'wc-account-genius' ),
 				'auto'  => __( 'Follow the device', 'wc-account-genius' ),
-			) ),
+			), 'general' ),
+			$this->option( 'container_width', 'length', __( 'Maximum width', 'wc-account-genius' ), '72rem', 'general' ),
+			$this->option( 'show_breadcrumb', 'toggle', __( 'Show the breadcrumb above the page titles', 'wc-account-genius' ), true, 'general' ),
+
+			// Navigation.
 			$this->select( 'nav_position', __( 'Navigation position', 'wc-account-genius' ), 'left', array(
 				'left'  => __( 'Left sidebar', 'wc-account-genius' ),
 				'right' => __( 'Right sidebar', 'wc-account-genius' ),
 				'top'   => __( 'Top tabs', 'wc-account-genius' ),
-			) ),
+			), 'navigation' ),
 			$this->select( 'nav_style', __( 'Navigation style', 'wc-account-genius' ), 'list', array(
 				'list'  => __( 'List', 'wc-account-genius' ),
 				'pills' => __( 'Pills', 'wc-account-genius' ),
 				'icons' => __( 'Icons only', 'wc-account-genius' ),
-			) ),
+			), 'navigation' ),
 			$this->select( 'mobile_nav', __( 'Navigation on phones', 'wc-account-genius' ), 'drawer', array(
 				'drawer'     => __( 'Menu button', 'wc-account-genius' ),
 				'bottom_bar' => __( 'Bottom bar', 'wc-account-genius' ),
 				'scroll'     => __( 'Scrolling tabs', 'wc-account-genius' ),
-			) ),
-			$this->select( 'canvas_background', __( 'Canvas background', 'wc-account-genius' ), 'plain', array(
+			), 'navigation' ),
+			$this->option( 'show_user_card', 'toggle', __( 'Show the customer card in the navigation', 'wc-account-genius' ), true, 'navigation' ),
+
+			// Canvas mode.
+			$this->select( 'canvas_shell', __( 'Canvas layout', 'wc-account-genius' ), 'app', array(
+				'app'    => __( 'Dashboard: sidebar and top bar', 'wc-account-genius' ),
+				'simple' => __( 'Simple: header and centered panel', 'wc-account-genius' ),
+			), 'canvas' ),
+			$this->option( 'canvas_logo', 'media', __( 'Canvas logo', 'wc-account-genius' ), 0, 'canvas' ),
+			$this->select( 'sidebar_default', __( 'Sidebar on large screens', 'wc-account-genius' ), 'expanded', array(
+				'expanded'  => __( 'Expanded', 'wc-account-genius' ),
+				'collapsed' => __( 'Collapsed to icons', 'wc-account-genius' ),
+			), 'canvas' ),
+			$this->option( 'sidebar_hover_expand', 'toggle', __( 'Expand the collapsed sidebar on hover', 'wc-account-genius' ), true, 'canvas' ),
+			$this->option( 'show_store_link', 'toggle', __( 'Show a "Back to store" link', 'wc-account-genius' ), true, 'canvas' ),
+			$this->option( 'topbar_theme_toggle', 'toggle', __( 'Let customers switch between light and dark', 'wc-account-genius' ), true, 'canvas' ),
+			$this->option( 'sidebar_card_title', 'text', __( 'Sidebar card: title', 'wc-account-genius' ), '', 'canvas' ),
+			$this->option( 'sidebar_card_text', 'text', __( 'Sidebar card: text', 'wc-account-genius' ), '', 'canvas' ),
+			$this->option( 'sidebar_card_label', 'text', __( 'Sidebar card: button label', 'wc-account-genius' ), '', 'canvas' ),
+			$this->option( 'sidebar_card_url', 'url', __( 'Sidebar card: button link', 'wc-account-genius' ), '', 'canvas' ),
+			$this->option( 'canvas_footer_text', 'text', __( 'Footer text (empty: no footer)', 'wc-account-genius' ), '', 'canvas' ),
+			$this->select( 'canvas_background', __( 'Background of the simple layout', 'wc-account-genius' ), 'plain', array(
 				'plain'    => __( 'Plain', 'wc-account-genius' ),
 				'slanted'  => __( 'Slanted band', 'wc-account-genius' ),
 				'gradient' => __( 'Gradient', 'wc-account-genius' ),
-			) ),
+			), 'canvas' ),
+
+			// Lists.
 			$this->select( 'orders_layout', __( 'Orders list', 'wc-account-genius' ), 'table', array(
 				'table' => __( 'Table', 'wc-account-genius' ),
 				'cards' => __( 'Cards', 'wc-account-genius' ),
-			) ),
+			), 'lists' ),
+
+			// Notices.
 			$this->select( 'toast_position', __( 'Notice position', 'wc-account-genius' ), 'top-right', array(
 				'top-right'     => __( 'Top right', 'wc-account-genius' ),
 				'top-center'    => __( 'Top center', 'wc-account-genius' ),
@@ -68,26 +116,25 @@ class Layout_Schema {
 				'bottom-right'  => __( 'Bottom right', 'wc-account-genius' ),
 				'bottom-center' => __( 'Bottom center', 'wc-account-genius' ),
 				'bottom-left'   => __( 'Bottom left', 'wc-account-genius' ),
-			) ),
+			), 'notices' ),
 			$this->select( 'toast_style', __( 'Notice style', 'wc-account-genius' ), 'header', array(
 				'header'  => __( 'Colored header', 'wc-account-genius' ),
 				'minimal' => __( 'Minimal', 'wc-account-genius' ),
-			) ),
+			), 'notices' ),
 			$this->select( 'toast_duration', __( 'Notices close after', 'wc-account-genius' ), '5000', array(
 				'3000' => __( '3 seconds', 'wc-account-genius' ),
 				'5000' => __( '5 seconds', 'wc-account-genius' ),
 				'8000' => __( '8 seconds', 'wc-account-genius' ),
 				'0'    => __( 'Only when closed', 'wc-account-genius' ),
-			) ),
-			array( 'key' => 'container_width', 'type' => 'length', 'label' => __( 'Maximum width', 'wc-account-genius' ), 'default' => '72rem', 'options' => array() ),
-			array( 'key' => 'show_user_card', 'type' => 'toggle', 'label' => __( 'Show the customer card in the navigation', 'wc-account-genius' ), 'default' => true, 'options' => array() ),
-			array( 'key' => 'canvas_logo', 'type' => 'media', 'label' => __( 'Canvas header logo', 'wc-account-genius' ), 'default' => 0, 'options' => array() ),
-			array( 'key' => 'show_store_link', 'type' => 'toggle', 'label' => __( 'Show a "Back to store" link in Canvas mode', 'wc-account-genius' ), 'default' => true, 'options' => array() ),
+			), 'notices' ),
+
+			// Dashboard (own screen).
 			array(
 				'key'     => 'dashboard_widgets',
 				'type'    => 'widgets',
 				'label'   => __( 'Dashboard widgets', 'wc-account-genius' ),
 				'default' => self::WIDGETS,
+				'group'   => 'dashboard',
 				'options' => array(
 					'welcome'       => __( 'Welcome message', 'wc-account-genius' ),
 					'stats'         => __( 'Order statistics', 'wc-account-genius' ),
@@ -109,7 +156,10 @@ class Layout_Schema {
 		 * @since 3.0.0
 		 * @param array $keyed Options keyed by key.
 		 */
-		return (array) apply_filters( 'Account_Genius/Appearance/Layout', $keyed );
+		$keyed = (array) apply_filters( 'Account_Genius/Appearance/Layout', $keyed );
+
+		// Options added without a group (add-ons) show under "General".
+		return array_map( fn( $option ) => array_merge( array( 'group' => 'general', 'options' => array() ), (array) $option ), $keyed );
 	}
 
 	/**
@@ -145,6 +195,8 @@ class Layout_Schema {
 			'toggle'  => ( is_bool( $value ) || in_array( $value, array( 0, 1, '0', '1' ), true ) ? (bool) $value : null ),
 			'media'   => ( is_numeric( $value ) && (int) $value >= 0 ? (int) $value : null ),
 			'length'  => Token_Schema::sanitize_value( array( 'type' => 'length' ), $value ),
+			'text'    => ( is_scalar( $value ) ? mb_substr( sanitize_text_field( (string) $value ), 0, 300 ) : null ),
+			'url'     => ( is_scalar( $value ) ? esc_url_raw( trim( (string) $value ) ) : null ),
 			'widgets' => ( is_array( $value ) ? array_values( array_unique( array_filter( array_map( 'strval', $value ), fn( $id ) => array_key_exists( $id, $option['options'] ) ) ) ) : null ),
 			default   => null,
 		};
@@ -159,14 +211,33 @@ class Layout_Schema {
 	 * @param string $label Label.
 	 * @param string $fallback Default.
 	 * @param array  $options Options.
+	 * @param string $group Editor group.
 	 * @return array
 	 */
-	private function select( string $key, string $label, string $fallback, array $options ): array {
+	private function select( string $key, string $label, string $fallback, array $options, string $group = 'general' ): array {
+		return $this->option( $key, 'select', $label, $fallback, $group, $options );
+	}
+
+	/**
+	 * Option definition.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $key Key.
+	 * @param string $type Type: select, toggle, length, media, text, url, widgets.
+	 * @param string $label Label.
+	 * @param mixed  $fallback Default.
+	 * @param string $group Editor group.
+	 * @param array  $options Select options.
+	 * @return array
+	 */
+	private function option( string $key, string $type, string $label, mixed $fallback, string $group, array $options = array() ): array {
 		return array(
 			'key'     => $key,
-			'type'    => 'select',
+			'type'    => $type,
 			'label'   => $label,
 			'default' => $fallback,
+			'group'   => $group,
 			'options' => $options,
 		);
 	}

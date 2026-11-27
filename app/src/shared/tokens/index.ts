@@ -34,10 +34,12 @@ export interface ComponentDefinition {
 
 export interface LayoutOption {
   key: string;
-  type: 'select' | 'toggle' | 'length' | 'media' | 'widgets';
+  type: 'select' | 'toggle' | 'length' | 'media' | 'text' | 'url' | 'widgets';
   label: string;
   default: unknown;
   options: Record<string, string> | [];
+  /** Group of the layout editor (Layout_Schema::groups()). */
+  group?: string;
 }
 
 export interface AppearanceValues {
@@ -67,6 +69,8 @@ export interface AppearancePayload {
   tokens: TokenDefinition[];
   components: ComponentDefinition[];
   layout: LayoutOption[];
+  /** Layout editor groups: id => label. */
+  layout_groups?: Record<string, string>;
   presets: Preset[];
   css: CssPresets;
   values: AppearanceValues;

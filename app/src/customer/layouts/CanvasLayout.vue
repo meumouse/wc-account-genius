@@ -30,9 +30,11 @@ const background = computed(() => session.layout.canvas_background);
           <span v-else class="ag:truncate ag:text-lg ag:font-semibold">{{ session.boot.store.name }}</span>
         </a>
         <div class="ag:flex ag:items-center ag:gap-3">
-          <AgButton v-if="session.layout.show_store_link" :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store" class="ag:hidden ag:@2xl:inline-flex">
-            {{ __('Back to store', 'wc-account-genius') }}
-          </AgButton>
+          <span v-if="session.layout.show_store_link" class="ag:hidden ag:@2xl:contents">
+            <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">
+              {{ __('Back to store', 'wc-account-genius') }}
+            </AgButton>
+          </span>
           <AgUserCard v-if="session.user" :name="session.user.display_name" :avatar="session.user.avatar" compact />
         </div>
       </div>

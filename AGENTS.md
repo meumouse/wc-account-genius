@@ -280,6 +280,16 @@ would deactivate the plugin on every 2.x site that updates.
 - `general.render_mode`: `classic` (default, the panel replaces the `woocommerce_my_account`
   shortcode output inside the theme) or `canvas` (own document through `template_include`, with
   `wp_head()` / `wp_footer()` but no theme header or footer). Filter: `Account_Genius/Frontend/Render_Mode`.
+- **Shells** (`customer/layouts`, picked in `App.vue`): Canvas uses `CanvasAppLayout` (layout option
+  `canvas_shell: app`, the default: `shell/AppSidebar` expanded, as a rail that widens on hover, or in a
+  drawer below 1024px; sticky `shell/AppTopbar` with the store link, the light/dark switch
+  (`useColorScheme`, remembered in localStorage) and `shell/UserMenu`; optional footer and sidebar card)
+  or `CanvasLayout` (`simple`: header and centered `PanelShell`). Classic uses `ClassicLayout`. Every
+  shell calls `usePageTrail()`, which provides the breadcrumb `AgPageHeader` shows (`show_breadcrumb`).
+  The content column of the Canvas dashboard is its own `@container`, so views size to it.
+- **Layout options** (`Appearance\Layout_Schema`) belong to a `group` (general, navigation, canvas,
+  classic, lists, notices) that the layout editor uses as sections; types: select, toggle, length,
+  media, text, url and widgets.
 
 ## 7. Build and verification
 

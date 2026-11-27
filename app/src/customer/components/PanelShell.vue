@@ -6,6 +6,7 @@ import AgUserCard from '@/shared/ui/AgUserCard.vue';
 import MobileNav from './MobileNav.vue';
 import { __ } from '@/shared/i18n';
 import { useNavigation } from '../composables/useNavigation';
+import { usePageTrail } from '../composables/usePageTrail';
 import { useSession } from '../stores/session';
 
 /**
@@ -13,6 +14,8 @@ import { useSession } from '../stores/session';
  */
 const session = useSession();
 const { tree, activeId, showIcons } = useNavigation();
+
+usePageTrail();
 
 const position = computed(() => session.layout.nav_position);
 const variant = computed(() => session.layout.nav_style);

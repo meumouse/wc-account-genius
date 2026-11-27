@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { RouterLink } from 'vue-router';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgSpinner from './AgSpinner.vue';
 import type { IconRef } from '@/shared/icons/types';
@@ -15,15 +16,26 @@ const props = withDefaults(
     type?: 'button' | 'submit';
     disabled?: boolean;
     loading?: boolean;
+    /** Renders a router link instead of a button. */
+    to?: string;
+    /** Renders a plain link instead of a button. */
+    href?: string;
   }>(),
-  { variant: 'ghost', size: 'md', type: 'button', disabled: false, loading: false },
+  { variant: 'ghost', size: 'md', type: 'button', disabled: false, loading: false, to: undefined, href: undefined },
 );
 
 const iconSize = computed(() => (props.size === 'lg' ? 24 : props.size === 'sm' ? 18 : 20));
 </script>
 
 <template>
+  <RouterLink v-if="to" :to="to" :class="iconButtonClasses(variant, size)" :aria-label="label" :title="label" data-ag-component="icon-button">
+    <AgIcon :icon="icon" :size="iconSize" />
+  </RouterLink>
+  <a v-else-if="href" :href="href" :class="iconButtonClasses(variant, size)" :aria-label="label" :title="label" data-ag-component="icon-button">
+    <AgIcon :icon="icon" :size="iconSize" />
+  </a>
   <button
+    v-else
     :type="type"
     :class="iconButtonClasses(variant, size)"
     :disabled="disabled || loading"

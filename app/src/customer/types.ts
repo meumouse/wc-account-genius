@@ -84,6 +84,17 @@ export interface Layout {
   canvas_logo: number;
   show_store_link: boolean;
   dashboard_widgets: string[];
+  show_breadcrumb: boolean;
+  /** Canvas mode: "app" (sidebar + top bar) or "simple" (header + centered panel). */
+  canvas_shell: 'app' | 'simple';
+  sidebar_default: 'expanded' | 'collapsed';
+  sidebar_hover_expand: boolean;
+  topbar_theme_toggle: boolean;
+  sidebar_card_title: string;
+  sidebar_card_text: string;
+  sidebar_card_label: string;
+  sidebar_card_url: string;
+  canvas_footer_text: string;
 }
 
 /** Sample data of the appearance preview (Frontend\Preview_Data). */

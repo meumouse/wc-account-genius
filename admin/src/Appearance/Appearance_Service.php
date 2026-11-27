@@ -124,28 +124,29 @@ class Appearance_Service {
 		$appearance = $this->repository->get();
 
 		return array(
-			'groups'     => $this->tokens->groups(),
-			'tokens'     => array_values( $this->tokens->tokens() ),
-			'components' => array_values( array_map( function( $component ) {
+			'groups'        => $this->tokens->groups(),
+			'tokens'        => array_values( $this->tokens->tokens() ),
+			'components'    => array_values( array_map( function( $component ) {
 				$component['properties'] = array_values( $component['properties'] );
 
 				return $component;
 			}, $this->components->components() ) ),
-			'layout'     => array_values( $this->layout->options() ),
-			'presets'    => array_values( $this->presets->presets() ),
-			'css'        => array(
+			'layout'        => array_values( $this->layout->options() ),
+			'layout_groups' => $this->layout->groups(),
+			'presets'       => array_values( $this->presets->presets() ),
+			'css'           => array(
 				'shadow' => Token_Schema::SHADOWS,
 				'font'   => Token_Schema::FONTS,
 			),
-			'values'     => array(
+			'values'        => array(
 				'preset'      => $appearance['preset'],
 				'tokens'      => (object) $appearance['tokens'],
 				'tokens_dark' => (object) $appearance['tokens_dark'],
 				'components'  => (object) $appearance['components'],
 				'layout'      => (object) $this->layout->values( $appearance['layout'] ),
 			),
-			'variables'  => $this->compiler->variables( $appearance ),
-			'preview'    => array(
+			'variables'     => $this->compiler->variables( $appearance ),
+			'preview'       => array(
 				'url'      => Preview::url(),
 				'selector' => self::CUSTOMER_SELECTOR,
 			),

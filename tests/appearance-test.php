@@ -83,6 +83,27 @@ account_genius_check_same(
 	'every invalid value is named'
 );
 
+// Layout options: groups, text and URL options.
+$account_genius_layout_schema = account_genius()->container()->get( 'appearance' )->for_client();
+$account_genius_layout_groups = array_unique( array_column( $account_genius_layout_schema['layout'], 'group' ) );
+
+account_genius_check( isset( $account_genius_layout_schema['layout_groups']['canvas'], $account_genius_layout_schema['layout_groups']['general'] ), 'the editor receives the layout groups' );
+account_genius_check( ! in_array( null, $account_genius_layout_groups, true ) && in_array( 'canvas', $account_genius_layout_groups, true ), 'every layout option belongs to a group' );
+account_genius_check_same( 'app', $account_genius_appearance->layout()['canvas_shell'], 'Canvas mode defaults to the dashboard layout' );
+
+$account_genius_appearance->save( array(
+	'layout' => array(
+		'sidebar_card_title' => '<b>Need help?</b>',
+		'sidebar_card_url'   => 'javascript:alert(1)',
+		'canvas_footer_text' => '© Store',
+	),
+) );
+$account_genius_layout = $account_genius_appearance->layout();
+
+account_genius_check_same( 'Need help?', $account_genius_layout['sidebar_card_title'], 'text options are stripped of HTML' );
+account_genius_check_same( '', $account_genius_layout['sidebar_card_url'], 'URL options refuse unsafe schemes' );
+account_genius_check_same( '© Store', $account_genius_layout['canvas_footer_text'], 'text options keep plain text' );
+
 account_genius_check_same( null, Token_Schema::sanitize_value( array( 'type' => 'length' ), '10px; color: red' ), 'lengths reject extra declarations' );
 account_genius_check_same( 'rgb(0 0 0 / 0.5)', Token_Schema::sanitize_value( array( 'type' => 'color' ), 'rgb(0 0 0 / 0.5)' ), 'modern rgb() colors are accepted' );
 

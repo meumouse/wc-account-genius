@@ -131,7 +131,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
         >
           {{ section.title }}
         </p>
-        <ul class="ag:flex ag:flex-col ag:gap-1">
+        <ul :class="['ag:flex ag:flex-col ag:gap-1', variant === 'icons' ? 'ag:items-center' : '']">
           <li v-for="item in section.items" :key="item.id">
             <div class="ag:relative">
               <AgNavItem
