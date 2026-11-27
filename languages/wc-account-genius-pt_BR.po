@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-27 19:14+0000\n"
+"PO-Revision-Date: 2026-11-27 19:34+0000\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -220,10 +220,6 @@ msgstr "Formulário de endereço"
 msgid "Addresses"
 msgstr "Endereços"
 
-#: admin/src/Modules/General/General_Module.php:102
-msgid "Advanced"
-msgstr "Avançado"
-
 #: app/src/customer/views/OrdersView.vue:40
 msgid "All statuses"
 msgstr "Todos os status"
@@ -244,7 +240,7 @@ msgstr "Apartamento 4B"
 msgid "App build"
 msgstr "Build do app"
 
-#: app/src/admin/pages/ToolsPage.vue:120 app/src/admin/router/index.ts:22
+#: app/src/admin/pages/ToolsPage.vue:139 app/src/admin/router/index.ts:22
 msgid "Appearance"
 msgstr "Aparência"
 
@@ -384,7 +380,7 @@ msgstr "Fundo de cancelado / malsucedido"
 msgid "Cancelled / failed text"
 msgstr "Texto de cancelado / malsucedido"
 
-#: admin/src/Modules/General/General_Module.php:135
+#: admin/src/Modules/General/General_Module.php:132
 msgid "Canvas (without theme header and footer)"
 msgstr "Canvas (sem cabeçalho e rodapé do tema)"
 
@@ -436,7 +432,7 @@ msgstr "Alterado"
 msgid "Changes are disabled in the preview."
 msgstr "Alterações estão desativadas na pré-visualização."
 
-#: app/src/admin/pages/ToolsPage.vue:138
+#: app/src/admin/pages/ToolsPage.vue:163
 msgid "Check"
 msgstr "Verificar"
 
@@ -468,7 +464,7 @@ msgstr "Escolha um ícone válido."
 msgid "Choose an endpoint"
 msgstr "Escolha um endpoint"
 
-#: app/src/admin/pages/ToolsPage.vue:101
+#: app/src/admin/pages/ToolsPage.vue:120
 msgid "Choose an export file to import"
 msgstr "Escolha um arquivo de exportação para importar"
 
@@ -504,11 +500,11 @@ msgstr "Escolha o endpoint que a aba abre."
 msgid "Choose which blocks the dashboard shows, and their order."
 msgstr "Escolha quais blocos o painel exibe e a ordem deles."
 
-#: admin/src/Modules/General/General_Module.php:134
+#: admin/src/Modules/General/General_Module.php:131
 msgid "Classic (inside the theme)"
 msgstr "Classic (dentro do tema)"
 
-#: admin/src/Modules/General/General_Module.php:130
+#: admin/src/Modules/General/General_Module.php:127
 msgid ""
 "Classic keeps your theme header and footer. Canvas shows the panel on its "
 "own screen."
@@ -597,11 +593,11 @@ msgstr "Conteúdo"
 msgid "Control corners"
 msgstr "Cantos dos controles"
 
-#: app/src/admin/pages/ToolsPage.vue:87
+#: app/src/admin/pages/ToolsPage.vue:106
 msgid "Copied to the clipboard."
 msgstr "Copiado para a área de transferência."
 
-#: app/src/admin/pages/ToolsPage.vue:130
+#: app/src/admin/pages/ToolsPage.vue:155
 msgid "Copy"
 msgstr "Copiar"
 
@@ -727,7 +723,7 @@ msgstr "Padrão"
 msgid "Delete"
 msgstr "Excluir"
 
-#: admin/src/Modules/General/General_Module.php:170
+#: admin/src/Modules/General/General_Module.php:167
 msgid "Delete data on uninstall"
 msgstr "Excluir dados ao desinstalar"
 
@@ -759,7 +755,7 @@ msgstr "Diálogos"
 msgid "Disabled"
 msgstr "Desativado"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:68
+#: app/src/admin/components/ModuleSettingsCard.vue:89
 msgid "Discard"
 msgstr "Descartar"
 
@@ -930,7 +926,7 @@ msgstr ""
 "Cada salvamento é guardado (os últimos 20). Restaurar uma versão a salva "
 "como a aparência atual."
 
-#: app/src/admin/pages/ToolsPage.vue:116
+#: app/src/admin/pages/ToolsPage.vue:135
 msgid "Everything"
 msgstr "Tudo"
 
@@ -946,7 +942,7 @@ msgstr "Expira %s"
 msgid "Expires on %s"
 msgstr "Expira em %s"
 
-#: app/src/admin/pages/ToolsPage.vue:97
+#: app/src/admin/pages/ToolsPage.vue:116
 msgid "Export and import"
 msgstr "Exportar e importar"
 
@@ -954,7 +950,7 @@ msgstr "Exportar e importar"
 msgid "Export appearance"
 msgstr "Exportar aparência"
 
-#: app/src/admin/pages/ToolsPage.vue:99
+#: app/src/admin/pages/ToolsPage.vue:118
 msgid "Export settings"
 msgstr "Exportar configurações"
 
@@ -966,7 +962,7 @@ msgstr "Exporte, importe ou redefina as configurações e confira o status do si
 msgid "Fair"
 msgstr "Razoável"
 
-#: app/src/admin/pages/GeneralPage.vue:44 app/src/admin/pages/ToolsPage.vue:118
+#: app/src/admin/pages/GeneralPage.vue:44 app/src/admin/pages/ToolsPage.vue:137
 msgid "Features"
 msgstr "Recursos"
 
@@ -1014,7 +1010,7 @@ msgstr ""
 "A partir do painel da sua conta, você pode ver seus pedidos recentes, "
 "gerenciar seus endereços e editar sua senha e os detalhes da conta."
 
-#: admin/src/Modules/General/General_Module.php:143
+#: admin/src/Modules/General/General_Module.php:140
 msgid "Full width"
 msgstr "Largura total"
 
@@ -1034,7 +1030,7 @@ msgstr "Fundo ghost (hover)"
 msgid "Ghost text"
 msgstr "Texto ghost"
 
-#: app/src/admin/pages/ToolsPage.vue:110
+#: app/src/admin/pages/ToolsPage.vue:129
 msgid "Go back to the default configuration."
 msgstr "Voltar à configuração padrão."
 
@@ -1146,15 +1142,15 @@ msgstr "Ícones de imagem devem ter menos de 1 MB."
 msgid "Import appearance"
 msgstr "Importar aparência"
 
-#: app/src/admin/pages/ToolsPage.vue:61
+#: app/src/admin/pages/ToolsPage.vue:67
 msgid "Import finished."
 msgstr "Importação concluída."
 
-#: app/src/admin/pages/ToolsPage.vue:104
+#: app/src/admin/pages/ToolsPage.vue:123
 msgid "Imported:"
 msgstr "Importado:"
 
-#: admin/src/Modules/General/General_Module.php:144
+#: admin/src/Modules/General/General_Module.php:141
 msgid ""
 "In Classic mode, let the panel use the full width of the page instead of "
 "the theme content column."
@@ -1426,7 +1422,7 @@ msgstr "Mais ações"
 msgid "Move down"
 msgstr "Mover para baixo"
 
-#: app/src/admin/pages/ToolsPage.vue:97
+#: app/src/admin/pages/ToolsPage.vue:116
 msgid "Move the settings, navigation and appearance between sites."
 msgstr "Transfira as configurações, a navegação e a aparência entre sites."
 
@@ -1458,7 +1454,7 @@ msgstr "Meus ícones"
 msgid "Name"
 msgstr "Nome"
 
-#: admin/src/Appearance/Component_Schema.php:85 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:119 app/src/admin/router/index.ts:20
+#: admin/src/Appearance/Component_Schema.php:85 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:138 app/src/admin/router/index.ts:20
 msgid "Navigation"
 msgstr "Navegação"
 
@@ -1862,7 +1858,7 @@ msgstr "Texto primário"
 msgid "Privacy policy"
 msgstr "Política de privacidade"
 
-#: app/src/admin/pages/ToolsPage.vue:138
+#: app/src/admin/pages/ToolsPage.vue:163
 msgid "Problem"
 msgstr "Problema"
 
@@ -1946,7 +1942,7 @@ msgstr "Lembrar de mim"
 msgid "Remove"
 msgstr "Remover"
 
-#: admin/src/Modules/General/General_Module.php:171
+#: admin/src/Modules/General/General_Module.php:168
 msgid ""
 "Remove every Account Genius setting, tab and uploaded icon when the plugin "
 "is deleted."
@@ -1962,7 +1958,7 @@ msgstr "Remover foto"
 msgid "Remove this tab?"
 msgstr "Remover esta aba?"
 
-#: admin/src/Modules/General/General_Module.php:129
+#: admin/src/Modules/General/General_Module.php:126
 msgid "Render mode"
 msgstr "Modo de exibição"
 
@@ -1978,11 +1974,11 @@ msgstr "Renovar licença"
 msgid "Replace"
 msgstr "Substituir"
 
-#: admin/src/Modules/General/General_Module.php:121
+#: admin/src/Modules/General/General_Module.php:118
 msgid "Replace the My Account page"
 msgstr "Substituir a página Minha conta"
 
-#: admin/src/Modules/General/General_Module.php:153
+#: admin/src/Modules/General/General_Module.php:150
 msgid "Replace WooCommerce notices"
 msgstr "Substituir os avisos do WooCommerce"
 
@@ -1991,11 +1987,11 @@ msgstr "Substituir os avisos do WooCommerce"
 msgid "Requires: %s."
 msgstr "Requer: %s."
 
-#: app/src/admin/appearance/ComponentsPanel.vue:69 app/src/admin/pages/ToolsPage.vue:110 app/src/admin/pages/ToolsPage.vue:124 app/src/admin/pages/ToolsPage.vue:150
+#: app/src/admin/appearance/ComponentsPanel.vue:69 app/src/admin/pages/ToolsPage.vue:129 app/src/admin/pages/ToolsPage.vue:143 app/src/admin/pages/ToolsPage.vue:175
 msgid "Reset"
 msgstr "Redefinir"
 
-#: app/src/admin/pages/ToolsPage.vue:76
+#: app/src/admin/pages/ToolsPage.vue:82
 msgid "Reset done."
 msgstr "Redefinição concluída."
 
@@ -2003,7 +1999,7 @@ msgstr "Redefinição concluída."
 msgid "Reset password"
 msgstr "Redefinir senha"
 
-#: app/src/admin/pages/ToolsPage.vue:146
+#: app/src/admin/pages/ToolsPage.vue:171
 msgid "Reset the configuration?"
 msgstr "Redefinir a configuração?"
 
@@ -2057,7 +2053,7 @@ msgstr "Salvar"
 msgid "Save address"
 msgstr "Salvar endereço"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:69 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:163
+#: app/src/admin/components/ModuleSettingsCard.vue:90 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:163
 msgid "Save changes"
 msgstr "Salvar alterações"
 
@@ -2117,11 +2113,11 @@ msgstr "Serifada"
 msgid "Set a new password"
 msgstr "Definir uma nova senha"
 
-#: admin/src/Admin/Menu.php:62 admin/src/Admin/Menu.php:186 app/src/admin/App.vue:31 app/src/admin/pages/ToolsPage.vue:117
+#: admin/src/Admin/Menu.php:62 admin/src/Admin/Menu.php:186 app/src/admin/App.vue:31 app/src/admin/pages/ToolsPage.vue:136
 msgid "Settings"
 msgstr "Configurações"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:41 app/src/admin/composables/useSettingsScreen.ts:64
+#: app/src/admin/components/ModuleSettingsCard.vue:62 app/src/admin/composables/useSettingsScreen.ts:64
 msgid "Settings saved."
 msgstr "Configurações salvas."
 
@@ -2153,7 +2149,7 @@ msgstr "Atalhos"
 msgid "Show a \"Back to store\" link in Canvas mode"
 msgstr "Exibir um link \"Voltar à loja\" no modo Canvas"
 
-#: admin/src/Modules/General/General_Module.php:162
+#: admin/src/Modules/General/General_Module.php:159
 msgid "Show icons in the navigation"
 msgstr "Exibir ícones na navegação"
 
@@ -2161,11 +2157,11 @@ msgstr "Exibir ícones na navegação"
 msgid "Show password"
 msgstr "Mostrar senha"
 
-#: admin/src/Modules/General/General_Module.php:154
+#: admin/src/Modules/General/General_Module.php:151
 msgid "Show success and error messages with the panel style."
 msgstr "Exibe mensagens de sucesso e de erro com o estilo do painel."
 
-#: admin/src/Modules/General/General_Module.php:122
+#: admin/src/Modules/General/General_Module.php:119
 msgid "Show the Account Genius panel instead of the WooCommerce templates."
 msgstr "Exibe o painel do Account Genius em vez dos templates do WooCommerce."
 
@@ -2191,7 +2187,7 @@ msgstr ""
 msgid "Size"
 msgstr "Tamanho"
 
-#: app/src/admin/pages/ToolsPage.vue:105
+#: app/src/admin/pages/ToolsPage.vue:124
 msgid "Skipped (invalid):"
 msgstr "Ignorado (inválido):"
 
@@ -2335,7 +2331,7 @@ msgstr "SVG até 200 KB, PNG ou WebP até 1 MB"
 msgid "System sans-serif"
 msgstr "Sans-serif do sistema"
 
-#: app/src/admin/pages/ToolsPage.vue:128
+#: app/src/admin/pages/ToolsPage.vue:153
 msgid "System status"
 msgstr "Status do sistema"
 
@@ -2388,7 +2384,7 @@ msgstr ""
 "O app administrativo do Account Genius não foi compilado. Execute \"npm run "
 "build:app\" no diretório do plugin ou instale um pacote de versão."
 
-#: app/src/admin/pages/ToolsPage.vue:90
+#: app/src/admin/pages/ToolsPage.vue:109
 msgid "The browser did not allow copying. Select the rows and copy them by hand."
 msgstr "O navegador não permitiu copiar. Selecione as linhas e copie manualmente."
 
@@ -2399,6 +2395,14 @@ msgstr "O painel do cliente aparece aqui, na página Minha conta."
 #: admin/src/Integrations/Block.php:64
 msgid "The customer panel of the My Account page."
 msgstr "O painel do cliente da página Minha conta."
+
+#: app/src/admin/pages/ToolsPage.vue:95
+msgid "The data will be deleted with the plugin."
+msgstr "Os dados serão excluídos junto com o plugin."
+
+#: app/src/admin/pages/ToolsPage.vue:95
+msgid "The data will be kept when the plugin is deleted."
+msgstr "Os dados serão mantidos quando o plugin for excluído."
 
 #: admin/src/Modules/Avatar/Avatar_Service.php:107
 msgid "The file could not be uploaded."
@@ -2412,7 +2416,7 @@ msgstr "O arquivo é maior que %s KB."
 msgid "The file is not a usable SVG icon."
 msgstr "O arquivo não é um ícone SVG utilizável."
 
-#: app/src/admin/pages/AppearancePage.vue:128 app/src/admin/pages/ToolsPage.vue:63
+#: app/src/admin/pages/AppearancePage.vue:128 app/src/admin/pages/ToolsPage.vue:69
 msgid "The file is not valid JSON."
 msgstr "O arquivo não é um JSON válido."
 
@@ -2486,7 +2490,7 @@ msgstr "O ícone da versão 2 desta aba não teve correspondência na nova bibli
 msgid "Theme"
 msgstr "Tema"
 
-#: app/src/admin/pages/ToolsPage.vue:147
+#: app/src/admin/pages/ToolsPage.vue:172
 msgid "This cannot be undone. Export your settings first if you may need them."
 msgstr ""
 "Isso não pode ser desfeito. Exporte suas configurações antes, caso precise "
@@ -2597,6 +2601,10 @@ msgstr "Indisponível"
 #: app/src/admin/pages/AppearancePage.vue:220
 msgid "Undo"
 msgstr "Desfazer"
+
+#: app/src/admin/pages/ToolsPage.vue:147
+msgid "Uninstall"
+msgstr "Desinstalação"
 
 #: admin/src/Customer/Address_Service.php:80 admin/src/Customer/Address_Service.php:112
 msgid "Unknown address type."
@@ -2774,6 +2782,10 @@ msgstr "Título de boas-vindas"
 msgid "What customers see when they open their account."
 msgstr "O que os clientes veem ao abrir a conta."
 
+#: app/src/admin/pages/ToolsPage.vue:147
+msgid "What happens to the Account Genius data when the plugin is deleted."
+msgstr "O que acontece com os dados do Account Genius quando o plugin é excluído."
+
 #: admin/src/Modules/General/General_Module.php:95
 msgid "Where and how the customer panel appears."
 msgstr "Onde e como o painel do cliente aparece."
@@ -2832,7 +2844,7 @@ msgstr "Você tem a versão mais recente."
 msgid "You have unsaved appearance changes. Leave without saving?"
 msgstr "Você tem alterações de aparência não salvas. Sair sem salvar?"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:67 app/src/admin/ui/SettingsActionBar.vue:30
+#: app/src/admin/components/ModuleSettingsCard.vue:88 app/src/admin/ui/SettingsActionBar.vue:30
 msgid "You have unsaved changes."
 msgstr "Você tem alterações não salvas."
 

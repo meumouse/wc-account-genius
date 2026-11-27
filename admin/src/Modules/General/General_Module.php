@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Core settings of the customer panel: whether it replaces My Account, how it renders and what
- * happens to the data on uninstall.
+ * happens to the data on uninstall (shown on the Tools screen, not in the settings form).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -98,15 +98,12 @@ class General_Module extends Abstract_Module {
 				'label'       => __( 'Navigation', 'wc-account-genius' ),
 				'description' => '',
 			),
-			'advanced'   => array(
-				'label'       => __( 'Advanced', 'wc-account-genius' ),
-				'description' => '',
-			),
 		);
 	}
 
 	/**
-	 * Settings.
+	 * Settings. `delete_data_on_uninstall` belongs to the `tools` section: the Tools screen shows it,
+	 * the General settings form leaves it out.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -166,7 +163,7 @@ class General_Module extends Abstract_Module {
 			array(
 				'key'         => 'delete_data_on_uninstall',
 				'type'        => 'toggle',
-				'section'     => 'advanced',
+				'section'     => 'tools',
 				'label'       => __( 'Delete data on uninstall', 'wc-account-genius' ),
 				'description' => __( 'Remove every Account Genius setting, tab and uploaded icon when the plugin is deleted.', 'wc-account-genius' ),
 				'default'     => false,

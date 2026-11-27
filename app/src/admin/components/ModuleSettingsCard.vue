@@ -9,7 +9,16 @@ import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
 import { useAppStore } from '../stores/app';
 
-const props = withDefaults(defineProps<{ module: string; title?: string; description?: string }>(), { title: '', description: '' });
+const props = withDefaults(
+  defineProps<{
+    module: string;
+    title?: string;
+    description?: string;
+    /** Sections another screen shows (the General `tools` section lives on the Tools screen). */
+    excludeSections?: string[];
+  }>(),
+  { title: '', description: '', excludeSections: () => [] },
+);
 
 const store = useAppStore();
 const toasts = useToasts();
@@ -17,7 +26,19 @@ const values = ref<Record<string, unknown>>(store.values(props.module));
 const errors = ref<Record<string, string>>({});
 const saving = ref(false);
 
-const schema = computed(() => store.bootstrap?.schema[props.module] ?? null);
+const schema = computed(() => {
+  const full = store.bootstrap?.schema[props.module] ?? null;
+
+  if (!full || props.excludeSections.length === 0) {
+    return full;
+  }
+
+  return {
+    ...full,
+    sections: full.sections.filter((section) => !props.excludeSections.includes(section.id)),
+    fields: full.fields.filter((field) => !props.excludeSections.includes(field.section)),
+  };
+});
 const dirty = computed(() => JSON.stringify(values.value) !== JSON.stringify(store.values(props.module)));
 
 watch(

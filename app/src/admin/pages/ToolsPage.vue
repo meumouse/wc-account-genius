@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import SectionCard from '../ui/SectionCard.vue';
@@ -8,6 +8,8 @@ import AgFileUpload from '@/shared/ui/AgFileUpload.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import FieldRow from '../ui/FieldRow.vue';
 import { adminApi } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
@@ -23,6 +25,10 @@ const report = ref<ImportReport | null>(null);
 const scope = ref<Scope>('all');
 const confirming = ref(false);
 const busy = ref('');
+
+/** The General module's `tools` section setting, saved as soon as it changes (no save bar here). */
+const deleteDataField = computed(() => store.bootstrap?.schema.general?.fields.find((field) => field.key === 'delete_data_on_uninstall') ?? null);
+const deleteData = computed(() => store.values('general').delete_data_on_uninstall === true);
 
 onMounted(async () => {
   try {
@@ -81,6 +87,19 @@ async function reset(): Promise<void> {
   }
 }
 
+async function setDeleteData(enabled: boolean): Promise<void> {
+  busy.value = 'uninstall';
+
+  try {
+    await store.saveSettings('general', { ...store.values('general'), delete_data_on_uninstall: enabled });
+    toasts.success(enabled ? __('The data will be deleted with the plugin.', 'wc-account-genius') : __('The data will be kept when the plugin is deleted.', 'wc-account-genius'));
+  } catch (error) {
+    toasts.error(error instanceof Error ? error.message : String(error));
+  } finally {
+    busy.value = '';
+  }
+}
+
 async function copyStatus(): Promise<void> {
   try {
     await navigator.clipboard.writeText((status.value ?? []).map((row) => `${row.label}: ${row.value}`).join('\n'));
@@ -123,6 +142,12 @@ async function copyStatus(): Promise<void> {
         </div>
         <AgButton variant="danger" @click="confirming = true">{{ __('Reset', 'wc-account-genius') }}</AgButton>
       </div>
+    </SectionCard>
+
+    <SectionCard v-if="deleteDataField" tone="danger" :title="__('Uninstall', 'wc-account-genius')" :description="__('What happens to the Account Genius data when the plugin is deleted.', 'wc-account-genius')" class="ag:@5xl:col-span-2">
+      <FieldRow :label="deleteDataField.label" :description="deleteDataField.description">
+        <AgSwitch :model-value="deleteData" :disabled="busy === 'uninstall'" @update:model-value="setDeleteData" />
+      </FieldRow>
     </SectionCard>
 
     <SectionCard :title="__('System status', 'wc-account-genius')" class="ag:@5xl:col-span-2" flush>

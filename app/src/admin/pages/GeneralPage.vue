@@ -39,7 +39,7 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
       {{ __('Some tab icons had no match in the new icon library and now use a placeholder. Review them on the Navigation screen.', 'wc-account-genius') }}
     </AgNotice>
 
-    <ModuleSettingsCard module="general" :title="__('Customer panel', 'wc-account-genius')" :description="__('Where and how the panel replaces the My Account page.', 'wc-account-genius')" />
+    <ModuleSettingsCard module="general" :exclude-sections="['tools']" :title="__('Customer panel', 'wc-account-genius')" :description="__('Where and how the panel replaces the My Account page.', 'wc-account-genius')" />
 
     <SectionCard v-if="optional.length" plain :title="__('Features', 'wc-account-genius')" :description="__('Turn optional features on or off.', 'wc-account-genius')">
       <ul class="ag:grid ag:gap-3 ag:@3xl:grid-cols-2">
