@@ -144,15 +144,6 @@ class General_Module extends Abstract_Module {
 				'depends_on'  => array( 'render_mode' => Render_Mode::CLASSIC ),
 			),
 			array(
-				'key'         => 'replace_notices',
-				'type'        => 'toggle',
-				'section'     => 'display',
-				'label'       => __( 'Replace WooCommerce notices', 'wc-account-genius' ),
-				'description' => __( 'Show success and error messages with the panel style.', 'wc-account-genius' ),
-				'visibility'  => 'public',
-				'default'     => true,
-			),
-			array(
 				'key'        => 'show_nav_icons',
 				'type'       => 'toggle',
 				'section'    => 'navigation',

@@ -24,13 +24,15 @@ theme header and footer (Canvas), and restyle every component visually to match 
   picture, password change and saved payment methods.
 * Login, registration and password recovery screens.
 * Navigation on phones as a menu button, a bottom bar or scrolling tabs.
+* WooCommerce messages shown as toasts, with the position, style and duration you choose.
 * WooCommerce Subscriptions in the same design, with every action the customer can take.
 * Endpoints of other plugins keep working inside the panel.
 
 = Visual customizer =
 
 * Presets to start from, then global styles (colors with dark variants, fonts, corners, spacing,
-  shadows) and per-component styles (buttons, fields, cards, navigation, tables, badges, notices…).
+  shadows) and per-component styles (buttons, fields, cards, navigation, tables, badges, notices,
+  toasts…).
 * Live preview of your real My Account page with sample data, on desktop, tablet and phone, in light
   and dark colors. Click any element in the preview to edit it.
 * Undo and redo, export and import between sites, and saved versions you can restore.

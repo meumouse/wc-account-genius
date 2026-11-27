@@ -1,14 +1,24 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted, watchEffect } from 'vue';
 import CanvasLayout from './layouts/CanvasLayout.vue';
 import ClassicLayout from './layouts/ClassicLayout.vue';
 import GuestLayout from './layouts/GuestLayout.vue';
 import AgToastStack from '@/shared/ui/AgToastStack.vue';
+import { setToastTimeout, useToasts } from '@/shared/composables/useToasts';
 import { useSession } from './stores/session';
 
 const session = useSession();
+const toasts = useToasts();
 
 const layout = computed(() => (!session.user ? GuestLayout : session.mode === 'canvas' ? CanvasLayout : ClassicLayout));
+
+/** Bottom toasts clear the phone bottom bar while it shows. */
+const raised = computed(() => Boolean(session.user) && session.layout.mobile_nav === 'bottom_bar');
+
+watchEffect(() => setToastTimeout(Number(session.layout.toast_duration ?? 5000)));
+
+// WooCommerce notices queued for this page (after "order again", a payment, a redirect…).
+onMounted(() => session.boot.notices.forEach((notice) => toasts.show(notice.tone, notice.message)));
 </script>
 
 <template>
@@ -19,5 +29,5 @@ const layout = computed(() => (!session.user ? GuestLayout : session.mode === 'c
     <component :is="layout" />
   </div>
   <div data-ag-portal />
-  <AgToastStack />
+  <AgToastStack :position="session.layout.toast_position" :variant="session.layout.toast_style" :raised="raised" />
 </template>

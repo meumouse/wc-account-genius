@@ -42,6 +42,15 @@
 		"note": "translators: %s: field label"
 	},
 	{
+		"key": "3 seconds"
+	},
+	{
+		"key": "5 seconds"
+	},
+	{
+		"key": "8 seconds"
+	},
+	{
 		"key": "A link to set a new password will be sent to your email address."
 	},
 	{
@@ -63,6 +72,9 @@
 		"key": "Account Genius is missing its dependencies. Run \"composer install\" in the plugin admin directory or install a release package."
 	},
 	{
+		"key": "Account Genius license"
+	},
+	{
 		"key": "Account Genius requires PHP 8.1 or newer. The plugin is inactive until PHP is updated."
 	},
 	{
@@ -71,6 +83,9 @@
 	},
 	{
 		"key": "Account Genius settings"
+	},
+	{
+		"key": "Account Genius tools"
 	},
 	{
 		"key": "Account menu"
@@ -83,6 +98,9 @@
 	},
 	{
 		"key": "Activate"
+	},
+	{
+		"key": "Activate your license to receive updates and earlier versions."
 	},
 	{
 		"key": "Activate your license to receive updates and version downloads. Every feature keeps working without one."
@@ -135,9 +153,6 @@
 	},
 	{
 		"key": "Addresses"
-	},
-	{
-		"key": "Advanced"
 	},
 	{
 		"key": "All statuses"
@@ -230,6 +245,15 @@
 		"key": "Bottom bar"
 	},
 	{
+		"key": "Bottom center"
+	},
+	{
+		"key": "Bottom left"
+	},
+	{
+		"key": "Bottom right"
+	},
+	{
 		"key": "Boutique"
 	},
 	{
@@ -311,6 +335,9 @@
 		"key": "Choose"
 	},
 	{
+		"key": "Choose a file"
+	},
+	{
 		"key": "Choose a file or drag it here"
 	},
 	{
@@ -321,9 +348,6 @@
 	},
 	{
 		"key": "Choose an endpoint"
-	},
-	{
-		"key": "Choose an export file to import"
 	},
 	{
 		"key": "Choose an icon"
@@ -374,6 +398,12 @@
 		"key": "Color scheme"
 	},
 	{
+		"key": "Colored header"
+	},
+	{
+		"key": "Colored header text"
+	},
+	{
 		"key": "Colors"
 	},
 	{
@@ -393,6 +423,9 @@
 	},
 	{
 		"key": "Components"
+	},
+	{
+		"key": "Configure the customer panel that replaces the WooCommerce My Account page: how it renders, its navigation, dashboard, appearance and icons."
 	},
 	{
 		"key": "Confirm"
@@ -461,9 +494,6 @@
 		"key": "Customer panel"
 	},
 	{
-		"key": "Customer panel for WooCommerce"
-	},
-	{
 		"key": "Customer panel preview"
 	},
 	{
@@ -489,9 +519,6 @@
 	},
 	{
 		"key": "Dashboard"
-	},
-	{
-		"key": "Dashboard saved."
 	},
 	{
 		"key": "Dashboard widgets"
@@ -536,6 +563,9 @@
 		"key": "Discard"
 	},
 	{
+		"key": "Discard changes"
+	},
+	{
 		"key": "Dismiss"
 	},
 	{
@@ -556,6 +586,9 @@
 	},
 	{
 		"key": "Download"
+	},
+	{
+		"key": "Download the settings, features, navigation and appearance as JSON, to move them to another site."
 	},
 	{
 		"key": "Downloading versions needs an active license."
@@ -650,6 +683,9 @@
 		"key": "Error border"
 	},
 	{
+		"key": "Error color"
+	},
+	{
 		"key": "Every save is kept (the last 20). Restoring a version saves it as the current appearance."
 	},
 	{
@@ -665,13 +701,13 @@
 		"key": "Expires on %s"
 	},
 	{
-		"key": "Export and import"
-	},
-	{
 		"key": "Export appearance"
 	},
 	{
 		"key": "Export settings"
+	},
+	{
+		"key": "Export, import or reset the settings and review the system status."
 	},
 	{
 		"key": "Fair"
@@ -725,7 +761,7 @@
 		"key": "Ghost text"
 	},
 	{
-		"key": "Go back to the default configuration."
+		"key": "Go back to the default configuration of the part you choose. This cannot be undone."
 	},
 	{
 		"key": "Go to Icons"
@@ -809,6 +845,9 @@
 		"key": "Import finished."
 	},
 	{
+		"key": "Import settings"
+	},
+	{
 		"key": "Imported:"
 	},
 	{
@@ -822,6 +861,9 @@
 	},
 	{
 		"key": "Information border"
+	},
+	{
+		"key": "Information color"
 	},
 	{
 		"key": "Inherit from the theme"
@@ -941,6 +983,9 @@
 		"key": "List"
 	},
 	{
+		"key": "Load a file exported from another site. The parts it contains replace the current ones."
+	},
+	{
 		"key": "Loading Account Genius…"
 	},
 	{
@@ -1010,9 +1055,6 @@
 		"key": "Move down"
 	},
 	{
-		"key": "Move the settings, navigation and appearance between sites."
-	},
-	{
 		"key": "Move up"
 	},
 	{
@@ -1041,9 +1083,6 @@
 	},
 	{
 		"key": "Navigation position"
-	},
-	{
-		"key": "Navigation saved."
 	},
 	{
 		"key": "Navigation style"
@@ -1133,10 +1172,22 @@
 		"key": "Note"
 	},
 	{
+		"key": "Notice position"
+	},
+	{
+		"key": "Notice style"
+	},
+	{
 		"key": "Notices"
 	},
 	{
+		"key": "Notices close after"
+	},
+	{
 		"key": "On hold"
+	},
+	{
+		"key": "Only when closed"
 	},
 	{
 		"key": "Open in a new browser tab"
@@ -1421,9 +1472,6 @@
 		"key": "Replace the My Account page"
 	},
 	{
-		"key": "Replace WooCommerce notices"
-	},
-	{
 		"key": "Requires: %s.",
 		"note": "translators: %s: comma-separated list of required plugins."
 	},
@@ -1435,6 +1483,9 @@
 	},
 	{
 		"key": "Reset password"
+	},
+	{
+		"key": "Reset settings"
 	},
 	{
 		"key": "Reset the configuration?"
@@ -1554,9 +1605,6 @@
 		"key": "Show password"
 	},
 	{
-		"key": "Show success and error messages with the panel style."
-	},
-	{
 		"key": "Show the Account Genius panel instead of the WooCommerce templates."
 	},
 	{
@@ -1653,6 +1701,9 @@
 		"key": "Success border"
 	},
 	{
+		"key": "Success color"
+	},
+	{
 		"key": "Sunglasses"
 	},
 	{
@@ -1711,10 +1762,22 @@
 		"key": "The Account Genius admin app has not been built. Run \"npm run build:app\" in the plugin directory, or install a release package."
 	},
 	{
+		"key": "The browser did not allow copying. Select the rows and copy them by hand."
+	},
+	{
 		"key": "The customer panel appears here on the My Account page."
 	},
 	{
 		"key": "The customer panel of the My Account page."
+	},
+	{
+		"key": "The data will be deleted with the plugin."
+	},
+	{
+		"key": "The data will be kept when the plugin is deleted."
+	},
+	{
+		"key": "The environment Account Genius runs in."
 	},
 	{
 		"key": "The file could not be uploaded."
@@ -1805,10 +1868,22 @@
 		"key": "Title"
 	},
 	{
+		"key": "Toasts"
+	},
+	{
 		"key": "Too many attempts. Please wait a moment and try again."
 	},
 	{
 		"key": "Tools"
+	},
+	{
+		"key": "Top center"
+	},
+	{
+		"key": "Top left"
+	},
+	{
+		"key": "Top right"
 	},
 	{
 		"key": "Top tabs"
@@ -1961,6 +2036,9 @@
 		"key": "Warning border"
 	},
 	{
+		"key": "Warning color"
+	},
+	{
 		"key": "We are preparing your order."
 	},
 	{
@@ -1979,6 +2057,9 @@
 		"key": "What customers see when they open their account."
 	},
 	{
+		"key": "What to reset"
+	},
+	{
 		"key": "Where and how the customer panel appears."
 	},
 	{
@@ -1986,6 +2067,9 @@
 	},
 	{
 		"key": "Widgets"
+	},
+	{
+		"key": "Width"
 	},
 	{
 		"key": "WooCommerce"
@@ -2022,6 +2106,9 @@
 	},
 	{
 		"key": "You have unsaved changes."
+	},
+	{
+		"key": "You have unsaved changes. Leave this screen and discard them?"
 	},
 	{
 		"key": "Your current password is incorrect."

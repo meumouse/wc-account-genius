@@ -171,7 +171,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   types map to components in `schema/registry.ts`.
 - **Customer panel** (`src/customer`): the boot payload (`window.accountGeniusCustomer.boot`, built by
   `FrontendBoot_Payload`) carries the user, the navigation, the layout, icons and notices, so the
-  first screen renders without a request. Each navigation item has a renderer: `vue` (a view in
+  first screen renders without a request. Notices (the boot payload's WooCommerce notices and every
+  `useToasts()` call) show as toasts: `ui/AgToastStack` reads the `toast` component tokens
+  (`--ag-toast-*`) and the layout options `toast_position`, `toast_style` (`header` / `minimal`) and
+  `toast_duration` (errors stay until dismissed); the preview shows sample toasts while the toast
+  component or a toast option is being edited. Each navigation item has a renderer: `vue` (a view in
   `router/index.ts`), `server` (HTML rendered by PHP into `#ag-server-content.ag-raw`, moved into the
   panel by `ServerView`; third-party endpoints keep working) or `link`. Views load data with
   `useResource()` and show loading/empty/error states through `ViewState`. Guests get `GuestLayout`

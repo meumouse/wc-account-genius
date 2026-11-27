@@ -6,7 +6,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Layout options of the customer panel (structure rather than style): color scheme, navigation
- * placement, Canvas header and background, container width, list layouts and dashboard widgets.
+ * placement, Canvas header and background, container width, list layouts, toasts and dashboard widgets.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -60,6 +60,24 @@ class Layout_Schema {
 			$this->select( 'orders_layout', __( 'Orders list', 'wc-account-genius' ), 'table', array(
 				'table' => __( 'Table', 'wc-account-genius' ),
 				'cards' => __( 'Cards', 'wc-account-genius' ),
+			) ),
+			$this->select( 'toast_position', __( 'Notice position', 'wc-account-genius' ), 'top-right', array(
+				'top-right'     => __( 'Top right', 'wc-account-genius' ),
+				'top-center'    => __( 'Top center', 'wc-account-genius' ),
+				'top-left'      => __( 'Top left', 'wc-account-genius' ),
+				'bottom-right'  => __( 'Bottom right', 'wc-account-genius' ),
+				'bottom-center' => __( 'Bottom center', 'wc-account-genius' ),
+				'bottom-left'   => __( 'Bottom left', 'wc-account-genius' ),
+			) ),
+			$this->select( 'toast_style', __( 'Notice style', 'wc-account-genius' ), 'header', array(
+				'header'  => __( 'Colored header', 'wc-account-genius' ),
+				'minimal' => __( 'Minimal', 'wc-account-genius' ),
+			) ),
+			$this->select( 'toast_duration', __( 'Notices close after', 'wc-account-genius' ), '5000', array(
+				'3000' => __( '3 seconds', 'wc-account-genius' ),
+				'5000' => __( '5 seconds', 'wc-account-genius' ),
+				'8000' => __( '8 seconds', 'wc-account-genius' ),
+				'0'    => __( 'Only when closed', 'wc-account-genius' ),
 			) ),
 			array( 'key' => 'container_width', 'type' => 'length', 'label' => __( 'Maximum width', 'wc-account-genius' ), 'default' => '72rem', 'options' => array() ),
 			array( 'key' => 'show_user_card', 'type' => 'toggle', 'label' => __( 'Show the customer card in the navigation', 'wc-account-genius' ), 'default' => true, 'options' => array() ),

@@ -47,6 +47,8 @@
   --animate-ag-pulse: ag-pulse 1.6s ease-in-out infinite;
   --animate-ag-fade-in: ag-fade-in var(--ag-duration, 150ms) ease-out;
   --animate-ag-slide-up: ag-slide-up 200ms ease-out;
+  /* Toast countdown bar (admin and customer); the duration is set per toast (its timeout). */
+  --animate-ag-toast-progress: ag-toast-progress 4s linear forwards;
 
   @keyframes ag-spin {
     to { transform: rotate(360deg); }
@@ -62,6 +64,11 @@
 
   @keyframes ag-slide-up {
     from { opacity: 0; transform: translateY(0.5rem); }
+  }
+
+  @keyframes ag-toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
   }
 }
 

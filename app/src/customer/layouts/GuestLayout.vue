@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router';
-import NoticeArea from '../components/NoticeArea.vue';
 import { useSession } from '../stores/session';
 
 /** Login, registration and password recovery: a centered card (full screen in Canvas mode). */
@@ -17,7 +16,6 @@ const session = useSession();
         <img v-if="session.boot.store.logo" :src="session.boot.store.logo" :alt="session.boot.store.name" class="ag:h-12 ag:w-auto ag:object-contain" />
         <span v-else class="ag:text-xl ag:font-semibold ag:text-text">{{ session.boot.store.name }}</span>
       </a>
-      <NoticeArea />
       <RouterView />
     </div>
   </div>

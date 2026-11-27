@@ -1,5 +1,6 @@
 import type { Router } from 'vue-router';
 import { ApiError, type Transport } from '@/shared/api/client';
+import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
 import { isAgMessage, type EditorMessage, type PreviewMessage, type PreviewView } from '@/shared/preview/protocol';
 import type { useSession } from './stores/session';
@@ -8,7 +9,7 @@ import type { OrderSummary } from './types';
 /**
  * Preview mode (Frontend\Preview): the panel inside the appearance editor. Sample data answers the
  * customer routes, changes and page loads are blocked, and the editor drives the panel over
- * postMessage (live stylesheet, layout, screens, click-to-edit).
+ * postMessage (live stylesheet, layout, screens, click-to-edit, sample toasts).
  */
 const preview = window.accountGeniusCustomer?.preview ?? null;
 
@@ -71,6 +72,31 @@ export function setupPreview(router: Router, session: ReturnType<typeof useSessi
   let theme: 'light' | 'dark' | null = null;
   let inspecting = false;
   let hovered: HTMLElement | null = null;
+  const toasts = useToasts();
+  let samples: number[] = [];
+  // The editor sends the whole layout once connected: only later changes show samples.
+  let ready = false;
+
+  /**
+   * Sample toasts, one per tone the panel uses: they stay open while the toast component is being
+   * edited, and follow the layout duration after a toast layout option changes.
+   */
+  const showSamples = (keepOpen: boolean) => {
+    hideSamples();
+
+    const options = keepOpen ? { timeout: 0 } : {};
+
+    samples = [
+      toasts.success(__('Account details changed successfully.', 'wc-account-genius'), options),
+      toasts.info(__('Changes are disabled in the preview.', 'wc-account-genius'), options),
+      toasts.error(__('Passwords do not match.', 'wc-account-genius'), options),
+    ];
+  };
+
+  const hideSamples = () => {
+    samples.forEach((id) => toasts.dismiss(id));
+    samples = [];
+  };
 
   const post = (message: PreviewMessage) => window.parent.postMessage(message, window.location.origin);
 
@@ -128,15 +154,29 @@ export function setupPreview(router: Router, session: ReturnType<typeof useSessi
       case 'ag:css':
         style('ag-preview-css').textContent = message.css;
         break;
-      case 'ag:layout':
+      case 'ag:layout': {
+        const layout = session.boot.layout as unknown as Record<string, unknown>;
+        const toastChanged = Object.keys(message.layout).some((key) => key.startsWith('toast_') && message.layout[key] !== layout[key]);
+
         Object.assign(session.boot.layout, message.layout);
         applyTheme();
+
+        if (toastChanged && ready) {
+          showSamples(false);
+        }
         break;
+      }
       case 'ag:theme':
         theme = message.theme;
         applyTheme();
         break;
       case 'ag:highlight':
+        if (message.targets.includes('toast')) {
+          showSamples(true);
+        } else if (samples.length) {
+          hideSamples();
+        }
+
         style('ag-preview-highlight').textContent = message.targets.length
           ? `${message.targets.map((name) => `#ag-customer [data-ag-component="${CSS.escape(name)}"]`).join(',')}{outline:2px dashed #f59e0b!important;outline-offset:2px!important}`
           : '';
@@ -216,5 +256,8 @@ export function setupPreview(router: Router, session: ReturnType<typeof useSessi
   });
 
   applyTheme();
-  void router.isReady().then(() => post({ type: 'ag:ready' }));
+  void router.isReady().then(() => {
+    ready = true;
+    post({ type: 'ag:ready' });
+  });
 }

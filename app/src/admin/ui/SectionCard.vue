@@ -3,7 +3,7 @@
  * Titled block of the MeuMouse admin design system (a group of settings, a tool, a status panel).
  * `plain` drops the card chrome so the block sits directly inside a SettingsPanel; `flush` drops the
  * body padding (edge-to-edge lists); `tone="danger"` marks destructive tools. Slots: the content
- * (default), `actions` (top right) and `footer`.
+ * (default), `title-extra` (next to the title: a status badge), `actions` (top right) and `footer`.
  */
 withDefaults(
   defineProps<{
@@ -34,7 +34,10 @@ withDefaults(
     >
       <div class="ag:min-w-0">
         <p v-if="eyebrow" class="ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.2em] ag:text-shell-500">{{ eyebrow }}</p>
-        <h2 v-if="title" :class="['ag:text-xl ag:font-semibold', eyebrow ? 'ag:mt-1' : '', tone === 'danger' ? 'ag:text-danger' : 'ag:text-ink']">{{ title }}</h2>
+        <div v-if="title" :class="['ag:flex ag:flex-wrap ag:items-center ag:gap-2', eyebrow ? 'ag:mt-1' : '']">
+          <h2 :class="['ag:text-xl ag:font-semibold', tone === 'danger' ? 'ag:text-danger' : 'ag:text-ink']">{{ title }}</h2>
+          <slot name="title-extra" />
+        </div>
         <p v-if="description" class="ag:mt-2 ag:max-w-3xl ag:text-sm ag:leading-6 ag:text-muted">{{ description }}</p>
       </div>
       <div v-if="$slots.actions" class="ag:flex ag:shrink-0 ag:flex-wrap ag:items-center ag:gap-2">

@@ -41,7 +41,7 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
 | `request(method, path, body?)` | JSON request to `account-genius/v1` (nonce included); throws `ApiError` with `fields` for 422 answers. |
 | `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
-| `toasts` | `success()`, `error()`, `info()`. |
+| `toasts` | `success()`, `error()`, `info()`, `warning()` (message, `{ title?, timeout? }`). Position, style and default duration follow the appearance layout; errors stay until dismissed. |
 | `i18n` | `__`, `_n`, `sprintf` (wp.i18n). |
 | `ui` | Panel components: `AgBadge`, `AgButton`, `AgCard`, `AgDescriptionList`, `AgEmptyState`, `AgIcon`, `AgNotice`, `AgPageHeader`, `AgSkeleton`, `AgStatTile`, `ViewState`. |
 

@@ -132,7 +132,7 @@ class Component_Schema {
 			),
 			'notice'  => array(
 				'label'      => __( 'Notices', 'wc-account-genius' ),
-				'targets'    => array( 'notice', 'notice-area' ),
+				'targets'    => array( 'notice' ),
 				'properties' => array(
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
 					$this->prop( 'success.bg', 'color', __( 'Success background', 'wc-account-genius' ), '#f0fdf4' ),
@@ -143,6 +143,22 @@ class Component_Schema {
 					$this->prop( 'info.border', 'color', __( 'Information border', 'wc-account-genius' ), '{color.info}' ),
 					$this->prop( 'warning.bg', 'color', __( 'Warning background', 'wc-account-genius' ), '#fffbeb' ),
 					$this->prop( 'warning.border', 'color', __( 'Warning border', 'wc-account-genius' ), '{color.warning}' ),
+				),
+			),
+			'toast'   => array(
+				'label'      => __( 'Toasts', 'wc-account-genius' ),
+				'targets'    => array( 'toast', 'toast-stack' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'header-text', 'color', __( 'Colored header text', 'wc-account-genius' ), '#ffffff' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
+					$this->prop( 'shadow', 'shadow', __( 'Shadow', 'wc-account-genius' ), 'lg' ),
+					$this->prop( 'width', 'length', __( 'Width', 'wc-account-genius' ), '22rem' ),
+					$this->prop( 'success', 'color', __( 'Success color', 'wc-account-genius' ), '{color.success}' ),
+					$this->prop( 'error', 'color', __( 'Error color', 'wc-account-genius' ), '{color.danger}' ),
+					$this->prop( 'info', 'color', __( 'Information color', 'wc-account-genius' ), '{color.info}' ),
+					$this->prop( 'warning', 'color', __( 'Warning color', 'wc-account-genius' ), '{color.warning}' ),
 				),
 			),
 			'avatar'  => array(

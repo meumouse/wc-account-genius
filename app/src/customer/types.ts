@@ -1,5 +1,6 @@
 import type { IconData, IconRef } from '@/shared/icons/types';
 import type { PaymentMethod } from '@/shared/commerce';
+import type { ToastPosition, ToastStyle } from '@/shared/composables/useToasts';
 
 export * from '@/shared/commerce';
 
@@ -65,6 +66,10 @@ export interface Layout {
   mobile_nav: 'drawer' | 'bottom_bar' | 'scroll';
   canvas_background: 'plain' | 'slanted' | 'gradient';
   orders_layout: 'table' | 'cards';
+  toast_position: ToastPosition;
+  toast_style: ToastStyle;
+  /** Milliseconds before success and information toasts close ("0": only when closed). */
+  toast_duration: string;
   container_width: string;
   show_user_card: boolean;
   canvas_logo: number;

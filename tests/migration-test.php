@@ -57,7 +57,6 @@ account_genius_check_same( null, $account_genius_migrator->maybe_run(), 'the mig
 // Settings and modules.
 $account_genius_settings = $account_genius_container->get( 'settings' );
 account_genius_check_same( true, $account_genius_settings->get( 'general', 'enable_panel' ), 'replace_default_template_my_account → enable_panel' );
-account_genius_check_same( false, $account_genius_settings->get( 'general', 'replace_notices' ), 'replace_default_notices → replace_notices' );
 account_genius_check_same( true, $account_genius_settings->get( 'general', 'show_nav_icons' ), 'enable_icons → show_nav_icons' );
 account_genius_check_same( false, $account_genius_container->get( 'modules' )->is_enabled( 'avatar' ), 'enable_upload_avatar → avatar module state' );
 
