@@ -67,3 +67,27 @@ export async function resolveVersion(root, slug, onWarning = () => {}) {
 
 	return version;
 }
+
+/**
+ * The changelog entry of a version in readme.txt (the lines between "= x.y.z =" and the next entry).
+ *
+ * @param {string} readme readme.txt contents.
+ * @param {string} version Version.
+ * @returns {string} Markdown list, or an empty string.
+ */
+export function changelogEntry(readme, version) {
+	const changelog = readme.split(/^== Changelog ==$/m)[1] ?? '';
+	const lines = changelog.split(/\r?\n/);
+	const start = lines.findIndex((line) => line.trim() === `= ${version} =`);
+
+	if (start === -1) {
+		return '';
+	}
+
+	const end = lines.findIndex((line, index) => index > start && /^(=+)\s.*\s\1$/.test(line.trim()));
+
+	return lines
+		.slice(start + 1, end === -1 ? undefined : end)
+		.join('\n')
+		.trim();
+}

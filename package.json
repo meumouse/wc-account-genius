@@ -9,6 +9,7 @@
 	"scripts": {
 		"build": "node scripts/build.mjs",
 		"build:fast": "node scripts/build.mjs --skip-app --skip-composer --skip-translations --no-install",
+		"release:bridge": "node scripts/bridge-v2.mjs",
 		"build:app": "npm run build -w app",
 		"dev": "npm run dev -w app",
 		"test:app": "npm run test -w app",

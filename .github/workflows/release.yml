@@ -1,0 +1,73 @@
+# Publishes a release on the Modular Distribution Service (MDS).
+#
+# Pushing a tag that matches the plugin version (v3.0.0, v3.1.0-beta.1) builds the package with the
+# regular pipeline (scripts/build.mjs), creates the GitHub Release with the zip attached and the
+# readme.txt changelog entry as its body, and asks MDS to ingest it (POST /v2/github/sync). A tag with
+# a pre-release suffix lands on the MDS beta channel. Replaying a tag is safe: the ingestion is
+# idempotent per product and version.
+#
+# Repository secrets:
+#   MDS_API_URL  Base URL of the MDS API, without a trailing slash (https://cloud.meumouse.com).
+#   MDS_API_KEY  An MDS API key holding only the `github:sync` scope.
+#
+# MDS downloads the asset from GitHub itself: a private repository needs the `github_token` setting
+# in MDS. See docs/distribution.md.
+
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+env:
+  MDS_PRODUCT_SLUG: account-genius
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+
+      - run: npm ci
+
+      - name: Check the tag and write the release notes
+        id: info
+        run: node scripts/release-info.mjs --tag="$GITHUB_REF_NAME" --notes=release-notes.md >> "$GITHUB_OUTPUT"
+
+      - run: npm run test:app
+
+      - name: Build the package
+        run: node scripts/build.mjs --no-install
+
+      - name: Create the GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/wc-account-genius-${{ steps.info.outputs.version }}.zip
+          body_path: release-notes.md
+          prerelease: ${{ steps.info.outputs.prerelease }}
+
+      # Runs inside the request: the job waits while MDS downloads and stores the zip, and fails if the
+      # ingestion fails.
+      - name: Publish on MDS
+        env:
+          MDS_API_URL: ${{ secrets.MDS_API_URL }}
+          MDS_API_KEY: ${{ secrets.MDS_API_KEY }}
+        run: |
+          curl --fail-with-body -sS -X POST "$MDS_API_URL/v2/github/sync" \
+            -H "X-Api-Key: $MDS_API_KEY" \
+            -H "Content-Type: application/json" \
+            -d "{\"product_slug\":\"$MDS_PRODUCT_SLUG\",\"tag\":\"$GITHUB_REF_NAME\",\"asset_name\":\"wc-account-genius-${{ steps.info.outputs.version }}.zip\",\"publish\":true}"

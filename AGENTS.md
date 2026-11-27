@@ -78,7 +78,8 @@ app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm works
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
   src/shared/              ui/ (components), icons/, api/, i18n/, composables/, commerce.ts
   src/styles/              tailwind.css (shared), admin.css, customer.css
-scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs
+scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs, release-info.mjs, bridge-v2.mjs
+brand/                     Logo (SVG, white variant, 1080px PNG) for the admin and the MDS product page
 docs/                      Roadmap, spikes, API docs
 legacy/v2/                 Version 2 source, migration reference only
 ```
@@ -240,6 +241,7 @@ would deactivate the plugin on every 2.x site that updates.
 |---------|-------------|
 | `npm run build` | Full build: Vue apps → `composer install --no-dev -o` → staging → `release/wc-account-genius-<version>.zip`. |
 | `npm run build:fast` | Staging and zip only (reuses `app/dist` and `admin/vendor`). |
+| `npm run release:bridge` | 3.0.0 only: copy the built zip to `dist/` and point the version 2 updater JSON at it (docs/distribution.md §4). |
 | `npm run build:app` | Vue apps only (`app/dist`). |
 | `npm run typecheck` | `vue-tsc --noEmit` on the Vue apps. |
 | `npm run dev` | Rebuilds `app/dist` on change (no dev server: WordPress serves the built files). |
@@ -254,8 +256,10 @@ would deactivate the plugin on every 2.x site that updates.
   Never run `npm install` inside `app/` (it would create a second lockfile).
 - The build refuses to run when the plugin header, `$account_genius_plugin_version`, readme.txt
   `Stable tag` and `package.json` disagree (`scripts/version.mjs`).
+- Releases: pushing a `vx.y.z` tag runs `.github/workflows/release.yml` (build, GitHub Release, MDS
+  ingestion). Product setup, secrets and the version 2 bridge are in `docs/distribution.md`.
 - Not versioned: `app/dist/`, `admin/vendor/`, `node_modules/`, `release/`, `.env`.
-- The package never contains `legacy/`, `docs/`, `scripts/`, tests, dotfiles or agent docs, `examples/` or `languages/manual/`.
+- The package never contains `legacy/`, `docs/`, `scripts/`, `brand/`, `updater/`, `dist/`, tests, dotfiles or agent docs, `examples/` or `languages/manual/`.
 - Plugin Check (`wp plugin check <path to release/wc-account-genius>`) reports only WordPress.org
   hosting rules that do not apply to an MDS-distributed plugin: the updater (MDS), the legacy `wc-`
   slug (kept for 2.x upgrades) and `load_plugin_textdomain()` (no language packs). Anything else is a bug.
