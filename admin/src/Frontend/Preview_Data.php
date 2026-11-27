@@ -89,6 +89,18 @@ class Preview_Data {
 				'phone'        => '(555) 010-2030',
 				'registered'   => Formatter::date( $this->date( 420 ) ),
 			),
+			'customer/notifications'     => array(
+				'items'  => array(
+					$this->notification( 'n1', __( 'Order #1038 is now processing', 'wc-account-genius' ), '', 'package', 'info', 1, false ),
+					$this->notification( 'n2', __( 'New update on order #1042', 'wc-account-genius' ), __( 'Your order is on its way.', 'wc-account-genius' ), 'message', 'info', 26, false ),
+					$this->notification( 'n3', __( 'Order #1042 is now completed', 'wc-account-genius' ), '', 'package', 'success', 72, true ),
+				),
+				'unread' => 2,
+			),
+			'customer/search'            => array(
+				'orders'    => array_slice( $summaries, 0, 2 ),
+				'downloads' => array_slice( $downloads, 0, 1 ),
+			),
 			'customer/sessions'          => array(
 				'sessions' => array(
 					array( 'id' => 'preview-1', 'current' => true, 'login' => Formatter::date( $this->date( 0 ) ), 'expires' => Formatter::date( $this->date( -14 ) ), 'ip' => '203.0.113.***', 'browser' => 'Chrome', 'os' => 'Windows', 'device' => 'desktop' ),
@@ -227,6 +239,14 @@ class Preview_Data {
 				'url'    => '#',
 			),
 			'recent_orders'    => array_slice( $summaries, 0, $recent ),
+			'buy_again'        => array_map( fn( $name, $index ) => array(
+				'id'              => 9000 + $index,
+				'name'            => $name,
+				'url'             => '#',
+				'image'           => function_exists( 'wc_placeholder_img_src' ) ? (string) wc_placeholder_img_src( 'woocommerce_thumbnail' ) : '',
+				'price'           => Formatter::money( 39.9 + $index * 20 )['formatted'],
+				'add_to_cart_url' => '#',
+			), array( __( 'Leather wallet', 'wc-account-genius' ), __( 'Ceramic mug', 'wc-account-genius' ), __( 'Linen tote bag', 'wc-account-genius' ), __( 'Desk lamp', 'wc-account-genius' ), __( 'Notebook set', 'wc-account-genius' ) ), array_keys( array_fill( 0, 5, 0 ) ) ),
 		);
 	}
 
@@ -355,6 +375,41 @@ class Preview_Data {
 				array( 'carrier' => 'Correios', 'number' => 'AB123456789BR', 'url' => '#', 'date' => Formatter::date( $date ) ),
 			) : array(),
 			'documents'        => array(),
+		);
+	}
+
+	/**
+	 * Sample notification (Notifications_Service::list() shape).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $id Id.
+	 * @param string $title Title.
+	 * @param string $text Text.
+	 * @param string $icon Icon.
+	 * @param string $tone Tone.
+	 * @param int    $hours_ago Age in hours.
+	 * @param bool   $read Read.
+	 * @return array
+	 */
+	private function notification( string $id, string $title, string $text, string $icon, string $tone, int $hours_ago, bool $read ): array {
+		$time = time() - $hours_ago * HOUR_IN_SECONDS;
+
+		return array(
+			'id'    => $id,
+			'type'  => 'order_status',
+			'title' => $title,
+			'text'  => $text,
+			'url'   => '#',
+			'icon'  => $icon,
+			'tone'  => $tone,
+			'read'  => $read,
+			'date'  => array(
+				'iso'       => gmdate( DATE_ATOM, $time ),
+				'formatted' => wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $time ),
+				/* translators: %s: time difference, e.g. "5 mins" */
+				'relative'  => sprintf( __( '%s ago', 'wc-account-genius' ), human_time_diff( $time ) ),
+			),
 		);
 	}
 

@@ -61,7 +61,7 @@ class Tab_Endpoints {
 	 * @return array[]
 	 */
 	public function content_tabs(): array {
-		return array_values( array_filter( $this->tabs->display(), fn( $tab ) => 'content' === $tab['type'] && $tab['enabled'] ) );
+		return array_values( array_filter( $this->tabs->display(), fn( $tab ) => in_array( $tab['type'], array( 'content', 'sections' ), true ) && $tab['enabled'] ) );
 	}
 
 	/**

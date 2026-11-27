@@ -80,6 +80,7 @@ class Boot_Payload {
 				'logo'       => $this->logo(),
 				'auth_image' => $this->auth_image(),
 			),
+			'cart'       => $this->cart(),
 			'urls'       => array(
 				'home'    => home_url( '/' ),
 				'shop'    => function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/' ),
@@ -178,7 +179,7 @@ class Boot_Payload {
 				$item['url']      = $tab['url'];
 				$item['new_tab']  = $tab['new_tab'];
 				$item['renderer'] = 'link';
-			} elseif ( 'content' === $tab['type'] ) {
+			} elseif ( 'content' === $tab['type'] || 'sections' === $tab['type'] ) {
 				$item['path'] = $tab['id'];
 			} else {
 				// Third-party endpoints that no longer exist (plugin deactivated) are left out.
@@ -342,6 +343,19 @@ class Boot_Payload {
 			'key'   => $key,
 			'valid' => $user instanceof WP_User,
 		);
+	}
+
+	/**
+	 * Items in the cart (the top bar shows the count next to the cart link).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array{count: int}
+	 */
+	private function cart(): array {
+		$cart = function_exists( 'WC' ) && WC()->cart ? WC()->cart : null;
+
+		return array( 'count' => $cart ? (int) $cart->get_cart_contents_count() : 0 );
 	}
 
 	/**

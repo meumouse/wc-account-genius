@@ -34,6 +34,53 @@ export interface AccountDetails {
   password_changed?: boolean;
 }
 
+/** A block of a "sections" tab. */
+export interface SectionBlock {
+  id: string;
+  type: 'text' | 'cards' | 'faq' | 'cta' | 'links';
+  title: string;
+  /** Text blocks: rendered HTML. */
+  html?: string;
+  /** Call to action. */
+  text?: string;
+  label?: string;
+  url?: string;
+  items?: { icon?: IconRef | []; title?: string; text?: string; url?: string; question?: string; answer?: string; label?: string }[];
+}
+
+/** GET /customer/tabs/{id}. */
+export interface TabContent {
+  id: string;
+  label: string;
+  html: string;
+  type: 'content' | 'sections';
+  sections: SectionBlock[];
+  icons: Record<string, IconData>;
+}
+
+/** A notification of the bell (GET /customer/notifications). */
+export interface NotificationItem {
+  id: string;
+  type: string;
+  title: string;
+  text: string;
+  url: string;
+  icon: string;
+  tone: 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+  read: boolean;
+  date: DateValue & { relative: string };
+}
+
+/** A product of the "Buy again" widget. */
+export interface BuyAgainProduct {
+  id: number;
+  name: string;
+  url: string;
+  image: string;
+  price: string;
+  add_to_cart_url: string;
+}
+
 /** A device the account is signed in on (GET /customer/sessions). */
 export interface AccountSession {
   id: string;
@@ -85,6 +132,7 @@ export interface DashboardData {
   attention: AttentionItem[];
   next_renewal: { id: number; number: string; name: string; date: DateValue; days: number; total: Money; url: string } | null;
   recent_orders: OrderSummary[];
+  buy_again?: BuyAgainProduct[];
 }
 
 export interface NavItem {
@@ -153,6 +201,7 @@ export interface Layout {
   classic_band: 'none' | 'slanted' | 'gradient' | 'solid';
   classic_band_height: string;
   auth_layout: 'split' | 'centered';
+  topbar_cart: boolean;
   auth_title: string;
   auth_text: string;
 }
@@ -181,5 +230,6 @@ export interface BootPayload {
   reset: { login: string; key: string; valid: boolean } | null;
   notices: { tone: 'success' | 'info' | 'error'; message: string }[];
   store: { name: string; logo: string; auth_image?: string };
+  cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
 }

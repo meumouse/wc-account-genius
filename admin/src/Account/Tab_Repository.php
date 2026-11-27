@@ -13,7 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Tab shape:
  * - id:        unique slug (also the URL endpoint of content tabs);
  * - type:      "endpoint" (a WooCommerce or third-party My Account endpoint, by menu key),
- *              "content" (a page of HTML or shortcodes), "link" (an external URL) or "heading"
+ *              "content" (a page of HTML or shortcodes), "sections" (a page built from blocks:
+ *              text, cards, FAQ, call to action, links), "link" (an external URL) or "heading"
  *              (the title of a navigation group: the tabs after it, up to the next heading, belong
  *              to that group);
  * - label, icon (IconRef or empty), enabled, css_class, roles (empty: everyone);
@@ -48,7 +49,21 @@ class Tab_Repository {
 	 * @since 3.0.0
 	 * @var string[]
 	 */
-	public const TYPES = array( 'endpoint', 'content', 'link', 'heading' );
+	public const TYPES = array( 'endpoint', 'content', 'link', 'heading', 'sections' );
+
+	/**
+	 * Blocks of a "sections" tab, with their list fields and the most items each list keeps.
+	 *
+	 * @since 3.0.0
+	 * @var array<string, int>
+	 */
+	public const BLOCKS = array(
+		'text'  => 0,
+		'cards' => 12,
+		'faq'   => 30,
+		'cta'   => 0,
+		'links' => 20,
+	);
 
 	/**
 	 * WooCommerce core menu keys with their default label and icon.
@@ -277,6 +292,7 @@ class Tab_Repository {
 			'url'       => 'link' === $type ? esc_url_raw( trim( (string) ( $tab['url'] ?? '' ) ) ) : '',
 			'new_tab'   => 'link' === $type && ! empty( $tab['new_tab'] ),
 			'content'   => 'content' === $type ? self::sanitize_content( (string) ( $tab['content'] ?? '' ) ) : '',
+			'sections'  => 'sections' === $type ? self::sanitize_sections( (array) ( $tab['sections'] ?? array() ) ) : array(),
 			'parent'    => 'heading' === $type ? '' : sanitize_title( (string) ( $tab['parent'] ?? '' ) ),
 			'badge'     => 'heading' === $type ? '' : mb_substr( sanitize_text_field( (string) ( $tab['badge'] ?? '' ) ), 0, 20 ),
 			'count'     => 'heading' === $type ? '' : sanitize_key( (string) ( $tab['count'] ?? '' ) ),
@@ -350,6 +366,71 @@ class Tab_Repository {
 		}
 
 		return '';
+	}
+
+	/**
+	 * Blocks of a "sections" tab: known types only, text fields stripped, links checked, HTML of text
+	 * blocks filtered like content tabs.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $sections Raw blocks.
+	 * @return array[]
+	 */
+	public static function sanitize_sections( array $sections ): array {
+		$clean = array();
+		$text  = fn( $value, $length = 200 ) => mb_substr( sanitize_text_field( (string) $value ), 0, $length );
+
+		foreach ( array_slice( array_values( $sections ), 0, 20 ) as $index => $block ) {
+			$block = (array) $block;
+			$type  = (string) ( $block['type'] ?? '' );
+
+			if ( ! isset( self::BLOCKS[ $type ] ) ) {
+				continue;
+			}
+
+			$item = array(
+				'id'    => sanitize_key( (string) ( $block['id'] ?? '' ) ) ?: 'block-' . $index, // phpcs:ignore Universal.Operators.DisallowShortTernary.Found -- a fallback id.
+				'type'  => $type,
+				'title' => $text( $block['title'] ?? '' ),
+			);
+
+			if ( 'text' === $type ) {
+				$item['content'] = self::sanitize_content( (string) ( $block['content'] ?? '' ) );
+			} elseif ( 'cta' === $type ) {
+				$item['text']  = mb_substr( sanitize_textarea_field( (string) ( $block['text'] ?? '' ) ), 0, 500 );
+				$item['label'] = $text( $block['label'] ?? '', 60 );
+				$item['url']   = esc_url_raw( (string) ( $block['url'] ?? '' ) );
+			} else {
+				$item['items'] = array();
+
+				foreach ( array_slice( (array) ( $block['items'] ?? array() ), 0, self::BLOCKS[ $type ] ) as $entry ) {
+					$entry = (array) $entry;
+
+					$item['items'][] = match ( $type ) {
+						'faq'   => array(
+							'question' => $text( $entry['question'] ?? '', 300 ),
+							'answer'   => mb_substr( sanitize_textarea_field( (string) ( $entry['answer'] ?? '' ) ), 0, 2000 ),
+						),
+						'cards' => array(
+							'icon'  => Icon_Ref::sanitize( $entry['icon'] ?? array() ),
+							'title' => $text( $entry['title'] ?? '' ),
+							'text'  => mb_substr( sanitize_textarea_field( (string) ( $entry['text'] ?? '' ) ), 0, 500 ),
+							'url'   => esc_url_raw( (string) ( $entry['url'] ?? '' ) ),
+						),
+						default => array(
+							'icon'  => Icon_Ref::sanitize( $entry['icon'] ?? array() ),
+							'label' => $text( $entry['label'] ?? '' ),
+							'url'   => esc_url_raw( (string) ( $entry['url'] ?? '' ) ),
+						),
+					};
+				}
+			}
+
+			$clean[] = $item;
+		}
+
+		return $clean;
 	}
 
 	/**

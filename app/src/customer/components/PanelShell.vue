@@ -3,6 +3,7 @@ import { computed } from 'vue';
 import { RouterView } from 'vue-router';
 import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
 import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import AnnouncementBanner from './AnnouncementBanner.vue';
 import MobileNav from './MobileNav.vue';
 import { __ } from '@/shared/i18n';
 import { useNavigation } from '../composables/useNavigation';
@@ -68,6 +69,7 @@ const grid = computed(() => {
     <MobileNav />
 
     <main class="ag:flex ag:min-w-0 ag:flex-col ag:gap-6" data-ag-region="content">
+      <AnnouncementBanner />
       <RouterView />
     </main>
   </div>

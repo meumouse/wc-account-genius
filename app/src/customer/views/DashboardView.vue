@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
+import AgCarousel from '@/shared/ui/AgCarousel.vue';
 import AgChartArea from '@/shared/ui/AgChartArea.vue';
 import AgChartBar from '@/shared/ui/AgChartBar.vue';
 import AgChartDonut from '@/shared/ui/AgChartDonut.vue';
@@ -172,6 +173,26 @@ const trendLabel = __('vs. previous 30 days', 'wc-account-genius');
           </div>
           <AgButton :href="data.next_renewal.url" variant="outline" size="sm" block>{{ __('View subscription', 'wc-account-genius') }}</AgButton>
         </div>
+      </AgCard>
+
+      <AgCard v-else-if="widget === 'buy_again' && data && data.buy_again?.length" :class="span(widget)" :title="__('Buy again', 'wc-account-genius')" data-ag-widget="buy-again">
+        <AgCarousel :label="__('Products you bought before', 'wc-account-genius')">
+          <article
+            v-for="product in data.buy_again"
+            :key="product.id"
+            class="ag:flex ag:w-40 ag:shrink-0 ag:snap-start ag:flex-col ag:gap-2 ag:@xl:w-44"
+            data-ag-component="product-tile"
+          >
+            <a :href="product.url" class="ag:block ag:aspect-square ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
+              <img :src="product.image" :alt="product.name" loading="lazy" width="176" height="176" class="ag:size-full ag:object-cover ag:transition-transform ag:duration-300 ag:hover:scale-105" />
+            </a>
+            <a :href="product.url" class="ag:line-clamp-2 ag:text-sm ag:font-medium ag:text-text ag:hover:text-primary">{{ product.name }}</a>
+            <p class="ag:text-sm ag:text-muted">{{ product.price }}</p>
+            <AgButton :href="product.add_to_cart_url || product.url" size="sm" variant="outline" icon="cart">
+              {{ product.add_to_cart_url ? __('Add to cart', 'wc-account-genius') : __('View product', 'wc-account-genius') }}
+            </AgButton>
+          </article>
+        </AgCarousel>
       </AgCard>
 
       <AgCard v-else-if="widget === 'shortcuts' && shortcuts.length" :class="span(widget)" :title="__('Shortcuts', 'wc-account-genius')" data-ag-widget="shortcuts">

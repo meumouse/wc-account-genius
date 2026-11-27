@@ -3,7 +3,10 @@ import { computed } from 'vue';
 import { RouterView } from 'vue-router';
 import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
 import ClassicBand from '../components/shell/ClassicBand.vue';
+import AnnouncementBanner from '../components/AnnouncementBanner.vue';
 import MobileNav from '../components/MobileNav.vue';
+import NotificationBell from '../components/shell/NotificationBell.vue';
+import SearchPalette from '../components/shell/SearchPalette.vue';
 import PanelShell from '../components/PanelShell.vue';
 import ProfileSummary from '../components/shell/ProfileSummary.vue';
 import { __ } from '@/shared/i18n';
@@ -24,6 +27,8 @@ const { tree, activeId, showIcons } = useNavigation();
 usePageTrail();
 
 const position = computed(() => session.layout.nav_position);
+const general = computed(() => session.settings('general') as { search?: boolean; notifications?: boolean });
+const tools = computed(() => general.value.search !== false || general.value.notifications !== false);
 const cards = computed(() => session.layout.classic_shell !== 'flat' && position.value !== 'top');
 const band = computed(() => session.layout.classic_band ?? 'none');
 const variant = computed(() => (session.layout.nav_style === 'icons' ? 'list' : session.layout.nav_style));
@@ -53,10 +58,14 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
         <div
           :class="[
             'ag:overflow-hidden ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:shadow-(--ag-panel-shadow)',
-            session.layout.show_user_card ? '' : 'ag:hidden ag:@3xl:block',
+            session.layout.show_user_card || tools ? '' : 'ag:hidden ag:@3xl:block',
           ]"
           data-ag-component="panel-sidebar"
         >
+          <div v-if="tools" class="ag:flex ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-nav-group-divider) ag:px-4 ag:py-3">
+            <div class="ag:min-w-0 ag:flex-1"><SearchPalette v-if="general.search !== false" /></div>
+            <NotificationBell v-if="general.notifications !== false" />
+          </div>
           <template v-if="session.layout.show_user_card">
             <div class="ag:hidden ag:px-6 ag:pb-6 ag:pt-8 ag:@3xl:block"><ProfileSummary /></div>
             <div class="ag:p-4 ag:@3xl:hidden"><ProfileSummary compact /></div>
@@ -73,7 +82,10 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
         data-ag-region="content"
         data-ag-component="panel-content"
       >
-        <div class="ag:flex ag:flex-col ag:gap-6"><RouterView /></div>
+        <div class="ag:flex ag:flex-col ag:gap-6">
+          <AnnouncementBanner />
+          <RouterView />
+        </div>
       </main>
     </div>
 

@@ -11,6 +11,7 @@ import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import AgTextarea from '@/shared/ui/AgTextarea.vue';
 import IconField from '../schema/fields/IconField.vue';
+import SectionsEditor from './SectionsEditor.vue';
 import { __ } from '@/shared/i18n';
 import { useAppStore } from '../stores/app';
 import type { Endpoint, Tab } from '../types';
@@ -52,6 +53,7 @@ function blank(): Tab {
     url: '',
     new_tab: false,
     content: '',
+    sections: [],
     parent: '',
     badge: '',
     count: '',
@@ -153,6 +155,7 @@ function submit(): void {
           inline
           :options="[
             { value: 'content', label: __('Page content', 'wc-account-genius'), description: __('Text, HTML or shortcodes', 'wc-account-genius') },
+            { value: 'sections', label: __('Page with blocks', 'wc-account-genius'), description: __('Cards, FAQ, links, call to action', 'wc-account-genius') },
             { value: 'link', label: __('Link', 'wc-account-genius'), description: __('Any address', 'wc-account-genius') },
             { value: 'endpoint', label: __('Endpoint', 'wc-account-genius'), description: __('Added by another plugin', 'wc-account-genius') },
           ]"
@@ -191,6 +194,10 @@ function submit(): void {
       </div>
 
       <AgCheckbox v-if="!isHeading" v-model="draft.highlight" :label="__('Highlight this tab in the menu', 'wc-account-genius')" />
+
+      <AgFormField v-if="draft.type === 'sections'" :label="__('Blocks', 'wc-account-genius')" group>
+        <SectionsEditor v-model="draft.sections" />
+      </AgFormField>
 
       <AgFormField v-if="draft.type === 'content'" :label="__('Content', 'wc-account-genius')" :hint="__('HTML and shortcodes are allowed.', 'wc-account-genius')">
         <AgTextarea v-model="draft.content" :rows="8" monospace />

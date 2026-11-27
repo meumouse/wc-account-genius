@@ -221,6 +221,16 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
   the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`).
+- **Engagement**: `shell/NotificationBell` (`Customer\Notifications_Service`, user meta, 50 per
+  customer), `shell/SearchPalette` (`AgCommandPalette`, Ctrl K / ⌘K: navigation in the browser,
+  orders and downloads from `/customer/search`), the cart count in the top bar (`boot.cart`), the
+  store announcement (`AnnouncementBanner` from the Dashboard settings, dismissed per text in
+  localStorage) and the "Buy again" widget (`AgCarousel`). The Classic cards shell puts search and
+  bell at the top of its navigation card.
+- **Sections tabs** (`type: sections`): blocks `text`, `cards`, `faq`, `cta` and `links`
+  (`Tab_Repository::sanitize_sections()`, edited in `components/SectionsEditor.vue`, rendered by
+  `ContentView`). Don't put "//" in static attributes inside a `v-for` (vue-tsc loses the loop
+  scope): bind the value instead.
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
   full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →

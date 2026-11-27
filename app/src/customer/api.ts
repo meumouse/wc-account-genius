@@ -1,7 +1,7 @@
 import { createApiClient } from '@/shared/api/client';
 import { __ } from '@/shared/i18n';
 import { isPreview, previewTransport } from './preview';
-import type { AccountDetails, AccountSession, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
+import type { AccountDetails, AccountSession, NotificationItem, TabContent, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
 
 const config = window.accountGeniusCustomer;
 
@@ -47,7 +47,11 @@ export const customerApi = {
   subscriptions: () => client.request<SubscriptionSummary[]>('GET', 'customer/subscriptions'),
   subscription: (id: number) => client.request<Subscription>('GET', `customer/subscriptions/${id}`),
 
-  tabContent: (id: string) => client.request<{ id: string; label: string; html: string }>('GET', `customer/tabs/${id}`),
+  tabContent: (id: string) => client.request<TabContent>('GET', `customer/tabs/${id}`),
+
+  notifications: () => client.request<{ items: NotificationItem[]; unread: number }>('GET', 'customer/notifications'),
+  readNotifications: (id = '') => client.request<{ items: NotificationItem[]; unread: number }>('POST', 'customer/notifications/read', { id }),
+  search: (q: string) => client.request<{ orders: OrderSummary[]; downloads: Download[] }>('GET', `customer/search?q=${encodeURIComponent(q)}`),
 
   login: (login: string, password: string, remember: boolean) => client.request<{ user_id: number }>('POST', 'auth/login', { login, password, remember }),
   register: (values: { email: string; username?: string; password?: string }) => client.request<{ user_id: number }>('POST', 'auth/register', values),

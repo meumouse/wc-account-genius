@@ -22,7 +22,7 @@ class Layout_Schema {
 	 * @since 3.0.0
 	 * @var string[]
 	 */
-	public const WIDGETS = array( 'welcome', 'stats', 'attention', 'spending', 'status_breakdown', 'recent_orders', 'next_renewal', 'shortcuts' );
+	public const WIDGETS = array( 'welcome', 'stats', 'attention', 'spending', 'status_breakdown', 'recent_orders', 'next_renewal', 'buy_again', 'shortcuts' );
 
 	/**
 	 * Default width of each dashboard widget in the grid.
@@ -38,6 +38,7 @@ class Layout_Schema {
 		'status_breakdown' => 'third',
 		'recent_orders'    => 'two_thirds',
 		'next_renewal'     => 'third',
+		'buy_again'        => 'full',
 		'shortcuts'        => 'full',
 	);
 
@@ -117,6 +118,7 @@ class Layout_Schema {
 			$this->option( 'sidebar_hover_expand', 'toggle', __( 'Expand the collapsed sidebar on hover', 'wc-account-genius' ), true, 'canvas' ),
 			$this->option( 'show_store_link', 'toggle', __( 'Show a "Back to store" link', 'wc-account-genius' ), true, 'canvas' ),
 			$this->option( 'topbar_theme_toggle', 'toggle', __( 'Let customers switch between light and dark', 'wc-account-genius' ), true, 'canvas' ),
+			$this->option( 'topbar_cart', 'toggle', __( 'Show the cart in the top bar', 'wc-account-genius' ), true, 'canvas' ),
 			$this->option( 'sidebar_card_title', 'text', __( 'Sidebar card: title', 'wc-account-genius' ), '', 'canvas' ),
 			$this->option( 'sidebar_card_text', 'text', __( 'Sidebar card: text', 'wc-account-genius' ), '', 'canvas' ),
 			$this->option( 'sidebar_card_label', 'text', __( 'Sidebar card: button label', 'wc-account-genius' ), '', 'canvas' ),
@@ -194,6 +196,7 @@ class Layout_Schema {
 					'status_breakdown' => __( 'Orders by status', 'wc-account-genius' ),
 					'recent_orders'    => __( 'Recent orders', 'wc-account-genius' ),
 					'next_renewal'     => __( 'Next renewal (subscriptions)', 'wc-account-genius' ),
+					'buy_again'        => __( 'Buy again', 'wc-account-genius' ),
 					'shortcuts'        => __( 'Shortcuts', 'wc-account-genius' ),
 				),
 			),

@@ -4,6 +4,7 @@ import { RouterView, useRoute } from 'vue-router';
 import AgDrawer from '@/shared/ui/AgDrawer.vue';
 import AppSidebar from '../components/shell/AppSidebar.vue';
 import AppTopbar from '../components/shell/AppTopbar.vue';
+import AnnouncementBanner from '../components/AnnouncementBanner.vue';
 import MobileNav from '../components/MobileNav.vue';
 import { useMediaQuery } from '@/shared/composables/useMediaQuery';
 import { __ } from '@/shared/i18n';
@@ -76,13 +77,11 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
     </aside>
 
     <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col">
-      <AppTopbar :navigation-open="navigationOpen" @toggle-navigation="toggleNavigation">
-        <template #search><slot name="search" /></template>
-        <template #tools><slot name="tools" /></template>
-      </AppTopbar>
+      <AppTopbar :navigation-open="navigationOpen" @toggle-navigation="toggleNavigation" />
 
       <main :class="['ag:flex-1 ag:px-4 ag:py-6 ag:sm:px-6 ag:lg:py-8', bottomBar ? 'ag:pb-24 ag:md:pb-8' : '']" data-ag-region="content">
         <div class="ag:@container ag:mx-auto ag:flex ag:w-full ag:flex-col ag:gap-6" :style="{ maxWidth: session.layout.container_width }">
+          <AnnouncementBanner />
           <RouterView />
         </div>
       </main>

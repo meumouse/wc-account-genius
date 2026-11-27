@@ -2,16 +2,19 @@
 import { computed } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
+import NotificationBell from './NotificationBell.vue';
+import SearchPalette from './SearchPalette.vue';
 import StoreBrand from './StoreBrand.vue';
 import UserMenu from './UserMenu.vue';
-import { __ } from '@/shared/i18n';
+import { useMediaQuery } from '@/shared/composables/useMediaQuery';
+import { __, _n, sprintf } from '@/shared/i18n';
 import { useColorScheme } from '../../composables/useColorScheme';
 import { useSession } from '../../stores/session';
 
 /**
  * Top bar of the Canvas dashboard: the navigation button (collapses the sidebar on large screens,
- * opens the drawer on smaller ones), the brand on small screens, extra tools (`#tools`: search,
- * notifications), the store link, the light/dark switch and the account menu. Sticky, below the
+ * opens the drawer on smaller ones), the brand on small screens, the search (Ctrl K), the store link,
+ * the cart, the light/dark switch, the notifications and the account menu. Sticky, below the
  * WordPress toolbar when it shows.
  */
 defineProps<{ navigationOpen: boolean }>();
@@ -20,6 +23,9 @@ defineEmits<{ 'toggle-navigation': [] }>();
 
 const session = useSession();
 const { scheme, cycle } = useColorScheme();
+const wide = useMediaQuery('(min-width: 768px)');
+const general = computed(() => session.settings('general') as { search?: boolean; notifications?: boolean });
+const cartCount = computed(() => session.boot.cart?.count ?? 0);
 
 const schemeIcon = computed(() => ({ light: 'sun', dark: 'moon', auto: 'contrast' })[scheme.value]);
 const schemeLabel = computed(
@@ -46,7 +52,9 @@ const schemeLabel = computed(
     />
     <span class="ag:contents ag:lg:hidden"><StoreBrand class="ag:max-w-[40vw]" /></span>
 
-    <div class="ag:flex ag:min-w-0 ag:flex-1 ag:items-center"><slot name="search" /></div>
+    <div class="ag:flex ag:min-w-0 ag:flex-1 ag:items-center ag:justify-end ag:md:justify-start">
+      <SearchPalette v-if="general.search !== false" :compact="!wide" />
+    </div>
 
     <div class="ag:flex ag:shrink-0 ag:items-center ag:gap-1 ag:sm:gap-2">
       <!-- Components set their own display: the wrappers decide which version shows. -->
@@ -58,8 +66,12 @@ const schemeLabel = computed(
           <AgIconButton :href="session.boot.urls.shop" icon="store" :label="__('Back to store', 'wc-account-genius')" />
         </span>
       </template>
+      <span v-if="session.layout.topbar_cart !== false && session.boot.urls.cart" class="ag:relative ag:inline-flex">
+        <AgIconButton :href="session.boot.urls.cart" icon="cart" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount, 'wc-account-genius'), cartCount) : __('Cart', 'wc-account-genius')" />
+        <span v-if="cartCount" aria-hidden="true" class="ag:pointer-events-none ag:absolute ag:-right-0.5 ag:-top-0.5 ag:flex ag:h-4.5 ag:min-w-4.5 ag:items-center ag:justify-center ag:rounded-full ag:bg-primary ag:px-1 ag:text-[10px] ag:font-semibold ag:text-primary-contrast">{{ cartCount > 99 ? '99+' : cartCount }}</span>
+      </span>
       <AgIconButton v-if="session.layout.topbar_theme_toggle" :icon="schemeIcon" :label="schemeLabel" @click="cycle" />
-      <slot name="tools" />
+      <NotificationBell v-if="general.notifications !== false" />
       <UserMenu />
     </div>
   </header>

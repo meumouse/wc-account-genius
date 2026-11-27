@@ -178,7 +178,7 @@ class Renderer {
 		 * @since 3.0.0
 		 * @param string $endpoint Endpoint key.
 		 */
-		return (string) apply_filters( 'Account_Genius/Frontend/Server_Endpoint', $tab && 'content' === $tab['type'] ? '' : $current );
+		return (string) apply_filters( 'Account_Genius/Frontend/Server_Endpoint', $tab && in_array( $tab['type'], array( 'content', 'sections' ), true ) ? '' : $current );
 	}
 
 	/**

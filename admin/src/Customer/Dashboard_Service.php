@@ -227,6 +227,7 @@ class Dashboard_Service {
 		}
 
 		$attention = array_merge( $attention, $this->card_alerts( $user_id ), $this->address_alerts( $user_id ) );
+		$buy_again = $this->buy_again( array_filter( $orders, fn( $order ) => $order->has_status( $paid ) ) );
 
 		$spending = array_values( array_map( function( $month ) {
 			return array(
@@ -264,7 +265,48 @@ class Dashboard_Service {
 			'status_breakdown' => array_values( $statuses ),
 			'attention'        => array_merge( $attention, $subscriptions['attention'] ?? array() ),
 			'next_renewal'     => $subscriptions['next'] ?? null,
+			'buy_again'        => $buy_again,
 		);
+	}
+
+	/**
+	 * Products of the customer's paid orders that can be bought again (newest purchase first, 8 at most).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WC_Order[] $orders Paid orders, newest first.
+	 * @return array<int, array{id: int, name: string, url: string, image: string, price: string, add_to_cart_url: string}>
+	 */
+	private function buy_again( array $orders ): array {
+		$products = array();
+
+		foreach ( $orders as $order ) {
+			foreach ( $order->get_items() as $item ) {
+				if ( count( $products ) >= 8 || ! $item instanceof \WC_Order_Item_Product ) {
+					continue;
+				}
+
+				$product = $item->get_product();
+				$id      = $product ? $product->get_id() : 0;
+
+				if ( ! $product || isset( $products[ $id ] ) || ! $product->is_visible() || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+					continue;
+				}
+
+				$image = wp_get_attachment_image_url( (int) $product->get_image_id(), 'woocommerce_thumbnail' );
+
+				$products[ $id ] = array(
+					'id'              => $id,
+					'name'            => $product->get_name(),
+					'url'             => (string) $product->get_permalink(),
+					'image'           => $image ? (string) $image : (string) wc_placeholder_img_src( 'woocommerce_thumbnail' ),
+					'price'           => Formatter::text( (string) $product->get_price_html() ),
+					'add_to_cart_url' => $product->is_type( 'simple' ) ? (string) $product->add_to_cart_url() : '',
+				);
+			}
+		}
+
+		return array_values( $products );
 	}
 
 	/**

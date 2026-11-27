@@ -98,6 +98,10 @@ class General_Module extends Abstract_Module {
 				'label'       => __( 'Navigation', 'wc-account-genius' ),
 				'description' => '',
 			),
+			'features'   => array(
+				'label'       => __( 'Panel features', 'wc-account-genius' ),
+				'description' => '',
+			),
 			'account'    => array(
 				'label'       => __( 'Account security and privacy', 'wc-account-genius' ),
 				'description' => __( 'What customers can do from their profile.', 'wc-account-genius' ),
@@ -154,6 +158,24 @@ class General_Module extends Abstract_Module {
 				'label'      => __( 'Show icons in the navigation', 'wc-account-genius' ),
 				'visibility' => 'public',
 				'default'    => true,
+			),
+			array(
+				'key'         => 'notifications',
+				'type'        => 'toggle',
+				'section'     => 'features',
+				'label'       => __( 'Notifications', 'wc-account-genius' ),
+				'description' => __( 'Tell customers when an order changes status or the store adds a note to it (the bell in the top bar).', 'wc-account-genius' ),
+				'visibility'  => 'public',
+				'default'     => true,
+			),
+			array(
+				'key'         => 'search',
+				'type'        => 'toggle',
+				'section'     => 'features',
+				'label'       => __( 'Search', 'wc-account-genius' ),
+				'description' => __( 'A search box (Ctrl K) that finds pages, orders and downloads.', 'wc-account-genius' ),
+				'visibility'  => 'public',
+				'default'     => true,
 			),
 			array(
 				'key'         => 'show_sessions',

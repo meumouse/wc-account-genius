@@ -36,6 +36,7 @@ const typeLabels = computed(() => ({
   content: __('Content', 'wc-account-genius'),
   link: __('Link', 'wc-account-genius'),
   heading: __('Group title', 'wc-account-genius'),
+  sections: __('Blocks', 'wc-account-genius'),
 }));
 
 const labelOf = (id: string) => tabs.value.find((tab) => tab.id === id)?.label ?? id;

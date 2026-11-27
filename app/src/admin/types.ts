@@ -97,7 +97,7 @@ export interface Bootstrap {
 export interface Tab {
   id: string;
   /** "heading": the title of a navigation group (the tabs after it belong to the group). */
-  type: 'endpoint' | 'content' | 'link' | 'heading';
+  type: 'endpoint' | 'content' | 'link' | 'heading' | 'sections';
   label: string;
   icon: IconRef | [];
   enabled: boolean;
@@ -108,6 +108,8 @@ export interface Tab {
   url: string;
   new_tab: boolean;
   content: string;
+  /** Blocks of a "sections" tab. */
+  sections: SectionBlockDraft[];
   /** Id of the tab this one nests under (one-level submenu). */
   parent: string;
   /** Short label next to the tab ("New"). */
@@ -118,6 +120,18 @@ export interface Tab {
   condition: string;
   highlight: boolean;
   legacy_icon?: string;
+}
+
+/** A block of a "sections" tab as the editor holds it. */
+export interface SectionBlockDraft {
+  id: string;
+  type: 'text' | 'cards' | 'faq' | 'cta' | 'links';
+  title: string;
+  content?: string;
+  text?: string;
+  label?: string;
+  url?: string;
+  items?: { icon?: IconRef | []; title?: string; text?: string; url?: string; question?: string; answer?: string; label?: string }[];
 }
 
 export interface Endpoint {

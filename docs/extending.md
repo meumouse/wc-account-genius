@@ -115,6 +115,11 @@ classes registered while the module is on; `boot()` runs only when it is availab
 
 ### Actions
 
+| Hook | Arguments | Use |
+|------|-----------|-----|
+| `Account_Genius/Notifications/Push` | `$user_id`, `$notification` | Send a notification to a customer's bell: `title` (required), `text`, `url`, `icon` (Boxicons name), `tone` (neutral, info, success, warning, danger). |
+
+
 | Hook | Arguments | When |
 |------|-----------|------|
 | `Account_Genius/Modules/Register` | `$registry` | Register modules. |

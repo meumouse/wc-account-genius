@@ -45,9 +45,12 @@ class Tab_Content_Get extends Abstract_Route {
 	 */
 	public function schema(): array {
 		return Schemas::object( 'customer-tab-content', array(
-			'id'    => array( 'type' => 'string' ),
-			'label' => array( 'type' => 'string' ),
-			'html'  => array( 'type' => 'string' ),
+			'id'       => array( 'type' => 'string' ),
+			'label'    => array( 'type' => 'string' ),
+			'html'     => array( 'type' => 'string' ),
+			'type'     => array( 'type' => 'string' ),
+			'sections' => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
+			'icons'    => array( 'type' => 'object' ),
 		) );
 	}
 
@@ -63,14 +66,59 @@ class Tab_Content_Get extends Abstract_Route {
 		$tab  = $this->container->get( 'tabs' )->display_one( (string) $request['id'] );
 		$user = wp_get_current_user();
 
-		if ( ! $tab || 'content' !== $tab['type'] || ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) ) {
+		if ( ! $tab || ! in_array( $tab['type'], array( 'content', 'sections' ), true ) || ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) ) {
 			return new WP_Error( 'account_genius_not_found', __( 'Page not found.', 'wc-account-genius' ), array( 'status' => 404 ) );
 		}
 
+		if ( 'sections' === $tab['type'] ) {
+			return $this->sections( $tab );
+		}
+
 		return array(
-			'id'    => $tab['id'],
-			'label' => $tab['label'],
-			'html'  => Tab_Endpoints::render_content( $tab ),
+			'id'       => $tab['id'],
+			'label'    => $tab['label'],
+			'html'     => Tab_Endpoints::render_content( $tab ),
+			'type'     => 'content',
+			'sections' => array(),
+			'icons'    => (object) array(),
+		);
+	}
+
+	/**
+	 * A "sections" tab: its blocks (text blocks rendered like content tabs) and the render data of the
+	 * icons they use.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $tab Tab.
+	 * @return array
+	 */
+	private function sections( array $tab ): array {
+		$sections = array();
+		$icons    = array();
+
+		foreach ( (array) $tab['sections'] as $block ) {
+			if ( 'text' === $block['type'] ) {
+				$block['html'] = Tab_Endpoints::render_content( array_merge( $tab, array( 'content' => (string) $block['content'] ) ) );
+				unset( $block['content'] );
+			}
+
+			foreach ( (array) ( $block['items'] ?? array() ) as $item ) {
+				if ( ! empty( $item['icon'] ) ) {
+					$icons[] = $item['icon'];
+				}
+			}
+
+			$sections[] = $block;
+		}
+
+		return array(
+			'id'       => $tab['id'],
+			'label'    => $tab['label'],
+			'html'     => '',
+			'type'     => 'sections',
+			'sections' => $sections,
+			'icons'    => (object) $this->container->get( 'icons.resolver' )->resolve( $icons ),
 		);
 	}
 }

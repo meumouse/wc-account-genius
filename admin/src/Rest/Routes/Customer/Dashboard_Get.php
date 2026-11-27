@@ -50,6 +50,7 @@ class Dashboard_Get extends Abstract_Route {
 			'status_breakdown' => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
 			'attention'        => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
 			'next_renewal'     => array( 'type' => array( 'object', 'null' ) ),
+			'buy_again'        => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
 			'recent_orders'    => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::order_summary() ) ),
 		) );
 	}
