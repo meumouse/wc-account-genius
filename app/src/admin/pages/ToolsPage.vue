@@ -2,14 +2,14 @@
 import { computed, onMounted, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import SectionCard from '../ui/SectionCard.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgFileUpload from '@/shared/ui/AgFileUpload.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import FieldRow from '../ui/FieldRow.vue';
+import FileButton from '../ui/FileButton.vue';
+import SectionCard from '../ui/SectionCard.vue';
 import { adminApi } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
@@ -112,59 +112,79 @@ async function copyStatus(): Promise<void> {
 </script>
 
 <template>
-  <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-2 ag:@5xl:items-start">
-    <SectionCard :title="__('Export and import', 'wc-account-genius')" :description="__('Move the settings, navigation and appearance between sites.', 'wc-account-genius')">
-      <div class="ag:grid ag:gap-4">
-        <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings', 'wc-account-genius') }}</AgButton>
-        <AgFileUpload accept=".json,application/json" :disabled="busy === 'import'" @select="importSettings" @error="toasts.error($event)">
-          {{ __('Choose an export file to import', 'wc-account-genius') }}
-        </AgFileUpload>
+  <!-- Same pattern as the Headpress Tools screen: settings rows, a danger zone, then the system status. -->
+  <div>
+    <div class="ag:divide-y ag:divide-slate-100">
+      <FieldRow
+        :label="__('Export settings', 'wc-account-genius')"
+        :description="__('Download the settings, features, navigation and appearance as JSON, to move them to another site.', 'wc-account-genius')"
+      >
+        <div>
+          <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings', 'wc-account-genius') }}</AgButton>
+        </div>
+      </FieldRow>
+
+      <FieldRow
+        :label="__('Import settings', 'wc-account-genius')"
+        :description="__('Load a file exported from another site. The parts it contains replace the current ones.', 'wc-account-genius')"
+      >
+        <div>
+          <FileButton accept="application/json,.json" icon="arrow-out-up-square-half" :loading="busy === 'import'" @select="importSettings">{{ __('Choose a file', 'wc-account-genius') }}</FileButton>
+        </div>
         <AgNotice v-if="report" :tone="Object.keys(report.errors).length ? 'warning' : 'success'">
           {{ __('Imported:', 'wc-account-genius') }} {{ report.imported.join(', ') || '—' }}
           <span v-if="Object.keys(report.errors).length"><br />{{ __('Skipped (invalid):', 'wc-account-genius') }} {{ Object.keys(report.errors).join(', ') }}</span>
         </AgNotice>
-      </div>
-    </SectionCard>
-
-    <SectionCard tone="danger" :title="__('Reset', 'wc-account-genius')" :description="__('Go back to the default configuration.', 'wc-account-genius')">
-      <div class="ag:flex ag:flex-wrap ag:gap-3">
-        <div class="ag:min-w-48 ag:flex-1">
-          <AgSelect
-            v-model="scope"
-            :options="[
-              { value: 'all', label: __('Everything', 'wc-account-genius') },
-              { value: 'settings', label: __('Settings', 'wc-account-genius') },
-              { value: 'modules', label: __('Features', 'wc-account-genius') },
-              { value: 'tabs', label: __('Navigation', 'wc-account-genius') },
-              { value: 'appearance', label: __('Appearance', 'wc-account-genius') },
-            ]"
-          />
-        </div>
-        <AgButton variant="danger" @click="confirming = true">{{ __('Reset', 'wc-account-genius') }}</AgButton>
-      </div>
-    </SectionCard>
-
-    <SectionCard v-if="deleteDataField" tone="danger" :title="__('Uninstall', 'wc-account-genius')" :description="__('What happens to the Account Genius data when the plugin is deleted.', 'wc-account-genius')" class="ag:@5xl:col-span-2">
-      <FieldRow :label="deleteDataField.label" :description="deleteDataField.description">
-        <AgSwitch :model-value="deleteData" :disabled="busy === 'uninstall'" @update:model-value="setDeleteData" />
       </FieldRow>
-    </SectionCard>
+    </div>
 
-    <SectionCard :title="__('System status', 'wc-account-genius')" class="ag:@5xl:col-span-2" flush>
-      <template #actions>
-        <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy', 'wc-account-genius') }}</AgButton>
-      </template>
-      <div v-if="!status" class="ag:grid ag:gap-2 ag:px-5 ag:pb-5"><AgSkeleton v-for="n in 6" :key="n" /></div>
-      <dl v-else class="ag:divide-y ag:divide-slate-100 ag:border-t ag:border-slate-100">
-        <div v-for="row in status" :key="row.label" class="ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-5 ag:py-3 ag:text-sm">
-          <dt class="ag:text-muted">{{ row.label }}</dt>
-          <dd class="ag:flex ag:items-center ag:gap-2 ag:text-right">
-            {{ row.value }}
-            <AgBadge v-if="row.status !== 'ok'" :tone="row.status === 'error' ? 'danger' : 'warning'">{{ row.status === 'error' ? __('Problem', 'wc-account-genius') : __('Check', 'wc-account-genius') }}</AgBadge>
-          </dd>
+    <!-- Danger zone: actions that remove data. -->
+    <div class="ag:mt-8 ag:divide-y ag:divide-red-100 ag:rounded-lg ag:border ag:border-red-200 ag:bg-red-50/40 ag:p-6">
+      <FieldRow
+        :label="__('Reset settings', 'wc-account-genius')"
+        :description="__('Go back to the default configuration of the part you choose. This cannot be undone.', 'wc-account-genius')"
+       
+      >
+        <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
+          <div class="ag:min-w-48 ag:flex-1">
+            <AgSelect
+              v-model="scope"
+              :aria-label="__('What to reset', 'wc-account-genius')"
+              :options="[
+                { value: 'all', label: __('Everything', 'wc-account-genius') },
+                { value: 'settings', label: __('Settings', 'wc-account-genius') },
+                { value: 'modules', label: __('Features', 'wc-account-genius') },
+                { value: 'tabs', label: __('Navigation', 'wc-account-genius') },
+                { value: 'appearance', label: __('Appearance', 'wc-account-genius') },
+              ]"
+            />
+          </div>
+          <AgButton variant="danger" :loading="busy === 'reset'" @click="confirming = true">{{ __('Reset', 'wc-account-genius') }}</AgButton>
         </div>
-      </dl>
-    </SectionCard>
+      </FieldRow>
+
+      <FieldRow v-if="deleteDataField" :label="deleteDataField.label" :description="deleteDataField.description">
+        <AgSwitch :model-value="deleteData" :label="deleteDataField.label" :disabled="busy === 'uninstall'" @update:model-value="setDeleteData" />
+      </FieldRow>
+    </div>
+
+    <div class="ag:mt-6 ag:border-t ag:border-slate-100 ag:pt-8">
+      <SectionCard :title="__('System status', 'wc-account-genius')" :description="__('The environment Account Genius runs in.', 'wc-account-genius')" flush>
+        <template #actions>
+          <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy', 'wc-account-genius') }}</AgButton>
+        </template>
+        <div v-if="!status" class="ag:grid ag:gap-2 ag:px-5 ag:pb-5"><AgSkeleton v-for="n in 6" :key="n" /></div>
+        <dl v-else class="ag:divide-y ag:divide-slate-100 ag:border-t ag:border-slate-200">
+          <div v-for="row in status" :key="row.label" class="ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-5 ag:py-3 ag:text-sm">
+            <dt class="ag:text-slate-500">{{ row.label }}</dt>
+            <dd class="ag:flex ag:items-center ag:gap-2 ag:text-right ag:font-medium ag:text-slate-800">
+              {{ row.value }}
+              <AgBadge v-if="row.status !== 'ok'" :tone="row.status === 'error' ? 'danger' : 'warning'">{{ row.status === 'error' ? __('Problem', 'wc-account-genius') : __('Check', 'wc-account-genius') }}</AgBadge>
+            </dd>
+          </div>
+        </dl>
+      </SectionCard>
+    </div>
 
     <AgConfirmDialog
       v-model:open="confirming"

@@ -86,6 +86,8 @@
   background: transparent;
   box-shadow: none;
   min-height: 0;
+  /* wp-admin caps selects at 25rem; the control's own width utilities decide. */
+  max-width: 100%;
   appearance: none;
 }
 

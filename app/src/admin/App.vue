@@ -84,8 +84,8 @@ onMounted(() => store.load());
         </div>
       </SettingsPanel>
 
-      <!-- Wide sections (the appearance editor) and the Tools and License screens lay out their own cards. -->
-      <RouterView v-else-if="store.bootstrap && (wide || currentPage !== 'settings')" />
+      <!-- Wide sections (the appearance editor) and the License screen lay out their own cards. -->
+      <RouterView v-else-if="store.bootstrap && (wide || currentPage === 'license')" />
 
       <SettingsPanel v-else-if="store.bootstrap">
         <RouterView />
