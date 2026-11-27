@@ -58,6 +58,7 @@ import {
   Swatch,
   Layout,
   Brush,
+  Save,
 } from '@boxicons/vue';
 import type { IconData, IconPack, IconRef } from './types';
 
@@ -124,6 +125,7 @@ const components: Record<string, Component> = {
   swatch: Swatch,
   layout: Layout,
   brush: Brush,
+  save: Save,
 };
 
 /**

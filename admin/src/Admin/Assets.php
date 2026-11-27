@@ -67,7 +67,7 @@ class Assets {
 
 		wp_set_script_translations( self::HANDLE, 'wc-account-genius', ACCOUNT_GENIUS_DIR . 'languages' );
 
-		// The admin uses the default tokens, never the merchant's appearance.
+		// The admin uses its own fixed theme (Appearance\Admin_Theme), never the merchant's appearance.
 		wp_register_style( self::HANDLE . '-tokens', false, array(), ACCOUNT_GENIUS_VERSION );
 		wp_add_inline_style( self::HANDLE . '-tokens', account_genius()->container()->get( 'appearance' )->admin_css() );
 		wp_enqueue_style( self::HANDLE . '-tokens' );

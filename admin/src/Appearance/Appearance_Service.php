@@ -102,14 +102,14 @@ class Appearance_Service {
 	}
 
 	/**
-	 * Stylesheet of the admin panel: the default tokens, never the merchant's appearance.
+	 * Stylesheet of the admin panel: the fixed admin theme (Admin_Theme), never the merchant's appearance.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @return string
 	 */
 	public function admin_css(): string {
-		return $this->compiler->compile( array( 'tokens' => array(), 'tokens_dark' => array(), 'components' => array() ), '#ag-admin' );
+		return $this->compiler->compile( Admin_Theme::appearance(), '#ag-admin' );
 	}
 
 	/**

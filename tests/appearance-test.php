@@ -49,6 +49,8 @@ account_genius_check( str_contains( $account_genius_css, '#ag-customer[data-ag-t
 account_genius_check( str_contains( $account_genius_css, '@media (prefers-color-scheme:dark){#ag-customer[data-ag-theme="auto"]' ), 'the auto scheme follows the device' );
 account_genius_check( str_contains( $account_genius_css, '--ag-card-shadow:var(--ag-shadow-card);' ), 'shadow references resolve to the shadow token' );
 account_genius_check( str_starts_with( $account_genius_appearance->admin_css(), '#ag-admin{' ), 'the admin stylesheet is scoped to the admin mount point' );
+account_genius_check( str_contains( $account_genius_appearance->admin_css(), '--ag-color-primary:#0a8cff;' ), 'the admin stylesheet carries the admin theme' );
+account_genius_check( ! str_contains( $account_genius_appearance->customer_css(), '#0a8cff' ), 'the admin theme never reaches the customer stylesheet' );
 
 // Saving.
 $account_genius_saved = $account_genius_appearance->save( array(
