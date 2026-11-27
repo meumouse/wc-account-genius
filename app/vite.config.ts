@@ -5,12 +5,13 @@ import tailwindcss from '@tailwindcss/vite';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import boxiconsCatalog from './build/boxicons-catalog.ts';
+import scopeCssGlobals from './build/scope-css-globals.ts';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: './',
-  plugins: [vue(), tailwindcss(), boxiconsCatalog()],
+  plugins: [vue(), tailwindcss(), boxiconsCatalog(), scopeCssGlobals()],
   resolve: {
     alias: {
       '@': resolve(root, 'src'),

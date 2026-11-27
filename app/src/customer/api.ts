@@ -12,6 +12,8 @@ export const customerApi = {
   bootstrap: () => client.request<BootPayload>('GET', 'customer/bootstrap'),
   dashboard: () => client.request<{ stats: { orders: number; total_spent: { amount: number; formatted: string }; downloads: number }; recent_orders: OrderSummary[] }>('GET', 'customer/dashboard'),
 
+  navigationCounts: () => client.request<{ counts: Record<string, number> }>('GET', 'customer/navigation/counts'),
+
   orders: (page = 1, status = '', perPage = 10) => client.requestPage<OrderSummary>(`customer/orders?page=${page}&per_page=${perPage}${status ? `&status=${encodeURIComponent(status)}` : ''}`),
   order: (id: number) => client.request<Order>('GET', `customer/orders/${id}`),
   downloads: () => client.request<Download[]>('GET', 'customer/downloads'),

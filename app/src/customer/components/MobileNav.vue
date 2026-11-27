@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import AgIcon from '@/shared/icons/AgIcon.vue';
+import AgDrawer from '@/shared/ui/AgDrawer.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
 import AgUserCard from '@/shared/ui/AgUserCard.vue';
@@ -12,7 +13,7 @@ import { useSession } from '../stores/session';
 /** Navigation on phones: a menu button with a drawer, a bottom bar, or scrolling tabs. */
 const session = useSession();
 const route = useRoute();
-const { items, activeId, showIcons } = useNavigation();
+const { tree, activeId, active, showIcons } = useNavigation();
 const open = ref(false);
 
 /**
@@ -27,17 +28,15 @@ phoneQuery.addEventListener('change', onQuery);
 onBeforeUnmount(() => phoneQuery.removeEventListener('change', onQuery));
 
 const style = computed(() => (session.layout.mobile_nav === 'bottom_bar' && !isPhone.value ? 'drawer' : session.layout.mobile_nav));
-const active = computed(() => items.value.find((item) => item.id === activeId.value));
-
-/** The bottom bar shows four items; the others live in the drawer behind "More". */
-const barItems = computed(() => items.value.slice(0, 4));
+/** The bottom bar shows four top-level items; the others live in the drawer behind "More". */
+const barItems = computed(() => tree.value.slice(0, 4));
 
 watch(() => route.fullPath, () => (open.value = false));
 </script>
 
 <template>
   <div class="ag:@3xl:hidden" data-ag-component="mobile-nav">
-    <AgNavMenu v-if="style === 'scroll'" :items="items" :active-id="activeId" orientation="horizontal" variant="pills" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
+    <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
 
     <template v-else>
       <div v-if="style === 'drawer'" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-3 ag:py-2">
@@ -74,18 +73,15 @@ watch(() => route.fullPath, () => (open.value = false));
       </Teleport>
     </template>
 
-    <!-- Drawer, in the portal of the mount point (outside the container-query wrapper). -->
-    <Teleport defer to="[data-ag-portal]">
-    <div v-if="open" class="ag:fixed ag:inset-0 ag:z-[99999]" role="dialog" aria-modal="true" :aria-label="__('Account menu', 'wc-account-genius')" @keydown.escape="open = false">
-      <div class="ag:absolute ag:inset-0 ag:bg-(--ag-modal-overlay) ag:animate-ag-fade-in" @click="open = false" />
-      <div class="ag:absolute ag:inset-y-0 ag:left-0 ag:flex ag:w-[min(20rem,85vw)] ag:flex-col ag:gap-4 ag:overflow-y-auto ag:bg-(--ag-nav-bg) ag:p-4 ag:shadow-xl ag:animate-ag-slide-up">
+    <!-- Drawer (in the portal of the mount point, outside the container-query wrapper). -->
+    <AgDrawer v-model:open="open" :title="__('Account menu', 'wc-account-genius')" hide-header>
+      <div class="ag:flex ag:flex-col ag:gap-4 ag:p-4">
         <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
           <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
           <AgIconButton icon="x" :label="__('Close', 'wc-account-genius')" @click="open = false" />
         </div>
-        <AgNavMenu :items="items" :active-id="activeId" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
+        <AgNavMenu :items="tree" :active-id="activeId" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
       </div>
-    </div>
-    </Teleport>
+    </AgDrawer>
   </div>
 </template>

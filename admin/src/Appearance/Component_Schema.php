@@ -34,7 +34,7 @@ class Component_Schema {
 		);
 
 		$components = array(
-			'button'  => array(
+			'button'     => array(
 				'label'      => __( 'Buttons', 'wc-account-genius' ),
 				'targets'    => array( 'button', 'icon-button' ),
 				'properties' => array(
@@ -56,7 +56,7 @@ class Component_Schema {
 					$this->prop( 'danger.text', 'color', __( 'Danger text', 'wc-account-genius' ), '#ffffff' ),
 				),
 			),
-			'input'   => array(
+			'input'      => array(
 				'label'      => __( 'Form fields', 'wc-account-genius' ),
 				'targets'    => array( 'input', 'select', 'textarea', 'password-input' ),
 				'properties' => array(
@@ -69,7 +69,7 @@ class Component_Schema {
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.control}' ),
 				),
 			),
-			'card'    => array(
+			'card'       => array(
 				'label'      => __( 'Cards', 'wc-account-genius' ),
 				'targets'    => array( 'card', 'stat-tile', 'order-card', 'address-card', 'payment-method-card' ),
 				'properties' => array(
@@ -81,9 +81,9 @@ class Component_Schema {
 					$this->prop( 'padding', 'length', __( 'Padding', 'wc-account-genius' ), '1.5rem' ),
 				),
 			),
-			'nav'     => array(
+			'nav'        => array(
 				'label'      => __( 'Navigation', 'wc-account-genius' ),
-				'targets'    => array( 'nav-menu', 'nav-item', 'mobile-nav' ),
+				'targets'    => array( 'nav-menu', 'nav-item', 'nav-group', 'mobile-nav' ),
 				'properties' => array(
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'item-text', 'color', __( 'Item text', 'wc-account-genius' ), '{color.muted}' ),
@@ -92,9 +92,15 @@ class Component_Schema {
 					$this->prop( 'item-active-bg', 'color', __( 'Active item background', 'wc-account-genius' ), '{color.surface-muted}' ),
 					$this->prop( 'item-active-text', 'color', __( 'Active item text', 'wc-account-genius' ), '{color.primary}' ),
 					$this->prop( 'item-radius', 'length', __( 'Item corners', 'wc-account-genius' ), '{radius.control}' ),
+					$this->prop( 'group-text', 'color', __( 'Group titles', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'group-divider', 'color', __( 'Group dividers (icons only)', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'count-bg', 'color', __( 'Counter background', 'wc-account-genius' ), '{color.surface-muted}' ),
+					$this->prop( 'count-text', 'color', __( 'Counter text', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'badge-bg', 'color', __( 'Label background ("New")', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'badge-text', 'color', __( 'Label text ("New")', 'wc-account-genius' ), '{color.primary-contrast}' ),
 				),
 			),
-			'header'  => array(
+			'header'     => array(
 				'label'      => __( 'Canvas header', 'wc-account-genius' ),
 				'targets'    => array( 'header' ),
 				'properties' => array(
@@ -103,7 +109,7 @@ class Component_Schema {
 					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
 				),
 			),
-			'table'   => array(
+			'table'      => array(
 				'label'      => __( 'Tables', 'wc-account-genius' ),
 				'targets'    => array( 'table' ),
 				'properties' => array(
@@ -113,7 +119,7 @@ class Component_Schema {
 					$this->prop( 'row-hover-bg', 'color', __( 'Row background (hover)', 'wc-account-genius' ), '{color.surface-muted}' ),
 				),
 			),
-			'badge'   => array(
+			'badge'      => array(
 				'label'      => __( 'Badges and order statuses', 'wc-account-genius' ),
 				'targets'    => array( 'badge' ),
 				'properties' => array(
@@ -130,7 +136,7 @@ class Component_Schema {
 					$this->prop( 'danger.text', 'color', __( 'Cancelled / failed text', 'wc-account-genius' ), '#991b1b' ),
 				),
 			),
-			'notice'  => array(
+			'notice'     => array(
 				'label'      => __( 'Notices', 'wc-account-genius' ),
 				'targets'    => array( 'notice' ),
 				'properties' => array(
@@ -145,7 +151,7 @@ class Component_Schema {
 					$this->prop( 'warning.border', 'color', __( 'Warning border', 'wc-account-genius' ), '{color.warning}' ),
 				),
 			),
-			'toast'   => array(
+			'toast'      => array(
 				'label'      => __( 'Toasts', 'wc-account-genius' ),
 				'targets'    => array( 'toast', 'toast-stack' ),
 				'properties' => array(
@@ -161,7 +167,7 @@ class Component_Schema {
 					$this->prop( 'warning', 'color', __( 'Warning color', 'wc-account-genius' ), '{color.warning}' ),
 				),
 			),
-			'avatar'  => array(
+			'avatar'     => array(
 				'label'      => __( 'Avatar', 'wc-account-genius' ),
 				'targets'    => array( 'avatar', 'user-card' ),
 				'properties' => array(
@@ -170,7 +176,7 @@ class Component_Schema {
 					$this->prop( 'text', 'color', __( 'Initials', 'wc-account-genius' ), '{color.muted}' ),
 				),
 			),
-			'modal'   => array(
+			'modal'      => array(
 				'label'      => __( 'Dialogs', 'wc-account-genius' ),
 				'targets'    => array( 'modal' ),
 				'properties' => array(
@@ -179,7 +185,37 @@ class Component_Schema {
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
 				),
 			),
-			'link'    => array(
+			'dropdown'   => array(
+				'label'      => __( 'Menus and popovers', 'wc-account-genius' ),
+				'targets'    => array( 'dropdown', 'popover' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'border', 'color', __( 'Border', 'wc-account-genius' ), '{color.border}' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
+					$this->prop( 'shadow', 'shadow', __( 'Shadow', 'wc-account-genius' ), 'lg' ),
+					$this->prop( 'item-text', 'color', __( 'Item text', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'item-hover-bg', 'color', __( 'Item background (hover)', 'wc-account-genius' ), '{color.surface-muted}' ),
+				),
+			),
+			'drawer'     => array(
+				'label'      => __( 'Side panels', 'wc-account-genius' ),
+				'targets'    => array( 'drawer' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
+					$this->prop( 'radius', 'length', __( 'Corners (bottom panels)', 'wc-account-genius' ), '{radius.card}' ),
+				),
+			),
+			'breadcrumb' => array(
+				'label'      => __( 'Breadcrumb', 'wc-account-genius' ),
+				'targets'    => array( 'breadcrumb' ),
+				'properties' => array(
+					$this->prop( 'link', 'color', __( 'Links', 'wc-account-genius' ), '{color.muted}' ),
+					$this->prop( 'link-hover', 'color', __( 'Links (hover)', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'current', 'color', __( 'Current page', 'wc-account-genius' ), '{color.text}' ),
+					$this->prop( 'separator', 'color', __( 'Separators', 'wc-account-genius' ), '{color.border}' ),
+				),
+			),
+			'link'       => array(
 				'label'      => __( 'Links', 'wc-account-genius' ),
 				'targets'    => array( 'link' ),
 				'properties' => array(
@@ -187,7 +223,7 @@ class Component_Schema {
 					$this->prop( 'hover-color', 'color', __( 'Color (hover)', 'wc-account-genius' ), '{color.primary-hover}' ),
 				),
 			),
-			'heading' => array(
+			'heading'    => array(
 				'label'      => __( 'Headings', 'wc-account-genius' ),
 				'targets'    => array( 'page-header' ),
 				'properties' => array(

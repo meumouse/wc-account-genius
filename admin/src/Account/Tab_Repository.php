@@ -13,10 +13,15 @@ defined( 'ABSPATH' ) || exit;
  * Tab shape:
  * - id:        unique slug (also the URL endpoint of content tabs);
  * - type:      "endpoint" (a WooCommerce or third-party My Account endpoint, by menu key),
- *              "content" (a page of HTML or shortcodes) or "link" (an external URL);
+ *              "content" (a page of HTML or shortcodes), "link" (an external URL) or "heading"
+ *              (the title of a navigation group: the tabs after it, up to the next heading, belong
+ *              to that group);
  * - label, icon (IconRef or empty), enabled, css_class, roles (empty: everyone);
  * - endpoint:  menu key of endpoint tabs (orders, downloads, subscriptions…);
  * - url, new_tab: link tabs; content: content tabs;
+ * - parent:    id of the tab this one nests under (one level, shown as a submenu);
+ * - badge:     short text next to the label ("New"); count: counter source (Navigation_Counts);
+ * - condition: extra visibility rule (Navigation_Counts::conditions()); highlight: accent style;
  * - native:    WooCommerce core endpoints, which can be hidden but never deleted.
  *
  * Endpoint slugs are resolved from the WooCommerce settings at runtime, so renaming an endpoint in
@@ -43,7 +48,7 @@ class Tab_Repository {
 	 * @since 3.0.0
 	 * @var string[]
 	 */
-	public const TYPES = array( 'endpoint', 'content', 'link' );
+	public const TYPES = array( 'endpoint', 'content', 'link', 'heading' );
 
 	/**
 	 * WooCommerce core menu keys with their default label and icon.
@@ -218,6 +223,8 @@ class Tab_Repository {
 			$clean[]           = $tab;
 		}
 
+		$errors = array_merge( $errors, $this->validate_parents( $clean ) );
+
 		foreach ( self::native_endpoints() as $key => $native ) {
 			if ( ! isset( $ids[ $key ] ) ) {
 				/* translators: %s: tab label */
@@ -270,6 +277,11 @@ class Tab_Repository {
 			'url'       => 'link' === $type ? esc_url_raw( trim( (string) ( $tab['url'] ?? '' ) ) ) : '',
 			'new_tab'   => 'link' === $type && ! empty( $tab['new_tab'] ),
 			'content'   => 'content' === $type ? self::sanitize_content( (string) ( $tab['content'] ?? '' ) ) : '',
+			'parent'    => 'heading' === $type ? '' : sanitize_title( (string) ( $tab['parent'] ?? '' ) ),
+			'badge'     => 'heading' === $type ? '' : mb_substr( sanitize_text_field( (string) ( $tab['badge'] ?? '' ) ), 0, 20 ),
+			'count'     => 'heading' === $type ? '' : sanitize_key( (string) ( $tab['count'] ?? '' ) ),
+			'condition' => sanitize_key( (string) ( $tab['condition'] ?? '' ) ),
+			'highlight' => 'heading' !== $type && ! empty( $tab['highlight'] ),
 		);
 
 		if ( ! empty( $tab['legacy_icon'] ) ) {
@@ -277,6 +289,35 @@ class Tab_Repository {
 		}
 
 		return $normalized;
+	}
+
+	/**
+	 * Submenus are one level deep: a parent must exist, can't be a heading and can't be a child itself.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array[] $tabs Normalized tabs.
+	 * @return array<string, string> Field errors.
+	 */
+	private function validate_parents( array $tabs ): array {
+		$by_id  = array_column( $tabs, null, 'id' );
+		$errors = array();
+
+		foreach ( $tabs as $index => $tab ) {
+			if ( '' === $tab['parent'] ) {
+				continue;
+			}
+
+			$parent = $by_id[ $tab['parent'] ] ?? null;
+
+			if ( null === $parent || 'heading' === $parent['type'] || $parent['id'] === $tab['id'] ) {
+				$errors[ "tabs.{$index}" ] = __( 'Choose a tab of the menu as the parent.', 'wc-account-genius' );
+			} elseif ( '' !== $parent['parent'] ) {
+				$errors[ "tabs.{$index}" ] = __( 'Submenus are one level deep: the parent tab cannot be inside another tab.', 'wc-account-genius' );
+			}
+		}
+
+		return $errors;
 	}
 
 	/**
@@ -302,6 +343,10 @@ class Tab_Repository {
 
 		if ( 'endpoint' === $tab['type'] && '' === $tab['endpoint'] ) {
 			return __( 'Choose the endpoint the tab opens.', 'wc-account-genius' );
+		}
+
+		if ( 'customer-logout' === $tab['id'] && '' !== $tab['parent'] ) {
+			return __( 'The "Log out" tab cannot be inside another tab.', 'wc-account-genius' );
 		}
 
 		return '';

@@ -31,8 +31,9 @@ the Vue frontend, REST routes as the only contract between them.
 7. **Don't invent APIs.** Confirm a symbol exists (repository, WooCommerce source, node_modules) before
    using it. Boxicons 3 names differ from Boxicons 2 (`bx-log-out` has no direct equivalent).
 8. **Everything in the repository is written in English** (identifiers, comments, docblocks, commit
-   messages, source strings). Users get pt_BR and es_ES through the i18n pipeline. The roadmap in
-   `docs/PLANO-V3.md` is the one Portuguese document, written for the product owner.
+   messages, source strings). Users get pt_BR and es_ES through the i18n pipeline. The roadmaps in
+   `docs/PLANO-V3.md` and `docs/PLANO-PAINEL-CLIENTE.md` (dashboard-style customer panel, phases
+   PC1–PC8) are the only Portuguese documents, written for the product owner.
 9. **No authorship or tool attribution** in commits, PRs, docblocks or changelogs.
 10. **Don't commit, push, publish or run destructive commands** without an explicit request.
 11. **`legacy/v2/` is read-only reference** for the migration (phase 1). It is never loaded or shipped.
@@ -158,7 +159,16 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   Inside teleported overlays container variants never match: use viewport ones (`ag:sm:`).
 - **Container queries, not breakpoints.** The panel may live in a narrow theme column on a wide
   screen, so layout utilities use the container variants (`ag:@3xl:grid-cols-2`), not `ag:md:`.
-  Only things tied to the device itself (the phone bottom bar) read the viewport.
+  Only things tied to the device itself (the phone bottom bar, the Canvas shell, which owns the
+  viewport) read the viewport. Reference widths to test: 320, 390, 768, 1024, 1280 and 1536 px
+  (docs/PLANO-PAINEL-CLIENTE.md §5). Touch targets ≥ 44 px, `dvh` instead of `vh`, safe-area
+  insets on fixed bars, nothing that only works on hover, tables turn into cards when narrow, dialogs
+  become bottom sheets on phones (`AgModal`).
+- **Overlays**: `AgModal` (dialog), `AgDrawer` (off-canvas side or bottom panel) and the command
+  palette trap the focus through `composables/useFocusTrap.ts`; `AgPopover` (anchored panel) and
+  `AgDropdown` (menu built on it: links, router links, separators, arrow keys) close on outside clicks
+  and Escape. Stacking order: popovers `z-[60]`, bottom bar `z-[9990]`, drawers `z-[99990]`, dialogs
+  `z-[99999]`, toasts above.
 - Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
   the hash.
 - **Admin panel** (`src/admin`): `Admin\Menu` registers the top-level **Account Genius** menu with
@@ -186,6 +196,13 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   up in the navigation before "Log out" (`server` renderer unless listed in
   `Account_Genius/Customer/Vue_Endpoints`). Tabs reach customers through `Tab_Repository::display()`
   (`Account_Genius/Tabs/Localize`, where WPML/Polylang translate them); `all()` is the raw list.
+- **Navigation model**: the tab list is ordered and flat. A `heading` tab is a group title: the tabs
+  after it, up to the next heading, belong to that group (`group` on each navigation item). A tab may
+  nest under another (`parent`, one level), show a `badge` ("New"), a counter (`count`: a source of
+  `Account\Navigation_Counts`, loaded after the first render from `/customer/navigation/counts`), a
+  visibility `condition` and a `highlight`. `useNavigation()` returns `tree` (vertical menus: groups and
+  submenus) and `items` (flat, children after their parent: bottom bar, scrolling tabs). Every menu
+  renders through `AgNavMenu`.
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
   full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →
@@ -220,6 +237,10 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   reset skips.
 - Utilities are emitted with `!important`: Tailwind 4 puts them in cascade layers, which always lose
   to unlayered theme CSS; important declarations reverse that.
+- No selector may reach outside `#ag-admin` / `#ag-customer`. The one global rule Tailwind emits (the
+  `--tw-*` fallback of `@layer properties`) is scoped at build time by `build/scope-css-globals.ts`.
+- `prefers-reduced-motion` turns animations and transitions off inside the mount points (spinners keep
+  turning).
 - Tokens are declared in the `@theme` block of `styles/tailwind.css`. A new token there is a new
   utility (`--color-surface` → `ag:bg-surface`).
 

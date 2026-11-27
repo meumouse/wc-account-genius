@@ -3,6 +3,7 @@
 namespace MeuMouse\Account_Genius\Core;
 
 use MeuMouse\Account_Genius\Account\Endpoints;
+use MeuMouse\Account_Genius\Account\Navigation_Counts;
 use MeuMouse\Account_Genius\Account\Tab_Endpoints;
 use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
@@ -187,6 +188,7 @@ final class Plugin {
 		$c->set( 'icons.catalog', fn() => new Icon_Catalog( ACCOUNT_GENIUS_DIR . 'app/dist/icons/boxicons.json' ) );
 		$c->set( 'tabs', fn() => new Tab_Repository() );
 		$c->set( 'endpoints', fn() => new Endpoints() );
+		$c->set( 'navigation.counts', fn() => new Navigation_Counts() );
 		$c->set( 'customer.orders', fn() => new Orders_Service() );
 		$c->set( 'customer.downloads', fn() => new Downloads_Service() );
 		$c->set( 'customer.addresses', fn() => new Address_Service() );

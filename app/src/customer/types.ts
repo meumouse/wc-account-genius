@@ -47,6 +47,15 @@ export interface NavItem {
   new_tab: boolean;
   renderer: 'vue' | 'server' | 'link';
   endpoint?: string;
+  /** Title of the navigation group (heading tab above it); empty for none. */
+  group: string;
+  /** Id of the item this one nests under (submenu); empty at the top level. */
+  parent: string;
+  /** Short text next to the label ("New"). */
+  badge: string;
+  /** Counter source (GET /customer/navigation/counts); empty for none. */
+  count: string;
+  highlight: boolean;
 }
 
 export interface CustomerUser {

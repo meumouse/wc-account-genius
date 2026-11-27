@@ -60,7 +60,7 @@ class Preview_Data {
 		$recent    = max( 1, (int) $this->settings->get( Dashboard_Module::ID, 'recent_orders', 3 ) );
 
 		$routes = array(
-			'customer/dashboard'       => array(
+			'customer/dashboard'         => array(
 				'stats'         => array(
 					'orders'      => count( $orders ),
 					'total_spent' => Formatter::money( $spent ),
@@ -68,16 +68,24 @@ class Preview_Data {
 				),
 				'recent_orders' => array_slice( $summaries, 0, $recent ),
 			),
-			'customer/orders'          => $summaries,
-			'customer/downloads'       => $downloads,
-			'customer/addresses'       => $this->address_overview(),
-			'customer/account'         => array(
+			'customer/navigation/counts' => array(
+				'counts' => array(
+					'orders'         => count( $orders ),
+					'pending_orders' => count( array_filter( $orders, fn( $order ) => in_array( $order['status']['key'], array( 'pending', 'failed' ), true ) ) ),
+					'downloads'      => count( $downloads ),
+					'subscriptions'  => 1,
+				),
+			),
+			'customer/orders'            => $summaries,
+			'customer/downloads'         => $downloads,
+			'customer/addresses'         => $this->address_overview(),
+			'customer/account'           => array(
 				'first_name'   => 'Alex',
 				'last_name'    => 'Morgan',
 				'display_name' => 'Alex Morgan',
 				'email'        => 'alex.morgan@example.com',
 			),
-			'customer/payment-methods' => array(
+			'customer/payment-methods'   => array(
 				'methods' => array(
 					$this->card( 1, 'visa', '4242', '12/28', true ),
 					$this->card( 2, 'mastercard', '4444', '08/27', false ),

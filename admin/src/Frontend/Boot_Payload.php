@@ -134,6 +134,8 @@ class Boot_Payload {
 		$items     = array();
 		$tabs      = $this->container->get( 'tabs' )->display();
 		$covered   = array();
+		$counts    = $this->container->get( 'navigation.counts' );
+		$group     = '';
 
 		foreach ( $tabs as $tab ) {
 			$covered[ $tab['id'] ] = true;
@@ -142,7 +144,16 @@ class Boot_Payload {
 				$covered[ $tab['endpoint'] ] = true;
 			}
 
-			if ( ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) ) {
+			if ( 'heading' === $tab['type'] ) {
+				// A hidden heading merges its tabs into the previous group.
+				if ( $tab['enabled'] ) {
+					$group = $tab['label'];
+				}
+
+				continue;
+			}
+
+			if ( ! $tab['enabled'] || ( ! empty( $tab['roles'] ) && ! array_intersect( $tab['roles'], (array) $user->roles ) ) || ! $counts->matches( (string) ( $tab['condition'] ?? '' ), $user ) ) {
 				continue;
 			}
 
@@ -155,6 +166,11 @@ class Boot_Payload {
 				'url'       => '',
 				'new_tab'   => false,
 				'renderer'  => 'vue',
+				'group'     => $group,
+				'parent'    => (string) ( $tab['parent'] ?? '' ),
+				'badge'     => (string) ( $tab['badge'] ?? '' ),
+				'count'     => (string) ( $tab['count'] ?? '' ),
+				'highlight' => ! empty( $tab['highlight'] ),
 			);
 
 			if ( 'link' === $tab['type'] ) {
@@ -196,6 +212,11 @@ class Boot_Payload {
 				'new_tab'   => false,
 				'renderer'  => in_array( $key, $this->vue_endpoints(), true ) ? 'vue' : 'server',
 				'endpoint'  => $key,
+				'group'     => '',
+				'parent'    => '',
+				'badge'     => '',
+				'count'     => '',
+				'highlight' => false,
 			);
 		}
 
@@ -207,7 +228,20 @@ class Boot_Payload {
 			}
 		}
 
+		// Extra endpoints join the group of the item they land after.
+		$extra_group = $position > 0 ? $items[ $position - 1 ]['group'] : '';
+		$extra       = array_map( fn( $item ) => array_merge( $item, array( 'group' => $extra_group ) ), $extra );
+
 		array_splice( $items, $position, 0, $extra );
+
+		// Children of a parent the user can't see move up to the top level; parents keep their group.
+		$visible = array_column( $items, 'id', 'id' );
+
+		foreach ( $items as $index => $item ) {
+			if ( '' !== $item['parent'] && ! isset( $visible[ $item['parent'] ] ) ) {
+				$items[ $index ]['parent'] = '';
+			}
+		}
 
 		/**
 		 * Filter the navigation of the customer panel for a user.

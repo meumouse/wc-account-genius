@@ -37,7 +37,7 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `session` | Session store: `user`, `navigation`, `layout`, `settings(module)`, `endpointPath(key, value)`, `url(path)`. |
 | `registerRoute(path, component, nav?)` | A view for a path inside the panel. `nav` names the navigation item to highlight. |
 | `registerWidget(id, component)` | A dashboard widget; add the id to the layout options (`Account_Genius/Appearance/Layout`, `dashboard_widgets`) so the merchant can turn it on. |
-| `registerNavItem({ id, label, path?, url?, icon?, position? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. |
+| `registerNavItem({ id, label, path?, url?, icon?, position?, group?, parent?, badge?, count?, highlight? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. `group` defaults to the group of the item it lands after; `count` names a counter source. |
 | `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
 | `request(method, path, body?)` | JSON request to `account-genius/v1` (nonce included); throws `ApiError` with `fields` for 422 answers. |
 | `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
@@ -96,6 +96,8 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Customer/Boot_Payload` | `$payload`, `$user` | Data printed with the panel (add yours here). |
 | `Account_Genius/Customer/Navigation` | `$items`, `$user` | Navigation items of a user. |
 | `Account_Genius/Customer/Vue_Endpoints` | `$endpoints` | Endpoints the panel renders in Vue. |
+| `Account_Genius/Navigation/Count_Sources` | `$sources` | Counters a tab can show: `key => array( 'label', 'callback' => fn( int $user_id ): int )`. |
+| `Account_Genius/Navigation/Conditions` | `$conditions` | Visibility rules a tab can require: `key => array( 'label', 'callback' => fn( WP_User $user ): bool )`. |
 | `Account_Genius/Customer/Endpoint_Keys` | `$keys` | Endpoints whose slug the panel needs. |
 | `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status. |
 | `Account_Genius/Tabs/Localize` | `$tab` | A tab before it reaches customers (translations). |

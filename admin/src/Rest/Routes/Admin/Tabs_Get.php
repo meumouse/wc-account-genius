@@ -51,6 +51,6 @@ class Tabs_Get extends Abstract_Route {
 			'tabs'      => $tabs,
 			'endpoints' => array_values( $container->get( 'endpoints' )->all() ),
 			'icons'     => (object) $container->get( 'icons.resolver' )->resolve( array_column( $tabs, 'icon' ) ),
-		);
+		) + $container->get( 'navigation.counts' )->options();
 	}
 }

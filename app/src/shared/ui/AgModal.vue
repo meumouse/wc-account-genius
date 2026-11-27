@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { ref, useId } from 'vue';
 import AgIconButton from './AgIconButton.vue';
+import { useFocusTrap } from '@/shared/composables/useFocusTrap';
 import { __ } from '@/shared/i18n';
 
 const open = defineModel<boolean>('open', { default: false });
@@ -13,9 +14,8 @@ const props = withDefaults(defineProps<{ title: string; description?: string; si
 
 const id = `ag-modal-${useId()}`;
 const dialog = ref<HTMLElement | null>(null);
-let previous: HTMLElement | null = null;
 
-const widths = { sm: 'ag:max-w-sm', md: 'ag:max-w-lg', lg: 'ag:max-w-3xl' } as const;
+const widths = { sm: 'ag:sm:max-w-sm', md: 'ag:sm:max-w-lg', lg: 'ag:sm:max-w-3xl' } as const;
 
 function close(): void {
   if (!props.persistent) {
@@ -23,63 +23,15 @@ function close(): void {
   }
 }
 
-function focusables(): HTMLElement[] {
-  return [...(dialog.value?.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])') ?? [])];
-}
-
-/** Keep the focus inside the dialog and close on Escape. */
-function onKeydown(event: KeyboardEvent): void {
-  if (event.key === 'Escape') {
-    event.stopPropagation();
-    close();
-
-    return;
-  }
-
-  if (event.key !== 'Tab') {
-    return;
-  }
-
-  const items = focusables();
-
-  if (items.length === 0) {
-    return;
-  }
-
-  const first = items[0];
-  const last = items[items.length - 1];
-
-  if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault();
-    last.focus();
-  } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault();
-    first.focus();
-  }
-}
-
-watch(open, async (value) => {
-  if (value) {
-    previous = document.activeElement as HTMLElement | null;
-    document.documentElement.style.overflow = 'hidden';
-    await nextTick();
-    (focusables()[1] ?? focusables()[0] ?? dialog.value)?.focus();
-  } else {
-    document.documentElement.style.overflow = '';
-    previous?.focus();
-  }
-});
-
-onBeforeUnmount(() => {
-  document.documentElement.style.overflow = '';
-});
+const { onKeydown } = useFocusTrap(open, dialog, close);
 </script>
 
 <template>
   <!-- Into the portal of the app ([data-ag-portal], inside the mount point: the reset and the tokens
-       still apply), outside the container-query wrapper that would trap fixed positioning. -->
+       still apply), outside the container-query wrapper that would trap fixed positioning. On phones
+       the dialog is a bottom sheet (full width, rounded top, safe-area padding). -->
   <Teleport defer to="[data-ag-portal]">
-  <div v-if="open" class="ag:fixed ag:inset-0 ag:z-[99999] ag:flex ag:items-end ag:justify-center ag:p-4 ag:sm:items-center" data-ag-component="modal">
+  <div v-if="open" class="ag:fixed ag:inset-0 ag:z-[99999] ag:flex ag:items-end ag:justify-center ag:sm:items-center ag:sm:p-4" data-ag-component="modal">
     <div class="ag:absolute ag:inset-0 ag:bg-(--ag-modal-overlay) ag:animate-ag-fade-in" @click="close" />
     <div
       ref="dialog"
@@ -88,9 +40,14 @@ onBeforeUnmount(() => {
       :aria-labelledby="`${id}-title`"
       :aria-describedby="description ? `${id}-description` : undefined"
       tabindex="-1"
-      :class="['ag:relative ag:flex ag:max-h-[90vh] ag:w-full ag:flex-col ag:rounded-(--ag-modal-radius) ag:bg-(--ag-modal-bg) ag:shadow-xl ag:animate-ag-slide-up ag:focus:outline-none', widths[size]]"
+      :class="[
+        'ag:relative ag:flex ag:max-h-[92dvh] ag:w-full ag:flex-col ag:bg-(--ag-modal-bg) ag:shadow-xl ag:animate-ag-slide-up ag:focus:outline-none ag:sm:max-h-[90vh]',
+        'ag:rounded-t-(--ag-modal-radius) ag:pb-[env(safe-area-inset-bottom)] ag:sm:rounded-(--ag-modal-radius) ag:sm:pb-0',
+        widths[size],
+      ]"
       @keydown="onKeydown"
     >
+      <span aria-hidden="true" class="ag:mx-auto ag:mt-2 ag:block ag:h-1 ag:w-10 ag:rounded-full ag:bg-border ag:sm:hidden" />
       <header class="ag:flex ag:items-start ag:justify-between ag:gap-4 ag:p-5 ag:pb-3">
         <div>
           <h2 :id="`${id}-title`" class="ag:text-lg ag:text-text ag:[font-weight:var(--ag-heading-weight)]">{{ title }}</h2>

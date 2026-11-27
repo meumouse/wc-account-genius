@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { onBeforeUnmount, ref, useId, watch } from 'vue';
+import { nextTick, ref } from 'vue';
+import { RouterLink } from 'vue-router';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgIconButton from './AgIconButton.vue';
+import AgPopover from './AgPopover.vue';
 import type { IconRef } from '@/shared/icons/types';
 
 export interface DropdownItem {
@@ -10,70 +12,91 @@ export interface DropdownItem {
   icon?: IconRef | string;
   danger?: boolean;
   disabled?: boolean;
+  /** Router path: the item navigates inside the panel. */
+  to?: string;
+  /** URL: the item is a link. */
+  href?: string;
+  /** A divider line instead of an item (label unused). */
+  separator?: boolean;
 }
 
-withDefaults(defineProps<{ items: DropdownItem[]; label: string; icon?: IconRef | string; align?: 'left' | 'right' }>(), { icon: 'dots-vertical', align: 'right' });
+withDefaults(
+  defineProps<{ items: DropdownItem[]; label: string; icon?: IconRef | string; align?: 'left' | 'right'; width?: string }>(),
+  { icon: 'dots-vertical', align: 'right', width: undefined },
+);
 
 const emit = defineEmits<{ select: [id: string] }>();
 
 const open = ref(false);
-const root = ref<HTMLElement | null>(null);
-const id = `ag-dropdown-${useId()}`;
+const list = ref<HTMLElement | null>(null);
 
-function onDocumentClick(event: MouseEvent): void {
-  if (root.value && !root.value.contains(event.target as Node)) {
-    open.value = false;
+function menuItems(): HTMLElement[] {
+  return [...(list.value?.querySelectorAll<HTMLElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? [])];
+}
+
+/** Arrow keys, Home and End move between the items (WAI-ARIA menu pattern). */
+function onKeydown(event: KeyboardEvent): void {
+  const items = menuItems();
+  const index = items.indexOf(document.activeElement as HTMLElement);
+  const moves: Record<string, number> = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: items.length - 1 };
+
+  if (event.key in moves && items.length) {
+    event.preventDefault();
+    items[(moves[event.key] + items.length) % items.length]?.focus();
   }
 }
 
-function choose(item: DropdownItem): void {
-  if (!item.disabled) {
-    open.value = false;
-    emit('select', item.id);
-  }
+async function onOpen(toggle: () => void): Promise<void> {
+  toggle();
+  await nextTick();
+  menuItems()[0]?.focus();
 }
 
-watch(open, (value) => {
-  if (value) {
-    document.addEventListener('click', onDocumentClick, true);
-  } else {
-    document.removeEventListener('click', onDocumentClick, true);
+function choose(item: DropdownItem, close: () => void): void {
+  if (item.disabled) {
+    return;
   }
-});
 
-onBeforeUnmount(() => document.removeEventListener('click', onDocumentClick, true));
+  close();
+  emit('select', item.id);
+}
+
+const itemClass = (item: DropdownItem) => [
+  'ag:flex ag:w-full ag:items-center ag:gap-2 ag:rounded-[calc(var(--ag-dropdown-radius)-4px)] ag:px-3 ag:py-2 ag:text-left ag:text-sm ag:transition-colors ag:focus-visible:outline-none',
+  item.disabled ? 'ag:cursor-not-allowed ag:opacity-50' : '',
+  item.danger ? 'ag:text-danger ag:hover:bg-danger/10 ag:focus-visible:bg-danger/10' : 'ag:text-(--ag-dropdown-item-text) ag:hover:bg-(--ag-dropdown-item-hover-bg) ag:focus-visible:bg-(--ag-dropdown-item-hover-bg)',
+];
 </script>
 
 <template>
-  <div ref="root" class="ag:relative ag:inline-flex" data-ag-component="dropdown" @keydown.escape="open = false">
-    <slot name="trigger" :open="open" :toggle="() => (open = !open)">
-      <AgIconButton :icon="icon" :label="label" size="sm" :aria-expanded="open" :aria-controls="id" @click="open = !open" />
-    </slot>
-    <ul
-      v-if="open"
-      :id="id"
-      role="menu"
-      :class="[
-        'ag:absolute ag:top-full ag:z-50 ag:mt-1 ag:min-w-44 ag:rounded-control ag:border ag:border-border ag:bg-surface ag:p-1 ag:shadow-lg ag:animate-ag-fade-in',
-        align === 'right' ? 'ag:right-0' : 'ag:left-0',
-      ]"
-    >
-      <li v-for="item in items" :key="item.id" role="none">
-        <button
-          type="button"
-          role="menuitem"
-          :disabled="item.disabled"
-          :class="[
-            'ag:flex ag:w-full ag:items-center ag:gap-2 ag:rounded-[calc(var(--ag-radius-control)-2px)] ag:px-3 ag:py-2 ag:text-left ag:text-sm ag:transition-colors',
-            'ag:disabled:opacity-50 ag:disabled:cursor-not-allowed',
-            item.danger ? 'ag:text-danger ag:hover:bg-danger/10' : 'ag:text-text ag:hover:bg-surface-muted',
-          ]"
-          @click="choose(item)"
-        >
-          <AgIcon v-if="item.icon" :icon="item.icon" :size="18" />
-          {{ item.label }}
-        </button>
-      </li>
-    </ul>
-  </div>
+  <AgPopover v-model:open="open" role="menu" :align="align === 'right' ? 'end' : 'start'" :width="width" data-ag-component="dropdown">
+    <template #trigger="{ toggle, attrs }">
+      <slot name="trigger" :open="open" :toggle="() => onOpen(toggle)" :attrs="attrs">
+        <AgIconButton :icon="icon" :label="label" size="sm" v-bind="attrs" @click="onOpen(toggle)" />
+      </slot>
+    </template>
+    <template #default="{ close }">
+      <slot name="header" :close="close" />
+      <ul ref="list" role="menu" :aria-label="label" class="ag:min-w-44 ag:p-1" @keydown="onKeydown">
+        <template v-for="item in items" :key="item.id">
+          <li v-if="item.separator" role="separator" class="ag:my-1 ag:h-px ag:bg-(--ag-dropdown-border)" />
+          <li v-else role="none">
+            <RouterLink v-if="item.to" :to="item.to" role="menuitem" :class="itemClass(item)" @click="choose(item, close)">
+              <AgIcon v-if="item.icon" :icon="item.icon" :size="18" />
+              {{ item.label }}
+            </RouterLink>
+            <a v-else-if="item.href" :href="item.href" role="menuitem" :class="itemClass(item)" @click="choose(item, close)">
+              <AgIcon v-if="item.icon" :icon="item.icon" :size="18" />
+              {{ item.label }}
+            </a>
+            <button v-else type="button" role="menuitem" :aria-disabled="item.disabled ? 'true' : undefined" :class="itemClass(item)" @click="choose(item, close)">
+              <AgIcon v-if="item.icon" :icon="item.icon" :size="18" />
+              {{ item.label }}
+            </button>
+          </li>
+        </template>
+      </ul>
+      <slot name="footer" :close="close" />
+    </template>
+  </AgPopover>
 </template>

@@ -14,18 +14,42 @@ const props = withDefaults(
     newTab?: boolean;
     icon?: IconRef | string | null;
     active?: boolean;
+    /** A child of this item is the current page (the item is styled as the active branch). */
+    branchActive?: boolean;
+    /** Short text next to the label ("New"). */
     badge?: string | number;
+    /** Counter next to the label; hidden when zero or unknown. */
+    count?: number | null;
+    /** Accent style for an item the merchant wants to stand out. */
+    highlight?: boolean;
     /** "icons" shows only the icon (label stays for assistive technology and as a tooltip). */
     variant?: 'list' | 'pills' | 'icons';
+    /** 1 for the items of a submenu. */
+    level?: number;
     cssClass?: string;
   }>(),
-  { to: undefined, href: undefined, newTab: false, icon: null, active: false, badge: undefined, variant: 'list', cssClass: '' },
+  {
+    to: undefined,
+    href: undefined,
+    newTab: false,
+    icon: null,
+    active: false,
+    branchActive: false,
+    badge: undefined,
+    count: null,
+    highlight: false,
+    variant: 'list',
+    level: 0,
+    cssClass: '',
+  },
 );
 
 const tag = computed(() => (props.to ? RouterLink : 'a'));
 const attrs = computed(() =>
   props.to ? { to: props.to } : { href: props.href, target: props.newTab ? '_blank' : undefined, rel: props.newTab ? 'noopener' : undefined },
 );
+const showCount = computed(() => typeof props.count === 'number' && props.count > 0);
+const compact = computed(() => props.variant === 'icons');
 </script>
 
 <template>
@@ -33,20 +57,36 @@ const attrs = computed(() =>
     :is="tag"
     v-bind="attrs"
     :aria-current="active ? 'page' : undefined"
-    :title="variant === 'icons' ? label : undefined"
+    :title="compact ? label : undefined"
     :class="[
-      'ag:flex ag:items-center ag:gap-3 ag:whitespace-nowrap ag:text-sm ag:transition-colors ag:duration-(--ag-duration)',
+      'ag:relative ag:flex ag:items-center ag:gap-3 ag:whitespace-nowrap ag:transition-colors ag:duration-(--ag-duration)',
       'ag:focus-visible:outline-2 ag:focus-visible:outline-offset-[-2px] ag:focus-visible:outline-primary ag:rounded-(--ag-nav-item-radius)',
-      variant === 'icons' ? 'ag:justify-center ag:size-11' : 'ag:px-3 ag:py-2.5',
+      compact ? 'ag:justify-center ag:size-11' : level > 0 ? 'ag:min-h-10 ag:py-2 ag:pl-11 ag:pr-3 ag:text-[0.8125rem]' : 'ag:min-h-11 ag:px-3 ag:py-2.5 ag:text-sm',
       variant === 'pills' && active ? 'ag:bg-primary ag:text-primary-contrast ag:font-medium' : '',
       variant !== 'pills' && active ? 'ag:bg-(--ag-nav-item-active-bg) ag:text-(--ag-nav-item-active-text) ag:font-medium' : '',
-      !active ? 'ag:text-(--ag-nav-item-text) ag:hover:bg-(--ag-nav-item-hover-bg) ag:hover:text-(--ag-nav-item-hover-text)' : '',
+      !active && branchActive ? 'ag:text-(--ag-nav-item-active-text) ag:font-medium ag:hover:bg-(--ag-nav-item-hover-bg)' : '',
+      !active && !branchActive && highlight ? 'ag:text-primary ag:font-medium ag:hover:bg-(--ag-nav-item-hover-bg)' : '',
+      !active && !branchActive && !highlight ? 'ag:text-(--ag-nav-item-text) ag:hover:bg-(--ag-nav-item-hover-bg) ag:hover:text-(--ag-nav-item-hover-text)' : '',
       cssClass,
     ]"
     data-ag-component="nav-item"
   >
-    <AgIcon v-if="icon" :icon="icon" :size="20" />
-    <span :class="variant === 'icons' ? 'ag:sr-only' : 'ag:min-w-0 ag:flex-1 ag:truncate'">{{ label }}</span>
-    <span v-if="badge !== undefined && variant !== 'icons'" class="ag:rounded-full ag:bg-surface-muted ag:px-2 ag:text-xs ag:text-muted">{{ badge }}</span>
+    <AgIcon v-if="icon && level === 0" :icon="icon" :size="20" class="ag:shrink-0" />
+    <span :class="compact ? 'ag:sr-only' : 'ag:min-w-0 ag:flex-1 ag:truncate'">{{ label }}</span>
+    <template v-if="!compact">
+      <span v-if="badge !== undefined && badge !== ''" class="ag:rounded-(--ag-radius-badge) ag:bg-(--ag-nav-badge-bg) ag:px-2 ag:py-0.5 ag:text-[0.6875rem] ag:font-semibold ag:uppercase ag:tracking-wide ag:text-(--ag-nav-badge-text)">{{ badge }}</span>
+      <span
+        v-if="showCount"
+        :class="[
+          'ag:min-w-6 ag:rounded-(--ag-radius-badge) ag:px-1.5 ag:py-0.5 ag:text-center ag:text-xs ag:tabular-nums',
+          active && variant === 'pills' ? 'ag:bg-primary-contrast/20 ag:text-primary-contrast' : 'ag:bg-(--ag-nav-count-bg) ag:text-(--ag-nav-count-text)',
+        ]"
+      >
+        {{ count }}
+      </span>
+      <slot name="end" />
+    </template>
+    <!-- Icons only: a dot tells there is something to see. -->
+    <span v-else-if="showCount" aria-hidden="true" class="ag:absolute ag:right-2 ag:top-2 ag:size-2 ag:rounded-full ag:bg-primary" />
   </component>
 </template>

@@ -96,7 +96,8 @@ export interface Bootstrap {
 
 export interface Tab {
   id: string;
-  type: 'endpoint' | 'content' | 'link';
+  /** "heading": the title of a navigation group (the tabs after it belong to the group). */
+  type: 'endpoint' | 'content' | 'link' | 'heading';
   label: string;
   icon: IconRef | [];
   enabled: boolean;
@@ -107,6 +108,15 @@ export interface Tab {
   url: string;
   new_tab: boolean;
   content: string;
+  /** Id of the tab this one nests under (one-level submenu). */
+  parent: string;
+  /** Short label next to the tab ("New"). */
+  badge: string;
+  /** Counter source shown next to the tab. */
+  count: string;
+  /** Extra visibility rule. */
+  condition: string;
+  highlight: boolean;
   legacy_icon?: string;
 }
 
@@ -121,6 +131,8 @@ export interface TabsPayload {
   tabs: Tab[];
   endpoints: Endpoint[];
   icons: Record<string, IconData>;
+  count_sources: { value: string; label: string }[];
+  conditions: { value: string; label: string }[];
 }
 
 export interface VersionRow {

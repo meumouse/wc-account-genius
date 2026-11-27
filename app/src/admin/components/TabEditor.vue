@@ -17,7 +17,19 @@ import type { Endpoint, Tab } from '../types';
 
 const open = defineModel<boolean>('open', { default: false });
 
-const props = defineProps<{ tab: Tab | null; endpoints: Endpoint[]; usedIds: string[] }>();
+const props = withDefaults(
+  defineProps<{
+    tab: Tab | null;
+    /** Type of a new tab ("heading" from "Add group title"). */
+    type?: Tab['type'];
+    /** Every tab (ids in use, parent choices). */
+    tabs: Tab[];
+    endpoints: Endpoint[];
+    countSources?: { value: string; label: string }[];
+    conditions?: { value: string; label: string }[];
+  }>(),
+  { type: 'content', countSources: () => [], conditions: () => [] },
+);
 
 const emit = defineEmits<{ save: [tab: Tab] }>();
 
@@ -27,12 +39,46 @@ const errors = ref<Record<string, string>>({});
 const isNew = computed(() => props.tab === null);
 
 function blank(): Tab {
-  return { id: '', type: 'content', label: '', icon: [], enabled: true, native: false, css_class: '', roles: [], endpoint: '', url: '', new_tab: false, content: '' };
+  return {
+    id: '',
+    type: props.type,
+    label: '',
+    icon: [],
+    enabled: true,
+    native: false,
+    css_class: '',
+    roles: [],
+    endpoint: '',
+    url: '',
+    new_tab: false,
+    content: '',
+    parent: '',
+    badge: '',
+    count: '',
+    condition: '',
+    highlight: false,
+  };
 }
+
+const isHeading = computed(() => draft.value.type === 'heading');
+
+/** Parents: top-level tabs (submenus are one level deep), never a group title, "Log out" or itself. */
+const parentOptions = computed(() => [
+  { value: '', label: __('None (top level)', 'wc-account-genius') },
+  ...props.tabs
+    .filter((tab) => tab.type !== 'heading' && !tab.parent && tab.id !== draft.value.id && tab.id !== 'customer-logout')
+    .map((tab) => ({ value: tab.id, label: tab.label })),
+]);
+
+/** A tab that has its own submenu can't move inside another one. */
+const hasChildren = computed(() => props.tabs.some((tab) => tab.parent === draft.value.id && draft.value.id !== ''));
+
+const countOptions = computed(() => [{ value: '', label: __('No counter', 'wc-account-genius') }, ...props.countSources]);
+const conditionOptions = computed(() => [{ value: '', label: __('Always (by role only)', 'wc-account-genius') }, ...props.conditions]);
 
 watch(open, (value) => {
   if (value) {
-    draft.value = props.tab ? JSON.parse(JSON.stringify(props.tab)) : blank();
+    draft.value = props.tab ? { ...blank(), ...JSON.parse(JSON.stringify(props.tab)) } : blank();
     errors.value = {};
   }
 });
@@ -71,7 +117,7 @@ function submit(): void {
 
   if (!draft.value.id.trim()) {
     errors.value.id = __('Enter an id for the tab.', 'wc-account-genius');
-  } else if (isNew.value && props.usedIds.includes(draft.value.id)) {
+  } else if (isNew.value && props.tabs.some((tab) => tab.id === draft.value.id)) {
     errors.value.id = __('Another tab already uses this id.', 'wc-account-genius');
   }
 
@@ -91,13 +137,17 @@ function submit(): void {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="isNew ? __('Add tab', 'wc-account-genius') : __('Edit tab', 'wc-account-genius')" size="lg">
+  <AgModal v-model:open="open" :title="isHeading ? (isNew ? __('Add group title', 'wc-account-genius') : __('Edit group title', 'wc-account-genius')) : isNew ? __('Add tab', 'wc-account-genius') : __('Edit tab', 'wc-account-genius')" size="lg">
     <form class="ag:grid ag:gap-5" @submit.prevent="submit">
       <AgNotice v-if="draft.legacy_icon" tone="info">
         {{ __('The version 2 icon of this tab had no match in the new library:', 'wc-account-genius') }} <code>{{ draft.legacy_icon }}</code>
       </AgNotice>
 
-      <AgFormField v-if="!draft.native" :label="__('Type', 'wc-account-genius')" group>
+      <AgNotice v-if="isHeading" tone="info">
+        {{ __('A group title starts a section of the menu: the tabs below it, up to the next group title, are listed under it.', 'wc-account-genius') }}
+      </AgNotice>
+
+      <AgFormField v-if="!draft.native && !isHeading" :label="__('Type', 'wc-account-genius')" group>
         <AgRadioGroup
           v-model="draft.type"
           inline
@@ -118,9 +168,29 @@ function submit(): void {
         </AgFormField>
       </div>
 
-      <AgFormField :label="__('Icon', 'wc-account-genius')">
+      <AgFormField v-if="!isHeading" :label="__('Icon', 'wc-account-genius')">
         <IconField v-model="draft.icon" />
       </AgFormField>
+
+      <div v-if="!isHeading" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2">
+        <AgFormField
+          :label="__('Show inside', 'wc-account-genius')"
+          :hint="hasChildren ? __('This tab has its own submenu, so it stays at the top level.', 'wc-account-genius') : __('Nest the tab in the submenu of another tab.', 'wc-account-genius')"
+        >
+          <AgSelect v-model="draft.parent" :options="parentOptions" :disabled="hasChildren" />
+        </AgFormField>
+        <AgFormField :label="__('Counter', 'wc-account-genius')" :hint="__('A number next to the label, such as the order count.', 'wc-account-genius')">
+          <AgSelect v-model="draft.count" :options="countOptions" />
+        </AgFormField>
+        <AgFormField :label="__('Badge text', 'wc-account-genius')" :hint="__('Optional short text next to the tab, such as “New”.', 'wc-account-genius')">
+          <AgInput v-model="draft.badge" :maxlength="20" />
+        </AgFormField>
+        <AgFormField :label="__('Show only to', 'wc-account-genius')">
+          <AgSelect v-model="draft.condition" :options="conditionOptions" />
+        </AgFormField>
+      </div>
+
+      <AgCheckbox v-if="!isHeading" v-model="draft.highlight" :label="__('Highlight this tab in the menu', 'wc-account-genius')" />
 
       <AgFormField v-if="draft.type === 'content'" :label="__('Content', 'wc-account-genius')" :hint="__('HTML and shortcodes are allowed.', 'wc-account-genius')">
         <AgTextarea v-model="draft.content" :rows="8" monospace />
@@ -137,7 +207,7 @@ function submit(): void {
         <AgSelect v-model="draft.endpoint" :options="endpointOptions" :placeholder="__('Choose an endpoint', 'wc-account-genius')" />
       </AgFormField>
 
-      <AgFormField :label="__('Visible to', 'wc-account-genius')" :hint="__('No role selected: every customer sees the tab.', 'wc-account-genius')" group>
+      <AgFormField v-if="!isHeading" :label="__('Visible to', 'wc-account-genius')" :hint="__('No role selected: every customer sees the tab.', 'wc-account-genius')" group>
         <div class="ag:grid ag:gap-2 ag:@2xl:grid-cols-3">
           <AgCheckbox
             v-for="role in store.bootstrap?.roles ?? []"
@@ -149,8 +219,8 @@ function submit(): void {
         </div>
       </AgFormField>
 
-      <div class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2">
-        <AgFormField :label="__('CSS class', 'wc-account-genius')">
+      <div :class="['ag:grid ag:gap-4', isHeading ? '' : 'ag:@2xl:grid-cols-2']">
+        <AgFormField v-if="!isHeading" :label="__('CSS class', 'wc-account-genius')">
           <AgInput v-model="draft.css_class" />
         </AgFormField>
         <AgFormField :label="__('Visible', 'wc-account-genius')" inline>
@@ -160,7 +230,7 @@ function submit(): void {
     </form>
     <template #footer>
       <AgButton variant="ghost" @click="open = false">{{ __('Cancel', 'wc-account-genius') }}</AgButton>
-      <AgButton @click="submit">{{ isNew ? __('Add tab', 'wc-account-genius') : __('Apply', 'wc-account-genius') }}</AgButton>
+      <AgButton @click="submit">{{ !isNew ? __('Apply', 'wc-account-genius') : isHeading ? __('Add group title', 'wc-account-genius') : __('Add tab', 'wc-account-genius') }}</AgButton>
     </template>
   </AgModal>
 </template>

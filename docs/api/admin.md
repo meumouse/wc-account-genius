@@ -10,7 +10,7 @@ shop managers; filter `Account_Genius/Capability`) and the REST nonce. Responses
 | PUT/PATCH | `/admin/settings/{module}` | Partial update; 422 with `data.fields`. Fires `Account_Genius/Settings/Saved`. |
 | GET | `/admin/modules` | Module descriptions (status, availability, settings). |
 | PUT/PATCH | `/admin/modules/{id}` | `{ enabled }`. 409 for core modules, 424 when unavailable. |
-| GET | `/admin/tabs` | `{ tabs, endpoints, icons }` |
+| GET | `/admin/tabs` | `{ tabs, endpoints, icons, count_sources, conditions }` (the last two: `{ value, label }[]` for the tab editor) |
 | PUT | `/admin/tabs` | `{ tabs }` replaces the list (order included). Native tabs can be hidden, not removed (422). |
 | GET | `/admin/icons` | Uploaded icons with render data. |
 | POST | `/admin/icons` | Multipart `file` (SVG ≤ 200 KB, PNG/WebP ≤ 1 MB) or JSON `markup` (SVG code); `name`, `monochrome`. SVG is sanitized. 201. |

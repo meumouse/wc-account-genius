@@ -47,6 +47,9 @@
   --animate-ag-pulse: ag-pulse 1.6s ease-in-out infinite;
   --animate-ag-fade-in: ag-fade-in var(--ag-duration, 150ms) ease-out;
   --animate-ag-slide-up: ag-slide-up 200ms ease-out;
+  /* Drawers coming in from the left / right edge. */
+  --animate-ag-slide-right: ag-slide-right 220ms ease-out;
+  --animate-ag-slide-left: ag-slide-left 220ms ease-out;
   /* Toast countdown bar (admin and customer); the duration is set per toast (its timeout). */
   --animate-ag-toast-progress: ag-toast-progress 4s linear forwards;
 
@@ -64,6 +67,14 @@
 
   @keyframes ag-slide-up {
     from { opacity: 0; transform: translateY(0.5rem); }
+  }
+
+  @keyframes ag-slide-right {
+    from { transform: translateX(-100%); }
+  }
+
+  @keyframes ag-slide-left {
+    from { transform: translateX(100%); }
   }
 
   @keyframes ag-toast-progress {
@@ -129,4 +140,15 @@
 :is(#ag-admin, #ag-customer) :where(table):not(:where(.ag-raw *)) {
   border-collapse: collapse;
   width: auto;
+}
+
+/* Reduced motion: drawers, dialogs, the sidebar and charts appear without animating (loading
+   indicators keep spinning: they are feedback, not decoration). */
+@media (prefers-reduced-motion: reduce) {
+  :is(#ag-admin, #ag-customer) :where(*, ::before, ::after):not([class*="animate-ag-spin"], [class*="animate-ag-pulse"]) {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }

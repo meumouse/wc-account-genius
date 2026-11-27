@@ -36,6 +36,15 @@ export interface ExtensionNavItem {
   icon?: IconRef | string;
   /** Position in the menu (default: before the logout item). */
   position?: number;
+  /** Group title (default: the group of the item it lands after). */
+  group?: string;
+  /** Id of the item to nest under (submenu). */
+  parent?: string;
+  /** Short text next to the label ("New"). */
+  badge?: string;
+  /** Counter source of GET /customer/navigation/counts (Account_Genius/Navigation/Count_Sources). */
+  count?: string;
+  highlight?: boolean;
 }
 
 /** Global API the customer panel exposes to add-ons (`window.accountGenius`). */
@@ -112,11 +121,18 @@ export function setupCustomerExtensions(app: App, router: Router, vue: typeof Vu
         url: item.url ?? '',
         new_tab: false,
         renderer: item.url ? 'link' : 'vue',
+        group: '',
+        parent: item.parent ?? '',
+        badge: item.badge ?? '',
+        count: item.count ?? '',
+        highlight: Boolean(item.highlight),
       };
       const logout = session.navigation.findIndex((nav) => nav.endpoint === 'customer-logout');
-      const position = item.position ?? (logout === -1 ? session.navigation.length : logout);
+      const position = Math.max(0, Math.min(item.position ?? (logout === -1 ? session.navigation.length : logout), session.navigation.length));
 
-      session.boot.navigation.splice(Math.max(0, Math.min(position, session.navigation.length)), 0, entry);
+      entry.group = item.group ?? session.navigation[position - 1]?.group ?? '';
+
+      session.boot.navigation.splice(position, 0, entry);
     },
     registerIconComponent,
     request: client.request,

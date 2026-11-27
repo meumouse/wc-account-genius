@@ -9,6 +9,8 @@ export const useSession = defineStore('ag-customer', {
     boot: window.accountGeniusCustomer?.boot as BootPayload,
     baseUrl: window.accountGeniusCustomer?.baseUrl ?? '/',
     mode: window.accountGeniusCustomer?.mode ?? 'classic',
+    /** Values of the navigation counters, by counter source (loaded after the first render). */
+    counts: {} as Record<string, number>,
   }),
 
   getters: {
@@ -30,6 +32,10 @@ export const useSession = defineStore('ag-customer', {
     /** Full URL of a router path (full page loads: server endpoints, reloads). */
     url(path: string): string {
       return `${this.baseUrl.replace(/\/$/, '')}${path}`;
+    },
+
+    setCounts(counts: Record<string, number>): void {
+      this.counts = { ...this.counts, ...counts };
     },
 
     setUser(user: Partial<CustomerUser>): void {

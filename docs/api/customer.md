@@ -21,7 +21,8 @@ customers answer `404 account_genius_not_found`, never `403`.
 
 | Method | Route | Scope | Notes |
 |---|---|---|---|
-| GET | `/customer/bootstrap` | public | Boot payload: `user` (null for visitors), `navigation` (items with `path`, `url`, `renderer`: vue / server / link), `endpoints` (WooCommerce slugs), `modules` (public settings), `layout`, `icons` (render data keyed like `iconKey()`), `auth` (visitors), `notices` (queued WooCommerce notices), `store`, `urls`. Filter: `Account_Genius/Customer/Boot_Payload`. |
+| GET | `/customer/bootstrap` | public | Boot payload: `user` (null for visitors), `navigation` (items with `path`, `url`, `renderer`: vue / server / link, `group` (title of the group), `parent` (submenu), `badge`, `count` (counter source), `highlight`), `endpoints` (WooCommerce slugs), `modules` (public settings), `layout`, `icons` (render data keyed like `iconKey()`), `auth` (visitors), `notices` (queued WooCommerce notices), `store`, `urls`. Filter: `Account_Genius/Customer/Boot_Payload`. |
+| GET | `/customer/navigation/counts` | customer | `{ counts: { [source]: int } }`: values of the counters the user's navigation shows (only those sources are computed). Sources: `Account_Genius/Navigation/Count_Sources`. |
 | GET | `/customer/dashboard` | customer | `{ stats: { orders, total_spent: money, downloads }, recent_orders: OrderSummary[] }` |
 | GET | `/customer/orders` | customer | `page`, `per_page` (≤ 50), `status`. Returns `OrderSummary[]` with `X-WP-Total` / `X-WP-TotalPages`. Honors `woocommerce_my_account_my_orders_query`. |
 | GET | `/customer/orders/{id}` | customer | Order: summary + `items`, `totals`, `payment_method`, `customer_note`, `billing_address` / `shipping_address` (lines), `notes`, `downloads`. |

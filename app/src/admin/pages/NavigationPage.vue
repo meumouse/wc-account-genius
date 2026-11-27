@@ -21,6 +21,8 @@ const toasts = useToasts();
 const tabs = ref<Tab[]>([]);
 const saved = ref('');
 const endpoints = ref<Endpoint[]>([]);
+const countSources = ref<{ value: string; label: string }[]>([]);
+const conditions = ref<{ value: string; label: string }[]>([]);
 const loading = ref(true);
 const saving = ref(false);
 const editing = ref<Tab | null>(null);
@@ -33,13 +35,19 @@ const typeLabels = computed(() => ({
   endpoint: __('Endpoint', 'wc-account-genius'),
   content: __('Content', 'wc-account-genius'),
   link: __('Link', 'wc-account-genius'),
+  heading: __('Group title', 'wc-account-genius'),
 }));
+
+const labelOf = (id: string) => tabs.value.find((tab) => tab.id === id)?.label ?? id;
+const sourceLabel = (key: string) => countSources.value.find((source) => source.value === key)?.label ?? key;
 
 function apply(payload: TabsPayload): void {
   registerIconData(payload.icons);
   tabs.value = payload.tabs;
   saved.value = JSON.stringify(payload.tabs);
   endpoints.value = payload.endpoints;
+  countSources.value = payload.count_sources ?? [];
+  conditions.value = payload.conditions ?? [];
 }
 
 onMounted(async () => {
@@ -72,9 +80,17 @@ function onDrop(index: number): void {
   dragIndex.value = null;
 }
 
-function edit(tab: Tab | null): void {
+const newType = ref<Tab['type']>('content');
+
+function edit(tab: Tab | null, type: Tab['type'] = 'content'): void {
   editing.value = tab;
+  newType.value = type;
   editorOpen.value = true;
+}
+
+/** Removing a tab moves its submenu items up to the top level. */
+function remove(id: string): void {
+  tabs.value = tabs.value.filter((tab) => tab.id !== id).map((tab) => (tab.parent === id ? { ...tab, parent: '' } : tab));
 }
 
 function onSave(tab: Tab): void {
@@ -115,7 +131,10 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
   <div class="ag:grid ag:gap-6">
     <SectionCard plain :title="__('Navigation tabs', 'wc-account-genius')" :description="__('Drag to reorder. WooCommerce tabs can be hidden but not removed.', 'wc-account-genius')">
       <template #actions>
-        <AgButton icon="plus" size="sm" @click="edit(null)">{{ __('Add tab', 'wc-account-genius') }}</AgButton>
+        <div class="ag:flex ag:flex-wrap ag:gap-2">
+          <AgButton icon="plus" size="sm" variant="outline" @click="edit(null, 'heading')">{{ __('Add group title', 'wc-account-genius') }}</AgButton>
+          <AgButton icon="plus" size="sm" @click="edit(null)">{{ __('Add tab', 'wc-account-genius') }}</AgButton>
+        </div>
       </template>
 
       <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 6" :key="n" height="3rem" /></div>
@@ -124,25 +143,36 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
           v-for="(tab, index) in tabs"
           :key="tab.id"
           draggable="true"
-          :class="['ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:bg-white ag:px-4 ag:py-3 ag:transition-colors ag:@3xl:flex-nowrap ag:@3xl:px-5', dragIndex === index ? 'ag:bg-primary-50' : 'ag:hover:bg-shell-50', tab.enabled ? '' : 'ag:opacity-60']"
+          :class="[
+            'ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:px-4 ag:py-3 ag:transition-colors ag:@3xl:flex-nowrap ag:@3xl:px-5',
+            tab.type === 'heading' ? 'ag:bg-shell-50' : 'ag:bg-white',
+            tab.parent ? 'ag:pl-10 ag:@3xl:pl-14' : '',
+            dragIndex === index ? 'ag:bg-primary-50' : 'ag:hover:bg-shell-50',
+            tab.enabled ? '' : 'ag:opacity-60',
+          ]"
           @dragstart="dragIndex = index"
           @dragover.prevent
           @drop.prevent="onDrop(index)"
           @dragend="dragIndex = null"
         >
           <span class="ag:cursor-grab ag:text-muted" aria-hidden="true"><AgIcon icon="menu" :size="18" /></span>
-          <span class="ag:flex ag:size-10 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
+          <span v-if="tab.type !== 'heading'" class="ag:flex ag:size-10 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
             <AgIcon v-if="!Array.isArray(tab.icon)" :icon="tab.icon" :size="20" />
           </span>
           <div class="ag:min-w-0 ag:flex-1">
-            <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-[15px] ag:font-semibold ag:text-slate-800">
+            <p :class="['ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:font-semibold', tab.type === 'heading' ? 'ag:text-xs ag:uppercase ag:tracking-wider ag:text-slate-500' : 'ag:text-[15px] ag:text-slate-800']">
               {{ tab.label }}
               <AgBadge>{{ typeLabels[tab.type] }}</AgBadge>
+              <AgBadge v-if="tab.parent" tone="neutral">{{ __('Inside', 'wc-account-genius') }}: {{ labelOf(tab.parent) }}</AgBadge>
+              <AgBadge v-if="tab.badge" tone="info">{{ tab.badge }}</AgBadge>
+              <AgBadge v-if="tab.count" tone="neutral">{{ __('Counter', 'wc-account-genius') }}: {{ sourceLabel(tab.count) }}</AgBadge>
+              <AgBadge v-if="tab.condition" tone="warning">{{ __('Conditional', 'wc-account-genius') }}</AgBadge>
               <AgBadge v-if="tab.native" tone="info">WooCommerce</AgBadge>
               <AgBadge v-if="tab.legacy_icon" tone="warning">{{ __('Review icon', 'wc-account-genius') }}</AgBadge>
               <AgBadge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles', 'wc-account-genius') }}</AgBadge>
             </p>
-            <p class="ag:truncate ag:text-xs ag:text-muted">{{ tab.type === 'link' ? tab.url : tab.endpoint === 'dashboard' ? '/' : `/${tab.type === 'endpoint' ? tab.endpoint : tab.id}` }}</p>
+            <p v-if="tab.type === 'heading'" class="ag:truncate ag:text-xs ag:text-muted">{{ __('The tabs below, up to the next group title, form this group.', 'wc-account-genius') }}</p>
+            <p v-else class="ag:truncate ag:text-xs ag:text-muted">{{ tab.type === 'link' ? tab.url : tab.endpoint === 'dashboard' ? '/' : `/${tab.type === 'endpoint' ? tab.endpoint : tab.id}` }}</p>
           </div>
           <div class="ag:flex ag:items-center ag:gap-1">
             <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up', 'wc-account-genius')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
@@ -156,7 +186,16 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
 
     </SectionCard>
 
-    <TabEditor v-model:open="editorOpen" :tab="editing" :endpoints="endpoints" :used-ids="tabs.map((tab) => tab.id)" @save="onSave" />
+    <TabEditor
+      v-model:open="editorOpen"
+      :tab="editing"
+      :type="newType"
+      :tabs="tabs"
+      :endpoints="endpoints"
+      :count-sources="countSources"
+      :conditions="conditions"
+      @save="onSave"
+    />
 
     <AgConfirmDialog
       :open="removing !== null"
@@ -165,7 +204,7 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
       danger
       :confirm-label="__('Remove', 'wc-account-genius')"
       @update:open="!$event && (removing = null)"
-      @confirm="tabs = tabs.filter((tab) => tab.id !== removing?.id); removing = null"
+      @confirm="remove(removing?.id ?? ''); removing = null"
     />
   </div>
 </template>

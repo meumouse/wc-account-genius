@@ -12,7 +12,7 @@ import { useSession } from '../stores/session';
  * Navigation + content, arranged by the layout options: sidebar on the left or right, or tabs on top.
  */
 const session = useSession();
-const { items, activeId, showIcons } = useNavigation();
+const { tree, activeId, showIcons } = useNavigation();
 
 const position = computed(() => session.layout.nav_position);
 const variant = computed(() => session.layout.nav_style);
@@ -52,7 +52,7 @@ const grid = computed(() => {
           <AgUserCard :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" :compact="variant === 'icons'" />
         </div>
         <AgNavMenu
-          :items="items"
+          :items="tree"
           :active-id="activeId"
           :orientation="position === 'top' ? 'horizontal' : 'vertical'"
           :variant="variant"

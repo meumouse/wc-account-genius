@@ -1,0 +1,37 @@
+import type { Plugin } from 'vite';
+
+/**
+ * Keeps the stylesheets from touching anything outside the mount points.
+ *
+ * Tailwind CSS 4 ships a fallback for browsers without `@property` (Safari < 16.4, Firefox < 128):
+ * `@layer properties { @supports (…) { *, :before, :after, ::backdrop { --tw-…: … } } }`. It sets the
+ * internal `--tw-*` variables on every element of the page, which can reset the variables of a theme
+ * built with Tailwind. This plugin rewrites that selector so it only matches inside `#ag-admin` and
+ * `#ag-customer` (the utilities only run there anyway).
+ */
+
+const SCOPES = ['#ag-admin', '#ag-customer'];
+
+/** `*, :before, :after, ::backdrop` as Tailwind prints it (minified or not, one or two colons). */
+const UNIVERSAL = /\*\s*,\s*:{1,2}before\s*,\s*:{1,2}after\s*,\s*::backdrop\s*\{/g;
+
+/** Scope the universal selectors of a stylesheet to the mount points. */
+export function scopeGlobals(css: string): string {
+  const selector = SCOPES.flatMap((scope) => [scope, `${scope} *`, `${scope} ::before`, `${scope} ::after`, `${scope} ::backdrop`]).join(',');
+
+  return css.replace(UNIVERSAL, `${selector}{`);
+}
+
+export default function scopeCssGlobals(): Plugin {
+  return {
+    name: 'account-genius-scope-css-globals',
+    apply: 'build',
+    generateBundle(_options, bundle) {
+      for (const file of Object.values(bundle)) {
+        if (file.type === 'asset' && file.fileName.endsWith('.css') && typeof file.source === 'string') {
+          file.source = scopeGlobals(file.source);
+        }
+      }
+    },
+  };
+}
