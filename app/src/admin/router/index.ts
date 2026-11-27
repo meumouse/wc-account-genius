@@ -26,7 +26,7 @@ export const screens: AdminScreen[] = [
 /** The Tools and License menu screens: one view each, no tabs. */
 export const pageScreens: Record<Exclude<AdminPage, 'settings'>, AdminScreen> = {
   tools: { name: 'tools', path: '/', icon: 'refresh-cw', label: () => __('Tools', 'wc-account-genius'), description: () => __('Export, import or reset the settings and review the system status.', 'wc-account-genius'), component: () => import('../pages/ToolsPage.vue') },
-  license: { name: 'license', path: '/', icon: 'key', label: () => __('License', 'wc-account-genius'), description: () => __('Activate your license to receive updates and earlier versions.', 'wc-account-genius'), component: () => import('../pages/LicensePage.vue') },
+  license: { name: 'license', path: '/', icon: 'key', label: () => __('License', 'wc-account-genius'), description: () => __('Updates and version downloads for Account Genius, delivered by MeuMouse.', 'wc-account-genius'), component: () => import('../pages/LicensePage.vue') },
 };
 
 /** Screens of the current menu page. */

@@ -14,6 +14,10 @@ msgstr ""
 msgid " or "
 msgstr ""
 
+#: app/src/admin/pages/license/LicenseStatusCard.vue:90
+msgid "%1$d of %2$d sites"
+msgstr ""
+
 #. translators: 1: card brand, 2: last digits
 #: admin/src/Frontend/Preview_Data.php:269
 msgid "%1$s ending in %2$s"
@@ -96,6 +100,10 @@ msgstr ""
 msgid "Account Genius"
 msgstr ""
 
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:93
+msgid "Account Genius %s installed. Reloading…"
+msgstr ""
+
 #: admin/src/Icons/Custom_Icon_Repository.php:57
 msgid "Account Genius icons"
 msgstr ""
@@ -133,27 +141,23 @@ msgstr ""
 msgid "Account not found."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:132 app/src/customer/views/OrdersView.vue:76
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:40 app/src/customer/views/OrdersView.vue:76
 msgid "Actions"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:107
+#: app/src/admin/pages/license/LicenseStatusCard.vue:180
 msgid "Activate"
-msgstr ""
-
-#: app/src/admin/router/index.ts:29
-msgid "Activate your license to receive updates and earlier versions."
 msgstr ""
 
 #: admin/src/Core/License.php:666
 msgid "Activate your license to receive updates and version downloads. Every feature keeps working without one."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:95
+#: app/src/admin/pages/license/LicenseStatusCard.vue:89
 msgid "Activations"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:196 admin/src/Tools/Tools_Service.php:186 app/src/admin/pages/LicensePage.vue:80
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:196 admin/src/Tools/Tools_Service.php:186 app/src/admin/pages/license/LicenseStatusCard.vue:34
 msgid "Active"
 msgstr ""
 
@@ -216,6 +220,10 @@ msgstr ""
 
 #: app/src/customer/views/OrdersView.vue:40
 msgid "All statuses"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:188
+msgid "Allowed"
 msgstr ""
 
 #: admin/src/Account/Tab_Repository.php:209 app/src/admin/components/TabEditor.vue:75
@@ -442,11 +450,11 @@ msgstr ""
 msgid "Check"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:126
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:118
 msgid "Check for updates"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:114
+#: app/src/admin/pages/license/LicenseStatusCard.vue:167
 msgid "Check now"
 msgstr ""
 
@@ -710,8 +718,12 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:113
-msgid "Deactivate on this site"
+#: app/src/admin/pages/license/LicenseStatusCard.vue:168 app/src/admin/pages/license/LicenseStatusCard.vue:201
+msgid "Deactivate"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:199
+msgid "Deactivate the license on this site?"
 msgstr ""
 
 #: app/src/shared/ui/AgPaymentMethodCard.vue:22
@@ -732,6 +744,10 @@ msgstr ""
 
 #: app/src/customer/views/PaymentMethodsView.vue:69
 msgid "Delete this payment method?"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:185
+msgid "Delivered"
 msgstr ""
 
 #: app/src/admin/pages/AppearancePage.vue:207
@@ -778,7 +794,7 @@ msgstr ""
 msgid "Display name cannot be changed to email address due to privacy concern."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:97
+#: app/src/admin/pages/license/LicenseStatusCard.vue:79
 msgid "Domain"
 msgstr ""
 
@@ -795,7 +811,7 @@ msgstr ""
 msgid "Download the settings, features, navigation and appearance as JSON, to move them to another site."
 msgstr ""
 
-#: admin/src/Core/License.php:571
+#: admin/src/Core/License.php:571 app/src/admin/pages/license/LicenseVersionsCard.vue:130
 msgid "Downloading versions needs an active license."
 msgstr ""
 
@@ -851,7 +867,7 @@ msgstr ""
 msgid "Enter a label for the tab."
 msgstr ""
 
-#: admin/src/Core/License.php:302
+#: admin/src/Core/License.php:302 app/src/admin/pages/license/LicenseStatusCard.vue:109
 msgid "Enter a license key."
 msgstr ""
 
@@ -929,7 +945,11 @@ msgstr ""
 msgid "Everything"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:94
+#: app/src/admin/pages/license/LicenseStatusCard.vue:43
+msgid "Expired"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:83
 msgid "Expires"
 msgstr ""
 
@@ -963,6 +983,10 @@ msgstr ""
 
 #: app/src/admin/icons/IconPicker.vue:77
 msgid "Filled"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:176
+msgid "Find your key in your MeuMouse account."
 msgstr ""
 
 #: admin/src/Customer/Account_Service.php:70 app/src/customer/views/AccountView.vue:127
@@ -1169,20 +1193,24 @@ msgstr ""
 msgid "Initials"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:141
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:156 app/src/admin/pages/license/LicenseVersionsCard.vue:168
 msgid "Install"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:149
-msgid "Install version %s?"
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:166
+msgid "Install Account Genius %s?"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:137
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:114
+msgid "Install another published version of Account Genius, for example to go back after an update. Settings and data are kept."
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:147
 msgid "Installed"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:120
-msgid "Installed version: %s"
+#: app/src/admin/pages/license/LicenseStatusCard.vue:45
+msgid "Invalid"
 msgstr ""
 
 #: admin/src/Appearance/Appearance_Service.php:181 admin/src/Appearance/Appearance_Service.php:204 admin/src/Appearance/Appearance_Service.php:224
@@ -1217,10 +1245,6 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:92
-msgid "Key"
-msgstr ""
-
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:130 app/src/admin/components/TabEditor.vue:113
 msgid "Label"
 msgstr ""
@@ -1233,12 +1257,16 @@ msgstr ""
 msgid "Large"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:96
-msgid "Last check"
+#: app/src/admin/pages/license/LicenseStatusCard.vue:97
+msgid "Last checked"
 msgstr ""
 
 #: admin/src/Customer/Account_Service.php:71 app/src/customer/views/AccountView.vue:130
 msgid "Last name"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:148
+msgid "Latest"
 msgstr ""
 
 #: app/src/admin/pages/AppearancePage.vue:47
@@ -1265,24 +1293,28 @@ msgstr ""
 msgid "Letter case"
 msgstr ""
 
-#: admin/src/Admin/Menu.php:72 app/src/admin/pages/LicensePage.vue:77 app/src/admin/router/index.ts:29
+#: admin/src/Admin/Menu.php:72 app/src/admin/pages/license/LicenseStatusCard.vue:157 app/src/admin/router/index.ts:29
 msgid "License"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:45
+#: app/src/admin/pages/license/LicenseStatusCard.vue:119
 msgid "License activated."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:103
+#: app/src/admin/pages/license/LicenseStatusCard.vue:132
+msgid "License checked."
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:145
+msgid "License deactivated on this site."
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:72 app/src/admin/pages/license/LicenseStatusCard.vue:176
 msgid "License key"
 msgstr ""
 
 #: admin/src/Tools/Tools_Service.php:186
 msgid "Licensing"
-msgstr ""
-
-#: app/src/admin/pages/LicensePage.vue:73
-msgid "Licensing is not configured"
 msgstr ""
 
 #: admin/src/Core/License.php:663
@@ -1291,6 +1323,10 @@ msgstr ""
 
 #: admin/src/Core/License.php:560
 msgid "Licensing is unavailable on this site."
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:193
+msgid "Licensing server: %s"
 msgstr ""
 
 #: admin/src/Appearance/Layout_Schema.php:36 app/src/admin/appearance/TokensPanel.vue:41
@@ -1473,6 +1509,10 @@ msgstr ""
 msgid "Neutral text"
 msgstr ""
 
+#: app/src/admin/pages/license/LicenseStatusCard.vue:84
+msgid "Never (lifetime)"
+msgstr ""
+
 #: app/src/shared/ui/AgDownloadItem.vue:20
 msgid "Never expires"
 msgstr ""
@@ -1517,6 +1557,10 @@ msgstr ""
 msgid "No orders yet"
 msgstr ""
 
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:159
+msgid "No published version is available for this license."
+msgstr ""
+
 #: app/src/admin/components/TabEditor.vue:140
 msgid "No role selected: every customer sees the tab."
 msgstr ""
@@ -1541,7 +1585,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:80
+#: app/src/admin/pages/license/LicenseStatusCard.vue:49
 msgid "Not activated"
 msgstr ""
 
@@ -1561,8 +1605,8 @@ msgstr ""
 msgid "Not set"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:80
-msgid "Not valid"
+#: app/src/admin/pages/license/LicenseStatusCard.vue:47
+msgid "Not verified"
 msgstr ""
 
 #: app/src/customer/views/OrderView.vue:63
@@ -1717,6 +1761,10 @@ msgstr ""
 msgid "Paste SVG"
 msgstr ""
 
+#: app/src/admin/pages/license/LicenseStatusCard.vue:185 app/src/admin/pages/license/LicenseStatusCard.vue:188
+msgid "Paused"
+msgstr ""
+
 #: app/src/customer/views/SubscriptionView.vue:36
 msgid "Payment method"
 msgstr ""
@@ -1785,7 +1833,7 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:93
+#: app/src/admin/pages/license/LicenseStatusCard.vue:75
 msgid "Plan"
 msgstr ""
 
@@ -1823,10 +1871,6 @@ msgstr ""
 
 #: app/src/shared/ui/AgPagination.vue:32
 msgid "Previous page"
-msgstr ""
-
-#: app/src/admin/pages/LicensePage.vue:127
-msgid "Previous versions"
 msgstr ""
 
 #: admin/src/Appearance/Token_Schema.php:77
@@ -1881,7 +1925,7 @@ msgstr ""
 msgid "Profile pictures are disabled."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:132
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:37
 msgid "Published"
 msgstr ""
 
@@ -1911,6 +1955,10 @@ msgstr ""
 
 #: app/src/admin/pages/AppearancePage.vue:221
 msgid "Redo"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:119
+msgid "Refresh"
 msgstr ""
 
 #: app/src/customer/views/OrdersView.vue:46
@@ -1953,11 +2001,7 @@ msgstr ""
 msgid "Render mode"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:112
-msgid "Renew"
-msgstr ""
-
-#: admin/src/Core/License.php:689
+#: admin/src/Core/License.php:689 app/src/admin/pages/license/LicenseStatusCard.vue:165
 msgid "Renew license"
 msgstr ""
 
@@ -1967,6 +2011,10 @@ msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:118
 msgid "Replace the My Account page"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:38
+msgid "Requires"
 msgstr ""
 
 #. translators: %s: comma-separated list of required plugins.
@@ -2162,7 +2210,7 @@ msgstr ""
 msgid "Showing the first results; refine the search to find more icons."
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:138
+#: admin/src/Frontend/Preview_Data.php:138 app/src/admin/pages/license/LicenseVersionsCard.vue:39
 msgid "Size"
 msgstr ""
 
@@ -2399,8 +2447,8 @@ msgstr ""
 msgid "The following addresses will be used on the checkout page by default."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:77
-msgid "The license gives access to updates and previous versions. Every feature works without it."
+#: app/src/admin/pages/license/LicenseStatusCard.vue:158
+msgid "The license keeps Account Genius updated and lets you install other versions. Every feature works with or without it."
 msgstr ""
 
 #: admin/src/Core/License.php:318
@@ -2416,15 +2464,11 @@ msgstr ""
 msgid "The picture must be smaller than %d KB."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:150
-msgid "The plugin files are replaced by this version. Settings are kept."
-msgstr ""
-
 #: app/src/admin/appearance/AppearancePreview.vue:135
 msgid "The preview did not load"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:74
+#: app/src/admin/pages/license/LicenseStatusCard.vue:58
 msgid "The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working."
 msgstr ""
 
@@ -2486,6 +2530,10 @@ msgstr ""
 
 #: app/src/customer/preview.ts:38
 msgid "This screen has no sample data in the preview."
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:200
+msgid "This site stops receiving updates and the activation is released, so the key can be used on another site. Every feature keeps working."
 msgstr ""
 
 #: app/src/customer/views/AccountView.vue:134
@@ -2560,7 +2608,7 @@ msgstr ""
 msgid "Typography"
 msgstr ""
 
-#: app/src/admin/pages/GeneralPage.vue:53
+#: app/src/admin/pages/GeneralPage.vue:53 app/src/admin/pages/license/LicenseStatusCard.vue:38
 msgid "Unavailable"
 msgstr ""
 
@@ -2580,12 +2628,16 @@ msgstr ""
 msgid "Unlimited downloads"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:123
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:125
 msgid "Update now"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:118
+#: app/src/admin/pages/license/LicenseStatusCard.vue:95
 msgid "Updates"
+msgstr ""
+
+#: app/src/admin/router/index.ts:29
+msgid "Updates and version downloads for Account Genius, delivered by MeuMouse."
 msgstr ""
 
 #: admin/src/Modules/Avatar/Avatar_Service.php:118
@@ -2652,20 +2704,20 @@ msgstr ""
 msgid "Value source"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:132
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:36
 msgid "Version"
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:65
-msgid "Version %s installed. Reloading…"
-msgstr ""
-
-#: app/src/admin/pages/LicensePage.vue:122
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:124
 msgid "Version %s is available."
 msgstr ""
 
 #: admin/src/Tools/Tools_Service.php:187
 msgid "Version 2 migration"
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:96
+msgid "Version downloads"
 msgstr ""
 
 #: admin/src/Rest/Routes/Admin/Appearance_History_Restore.php:47
@@ -2674,6 +2726,10 @@ msgstr ""
 
 #: app/src/admin/appearance/HistoryDialog.vue:45
 msgid "Version restored."
+msgstr ""
+
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:113 app/src/admin/pages/license/LicenseVersionsCard.vue:143
+msgid "Versions"
 msgstr ""
 
 #: app/src/admin/appearance/HistoryDialog.vue:59
@@ -2784,6 +2840,10 @@ msgstr ""
 msgid "WordPress"
 msgstr ""
 
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:167
+msgid "WordPress replaces the installed Account Genius files with this version and keeps the plugin active. Settings and data are kept."
+msgstr ""
+
 #: admin/src/Rest/Routes/Auth/Register.php:95
 msgid "You are already signed in."
 msgstr ""
@@ -2804,7 +2864,7 @@ msgstr ""
 msgid "You have not set up this address yet."
 msgstr ""
 
-#: app/src/admin/pages/LicensePage.vue:122
+#: app/src/admin/pages/license/LicenseVersionsCard.vue:124
 msgid "You have the latest version."
 msgstr ""
 
