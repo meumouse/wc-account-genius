@@ -108,7 +108,6 @@ async function save(): Promise<void> {
                 v-model="values[field.key]"
                 :options="field.options"
                 :placeholder="field.placeholder || __('Select an option…', 'wc-account-genius')"
-                :autocomplete="field.autocomplete || undefined"
                 @change="onCountry(field)"
               />
               <AgRadioGroup v-else-if="field.type === 'radio'" v-model="values[field.key]" :options="field.options" inline />
