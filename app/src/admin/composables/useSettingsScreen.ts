@@ -1,4 +1,6 @@
 import { computed, inject, onBeforeUnmount, provide, ref, shallowReactive, type ComputedRef, type InjectionKey, type Ref } from 'vue';
+import { useToasts } from '@/shared/composables/useToasts';
+import { __ } from '@/shared/i18n';
 
 /**
  * One form of the current screen (a module's settings, the navigation tabs…) as the shell's save bar
@@ -6,7 +8,8 @@ import { computed, inject, onBeforeUnmount, provide, ref, shallowReactive, type 
  */
 export interface ScreenForm {
   dirty: Ref<boolean> | ComputedRef<boolean>;
-  save: () => Promise<void>;
+  /** Saves without a success toast (the save bar shows one for the whole screen); false on failure. */
+  save: () => Promise<boolean>;
   discard: () => void;
 }
 
@@ -30,6 +33,7 @@ export function provideSettingsScreen(): SettingsScreen {
   // Shallow: the forms keep their refs (a deep reactive Set would unwrap them).
   const forms = shallowReactive(new Set<ScreenForm>());
   const saving = ref(false);
+  const toasts = useToasts();
 
   const screen: SettingsScreen = {
     active: computed(() => forms.size > 0),
@@ -42,16 +46,22 @@ export function provideSettingsScreen(): SettingsScreen {
     },
     async saveAll() {
       saving.value = true;
+      let failed = false;
 
       try {
-        // Sequential: each save refreshes the bootstrap the next form compares against.
+        // Sequential: each save refreshes the bootstrap the next form compares against. A failing form
+        // reports its own error and keeps its draft; the others still save.
         for (const form of [...forms]) {
-          if (form.dirty.value) {
-            await form.save();
+          if (form.dirty.value && !(await form.save())) {
+            failed = true;
           }
         }
       } finally {
         saving.value = false;
+      }
+
+      if (!failed) {
+        toasts.success(__('Settings saved.', 'wc-account-genius'));
       }
     },
     discardAll() {

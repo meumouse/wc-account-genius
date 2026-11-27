@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
+import SectionCard from '../ui/SectionCard.vue';
 import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
 import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
@@ -79,7 +79,7 @@ async function remove(): Promise<void> {
 
 <template>
   <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-[22rem_1fr] ag:@5xl:items-start">
-    <AgCard :title="__('Add an icon', 'wc-account-genius')" :description="__('SVG files are cleaned on the server before they are stored.', 'wc-account-genius')">
+    <SectionCard :title="__('Add an icon', 'wc-account-genius')" :description="__('SVG files are cleaned on the server before they are stored.', 'wc-account-genius')">
       <div class="ag:grid ag:gap-4">
         <AgTabs v-model="mode" variant="pills" :tabs="[{ value: 'file', label: __('Upload file', 'wc-account-genius') }, { value: 'code', label: __('Paste SVG', 'wc-account-genius') }]" />
         <AgFormField :label="__('Name', 'wc-account-genius')">
@@ -92,9 +92,9 @@ async function remove(): Promise<void> {
           <AgButton :loading="busy" :disabled="!markup.trim()" @click="fromCode">{{ __('Add icon', 'wc-account-genius') }}</AgButton>
         </template>
       </div>
-    </AgCard>
+    </SectionCard>
 
-    <AgCard :title="__('Your icons', 'wc-account-genius')" :description="__('Use them in the navigation and in the dashboard shortcuts.', 'wc-account-genius')">
+    <SectionCard :title="__('Your icons', 'wc-account-genius')" :description="__('Use them in the navigation and in the dashboard shortcuts.', 'wc-account-genius')">
       <AgEmptyState v-if="store.customIcons.length === 0" icon="image" :title="__('No icons yet', 'wc-account-genius')" :description="__('Icons you upload appear here.', 'wc-account-genius')" />
       <ul v-else class="ag:grid ag:grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] ag:gap-3">
         <li v-for="icon in store.customIcons" :key="icon.id" class="ag:group ag:relative ag:flex ag:flex-col ag:items-center ag:gap-2 ag:rounded-control ag:border ag:border-border ag:p-4 ag:text-text">
@@ -103,7 +103,7 @@ async function remove(): Promise<void> {
           <AgIconButton icon="trash" :label="__('Delete', 'wc-account-genius')" size="sm" class="ag:absolute ag:right-1 ag:top-1 ag:opacity-0 ag:group-hover:opacity-100 ag:focus:opacity-100" @click="removing = icon" />
         </li>
       </ul>
-    </AgCard>
+    </SectionCard>
 
     <AgConfirmDialog
       :open="removing !== null"

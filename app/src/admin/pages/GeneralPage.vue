@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import ModuleSettingsCard from '../components/ModuleSettingsCard.vue';
+import SectionCard from '../ui/SectionCard.vue';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';
 import { useAppStore } from '../stores/app';
@@ -34,26 +34,26 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
 </script>
 
 <template>
-  <div class="ag:grid ag:gap-6">
+  <div class="ag:flex ag:flex-col ag:gap-12">
     <AgNotice v-if="migration?.unmapped_icons?.length" tone="info" :title="__('Your version 2 settings were imported', 'wc-account-genius')">
       {{ __('Some tab icons had no match in the new icon library and now use a placeholder. Review them on the Navigation screen.', 'wc-account-genius') }}
     </AgNotice>
 
     <ModuleSettingsCard module="general" :title="__('Customer panel', 'wc-account-genius')" :description="__('Where and how the panel replaces the My Account page.', 'wc-account-genius')" />
 
-    <AgCard v-if="optional.length" :title="__('Features', 'wc-account-genius')" :description="__('Turn optional features on or off.', 'wc-account-genius')" flush>
-      <ul class="ag:divide-y ag:divide-border">
-        <li v-for="module in optional" :key="module.id" class="ag:flex ag:items-center ag:gap-4 ag:px-6 ag:py-4">
-          <span class="ag:flex ag:size-10 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-control ag:bg-primary/10 ag:text-primary">
+    <SectionCard v-if="optional.length" plain :title="__('Features', 'wc-account-genius')" :description="__('Turn optional features on or off.', 'wc-account-genius')">
+      <ul class="ag:grid ag:gap-3 ag:@3xl:grid-cols-2">
+        <li v-for="module in optional" :key="module.id" class="ag:flex ag:items-center ag:gap-4 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:p-4 ag:transition-shadow ag:hover:shadow-soft">
+          <span class="ag:flex ag:size-11 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
             <AgIcon :icon="module.icon" :size="22" />
           </span>
           <div class="ag:min-w-0 ag:flex-1">
-            <p class="ag:flex ag:items-center ag:gap-2 ag:text-sm ag:font-medium">
+            <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-[15px] ag:font-semibold ag:text-slate-800">
               {{ module.label }}
               <AgBadge v-if="module.status === 'unavailable'" tone="warning">{{ __('Unavailable', 'wc-account-genius') }}</AgBadge>
               <AgBadge v-else-if="module.status === 'error'" tone="danger">{{ __('Error', 'wc-account-genius') }}</AgBadge>
             </p>
-            <p class="ag:text-xs ag:text-muted">{{ module.unavailable_reason || module.error || module.description }}</p>
+            <p class="ag:mt-0.5 ag:text-[13px] ag:leading-5 ag:text-slate-500">{{ module.unavailable_reason || module.error || module.description }}</p>
           </div>
           <AgSwitch
             :model-value="module.enabled"
@@ -63,7 +63,7 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
           />
         </li>
       </ul>
-    </AgCard>
+    </SectionCard>
 
     <ModuleSettingsCard v-for="module in moduleSettings" :key="module.id" :module="module.id" :title="module.label" :description="module.description" />
   </div>

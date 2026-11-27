@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
 import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import ModuleSettingsCard from '../components/ModuleSettingsCard.vue';
+import SectionCard from '../ui/SectionCard.vue';
+import { useScreenForm } from '../composables/useSettingsScreen';
 import { adminApi } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
 import { optionList } from '@/shared/tokens';
@@ -48,36 +48,38 @@ function move(from: number, to: number): void {
   widgets.value = next;
 }
 
-async function save(): Promise<void> {
+async function save(): Promise<boolean> {
   saving.value = true;
 
   try {
     await adminApi.saveAppearance({ layout: { dashboard_widgets: widgets.value.filter((widget) => widget.enabled).map((widget) => widget.id) } });
     saved.value = JSON.stringify(widgets.value);
-    toasts.success(__('Dashboard saved.', 'wc-account-genius'));
+
+    return true;
   } catch (error) {
     toasts.error(error instanceof Error ? error.message : String(error));
+
+    return false;
   } finally {
     saving.value = false;
   }
 }
+
+useScreenForm({ dirty, save, discard: () => (widgets.value = JSON.parse(saved.value)) });
 </script>
 
 <template>
-  <div class="ag:grid ag:gap-6">
-    <AgCard :title="__('Widgets', 'wc-account-genius')" :description="__('Choose which blocks the dashboard shows, and their order.', 'wc-account-genius')">
-      <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 4" :key="n" height="2.5rem" /></div>
-      <ul v-else class="ag:grid ag:gap-2">
-        <li v-for="(widget, index) in widgets" :key="widget.id" class="ag:flex ag:items-center ag:gap-3 ag:rounded-control ag:border ag:border-border ag:px-4 ag:py-2">
+  <div class="ag:flex ag:flex-col ag:gap-12">
+    <SectionCard plain :title="__('Widgets', 'wc-account-genius')" :description="__('Choose which blocks the dashboard shows, and their order.', 'wc-account-genius')">
+      <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 4" :key="n" height="3rem" /></div>
+      <ul v-else class="ag:grid ag:gap-2 ag:@3xl:max-w-2xl">
+        <li v-for="(widget, index) in widgets" :key="widget.id" class="ag:flex ag:items-center ag:gap-3 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:px-4 ag:py-3">
           <div class="ag:flex-1"><AgCheckbox v-model="widget.enabled" :label="widget.label" /></div>
           <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up', 'wc-account-genius')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
           <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down', 'wc-account-genius')" size="sm" :disabled="index === widgets.length - 1" @click="move(index, index + 1)" />
         </li>
       </ul>
-      <template #footer>
-        <AgButton :disabled="!dirty" :loading="saving" @click="save">{{ __('Save changes', 'wc-account-genius') }}</AgButton>
-      </template>
-    </AgCard>
+    </SectionCard>
 
     <ModuleSettingsCard module="dashboard" :title="__('Content', 'wc-account-genius')" :description="__('Texts and shortcuts of the dashboard widgets.', 'wc-account-genius')" />
   </div>

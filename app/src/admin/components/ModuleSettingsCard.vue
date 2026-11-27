@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
 import SchemaForm from '../schema/SchemaForm.vue';
+import SectionCard from '../ui/SectionCard.vue';
+import { useScreenForm } from '../composables/useSettingsScreen';
 import { ApiError } from '@/shared/api/client';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
@@ -24,32 +25,48 @@ watch(
   () => (values.value = store.values(props.module)),
 );
 
-async function save(): Promise<void> {
+function discard(): void {
+  values.value = store.values(props.module);
+  errors.value = {};
+}
+
+async function save(notify = true): Promise<boolean> {
   saving.value = true;
   errors.value = {};
 
   try {
     await store.saveSettings(props.module, values.value);
-    toasts.success(__('Settings saved.', 'wc-account-genius'));
+
+    if (notify) {
+      toasts.success(__('Settings saved.', 'wc-account-genius'));
+    }
+
+    return true;
   } catch (error) {
     if (error instanceof ApiError) {
       errors.value = error.fields;
     }
 
     toasts.error(error instanceof Error ? error.message : String(error));
+
+    return false;
   } finally {
     saving.value = false;
   }
 }
+
+// Inside the admin shell the screen's sticky bar saves every module at once; elsewhere (an add-on
+// mounting the card on its own screen) the card keeps its own buttons.
+const inShell = useScreenForm({ dirty, save: () => save(false), discard });
 </script>
 
 <template>
-  <AgCard v-if="schema" :title="title" :description="description">
+  <SectionCard v-if="schema" :title="title" :description="description" :plain="inShell">
     <SchemaForm v-model="values" :schema="schema" :errors="errors" />
-    <template #footer>
+    <template v-if="!inShell" #footer>
       <span v-if="dirty" class="ag:mr-auto ag:text-xs ag:text-muted">{{ __('You have unsaved changes.', 'wc-account-genius') }}</span>
-      <AgButton variant="ghost" :disabled="!dirty || saving" @click="values = store.values(module)">{{ __('Discard', 'wc-account-genius') }}</AgButton>
-      <AgButton :disabled="!dirty" :loading="saving" @click="save">{{ __('Save changes', 'wc-account-genius') }}</AgButton>
+      <AgButton variant="ghost" :disabled="!dirty || saving" @click="discard">{{ __('Discard', 'wc-account-genius') }}</AgButton>
+      <AgButton :disabled="!dirty" :loading="saving" @click="save()">{{ __('Save changes', 'wc-account-genius') }}</AgButton>
     </template>
-  </AgCard>
+  </SectionCard>
 </template>

@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
+import SectionCard from '../ui/SectionCard.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
 import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
@@ -74,7 +74,7 @@ const rollback = () =>
       {{ __('The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working.', 'wc-account-genius') }}
     </AgNotice>
 
-    <AgCard :title="__('License', 'wc-account-genius')" :description="__('The license gives access to updates and previous versions. Every feature works without it.', 'wc-account-genius')">
+    <SectionCard :title="__('License', 'wc-account-genius')" :description="__('The license gives access to updates and previous versions. Every feature works without it.', 'wc-account-genius')">
       <template #actions>
         <AgBadge :tone="license.active ? 'success' : license.has_key ? 'danger' : 'neutral'">
           {{ license.active ? __('Active', 'wc-account-genius') : license.has_key ? __('Not valid', 'wc-account-genius') : __('Not activated', 'wc-account-genius') }}
@@ -112,9 +112,9 @@ const rollback = () =>
         <AgButton variant="ghost" :loading="busy === 'deactivate'" @click="deactivate">{{ __('Deactivate on this site', 'wc-account-genius') }}</AgButton>
         <AgButton variant="outline" icon="refresh-cw" :loading="busy === 'check'" @click="check">{{ __('Check now', 'wc-account-genius') }}</AgButton>
       </template>
-    </AgCard>
+    </SectionCard>
 
-    <AgCard :title="__('Updates', 'wc-account-genius')">
+    <SectionCard :title="__('Updates', 'wc-account-genius')">
       <div class="ag:grid ag:gap-4">
         <p class="ag:text-sm ag:text-muted">{{ sprintf(__('Installed version: %s', 'wc-account-genius'), store.bootstrap?.version ?? '') }}</p>
         <AgNotice v-if="update" :tone="update.update_available ? 'info' : 'success'">
@@ -141,7 +141,7 @@ const rollback = () =>
           </template>
         </AgTable>
       </div>
-    </AgCard>
+    </SectionCard>
 
     <AgConfirmDialog
       :open="rollbackTo !== null"

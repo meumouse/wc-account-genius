@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import BrandMark from '../ui/BrandMark.vue';
+import FieldRow from '../ui/FieldRow.vue';
+import SectionCard from '../ui/SectionCard.vue';
 import { ref } from 'vue';
 import AgAccordion from '@/shared/ui/AgAccordion.vue';
 import AgAvatar from '@/shared/ui/AgAvatar.vue';
@@ -68,6 +71,26 @@ const tones = { Completed: 'success', Processing: 'info', Cancelled: 'danger' } 
 <template>
   <div class="ag:grid ag:gap-6">
     <AgPageHeader title="Component catalog" description="Every component of the shared library, in its states." />
+
+    <SectionCard eyebrow="Admin design system" title="Admin layout pieces" description="src/admin/ui: the admin screens only. The customer components below take the admin theme here.">
+      <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-4">
+        <BrandMark size="xs" />
+        <BrandMark size="sm" />
+        <BrandMark size="md" />
+        <BrandMark size="lg" />
+        <BrandMark size="xl" />
+        <span class="ag:rounded-lg ag:bg-ink ag:p-2"><BrandMark size="md" variant="white" /></span>
+        <span class="ag:text-primary-700"><BrandMark size="md" variant="mono" /></span>
+      </div>
+      <div class="ag:divide-y ag:divide-slate-100">
+        <FieldRow label="Field row" description="Title and description on the left, the control on the right.">
+          <AgInput placeholder="Placeholder" />
+        </FieldRow>
+        <FieldRow label="With an error" description="Errors show below the control." error="This field is required." required>
+          <AgInput />
+        </FieldRow>
+      </div>
+    </SectionCard>
 
     <AgCard title="Buttons">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">

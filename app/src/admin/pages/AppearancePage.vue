@@ -224,7 +224,7 @@ watch(component, () => (inspect.value = false));
         </div>
       </div>
 
-      <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-15rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]">
+      <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-22rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]">
         <!-- Controls -->
         <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4 ag:shadow-card" :aria-label="__('Appearance settings', 'wc-account-genius')">
           <AgTabs v-model="tab" :tabs="tabs" variant="pills" stretch>

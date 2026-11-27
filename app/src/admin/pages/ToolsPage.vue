@@ -2,7 +2,7 @@
 import { onMounted, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
+import SectionCard from '../ui/SectionCard.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
 import AgFileUpload from '@/shared/ui/AgFileUpload.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
@@ -89,7 +89,7 @@ async function copyStatus(): Promise<void> {
 
 <template>
   <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-2 ag:@5xl:items-start">
-    <AgCard :title="__('Export and import', 'wc-account-genius')" :description="__('Move the settings, navigation and appearance between sites.', 'wc-account-genius')">
+    <SectionCard :title="__('Export and import', 'wc-account-genius')" :description="__('Move the settings, navigation and appearance between sites.', 'wc-account-genius')">
       <div class="ag:grid ag:gap-4">
         <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings', 'wc-account-genius') }}</AgButton>
         <AgFileUpload accept=".json,application/json" :disabled="busy === 'import'" @select="importSettings" @error="toasts.error($event)">
@@ -100,9 +100,9 @@ async function copyStatus(): Promise<void> {
           <span v-if="Object.keys(report.errors).length"><br />{{ __('Skipped (invalid):', 'wc-account-genius') }} {{ Object.keys(report.errors).join(', ') }}</span>
         </AgNotice>
       </div>
-    </AgCard>
+    </SectionCard>
 
-    <AgCard :title="__('Reset', 'wc-account-genius')" :description="__('Go back to the default configuration.', 'wc-account-genius')">
+    <SectionCard tone="danger" :title="__('Reset', 'wc-account-genius')" :description="__('Go back to the default configuration.', 'wc-account-genius')">
       <div class="ag:flex ag:flex-wrap ag:gap-3">
         <div class="ag:min-w-48 ag:flex-1">
           <AgSelect
@@ -118,15 +118,15 @@ async function copyStatus(): Promise<void> {
         </div>
         <AgButton variant="danger" @click="confirming = true">{{ __('Reset', 'wc-account-genius') }}</AgButton>
       </div>
-    </AgCard>
+    </SectionCard>
 
-    <AgCard :title="__('System status', 'wc-account-genius')" class="ag:@5xl:col-span-2" flush>
+    <SectionCard :title="__('System status', 'wc-account-genius')" class="ag:@5xl:col-span-2" flush>
       <template #actions>
         <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy', 'wc-account-genius') }}</AgButton>
       </template>
-      <div v-if="!status" class="ag:grid ag:gap-2 ag:p-6"><AgSkeleton v-for="n in 6" :key="n" /></div>
-      <dl v-else class="ag:divide-y ag:divide-border">
-        <div v-for="row in status" :key="row.label" class="ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-6 ag:py-3 ag:text-sm">
+      <div v-if="!status" class="ag:grid ag:gap-2 ag:px-5 ag:pb-5"><AgSkeleton v-for="n in 6" :key="n" /></div>
+      <dl v-else class="ag:divide-y ag:divide-slate-100 ag:border-t ag:border-slate-100">
+        <div v-for="row in status" :key="row.label" class="ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-5 ag:py-3 ag:text-sm">
           <dt class="ag:text-muted">{{ row.label }}</dt>
           <dd class="ag:flex ag:items-center ag:gap-2 ag:text-right">
             {{ row.value }}
@@ -134,7 +134,7 @@ async function copyStatus(): Promise<void> {
           </dd>
         </div>
       </dl>
-    </AgCard>
+    </SectionCard>
 
     <AgConfirmDialog
       v-model:open="confirming"

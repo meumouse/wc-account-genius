@@ -2,13 +2,14 @@
 import { computed, onMounted, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import TabEditor from '../components/TabEditor.vue';
+import SectionCard from '../ui/SectionCard.vue';
+import { useScreenForm } from '../composables/useSettingsScreen';
 import { adminApi } from '../api';
 import { ApiError } from '@/shared/api/client';
 import { registerIconData } from '@/shared/icons/registry';
@@ -89,47 +90,52 @@ function onSave(tab: Tab): void {
   }
 }
 
-async function save(): Promise<void> {
+async function save(): Promise<boolean> {
   saving.value = true;
 
   try {
     apply(await adminApi.saveTabs(tabs.value));
-    toasts.success(__('Navigation saved.', 'wc-account-genius'));
+
+    return true;
   } catch (error) {
     const fields = error instanceof ApiError ? Object.values(error.fields) : [];
 
     toasts.error(fields.length ? fields.join(' ') : error instanceof Error ? error.message : String(error));
+
+    return false;
   } finally {
     saving.value = false;
   }
 }
+
+useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value)) });
 </script>
 
 <template>
   <div class="ag:grid ag:gap-6">
-    <AgCard :title="__('Navigation tabs', 'wc-account-genius')" :description="__('Drag to reorder. WooCommerce tabs can be hidden but not removed.', 'wc-account-genius')" flush>
+    <SectionCard plain :title="__('Navigation tabs', 'wc-account-genius')" :description="__('Drag to reorder. WooCommerce tabs can be hidden but not removed.', 'wc-account-genius')">
       <template #actions>
         <AgButton icon="plus" size="sm" @click="edit(null)">{{ __('Add tab', 'wc-account-genius') }}</AgButton>
       </template>
 
-      <div v-if="loading" class="ag:grid ag:gap-2 ag:p-6"><AgSkeleton v-for="n in 6" :key="n" height="3rem" /></div>
-      <ul v-else class="ag:divide-y ag:divide-border">
+      <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 6" :key="n" height="3rem" /></div>
+      <ul v-else class="ag:divide-y ag:divide-slate-100 ag:overflow-hidden ag:rounded-lg ag:border ag:border-slate-200">
         <li
           v-for="(tab, index) in tabs"
           :key="tab.id"
           draggable="true"
-          :class="['ag:flex ag:items-center ag:gap-3 ag:px-6 ag:py-3 ag:transition-colors', dragIndex === index ? 'ag:bg-primary/5' : 'ag:hover:bg-surface-muted', tab.enabled ? '' : 'ag:opacity-60']"
+          :class="['ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:bg-white ag:px-4 ag:py-3 ag:transition-colors ag:@3xl:flex-nowrap ag:@3xl:px-5', dragIndex === index ? 'ag:bg-primary-50' : 'ag:hover:bg-shell-50', tab.enabled ? '' : 'ag:opacity-60']"
           @dragstart="dragIndex = index"
           @dragover.prevent
           @drop.prevent="onDrop(index)"
           @dragend="dragIndex = null"
         >
           <span class="ag:cursor-grab ag:text-muted" aria-hidden="true"><AgIcon icon="menu" :size="18" /></span>
-          <span class="ag:flex ag:size-9 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-control ag:bg-surface-muted ag:text-text">
+          <span class="ag:flex ag:size-10 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
             <AgIcon v-if="!Array.isArray(tab.icon)" :icon="tab.icon" :size="20" />
           </span>
           <div class="ag:min-w-0 ag:flex-1">
-            <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-sm ag:font-medium">
+            <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-[15px] ag:font-semibold ag:text-slate-800">
               {{ tab.label }}
               <AgBadge>{{ typeLabels[tab.type] }}</AgBadge>
               <AgBadge v-if="tab.native" tone="info">WooCommerce</AgBadge>
@@ -148,12 +154,7 @@ async function save(): Promise<void> {
         </li>
       </ul>
 
-      <template #footer>
-        <span v-if="dirty" class="ag:mr-auto ag:text-xs ag:text-muted">{{ __('You have unsaved changes.', 'wc-account-genius') }}</span>
-        <AgButton variant="ghost" :disabled="!dirty || saving" @click="tabs = JSON.parse(saved)">{{ __('Discard', 'wc-account-genius') }}</AgButton>
-        <AgButton :disabled="!dirty" :loading="saving" @click="save">{{ __('Save changes', 'wc-account-genius') }}</AgButton>
-      </template>
-    </AgCard>
+    </SectionCard>
 
     <TabEditor v-model:open="editorOpen" :tab="editing" :endpoints="endpoints" :used-ids="tabs.map((tab) => tab.id)" @save="onSave" />
 

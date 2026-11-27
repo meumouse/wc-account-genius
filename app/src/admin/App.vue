@@ -79,7 +79,10 @@ onMounted(() => store.load());
         </div>
       </SettingsPanel>
 
-      <SettingsPanel v-else-if="store.bootstrap" :flush="wide">
+      <!-- Wide screens (the appearance editor) lay out their own panels. -->
+      <RouterView v-else-if="store.bootstrap && wide" />
+
+      <SettingsPanel v-else-if="store.bootstrap">
         <RouterView />
         <SettingsActionBar
           v-if="settings.active.value"

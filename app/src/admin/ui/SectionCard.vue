@@ -1,8 +1,9 @@
 <script setup lang="ts">
 /**
  * Titled block of the MeuMouse admin design system (a group of settings, a tool, a status panel).
- * `plain` drops the card chrome so the block can sit directly inside a SettingsPanel; the slots are
- * the content (default), `actions` (top right) and `footer`.
+ * `plain` drops the card chrome so the block sits directly inside a SettingsPanel; `flush` drops the
+ * body padding (edge-to-edge lists); `tone="danger"` marks destructive tools. Slots: the content
+ * (default), `actions` (top right) and `footer`.
  */
 withDefaults(
   defineProps<{
@@ -10,22 +11,27 @@ withDefaults(
     description?: string;
     eyebrow?: string;
     plain?: boolean;
+    flush?: boolean;
     tone?: 'default' | 'danger';
   }>(),
-  { title: '', description: '', eyebrow: '', plain: false, tone: 'default' },
+  { title: '', description: '', eyebrow: '', plain: false, flush: false, tone: 'default' },
 );
 </script>
 
 <template>
   <section
     :class="[
-      'ag:flex ag:flex-col ag:gap-4',
-      plain ? '' : 'ag:rounded-lg ag:border ag:bg-white/90 ag:p-5 ag:shadow-soft',
-      !plain && tone === 'danger' ? 'ag:border-red-200' : !plain ? 'ag:border-slate-200' : '',
+      'ag:flex ag:min-w-0 ag:flex-col ag:gap-4',
+      plain ? '' : 'ag:overflow-hidden ag:rounded-lg ag:border ag:bg-white/90 ag:shadow-soft',
+      plain ? '' : tone === 'danger' ? 'ag:border-red-200' : 'ag:border-slate-200',
+      plain || flush ? '' : 'ag:p-5',
     ]"
     data-ag-component="admin-section-card"
   >
-    <div v-if="title || eyebrow || $slots.actions" class="ag:flex ag:flex-wrap ag:items-start ag:justify-between ag:gap-4">
+    <div
+      v-if="title || eyebrow || $slots.actions"
+      :class="['ag:flex ag:flex-wrap ag:items-start ag:justify-between ag:gap-4', flush && !plain ? 'ag:px-5 ag:pt-5' : '']"
+    >
       <div class="ag:min-w-0">
         <p v-if="eyebrow" class="ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.2em] ag:text-shell-500">{{ eyebrow }}</p>
         <h2 v-if="title" :class="['ag:text-xl ag:font-semibold', eyebrow ? 'ag:mt-1' : '', tone === 'danger' ? 'ag:text-danger' : 'ag:text-ink']">{{ title }}</h2>
@@ -38,7 +44,10 @@ withDefaults(
 
     <slot />
 
-    <div v-if="$slots.footer" class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:border-t ag:border-slate-100 ag:pt-4">
+    <div
+      v-if="$slots.footer"
+      :class="['ag:flex ag:flex-wrap ag:items-center ag:justify-end ag:gap-2 ag:border-t ag:border-slate-100 ag:pt-4', flush && !plain ? 'ag:px-5 ag:pb-5' : '']"
+    >
       <slot name="footer" />
     </div>
   </section>
