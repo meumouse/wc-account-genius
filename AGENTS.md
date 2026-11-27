@@ -71,7 +71,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
                            Preview_Data, Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
 tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
-app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4
+app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
@@ -239,6 +239,7 @@ would deactivate the plugin on every 2.x site that updates.
 | `npm run build` | Full build: Vue apps → `composer install --no-dev -o` → staging → `release/wc-account-genius-<version>.zip`. |
 | `npm run build:fast` | Staging and zip only (reuses `app/dist` and `admin/vendor`). |
 | `npm run build:app` | Vue apps only (`app/dist`). |
+| `npm run typecheck` | `vue-tsc --noEmit` on the Vue apps. |
 | `npm run dev` | Rebuilds `app/dist` on change (no dev server: WordPress serves the built files). |
 | `npm run test` | PHP harnesses (`tests/run.php`) inside the dev site through WP-CLI (`ACCOUNT_GENIUS_WP_CLI` in `.env`); `-- --only=settings,rest` filters files. Plugin options are backed up and restored around the run. |
 | `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). |
@@ -246,6 +247,9 @@ would deactivate the plugin on every 2.x site that updates.
 | `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/` (the build leaves `--no-dev` vendors). |
 | `npm run pot` / `npm run i18n:compile` | Regenerate `languages/wc-account-genius.pot` / compile the pt_BR and es_ES `.po` into `.mo`, `.l10n.php` and the JSON of both script handles (part of `npm run build`). `npm run translate:ai` fills missing strings with OpenAI (`OPENAI_API_KEY`); `npm run translate:file` applies the hand translations in `languages/manual/<locale>.json` (the shipped pt_BR and es_ES come from there; add new strings to those files). |
 
+- **One npm, at the root.** `app/` is an npm workspace: install with `npm install` / `npm ci` at the
+  root, which holds the only `package-lock.json`; add an app dependency with `npm install <pkg> -w app`.
+  Never run `npm install` inside `app/` (it would create a second lockfile).
 - The build refuses to run when the plugin header, `$account_genius_plugin_version`, readme.txt
   `Stable tag` and `package.json` disagree (`scripts/version.mjs`).
 - Not versioned: `app/dist/`, `admin/vendor/`, `node_modules/`, `release/`, `.env`.

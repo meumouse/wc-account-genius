@@ -19,7 +19,7 @@
  *   --skip-app        Reuse the existing app/dist.
  *   --skip-composer   Reuse the existing admin/vendor.
  *   --skip-translations Reuse the existing .pot and compiled locales.
- *   --no-install      Skip `npm ci` in app/.
+ *   --no-install      Skip `npm ci` (one install at the root: app/ is an npm workspace).
  *   --no-zip          Stage files without creating the .zip.
  */
 
@@ -116,13 +116,12 @@ function buildApp() {
 		return;
 	}
 
-	const appDir = path.join(root, 'app');
-
+	// app/ is an npm workspace of the root package: one install, one lockfile, at the root.
 	if (opts.install) {
-		run('npm', ['ci'], appDir);
+		run('npm', ['ci'], root);
 	}
 
-	run('npm', ['run', 'build'], appDir);
+	run('npm', ['run', 'build', '-w', 'app'], root);
 	ok('Apps built (app/dist).');
 }
 
@@ -176,7 +175,8 @@ async function stage() {
 	await copyDir('app/src', (src) => baseFilter(src) && !isTestFile(src));
 	await copyDir('app/build', (src) => baseFilter(src) && !isTestFile(src));
 
-	for (const file of ['app/package.json', 'app/package-lock.json', 'app/vite.config.ts', 'app/tsconfig.json']) {
+	// The lockfile lives at the workspace root and also pins the build tooling: only the app manifest ships.
+	for (const file of ['app/package.json', 'app/vite.config.ts', 'app/tsconfig.json']) {
 		await copyFile(file);
 	}
 

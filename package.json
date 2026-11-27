@@ -3,12 +3,15 @@
 	"private": true,
 	"version": "3.0.0",
 	"license": "GPL-2.0-or-later",
+	"workspaces": [
+		"app"
+	],
 	"scripts": {
 		"build": "node scripts/build.mjs",
 		"build:fast": "node scripts/build.mjs --skip-app --skip-composer --skip-translations --no-install",
-		"build:app": "npm run build --prefix app",
-		"dev": "npm run dev --prefix app",
-		"test:app": "npm run test --prefix app",
+		"build:app": "npm run build -w app",
+		"dev": "npm run dev -w app",
+		"test:app": "npm run test -w app",
 		"lint:php": "node scripts/lint-php.mjs",
 		"lint:phpcs": "composer --working-dir=admin run phpcs",
 		"test": "node scripts/test.mjs",
@@ -20,7 +23,8 @@
 		"translate:ai": "node languages/translate.mjs --engine=openai",
 		"translate:ai:lang": "node languages/translate.mjs --engine=openai --lang",
 		"translate:file": "node languages/translate.mjs --engine=file",
-		"i18n:compile": "node languages/compile.mjs"
+		"i18n:compile": "node languages/compile.mjs",
+		"typecheck": "npm run typecheck -w app"
 	},
 	"devDependencies": {
 		"archiver": "^8.0.0",
