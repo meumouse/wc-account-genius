@@ -123,7 +123,7 @@ defineExpose({ reload: load });
       ref="frame"
       :title="__('Customer panel preview', 'wc-account-genius')"
       :style="{ width, maxWidth: '100%' }"
-      class="ag:h-full ag:min-h-[480px] ag:shrink-0 ag:rounded-card ag:border ag:border-border ag:bg-white ag:shadow-card ag:transition-[width] ag:duration-300"
+      class="ag:h-full ag:min-h-[480px] ag:shrink-0 ag:rounded-card ag:border ag:border-border ag:bg-white ag:transition-[width] ag:duration-300"
     />
 
     <div v-if="!ready && !failed" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:gap-3 ag:bg-surface-muted/80 ag:text-sm ag:text-muted">

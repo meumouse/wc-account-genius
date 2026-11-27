@@ -200,7 +200,7 @@ watch(component, () => (inspect.value = false));
 
     <template v-else>
       <!-- Toolbar -->
-      <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:rounded-card ag:border ag:border-border ag:bg-surface ag:px-3 ag:py-2 ag:shadow-card">
+      <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:rounded-card ag:border ag:border-border ag:bg-surface ag:px-3 ag:py-2">
         <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
           <div class="ag:w-48"><AgSelect v-model="view" :options="views" size="sm" :aria-label="__('Screen shown in the preview', 'wc-account-genius')" /></div>
           <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Device', 'wc-account-genius')">
@@ -226,7 +226,7 @@ watch(component, () => (inspect.value = false));
 
       <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-22rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]">
         <!-- Controls -->
-        <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4 ag:shadow-card" :aria-label="__('Appearance settings', 'wc-account-genius')">
+        <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4" :aria-label="__('Appearance settings', 'wc-account-genius')">
           <AgTabs v-model="tab" :tabs="tabs" variant="pills" stretch>
             <template #default="{ active }">
               <PresetsPanel v-if="active === 'presets'" />
