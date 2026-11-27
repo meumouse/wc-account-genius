@@ -76,8 +76,9 @@ class Boot_Payload {
 			'reset'      => $logged_in ? null : $this->reset_link(),
 			'notices'    => $preview ? array() : Notices::take_all(),
 			'store'      => array(
-				'name' => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
-				'logo' => $this->logo(),
+				'name'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
+				'logo'       => $this->logo(),
+				'auth_image' => $this->auth_image(),
 			),
 			'urls'       => array(
 				'home'    => home_url( '/' ),
@@ -341,6 +342,20 @@ class Boot_Payload {
 			'key'   => $key,
 			'valid' => $user instanceof WP_User,
 		);
+	}
+
+	/**
+	 * Image of the sign-in brand panel (layout option auth_image).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	private function auth_image(): string {
+		$id  = (int) ( $this->container->get( 'appearance' )->layout()['auth_image'] ?? 0 );
+		$url = $id > 0 ? wp_get_attachment_image_url( $id, 'large' ) : false;
+
+		return $url ? (string) $url : '';
 	}
 
 	/**

@@ -122,6 +122,13 @@ class Layout_Schema {
 			$this->option( 'sidebar_card_label', 'text', __( 'Sidebar card: button label', 'wc-account-genius' ), '', 'canvas' ),
 			$this->option( 'sidebar_card_url', 'url', __( 'Sidebar card: button link', 'wc-account-genius' ), '', 'canvas' ),
 			$this->option( 'canvas_footer_text', 'text', __( 'Footer text (empty: no footer)', 'wc-account-genius' ), '', 'canvas' ),
+			$this->select( 'auth_layout', __( 'Sign-in screen', 'wc-account-genius' ), 'split', array(
+				'split'    => __( 'Split: form and a brand panel', 'wc-account-genius' ),
+				'centered' => __( 'Centered card', 'wc-account-genius' ),
+			), 'canvas' ),
+			$this->option( 'auth_title', 'text', __( 'Sign-in brand panel: title', 'wc-account-genius' ), '', 'canvas' ),
+			$this->option( 'auth_text', 'text', __( 'Sign-in brand panel: text', 'wc-account-genius' ), '', 'canvas' ),
+			$this->option( 'auth_image', 'media', __( 'Sign-in brand panel: image', 'wc-account-genius' ), 0, 'canvas' ),
 			$this->select( 'canvas_background', __( 'Background of the simple layout', 'wc-account-genius' ), 'plain', array(
 				'plain'    => __( 'Plain', 'wc-account-genius' ),
 				'slanted'  => __( 'Slanted band', 'wc-account-genius' ),

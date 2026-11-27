@@ -98,6 +98,10 @@ class General_Module extends Abstract_Module {
 				'label'       => __( 'Navigation', 'wc-account-genius' ),
 				'description' => '',
 			),
+			'account'    => array(
+				'label'       => __( 'Account security and privacy', 'wc-account-genius' ),
+				'description' => __( 'What customers can do from their profile.', 'wc-account-genius' ),
+			),
 		);
 	}
 
@@ -150,6 +154,33 @@ class General_Module extends Abstract_Module {
 				'label'      => __( 'Show icons in the navigation', 'wc-account-genius' ),
 				'visibility' => 'public',
 				'default'    => true,
+			),
+			array(
+				'key'         => 'show_sessions',
+				'type'        => 'toggle',
+				'section'     => 'account',
+				'label'       => __( 'Show signed-in devices', 'wc-account-genius' ),
+				'description' => __( 'Customers see where their account is signed in and can sign out of the other devices.', 'wc-account-genius' ),
+				'visibility'  => 'public',
+				'default'     => true,
+			),
+			array(
+				'key'         => 'privacy_export',
+				'type'        => 'toggle',
+				'section'     => 'account',
+				'label'       => __( 'Let customers request a copy of their data', 'wc-account-genius' ),
+				'description' => __( 'Creates an export request in Tools → Export Personal Data after the customer confirms by e-mail.', 'wc-account-genius' ),
+				'visibility'  => 'public',
+				'default'     => true,
+			),
+			array(
+				'key'         => 'privacy_erasure',
+				'type'        => 'toggle',
+				'section'     => 'account',
+				'label'       => __( 'Let customers request the deletion of their data', 'wc-account-genius' ),
+				'description' => __( 'Creates an erasure request in Tools → Erase Personal Data. Nothing is deleted until you complete it.', 'wc-account-genius' ),
+				'visibility'  => 'public',
+				'default'     => false,
 			),
 			array(
 				'key'         => 'delete_data_on_uninstall',

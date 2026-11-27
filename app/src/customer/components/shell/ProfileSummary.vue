@@ -13,7 +13,7 @@ import { useSession } from '../../stores/session';
  * Customer card of the Classic panel: a large avatar with buttons to change or remove the picture (when
  * the Avatar module is on), the name and the e-mail.
  */
-withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
+withDefaults(defineProps<{ compact?: boolean; avatarOnly?: boolean }>(), { compact: false, avatarOnly: false });
 
 const session = useSession();
 const toasts = useToasts();
@@ -24,7 +24,7 @@ const action = 'ag:absolute ag:flex ag:size-8 ag:items-center ag:justify-center 
 
 <template>
   <AgUserCard v-if="session.user && compact" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
-  <AgUserCard v-else-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" stacked>
+  <AgUserCard v-else-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" stacked :avatar-only="avatarOnly">
     <template v-if="avatar.enabled.value" #avatar-actions>
       <span v-if="avatar.busy.value" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:rounded-(--ag-avatar-radius) ag:bg-surface/70">
         <AgSpinner :size="22" />

@@ -5,12 +5,13 @@ import AgAvatar from './AgAvatar.vue';
  * Who is signed in: avatar, name and e-mail. `stacked` centers a large avatar above the text (the
  * customer card of the Classic panel), with an `avatar-actions` slot laid over the avatar's corners.
  */
-withDefaults(defineProps<{ name: string; email?: string; avatar?: string; compact?: boolean; stacked?: boolean; size?: number }>(), {
+withDefaults(defineProps<{ name: string; email?: string; avatar?: string; compact?: boolean; stacked?: boolean; size?: number; avatarOnly?: boolean }>(), {
   email: '',
   avatar: '',
   compact: false,
   stacked: false,
   size: 0,
+  avatarOnly: false,
 });
 </script>
 
@@ -20,7 +21,7 @@ withDefaults(defineProps<{ name: string; email?: string; avatar?: string; compac
       <AgAvatar :src="avatar" :name="name" :size="size || 104" class="ag:ring-4 ag:ring-(--ag-card-bg)" />
       <slot name="avatar-actions" />
     </div>
-    <div class="ag:w-full ag:min-w-0">
+    <div v-if="!avatarOnly" class="ag:w-full ag:min-w-0">
       <p class="ag:truncate ag:text-base ag:font-semibold ag:text-text">{{ name }}</p>
       <p v-if="email" class="ag:truncate ag:text-sm ag:text-muted">{{ email }}</p>
     </div>

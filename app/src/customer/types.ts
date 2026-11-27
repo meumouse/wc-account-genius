@@ -28,7 +28,22 @@ export interface AccountDetails {
   last_name: string;
   display_name: string;
   email: string;
+  /** Billing phone. */
+  phone?: string;
+  registered?: DateValue | null;
   password_changed?: boolean;
+}
+
+/** A device the account is signed in on (GET /customer/sessions). */
+export interface AccountSession {
+  id: string;
+  current: boolean;
+  login: DateValue | null;
+  expires: DateValue | null;
+  ip: string;
+  browser: string;
+  os: string;
+  device: 'desktop' | 'mobile' | 'tablet';
 }
 
 export interface PaymentMethods {
@@ -137,6 +152,9 @@ export interface Layout {
   classic_shell: 'cards' | 'flat';
   classic_band: 'none' | 'slanted' | 'gradient' | 'solid';
   classic_band_height: string;
+  auth_layout: 'split' | 'centered';
+  auth_title: string;
+  auth_text: string;
 }
 
 /** Sample data of the appearance preview (Frontend\Preview_Data). */
@@ -162,6 +180,6 @@ export interface BootPayload {
   } | null;
   reset: { login: string; key: string; valid: boolean } | null;
   notices: { tone: 'success' | 'info' | 'error'; message: string }[];
-  store: { name: string; logo: string };
+  store: { name: string; logo: string; auth_image?: string };
   urls: { home: string; shop: string; cart: string; account: string };
 }

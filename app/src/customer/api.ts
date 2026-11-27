@@ -1,7 +1,7 @@
 import { createApiClient } from '@/shared/api/client';
 import { __ } from '@/shared/i18n';
 import { isPreview, previewTransport } from './preview';
-import type { AccountDetails, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
+import type { AccountDetails, AccountSession, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
 
 const config = window.accountGeniusCustomer;
 
@@ -35,6 +35,9 @@ export const customerApi = {
 
   account: () => client.request<AccountDetails>('GET', 'customer/account'),
   saveAccount: (values: Record<string, string>) => client.request<AccountDetails>('PUT', 'customer/account', values),
+  sessions: () => client.request<{ sessions: AccountSession[] }>('GET', 'customer/sessions'),
+  signOutOthers: () => client.request<{ closed: number; sessions: AccountSession[] }>('DELETE', 'customer/sessions'),
+  privacyRequest: (type: 'export' | 'erase') => client.request<{ sent: boolean; type: string }>('POST', `customer/privacy/${type}`),
   deleteAvatar: () => client.request<{ url: string }>('DELETE', 'customer/avatar'),
 
   paymentMethods: () => client.request<PaymentMethods>('GET', 'customer/payment-methods'),

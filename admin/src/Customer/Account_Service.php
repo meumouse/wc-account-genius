@@ -33,11 +33,18 @@ class Account_Service {
 			return array();
 		}
 
+		$registered = strtotime( (string) $user->user_registered . ' UTC' );
+
 		return array(
 			'first_name'   => (string) $user->first_name,
 			'last_name'    => (string) $user->last_name,
 			'display_name' => (string) $user->display_name,
 			'email'        => (string) $user->user_email,
+			'phone'        => (string) get_user_meta( $user->ID, 'billing_phone', true ),
+			'registered'   => $registered ? array(
+				'iso'       => gmdate( DATE_ATOM, $registered ),
+				'formatted' => wp_date( (string) get_option( 'date_format' ), $registered ),
+			) : null,
 		);
 	}
 

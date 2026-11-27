@@ -23,6 +23,7 @@ use MeuMouse\Account_Genius\Customer\Dashboard_Service;
 use MeuMouse\Account_Genius\Customer\Downloads_Service;
 use MeuMouse\Account_Genius\Customer\Orders_Service;
 use MeuMouse\Account_Genius\Customer\Payment_Methods_Service;
+use MeuMouse\Account_Genius\Customer\Security_Service;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Boot_Payload;
 use MeuMouse\Account_Genius\Frontend\Preview;
@@ -193,6 +194,7 @@ final class Plugin {
 		$c->set( 'customer.downloads', fn() => new Downloads_Service() );
 		$c->set( 'customer.addresses', fn() => new Address_Service() );
 		$c->set( 'customer.account', fn() => new Account_Service() );
+		$c->set( 'customer.security', fn() => new Security_Service() );
 		$c->set( 'customer.payment_methods', fn() => new Payment_Methods_Service() );
 		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
 		$c->set( 'auth', fn() => new Auth_Service() );

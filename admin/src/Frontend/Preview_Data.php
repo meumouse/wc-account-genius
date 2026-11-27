@@ -86,6 +86,14 @@ class Preview_Data {
 				'last_name'    => 'Morgan',
 				'display_name' => 'Alex Morgan',
 				'email'        => 'alex.morgan@example.com',
+				'phone'        => '(555) 010-2030',
+				'registered'   => Formatter::date( $this->date( 420 ) ),
+			),
+			'customer/sessions'          => array(
+				'sessions' => array(
+					array( 'id' => 'preview-1', 'current' => true, 'login' => Formatter::date( $this->date( 0 ) ), 'expires' => Formatter::date( $this->date( -14 ) ), 'ip' => '203.0.113.***', 'browser' => 'Chrome', 'os' => 'Windows', 'device' => 'desktop' ),
+					array( 'id' => 'preview-2', 'current' => false, 'login' => Formatter::date( $this->date( 3 ) ), 'expires' => Formatter::date( $this->date( -11 ) ), 'ip' => '198.51.100.***', 'browser' => 'Safari', 'os' => 'iOS', 'device' => 'mobile' ),
+				),
 			),
 			'customer/payment-methods'   => array(
 				'methods' => array(

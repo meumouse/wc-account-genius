@@ -319,6 +319,14 @@ class Component_Schema {
 					$this->prop( 'active-text', 'color', __( 'Chosen text', 'wc-account-genius' ), '{color.text}' ),
 				),
 			),
+			'auth'       => array(
+				'label'      => __( 'Sign-in brand panel', 'wc-account-genius' ),
+				'targets'    => array( 'auth-panel' ),
+				'properties' => array(
+					$this->prop( 'panel-bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'panel-text', 'color', __( 'Text', 'wc-account-genius' ), '{color.primary-contrast}' ),
+				),
+			),
 			'link'       => array(
 				'label'      => __( 'Links', 'wc-account-genius' ),
 				'targets'    => array( 'link' ),

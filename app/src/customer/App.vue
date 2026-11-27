@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watchEffect } from 'vue';
+import { useRoute } from 'vue-router';
 import CanvasAppLayout from './layouts/CanvasAppLayout.vue';
 import CanvasLayout from './layouts/CanvasLayout.vue';
 import ClassicLayout from './layouts/ClassicLayout.vue';
@@ -10,9 +11,13 @@ import { useSession } from './stores/session';
 
 const session = useSession();
 const toasts = useToasts();
+const route = useRoute();
+
+/** Guest screens (the preview shows them next to the customer screens). */
+const guest = computed(() => !session.user || route.name === 'login' || route.name === 'lost-password');
 
 const layout = computed(() => {
-  if (!session.user) {
+  if (guest.value) {
     return GuestLayout;
   }
 

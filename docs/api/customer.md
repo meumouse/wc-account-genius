@@ -31,7 +31,10 @@ customers answer `404 account_genius_not_found`, never `403`.
 | GET | `/customer/addresses` | customer | `{ billing: { type, title, lines }, shipping?: … }` (shipping only when the store ships to an address). |
 | GET | `/customer/addresses/{billing\|shipping}` | customer | `country` (optional) builds the fields for another country. Returns `{ type, country, fields: [{ key, label, type, required, placeholder, autocomplete, width, options, value, reload }] }`. Fields come from `WC_Countries::get_address_fields()` (plugins' fields included). |
 | PUT | `/customer/addresses/{billing\|shipping}` | customer | Body: values by field key. WooCommerce validation and hooks (`woocommerce_after_save_address_validation`, `woocommerce_customer_save_address`). Rate limit 30 / 10 min. |
-| GET | `/customer/account` | customer | `{ first_name, last_name, display_name, email }` |
+| GET | `/customer/account` | customer | `{ first_name, last_name, display_name, email, phone (billing), registered }` |
+| GET | `/customer/sessions` | customer | `{ sessions: [{ id, current, login, expires, ip (masked), browser, os, device }] }`, the current session first. Off with General → `show_sessions`. |
+| DELETE | `/customer/sessions` | customer | Signs out every other device: `{ closed, sessions }`. Rate limited (10/hour). |
+| POST | `/customer/privacy/{export\|erase}` | customer | Creates a WordPress personal data request and sends the confirmation e-mail: `{ sent, type }`; 409 when one is already waiting, 403 when the General setting (`privacy_export`, `privacy_erasure`) is off. Rate limited (3/hour). |
 | PUT | `/customer/account` | customer | Same fields + `current_password`, `new_password`. Returns the details + `password_changed` (reload the page after a change: the cookie was renewed). Hooks: `woocommerce_save_account_details_errors`, `woocommerce_save_account_details`. Rate limit 10 / 10 min. |
 | POST | `/customer/avatar` | customer | Multipart `file` (JPG, PNG, GIF, WebP, size from the avatar settings). Returns `{ url }`. 403 when the module is off. Rate limit 10 / hour. |
 | DELETE | `/customer/avatar` | customer | Removes the picture. Returns `{ url }` (default avatar). |

@@ -215,6 +215,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   with `AgLoadMore` or `AgPagination` (`list_pagination`). The order view adds `AgOrderTracker`, tracking
   numbers (`AgCopyField`) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
+- **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
+  completeness ring), personal information and password in `AgModal` dialogs, addresses, signed-in
+  devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
+  never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
+  (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
+  the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`).
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
   full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →

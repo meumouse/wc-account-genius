@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-27 22:30+0000\n"
+"PO-Revision-Date: 2026-11-27 22:44+0000\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -18,7 +18,7 @@ msgstr ""
 msgid " or "
 msgstr " ou "
 
-#: admin/src/Appearance/Layout_Schema.php:151
+#: admin/src/Appearance/Layout_Schema.php:158
 msgid "\"Load more\" button"
 msgstr "Botão \"Carregar mais\""
 
@@ -26,10 +26,14 @@ msgstr "Botão \"Carregar mais\""
 msgid "%1$d of %2$d sites"
 msgstr "%1$d de %2$d sites"
 
-#: admin/src/Frontend/Preview_Data.php:410
+#: admin/src/Frontend/Preview_Data.php:418
 #. translators: 1: card brand, 2: last digits
 msgid "%1$s ending in %2$s"
 msgstr "%1$s terminado em %2$s"
+
+#: app/src/shared/ui/AgSessionItem.vue:23
+msgid "%1$s on %2$s"
+msgstr "%1$s no %2$s"
 
 #: app/src/admin/appearance/HistoryDialog.vue:65
 msgid "%d changes"
@@ -76,7 +80,7 @@ msgstr "%s desativado."
 msgid "%s enabled."
 msgstr "%s ativado."
 
-#: admin/src/Customer/Account_Service.php:86 admin/src/Customer/Address_Service.php:128
+#: admin/src/Customer/Account_Service.php:93 admin/src/Customer/Address_Service.php:128
 #. translators: %s: field label
 msgid "%s is a required field."
 msgstr "%s é um campo obrigatório."
@@ -86,15 +90,15 @@ msgstr "%s é um campo obrigatório."
 msgid "%s is not valid."
 msgstr "%s não é válido."
 
-#: admin/src/Appearance/Layout_Schema.php:169
+#: admin/src/Appearance/Layout_Schema.php:176
 msgid "3 seconds"
 msgstr "3 segundos"
 
-#: admin/src/Appearance/Layout_Schema.php:170
+#: admin/src/Appearance/Layout_Schema.php:177
 msgid "5 seconds"
 msgstr "5 segundos"
 
-#: admin/src/Appearance/Layout_Schema.php:171
+#: admin/src/Appearance/Layout_Schema.php:178
 msgid "8 seconds"
 msgstr "8 segundos"
 
@@ -120,11 +124,11 @@ msgstr "Um número ao lado do rótulo, como a quantidade de pedidos."
 msgid "Account"
 msgstr "Conta"
 
-#: admin/src/Account/Tab_Repository.php:67 app/src/admin/pages/AppearancePage.vue:57 app/src/customer/views/AccountView.vue:80
+#: admin/src/Account/Tab_Repository.php:67 app/src/admin/pages/AppearancePage.vue:57 app/src/customer/views/AccountView.vue:197
 msgid "Account details"
 msgstr "Detalhes da conta"
 
-#: app/src/customer/preview.ts:95 app/src/customer/views/AccountView.vue:64
+#: app/src/customer/preview.ts:95 app/src/customer/views/AccountView.vue:70
 msgid "Account details changed successfully."
 msgstr "Detalhes da conta alterados com sucesso."
 
@@ -181,9 +185,13 @@ msgstr "Menu da conta"
 msgid "Account navigation"
 msgstr "Navegação da conta"
 
-#: admin/src/Customer/Account_Service.php:57
+#: admin/src/Customer/Account_Service.php:64
 msgid "Account not found."
 msgstr "Conta não encontrada."
+
+#: admin/src/Modules/General/General_Module.php:102
+msgid "Account security and privacy"
+msgstr "Segurança e privacidade da conta"
 
 #: app/src/admin/pages/license/LicenseVersionsCard.vue:40 app/src/customer/views/OrdersView.vue:215
 msgid "Actions"
@@ -221,7 +229,7 @@ msgstr "Texto do item ativo"
 msgid "Active subscriptions"
 msgstr "Assinaturas ativas"
 
-#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/views/AccountView.vue:242 app/src/customer/views/AddressesView.vue:23
 msgid "Add"
 msgstr "Adicionar"
 
@@ -278,7 +286,7 @@ msgstr "Endereço alterado com sucesso."
 msgid "Address form"
 msgstr "Formulário de endereço"
 
-#: admin/src/Account/Tab_Repository.php:65 app/src/admin/pages/AppearancePage.vue:55 app/src/customer/views/AddressesView.vue:17
+#: admin/src/Account/Tab_Repository.php:65 app/src/admin/pages/AppearancePage.vue:55 app/src/customer/views/AccountView.vue:235 app/src/customer/views/AddressesView.vue:17
 msgid "Addresses"
 msgstr "Endereços"
 
@@ -306,7 +314,7 @@ msgstr "Qualquer endereço"
 msgid "Any date"
 msgstr "Qualquer data"
 
-#: admin/src/Frontend/Preview_Data.php:433
+#: admin/src/Frontend/Preview_Data.php:441
 msgid "Apartment 4B"
 msgstr "Apartamento 4B"
 
@@ -337,6 +345,14 @@ msgstr "Aplicar"
 #: app/src/customer/views/LogoutView.vue:30
 msgid "Are you sure you want to log out?"
 msgstr "Tem certeza de que deseja sair?"
+
+#: app/src/customer/views/AccountView.vue:289
+msgid ""
+"Ask the store to erase your personal data. Orders the law requires the "
+"store to keep stay."
+msgstr ""
+"Peça à loja que apague seus dados pessoais. Pedidos que a lei obriga a loja "
+"a manter permanecem."
 
 #: admin/src/Rest/Middleware/Capability.php:38
 msgid "Authentication required."
@@ -370,7 +386,7 @@ msgstr "Voltar ao painel"
 msgid "Back to login"
 msgstr "Voltar ao login"
 
-#: app/src/customer/components/shell/AppTopbar.vue:55 app/src/customer/components/shell/AppTopbar.vue:58 app/src/customer/layouts/CanvasLayout.vue:35
+#: app/src/customer/components/shell/AppTopbar.vue:55 app/src/customer/components/shell/AppTopbar.vue:58 app/src/customer/layouts/CanvasLayout.vue:35 app/src/customer/layouts/GuestLayout.vue:29
 msgid "Back to store"
 msgstr "Voltar à loja"
 
@@ -382,11 +398,11 @@ msgstr "Voltar ao padrão"
 msgid "Back to the defaults. Save to keep it, or undo."
 msgstr "Padrões restaurados. Salve para manter ou desfaça."
 
-#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:120 admin/src/Appearance/Component_Schema.php:132 admin/src/Appearance/Component_Schema.php:141 admin/src/Appearance/Component_Schema.php:192 admin/src/Appearance/Component_Schema.php:217 admin/src/Appearance/Component_Schema.php:226 admin/src/Appearance/Component_Schema.php:238 admin/src/Appearance/Component_Schema.php:256 admin/src/Appearance/Component_Schema.php:317
+#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:120 admin/src/Appearance/Component_Schema.php:132 admin/src/Appearance/Component_Schema.php:141 admin/src/Appearance/Component_Schema.php:192 admin/src/Appearance/Component_Schema.php:217 admin/src/Appearance/Component_Schema.php:226 admin/src/Appearance/Component_Schema.php:238 admin/src/Appearance/Component_Schema.php:256 admin/src/Appearance/Component_Schema.php:317 admin/src/Appearance/Component_Schema.php:326
 msgid "Background"
 msgstr "Fundo"
 
-#: admin/src/Appearance/Layout_Schema.php:125
+#: admin/src/Appearance/Layout_Schema.php:132
 msgid "Background of the simple layout"
 msgstr "Fundo do layout simples"
 
@@ -402,7 +418,7 @@ msgstr "Texto do selo"
 msgid "Badges and order statuses"
 msgstr "Selos e status de pedidos"
 
-#: admin/src/Appearance/Layout_Schema.php:136
+#: admin/src/Appearance/Layout_Schema.php:143
 msgid "Band behind the panel"
 msgstr "Faixa atrás do painel"
 
@@ -410,11 +426,11 @@ msgstr "Faixa atrás do painel"
 msgid "Band color"
 msgstr "Cor da faixa"
 
-#: admin/src/Appearance/Layout_Schema.php:142
+#: admin/src/Appearance/Layout_Schema.php:149
 msgid "Band height"
 msgstr "Altura da faixa"
 
-#: admin/src/Frontend/Preview_Data.php:230
+#: admin/src/Frontend/Preview_Data.php:238
 msgid "Bank transfer"
 msgstr "Transferência bancária"
 
@@ -426,11 +442,11 @@ msgstr "Barras"
 msgid "Base font size"
 msgstr "Tamanho base da fonte"
 
-#: admin/src/Customer/Orders_Service.php:292 admin/src/Frontend/Preview_Data.php:372
+#: admin/src/Customer/Orders_Service.php:292 admin/src/Frontend/Preview_Data.php:380
 msgid "Being prepared"
 msgstr "Em preparação"
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:482 app/src/customer/views/AddressFormView.vue:35 app/src/customer/views/OrderView.vue:91 app/src/customer/views/SubscriptionView.vue:76
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:490 app/src/customer/views/AccountView.vue:181 app/src/customer/views/AddressFormView.vue:35 app/src/customer/views/OrderView.vue:91 app/src/customer/views/SubscriptionView.vue:76
 msgid "Billing address"
 msgstr "Endereço de cobrança"
 
@@ -462,15 +478,15 @@ msgstr "Bordas"
 msgid "Bottom bar"
 msgstr "Barra inferior"
 
-#: admin/src/Appearance/Layout_Schema.php:161
+#: admin/src/Appearance/Layout_Schema.php:168
 msgid "Bottom center"
 msgstr "Inferior central"
 
-#: admin/src/Appearance/Layout_Schema.php:162
+#: admin/src/Appearance/Layout_Schema.php:169
 msgid "Bottom left"
 msgstr "Inferior esquerdo"
 
-#: admin/src/Appearance/Layout_Schema.php:160
+#: admin/src/Appearance/Layout_Schema.php:167
 msgid "Bottom right"
 msgstr "Inferior direito"
 
@@ -502,7 +518,7 @@ msgstr "Botões"
 msgid "Buttons shown in the shortcuts widget. Empty: the first navigation tabs."
 msgstr "Botões exibidos no widget de atalhos. Vazio: as primeiras abas da navegação."
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:206 app/src/admin/components/TabEditor.vue:232 app/src/customer/views/AddressFormView.vue:125 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:206 app/src/admin/components/TabEditor.vue:232 app/src/customer/views/AccountView.vue:315 app/src/customer/views/AccountView.vue:334 app/src/customer/views/AddressFormView.vue:125 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -518,7 +534,7 @@ msgstr "Fundo de cancelado / malsucedido"
 msgid "Cancelled / failed text"
 msgstr "Texto de cancelado / malsucedido"
 
-#: admin/src/Modules/General/General_Module.php:132
+#: admin/src/Modules/General/General_Module.php:136
 msgid "Canvas (without theme header and footer)"
 msgstr "Canvas (sem cabeçalho e rodapé do tema)"
 
@@ -538,7 +554,7 @@ msgstr "Logo do Canvas"
 msgid "Canvas mode"
 msgstr "Modo Canvas"
 
-#: admin/src/Frontend/Preview_Data.php:236
+#: admin/src/Frontend/Preview_Data.php:244
 msgid "Canvas tote bag"
 msgstr "Bolsa de lona"
 
@@ -562,15 +578,15 @@ msgstr "Sombra dos cartões"
 msgid "Card title"
 msgstr "Título do card"
 
-#: admin/src/Appearance/Component_Schema.php:73 admin/src/Appearance/Layout_Schema.php:148
+#: admin/src/Appearance/Component_Schema.php:73 admin/src/Appearance/Layout_Schema.php:155
 msgid "Cards"
 msgstr "Cartões"
 
-#: admin/src/Appearance/Layout_Schema.php:133
+#: admin/src/Appearance/Layout_Schema.php:140
 msgid "Cards: customer and navigation card next to the page card"
 msgstr "Cards: card do cliente e da navegação ao lado do card da página"
 
-#: admin/src/Frontend/Preview_Data.php:336
+#: admin/src/Frontend/Preview_Data.php:344
 msgid "Care guide (e-book)"
 msgstr "Guia de cuidados (e-book)"
 
@@ -578,9 +594,17 @@ msgstr "Guia de cuidados (e-book)"
 msgid "Carrier"
 msgstr "Transportadora"
 
+#: admin/src/Appearance/Layout_Schema.php:127
+msgid "Centered card"
+msgstr "Card centralizado"
+
 #: app/src/admin/schema/fields/IconField.vue:27
 msgid "Change"
 msgstr "Alterar"
+
+#: app/src/customer/views/AccountView.vue:254 app/src/customer/views/AccountView.vue:320 app/src/customer/views/AccountView.vue:335
+msgid "Change password"
+msgstr "Alterar senha"
 
 #: app/src/customer/components/shell/ProfileSummary.vue:40
 msgid "Change picture"
@@ -590,7 +614,7 @@ msgstr "Trocar foto"
 msgid "Changed"
 msgstr "Alterado"
 
-#: app/src/customer/api.ts:63 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96
+#: app/src/customer/api.ts:66 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96
 msgid "Changes are disabled in the preview."
 msgstr "Alterações estão desativadas na pré-visualização."
 
@@ -629,10 +653,6 @@ msgstr "Escolher arquivo"
 #: app/src/shared/ui/AgFileUpload.vue:77
 msgid "Choose a file or drag it here"
 msgstr "Escolha um arquivo ou arraste-o aqui"
-
-#: app/src/customer/views/AccountView.vue:87
-msgid "Choose a picture or drag it here"
-msgstr "Escolha uma imagem ou arraste-a aqui"
 
 #: admin/src/Account/Tab_Repository.php:314
 msgid "Choose a tab of the menu as the parent."
@@ -690,11 +710,11 @@ msgstr "Fundo da opção escolhida"
 msgid "Chosen text"
 msgstr "Texto da opção escolhida"
 
-#: admin/src/Modules/General/General_Module.php:131
+#: admin/src/Modules/General/General_Module.php:135
 msgid "Classic (inside the theme)"
 msgstr "Classic (dentro do tema)"
 
-#: admin/src/Modules/General/General_Module.php:127
+#: admin/src/Modules/General/General_Module.php:131
 msgid ""
 "Classic keeps your theme header and footer. Canvas shows the panel on its "
 "own screen."
@@ -702,7 +722,7 @@ msgstr ""
 "O Classic mantém o cabeçalho e o rodapé do seu tema. O Canvas exibe o "
 "painel em uma tela própria."
 
-#: admin/src/Appearance/Layout_Schema.php:132
+#: admin/src/Appearance/Layout_Schema.php:139
 msgid "Classic layout"
 msgstr "Layout do Clássico"
 
@@ -738,11 +758,11 @@ msgstr "Recolher %s"
 msgid "Collapsed to icons"
 msgstr "Recolhida em ícones"
 
-#: admin/src/Appearance/Component_Schema.php:326 admin/src/Appearance/Component_Schema.php:334 admin/src/Frontend/Preview_Data.php:231
+#: admin/src/Appearance/Component_Schema.php:334 admin/src/Appearance/Component_Schema.php:342 admin/src/Frontend/Preview_Data.php:239
 msgid "Color"
 msgstr "Cor"
 
-#: admin/src/Appearance/Component_Schema.php:327
+#: admin/src/Appearance/Component_Schema.php:335
 msgid "Color (hover)"
 msgstr "Cor (hover)"
 
@@ -774,7 +794,7 @@ msgstr "Cor 6"
 msgid "Color scheme"
 msgstr "Esquema de cores"
 
-#: admin/src/Appearance/Layout_Schema.php:165
+#: admin/src/Appearance/Layout_Schema.php:172
 msgid "Colored header"
 msgstr "Cabeçalho colorido"
 
@@ -794,7 +814,11 @@ msgstr "Cores da configuração de layout"
 msgid "Colors to edit"
 msgstr "Cores para editar"
 
-#: admin/src/Customer/Orders_Service.php:293 admin/src/Frontend/Preview_Data.php:373 app/src/customer/views/OrdersView.vue:142
+#: app/src/customer/views/AccountView.vue:211
+msgid "Complete your profile"
+msgstr "Complete seu perfil"
+
+#: admin/src/Customer/Orders_Service.php:293 admin/src/Frontend/Preview_Data.php:381 app/src/customer/views/OrdersView.vue:142
 msgid "Completed"
 msgstr "Concluído"
 
@@ -831,7 +855,7 @@ msgstr "Confirmar"
 msgid "Confirm and log out"
 msgstr "Confirmar e sair"
 
-#: app/src/customer/views/AccountView.vue:127
+#: app/src/customer/views/AccountView.vue:329
 msgid "Confirm new password"
 msgstr "Confirmar nova senha"
 
@@ -871,7 +895,7 @@ msgstr "Cantos (painéis inferiores)"
 msgid "Corporate"
 msgstr "Corporativo"
 
-#: admin/src/Frontend/Preview_Data.php:243
+#: admin/src/Frontend/Preview_Data.php:251
 msgid "Cotton socks (3 pairs)"
 msgstr "Meias de algodão (3 pares)"
 
@@ -905,7 +929,23 @@ msgstr "Fundo do contador"
 msgid "Counter text"
 msgstr "Texto do contador"
 
-#: admin/src/Frontend/Preview_Data.php:229 admin/src/Frontend/Preview_Data.php:408 admin/src/Modules/Subscriptions/Subscriptions_Service.php:226
+#: admin/src/Modules/General/General_Module.php:181
+msgid ""
+"Creates an erasure request in Tools → Erase Personal Data. Nothing is "
+"deleted until you complete it."
+msgstr ""
+"Cria uma solicitação em Ferramentas → Apagar dados pessoais. Nada é apagado "
+"até você concluí-la."
+
+#: admin/src/Modules/General/General_Module.php:172
+msgid ""
+"Creates an export request in Tools → Export Personal Data after the "
+"customer confirms by e-mail."
+msgstr ""
+"Cria uma solicitação em Ferramentas → Exportar dados pessoais depois que o "
+"cliente confirma por e-mail."
+
+#: admin/src/Frontend/Preview_Data.php:237 admin/src/Frontend/Preview_Data.php:416 admin/src/Modules/Subscriptions/Subscriptions_Service.php:226
 msgid "Credit card"
 msgstr "Cartão de crédito"
 
@@ -921,7 +961,7 @@ msgstr "Atual"
 msgid "Current page"
 msgstr "Página atual"
 
-#: app/src/customer/views/AccountView.vue:120
+#: app/src/customer/views/AccountView.vue:323
 msgid "Current password"
 msgstr "Senha atual"
 
@@ -940,6 +980,18 @@ msgstr "Painel do cliente"
 #: app/src/admin/appearance/AppearancePreview.vue:124
 msgid "Customer panel preview"
 msgstr "Pré-visualização do painel do cliente"
+
+#: app/src/customer/views/AccountView.vue:204
+msgid "Customer since %s"
+msgstr "Cliente desde %s"
+
+#: admin/src/Modules/General/General_Module.php:163
+msgid ""
+"Customers see where their account is signed in and can sign out of the "
+"other devices."
+msgstr ""
+"Os clientes veem onde a conta está conectada e podem sair dos outros "
+"dispositivos."
 
 #: admin/src/Account/Navigation_Counts.php:97
 msgid "Customers with an active subscription"
@@ -1003,7 +1055,7 @@ msgstr ""
 "Visual de dashboard: página cinza-clara, cards com borda e sem sombra, tons "
 "suaves."
 
-#: admin/src/Appearance/Layout_Schema.php:179
+#: admin/src/Appearance/Layout_Schema.php:186
 msgid "Dashboard widgets"
 msgstr "Widgets do painel"
 
@@ -1035,7 +1087,7 @@ msgstr "Padrão"
 msgid "Delete"
 msgstr "Excluir"
 
-#: admin/src/Modules/General/General_Module.php:158
+#: admin/src/Modules/General/General_Module.php:189
 msgid "Delete data on uninstall"
 msgstr "Excluir dados ao desinstalar"
 
@@ -1046,6 +1098,10 @@ msgstr "Excluir este ícone?"
 #: app/src/customer/views/PaymentMethodsView.vue:69
 msgid "Delete this payment method?"
 msgstr "Excluir este método de pagamento?"
+
+#: app/src/customer/views/AccountView.vue:288
+msgid "Delete your data"
+msgstr "Apagar seus dados"
 
 #: app/src/admin/pages/license/LicenseStatusCard.vue:185
 msgid "Delivered"
@@ -1087,11 +1143,11 @@ msgstr "Dispensar"
 msgid "Display"
 msgstr "Exibição"
 
-#: admin/src/Customer/Account_Service.php:72 app/src/customer/views/AccountView.vue:105
+#: admin/src/Customer/Account_Service.php:79 app/src/customer/views/AccountView.vue:228 app/src/customer/views/AccountView.vue:307
 msgid "Display name"
 msgstr "Nome de exibição"
 
-#: admin/src/Customer/Account_Service.php:97
+#: admin/src/Customer/Account_Service.php:104
 msgid "Display name cannot be changed to email address due to privacy concern."
 msgstr ""
 "O nome de exibição não pode ser alterado para o endereço de e-mail por "
@@ -1130,6 +1186,10 @@ msgstr "Texto de queda"
 msgid "Download"
 msgstr "Download"
 
+#: app/src/customer/views/AccountView.vue:281
+msgid "Download a copy of your data"
+msgstr "Baixar uma cópia dos seus dados"
+
 #: app/src/admin/pages/ToolsPage.vue:120
 msgid ""
 "Download the settings, features, navigation and appearance as JSON, to move "
@@ -1156,7 +1216,7 @@ msgstr ""
 msgid "Each item must be an object."
 msgstr "Cada item deve ser um objeto."
 
-#: app/src/admin/pages/NavigationPage.vue:181 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/pages/NavigationPage.vue:181 app/src/customer/views/AccountView.vue:221 app/src/customer/views/AccountView.vue:242 app/src/customer/views/AddressesView.vue:23
 msgid "Edit"
 msgstr "Editar"
 
@@ -1172,7 +1232,7 @@ msgstr "Editar aba"
 msgid "Effects"
 msgstr "Efeitos"
 
-#: admin/src/Customer/Account_Service.php:73 app/src/customer/views/AccountView.vue:110 app/src/customer/views/auth/LoginView.vue:94
+#: admin/src/Customer/Account_Service.php:80 app/src/customer/views/AccountView.vue:229 app/src/customer/views/AccountView.vue:310 app/src/customer/views/auth/LoginView.vue:94
 msgid "Email address"
 msgstr "Endereço de e-mail"
 
@@ -1270,6 +1330,12 @@ msgstr "Borda de erro"
 msgid "Error color"
 msgstr "Cor de erro"
 
+#: app/src/customer/views/AccountView.vue:342
+msgid "Every other device will need to sign in again. This device stays signed in."
+msgstr ""
+"Todos os outros dispositivos precisarão entrar de novo. Este dispositivo "
+"continua conectado."
+
 #: app/src/admin/appearance/HistoryDialog.vue:56
 msgid ""
 "Every save is kept (the last 20). Restoring a version saves it as the "
@@ -1338,11 +1404,11 @@ msgstr "Preenchido"
 msgid "Find your key in your MeuMouse account."
 msgstr "Encontre sua chave na sua conta MeuMouse."
 
-#: admin/src/Customer/Account_Service.php:70 app/src/customer/views/AccountView.vue:98
+#: admin/src/Customer/Account_Service.php:77 app/src/customer/views/AccountView.vue:226 app/src/customer/views/AccountView.vue:301
 msgid "First name"
 msgstr "Nome"
 
-#: admin/src/Appearance/Layout_Schema.php:134
+#: admin/src/Appearance/Layout_Schema.php:141
 msgid "Flat: navigation and content straight on the theme page"
 msgstr "Plano: navegação e conteúdo direto na página do tema"
 
@@ -1376,7 +1442,7 @@ msgstr[1] "por %d itens"
 msgid "Form fields"
 msgstr "Campos de formulário"
 
-#: admin/src/Frontend/Preview_Data.php:317
+#: admin/src/Frontend/Preview_Data.php:325
 msgid "Free shipping"
 msgstr "Frete grátis"
 
@@ -1392,7 +1458,7 @@ msgstr ""
 "A partir do painel da sua conta, você pode ver seus pedidos recentes, "
 "gerenciar seus endereços e editar sua senha e os detalhes da conta."
 
-#: admin/src/Appearance/Layout_Schema.php:200 admin/src/Modules/General/General_Module.php:140
+#: admin/src/Appearance/Layout_Schema.php:207 admin/src/Modules/General/General_Module.php:144
 msgid "Full width"
 msgstr "Largura total"
 
@@ -1426,11 +1492,11 @@ msgstr "Ir para Ícones"
 msgid "Good"
 msgstr "Boa"
 
-#: admin/src/Appearance/Layout_Schema.php:128 admin/src/Appearance/Layout_Schema.php:139
+#: admin/src/Appearance/Layout_Schema.php:135 admin/src/Appearance/Layout_Schema.php:146
 msgid "Gradient"
 msgstr "Gradiente"
 
-#: admin/src/Frontend/Preview_Data.php:242
+#: admin/src/Frontend/Preview_Data.php:250
 msgid "Gray"
 msgstr "Cinza"
 
@@ -1454,7 +1520,7 @@ msgstr "Fundo do título de grupo (linhas com divisórias)"
 msgid "Group titles"
 msgstr "Títulos de grupo"
 
-#: admin/src/Appearance/Layout_Schema.php:202
+#: admin/src/Appearance/Layout_Schema.php:209
 msgid "Half"
 msgstr "Metade"
 
@@ -1470,7 +1536,7 @@ msgstr "Texto do cabeçalho"
 msgid "Heading weight"
 msgstr "Peso dos títulos"
 
-#: admin/src/Appearance/Component_Schema.php:331
+#: admin/src/Appearance/Component_Schema.php:339
 msgid "Headings"
 msgstr "Títulos"
 
@@ -1493,6 +1559,10 @@ msgstr "Destacar esta aba no menu"
 #: admin/src/Modules/General/General_Module.php:59
 msgid "How the customer panel replaces the My Account page."
 msgstr "Como o painel do cliente substitui a página Minha conta."
+
+#: app/src/customer/views/AccountView.vue:307
+msgid "How your name appears in reviews and in your account."
+msgstr "Como seu nome aparece nas avaliações e na sua conta."
 
 #: app/src/admin/components/TabEditor.vue:195
 msgid "HTML and shortcodes are allowed."
@@ -1574,7 +1644,7 @@ msgstr "Importar configurações"
 msgid "Imported:"
 msgstr "Importado:"
 
-#: admin/src/Modules/General/General_Module.php:141
+#: admin/src/Modules/General/General_Module.php:145
 msgid ""
 "In Classic mode, let the panel use the full width of the page instead of "
 "the theme content column."
@@ -1706,7 +1776,7 @@ msgstr "Últimos 30 dias"
 msgid "Last checked"
 msgstr "Última verificação"
 
-#: admin/src/Customer/Account_Service.php:71 app/src/customer/views/AccountView.vue:101
+#: admin/src/Customer/Account_Service.php:78 app/src/customer/views/AccountView.vue:227 app/src/customer/views/AccountView.vue:304
 msgid "Last name"
 msgstr "Sobrenome"
 
@@ -1718,17 +1788,21 @@ msgstr "Mais recente"
 msgid "Layout"
 msgstr "Layout"
 
-#: admin/src/Frontend/Preview_Data.php:239
+#: admin/src/Frontend/Preview_Data.php:247
 msgid "Leather wallet"
 msgstr "Carteira de couro"
-
-#: app/src/customer/views/AccountView.vue:117
-msgid "Leave blank to keep your current password."
-msgstr "Deixe em branco para manter sua senha atual."
 
 #: admin/src/Appearance/Layout_Schema.php:90
 msgid "Left sidebar"
 msgstr "Barra lateral esquerda"
+
+#: admin/src/Modules/General/General_Module.php:171
+msgid "Let customers request a copy of their data"
+msgstr "Permitir que os clientes peçam uma cópia dos dados"
+
+#: admin/src/Modules/General/General_Module.php:180
+msgid "Let customers request the deletion of their data"
+msgstr "Permitir que os clientes peçam a exclusão dos dados"
 
 #: admin/src/Appearance/Layout_Schema.php:119
 msgid "Let customers switch between light and dark"
@@ -1798,7 +1872,7 @@ msgstr "Tema claro (mudar para escuro)"
 msgid "Line"
 msgstr "Linha"
 
-#: admin/src/Frontend/Preview_Data.php:235
+#: admin/src/Frontend/Preview_Data.php:243
 msgid "Linen shirt"
 msgstr "Camisa de linho"
 
@@ -1806,7 +1880,7 @@ msgstr "Camisa de linho"
 msgid "Link"
 msgstr "Link"
 
-#: admin/src/Appearance/Component_Schema.php:246 admin/src/Appearance/Component_Schema.php:323
+#: admin/src/Appearance/Component_Schema.php:246 admin/src/Appearance/Component_Schema.php:331
 msgid "Links"
 msgstr "Links"
 
@@ -1862,7 +1936,7 @@ msgstr "Sair"
 msgid "Login and registration"
 msgstr "Login e cadastro"
 
-#: admin/src/Appearance/Layout_Schema.php:150
+#: admin/src/Appearance/Layout_Schema.php:157
 msgid "Long lists"
 msgstr "Listas longas"
 
@@ -1910,13 +1984,17 @@ msgstr "Cards de métricas"
 msgid "Midnight"
 msgstr "Midnight"
 
-#: admin/src/Appearance/Layout_Schema.php:166 admin/src/Appearance/Preset_Registry.php:80
+#: admin/src/Appearance/Layout_Schema.php:173 admin/src/Appearance/Preset_Registry.php:80
 msgid "Minimal"
 msgstr "Minimal"
 
 #: admin/src/Tools/Tools_Service.php:185
 msgid "Missing"
 msgstr "Ausente"
+
+#: app/src/customer/views/AccountView.vue:212
+msgid "Missing: %s"
+msgstr "Falta: %s"
 
 #: admin/src/Appearance/Preset_Registry.php:35
 msgid "Modern"
@@ -1934,7 +2012,7 @@ msgstr "Monocromático, cartões planos e cantos retos."
 msgid "Monospace"
 msgstr "Monoespaçada"
 
-#: admin/src/Frontend/Preview_Data.php:212
+#: admin/src/Frontend/Preview_Data.php:220
 msgid "Monthly coffee box"
 msgstr "Caixa mensal de café"
 
@@ -1974,7 +2052,7 @@ msgstr "Página Minha conta"
 msgid "My icons"
 msgstr "Meus ícones"
 
-#: app/src/admin/pages/IconsPage.vue:85
+#: app/src/admin/pages/IconsPage.vue:85 app/src/customer/views/AccountView.vue:179
 msgid "Name"
 msgstr "Nome"
 
@@ -2006,7 +2084,7 @@ msgstr "Abas de navegação"
 msgid "Navy accent, square corners, strong headings."
 msgstr "Destaque azul-marinho, cantos retos e títulos fortes."
 
-#: admin/src/Appearance/Layout_Schema.php:185 app/src/customer/views/DashboardView.vue:118
+#: admin/src/Appearance/Layout_Schema.php:192 app/src/customer/views/DashboardView.vue:118
 msgid "Needs your attention"
 msgstr "Precisa da sua atenção"
 
@@ -2030,11 +2108,11 @@ msgstr "Nunca (vitalícia)"
 msgid "Never expires"
 msgstr "Nunca expira"
 
-#: app/src/customer/views/AccountView.vue:124 app/src/customer/views/auth/LostPasswordView.vue:77
+#: app/src/customer/views/AccountView.vue:326 app/src/customer/views/auth/LostPasswordView.vue:77
 msgid "New password"
 msgstr "Nova senha"
 
-#: app/src/customer/views/AccountView.vue:41
+#: app/src/customer/views/AccountView.vue:96
 msgid "New passwords do not match."
 msgstr "As novas senhas não coincidem."
 
@@ -2058,7 +2136,7 @@ msgstr "Próximo pagamento: %s"
 msgid "Next renewal"
 msgstr "Próxima renovação"
 
-#: admin/src/Appearance/Layout_Schema.php:189
+#: admin/src/Appearance/Layout_Schema.php:196
 msgid "Next renewal (subscriptions)"
 msgstr "Próxima renovação (assinaturas)"
 
@@ -2118,7 +2196,7 @@ msgstr "Nenhuma assinatura ainda"
 msgid "No uploaded icons"
 msgstr "Nenhum ícone enviado"
 
-#: admin/src/Appearance/Component_Schema.php:31 admin/src/Appearance/Layout_Schema.php:137 admin/src/Appearance/Token_Schema.php:164
+#: admin/src/Appearance/Component_Schema.php:31 admin/src/Appearance/Layout_Schema.php:144 admin/src/Appearance/Token_Schema.php:164
 msgid "None"
 msgstr "Nenhum"
 
@@ -2146,6 +2224,10 @@ msgstr "Não necessário"
 msgid "Not set"
 msgstr "Não definido"
 
+#: app/src/customer/views/AccountView.vue:241
+msgid "Not set yet."
+msgstr "Ainda não definido."
+
 #: app/src/admin/pages/license/LicenseStatusCard.vue:47
 msgid "Not verified"
 msgstr "Não verificada"
@@ -2158,11 +2240,11 @@ msgstr "Observação"
 msgid "Nothing pending"
 msgstr "Nada pendente"
 
-#: admin/src/Appearance/Layout_Schema.php:156
+#: admin/src/Appearance/Layout_Schema.php:163
 msgid "Notice position"
 msgstr "Posição dos avisos"
 
-#: admin/src/Appearance/Layout_Schema.php:164
+#: admin/src/Appearance/Layout_Schema.php:171
 msgid "Notice style"
 msgstr "Estilo dos avisos"
 
@@ -2170,7 +2252,7 @@ msgstr "Estilo dos avisos"
 msgid "Notices"
 msgstr "Avisos"
 
-#: admin/src/Appearance/Layout_Schema.php:168
+#: admin/src/Appearance/Layout_Schema.php:175
 msgid "Notices close after"
 msgstr "Os avisos fecham após"
 
@@ -2178,11 +2260,11 @@ msgstr "Os avisos fecham após"
 msgid "Oldest first"
 msgstr "Mais antigos primeiro"
 
-#: admin/src/Appearance/Layout_Schema.php:203
+#: admin/src/Appearance/Layout_Schema.php:210
 msgid "One third"
 msgstr "Um terço"
 
-#: admin/src/Appearance/Layout_Schema.php:172
+#: admin/src/Appearance/Layout_Schema.php:179
 msgid "Only when closed"
 msgstr "Somente ao fechar"
 
@@ -2214,12 +2296,12 @@ msgstr "Pedido"
 msgid "Order #%s"
 msgstr "Pedido #%s"
 
-#: admin/src/Customer/Dashboard_Service.php:221 admin/src/Frontend/Preview_Data.php:205
+#: admin/src/Customer/Dashboard_Service.php:221 admin/src/Frontend/Preview_Data.php:213
 #. translators: %s: order number
 msgid "Order #%s is waiting for payment"
 msgstr "O pedido #%s está aguardando pagamento"
 
-#: admin/src/Customer/Orders_Service.php:419 admin/src/Frontend/Preview_Data.php:250
+#: admin/src/Customer/Orders_Service.php:419 admin/src/Frontend/Preview_Data.php:258
 msgid "Order again"
 msgstr "Pedir novamente"
 
@@ -2231,7 +2313,7 @@ msgstr "Detalhes do pedido"
 msgid "Order not found."
 msgstr "Pedido não encontrado."
 
-#: admin/src/Customer/Orders_Service.php:290 admin/src/Frontend/Preview_Data.php:370
+#: admin/src/Customer/Orders_Service.php:290 admin/src/Frontend/Preview_Data.php:378
 msgid "Order placed"
 msgstr "Pedido feito"
 
@@ -2263,11 +2345,11 @@ msgstr "Pedidos"
 msgid "Orders awaiting payment"
 msgstr "Pedidos aguardando pagamento"
 
-#: admin/src/Appearance/Layout_Schema.php:187 app/src/customer/views/DashboardView.vue:141 app/src/customer/views/DashboardView.vue:144
+#: admin/src/Appearance/Layout_Schema.php:194 app/src/customer/views/DashboardView.vue:141 app/src/customer/views/DashboardView.vue:144
 msgid "Orders by status"
 msgstr "Pedidos por status"
 
-#: admin/src/Appearance/Layout_Schema.php:145
+#: admin/src/Appearance/Layout_Schema.php:152
 msgid "Orders list"
 msgstr "Lista de pedidos"
 
@@ -2331,7 +2413,7 @@ msgstr "Página não encontrada"
 msgid "Page not found."
 msgstr "Página não encontrada."
 
-#: admin/src/Appearance/Layout_Schema.php:152
+#: admin/src/Appearance/Layout_Schema.php:159
 msgid "Page numbers"
 msgstr "Números de página"
 
@@ -2343,15 +2425,11 @@ msgstr "Paginação"
 msgid "Paid orders in the last 12 months"
 msgstr "Pedidos pagos nos últimos 12 meses"
 
-#: app/src/customer/views/auth/LoginView.vue:80 app/src/customer/views/auth/LoginView.vue:97
+#: app/src/customer/views/AccountView.vue:251 app/src/customer/views/auth/LoginView.vue:80 app/src/customer/views/auth/LoginView.vue:97
 msgid "Password"
 msgstr "Senha"
 
-#: app/src/customer/views/AccountView.vue:117
-msgid "Password change"
-msgstr "Alteração de senha"
-
-#: app/src/customer/views/AccountView.vue:58
+#: app/src/customer/views/AccountView.vue:116
 msgid "Password changed. Reloading…"
 msgstr "Senha alterada. Recarregando…"
 
@@ -2367,11 +2445,11 @@ msgstr "Colar SVG"
 msgid "Paused"
 msgstr "Pausados"
 
-#: admin/src/Customer/Dashboard_Service.php:223 admin/src/Frontend/Preview_Data.php:207
+#: admin/src/Customer/Dashboard_Service.php:223 admin/src/Frontend/Preview_Data.php:215
 msgid "Pay now"
 msgstr "Pagar agora"
 
-#: admin/src/Customer/Orders_Service.php:291 admin/src/Frontend/Preview_Data.php:371
+#: admin/src/Customer/Orders_Service.php:291 admin/src/Frontend/Preview_Data.php:379
 msgid "Payment confirmed"
 msgstr "Pagamento confirmado"
 
@@ -2387,7 +2465,7 @@ msgstr "Método de pagamento excluído."
 msgid "Payment method not found."
 msgstr "Método de pagamento não encontrado."
 
-#: admin/src/Frontend/Preview_Data.php:318
+#: admin/src/Frontend/Preview_Data.php:326
 msgid "Payment method:"
 msgstr "Método de pagamento:"
 
@@ -2407,11 +2485,11 @@ msgstr "Texto de pendente / aguardando"
 msgid "Period"
 msgstr "Período"
 
-#: app/src/customer/views/AccountView.vue:96
+#: app/src/customer/views/AccountView.vue:219 app/src/customer/views/AccountView.vue:299
 msgid "Personal information"
 msgstr "Informações pessoais"
 
-#: app/src/admin/pages/AppearancePage.vue:207
+#: app/src/admin/pages/AppearancePage.vue:207 app/src/customer/views/AccountView.vue:180 app/src/customer/views/AccountView.vue:230
 msgid "Phone"
 msgstr "Telefone"
 
@@ -2443,7 +2521,7 @@ msgstr "Placeholder"
 msgid "Placeholder background"
 msgstr "Fundo do placeholder"
 
-#: admin/src/Appearance/Layout_Schema.php:126
+#: admin/src/Appearance/Layout_Schema.php:133
 msgid "Plain"
 msgstr "Simples"
 
@@ -2451,7 +2529,7 @@ msgstr "Simples"
 msgid "Plan"
 msgstr "Plano"
 
-#: admin/src/Customer/Account_Service.php:102
+#: admin/src/Customer/Account_Service.php:109
 msgid "Please enter your current password."
 msgstr "Digite sua senha atual."
 
@@ -2467,7 +2545,7 @@ msgstr ""
 "Digite seu nome de usuário ou endereço de e-mail. Você receberá por e-mail "
 "um link para criar uma nova senha."
 
-#: admin/src/Customer/Account_Service.php:91
+#: admin/src/Customer/Account_Service.php:98
 msgid "Please provide a valid email address."
 msgstr "Informe um endereço de e-mail válido."
 
@@ -2531,7 +2609,15 @@ msgstr "Texto de processando"
 msgid "Product page"
 msgstr "Página do produto"
 
-#: admin/src/Modules/Avatar/Avatar_Module.php:47 app/src/customer/views/AccountView.vue:82
+#: app/src/customer/views/AccountView.vue:211
+msgid "Profile complete"
+msgstr "Perfil completo"
+
+#: app/src/customer/views/AccountView.vue:209
+msgid "Profile completeness"
+msgstr "Perfil preenchido"
+
+#: admin/src/Modules/Avatar/Avatar_Module.php:47 app/src/customer/views/AccountView.vue:185
 msgid "Profile picture"
 msgstr "Foto de perfil"
 
@@ -2559,7 +2645,7 @@ msgstr "Quantidade"
 msgid "Re-enter new password"
 msgstr "Digite a nova senha novamente"
 
-#: admin/src/Appearance/Layout_Schema.php:188 app/src/customer/views/DashboardView.vue:147
+#: admin/src/Appearance/Layout_Schema.php:195 app/src/customer/views/DashboardView.vue:147
 msgid "Recent orders"
 msgstr "Pedidos recentes"
 
@@ -2603,7 +2689,7 @@ msgstr "Lembrar de mim"
 msgid "Remove"
 msgstr "Remover"
 
-#: admin/src/Modules/General/General_Module.php:159
+#: admin/src/Modules/General/General_Module.php:190
 msgid ""
 "Remove every Account Genius setting, tab and uploaded icon when the plugin "
 "is deleted."
@@ -2611,7 +2697,7 @@ msgstr ""
 "Remove todas as configurações, abas e ícones enviados do Account Genius "
 "quando o plugin for excluído."
 
-#: app/src/customer/components/shell/ProfileSummary.vue:33 app/src/customer/views/AccountView.vue:90
+#: app/src/customer/components/shell/ProfileSummary.vue:33
 msgid "Remove picture"
 msgstr "Remover foto"
 
@@ -2619,7 +2705,7 @@ msgstr "Remover foto"
 msgid "Remove this tab?"
 msgstr "Remover esta aba?"
 
-#: admin/src/Modules/General/General_Module.php:126
+#: admin/src/Modules/General/General_Module.php:130
 msgid "Render mode"
 msgstr "Modo de exibição"
 
@@ -2635,9 +2721,25 @@ msgstr "Renovar licença"
 msgid "Replace"
 msgstr "Substituir"
 
-#: admin/src/Modules/General/General_Module.php:118
+#: admin/src/Modules/General/General_Module.php:122
 msgid "Replace the My Account page"
 msgstr "Substituir a página Minha conta"
+
+#: app/src/customer/views/AccountView.vue:284
+msgid "Request a copy"
+msgstr "Pedir uma cópia"
+
+#: app/src/customer/views/AccountView.vue:291 app/src/customer/views/AccountView.vue:352
+msgid "Request deletion"
+msgstr "Pedir exclusão"
+
+#: app/src/customer/views/AccountView.vue:166
+msgid "Request sent. Confirm it through the link we e-mailed you."
+msgstr "Solicitação enviada. Confirme pelo link que enviamos por e-mail."
+
+#: app/src/customer/views/AccountView.vue:350
+msgid "Request the deletion of your data?"
+msgstr "Pedir a exclusão dos seus dados?"
 
 #: app/src/admin/pages/license/LicenseVersionsCard.vue:38
 msgid "Requires"
@@ -2706,7 +2808,7 @@ msgstr "Fundo da linha (hover)"
 msgid "Row border"
 msgstr "Borda da linha"
 
-#: admin/src/Appearance/Layout_Schema.php:146
+#: admin/src/Appearance/Layout_Schema.php:153
 msgid "Rows"
 msgstr "Linhas"
 
@@ -2714,7 +2816,7 @@ msgstr "Linhas"
 msgid "Rows with dividers"
 msgstr "Linhas com divisórias"
 
-#: admin/src/Frontend/Preview_Data.php:235
+#: admin/src/Frontend/Preview_Data.php:243
 msgid "Sand"
 msgstr "Sand"
 
@@ -2726,7 +2828,7 @@ msgstr "Salvar"
 msgid "Save address"
 msgstr "Salvar endereço"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:90 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:134
+#: app/src/admin/components/ModuleSettingsCard.vue:90 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:316
 msgid "Save changes"
 msgstr "Salvar alterações"
 
@@ -2790,6 +2892,10 @@ msgstr "Fundo secundário (hover)"
 msgid "Secondary text"
 msgstr "Texto secundário"
 
+#: app/src/customer/views/AccountView.vue:247
+msgid "Security"
+msgstr "Segurança"
+
 #: admin/src/Appearance/Component_Schema.php:314
 msgid "Segmented controls"
 msgstr "Controles segmentados"
@@ -2838,11 +2944,11 @@ msgstr "Rastreamento do envio"
 msgid "Shipped on %s"
 msgstr "Enviado em %s"
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:482 app/src/customer/views/AddressFormView.vue:35 app/src/customer/views/OrderView.vue:92 app/src/customer/views/SubscriptionView.vue:77
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:490 app/src/customer/views/AddressFormView.vue:35 app/src/customer/views/OrderView.vue:92 app/src/customer/views/SubscriptionView.vue:77
 msgid "Shipping address"
 msgstr "Endereço de entrega"
 
-#: admin/src/Frontend/Preview_Data.php:317
+#: admin/src/Frontend/Preview_Data.php:325
 msgid "Shipping:"
 msgstr "Frete:"
 
@@ -2850,7 +2956,7 @@ msgstr "Frete:"
 msgid "Shortcut"
 msgstr "Atalho"
 
-#: admin/src/Appearance/Layout_Schema.php:190 admin/src/Modules/Dashboard/Dashboard_Module.php:121 app/src/customer/views/DashboardView.vue:177
+#: admin/src/Appearance/Layout_Schema.php:197 admin/src/Modules/Dashboard/Dashboard_Module.php:121 app/src/customer/views/DashboardView.vue:177
 msgid "Shortcuts"
 msgstr "Atalhos"
 
@@ -2858,7 +2964,7 @@ msgstr "Atalhos"
 msgid "Show a \"Back to store\" link"
 msgstr "Mostrar um link \"Voltar à loja\""
 
-#: admin/src/Modules/General/General_Module.php:150
+#: admin/src/Modules/General/General_Module.php:154
 msgid "Show icons in the navigation"
 msgstr "Exibir ícones na navegação"
 
@@ -2878,7 +2984,11 @@ msgstr "Mostrar ou ocultar a navegação"
 msgid "Show password"
 msgstr "Mostrar senha"
 
-#: admin/src/Modules/General/General_Module.php:119
+#: admin/src/Modules/General/General_Module.php:162
+msgid "Show signed-in devices"
+msgstr "Mostrar dispositivos conectados"
+
+#: admin/src/Modules/General/General_Module.php:123
 msgid "Show the Account Genius panel instead of the WooCommerce templates."
 msgstr "Exibe o painel do Account Genius em vez dos templates do WooCommerce."
 
@@ -2936,11 +3046,51 @@ msgstr "Card da barra lateral: título"
 msgid "Sidebar on large screens"
 msgstr "Barra lateral em telas grandes"
 
+#: app/src/customer/views/AccountView.vue:343
+msgid "Sign out"
+msgstr "Sair"
+
+#: app/src/customer/views/AccountView.vue:264
+msgid "Sign out of other devices"
+msgstr "Sair dos outros dispositivos"
+
+#: app/src/customer/views/AccountView.vue:341
+msgid "Sign out of other devices?"
+msgstr "Sair dos outros dispositivos?"
+
+#: admin/src/Appearance/Component_Schema.php:323
+msgid "Sign-in brand panel"
+msgstr "Painel da marca no login"
+
+#: admin/src/Appearance/Layout_Schema.php:131
+msgid "Sign-in brand panel: image"
+msgstr "Painel da marca no login: imagem"
+
+#: admin/src/Appearance/Layout_Schema.php:130
+msgid "Sign-in brand panel: text"
+msgstr "Painel da marca no login: texto"
+
+#: admin/src/Appearance/Layout_Schema.php:129
+msgid "Sign-in brand panel: title"
+msgstr "Painel da marca no login: título"
+
+#: admin/src/Appearance/Layout_Schema.php:125
+msgid "Sign-in screen"
+msgstr "Tela de login"
+
+#: app/src/shared/ui/AgSessionItem.vue:27
+msgid "Signed in on %s"
+msgstr "Conectado em %s"
+
+#: app/src/customer/views/AccountView.vue:260
+msgid "Signed-in devices"
+msgstr "Dispositivos conectados"
+
 #: admin/src/Appearance/Layout_Schema.php:110
 msgid "Simple: header and centered panel"
 msgstr "Simples: cabeçalho e painel centralizado"
 
-#: admin/src/Frontend/Preview_Data.php:235 app/src/admin/pages/license/LicenseVersionsCard.vue:39
+#: admin/src/Frontend/Preview_Data.php:243 app/src/admin/pages/license/LicenseVersionsCard.vue:39
 msgid "Size"
 msgstr "Tamanho"
 
@@ -2948,7 +3098,7 @@ msgstr "Tamanho"
 msgid "Skipped (invalid):"
 msgstr "Ignorado (inválido):"
 
-#: admin/src/Appearance/Layout_Schema.php:127 admin/src/Appearance/Layout_Schema.php:138
+#: admin/src/Appearance/Layout_Schema.php:134 admin/src/Appearance/Layout_Schema.php:145
 msgid "Slanted band"
 msgstr "Faixa inclinada"
 
@@ -2960,7 +3110,7 @@ msgstr "Pequeno"
 msgid "Soft"
 msgstr "Suave"
 
-#: admin/src/Appearance/Layout_Schema.php:140
+#: admin/src/Appearance/Layout_Schema.php:147
 msgid "Solid band"
 msgstr "Faixa sólida"
 
@@ -2968,7 +3118,7 @@ msgstr "Faixa sólida"
 msgid "Some appearance values are invalid."
 msgstr "Alguns valores de aparência são inválidos."
 
-#: admin/src/Customer/Account_Service.php:132 admin/src/Customer/Address_Service.php:152
+#: admin/src/Customer/Account_Service.php:139 admin/src/Customer/Address_Service.php:152
 msgid "Some fields are invalid."
 msgstr "Alguns campos são inválidos."
 
@@ -3012,9 +3162,13 @@ msgstr "Escala de espaçamento"
 msgid "Spending"
 msgstr "Gastos"
 
-#: admin/src/Appearance/Layout_Schema.php:186 app/src/customer/views/DashboardView.vue:136 app/src/customer/views/DashboardView.vue:137
+#: admin/src/Appearance/Layout_Schema.php:193 app/src/customer/views/DashboardView.vue:136 app/src/customer/views/DashboardView.vue:137
 msgid "Spending per month"
 msgstr "Gastos por mês"
+
+#: admin/src/Appearance/Layout_Schema.php:126
+msgid "Split: form and a brand panel"
+msgstr "Dividida: formulário e painel da marca"
 
 #: app/src/customer/views/SubscriptionView.vue:33
 msgid "Start date"
@@ -3028,7 +3182,7 @@ msgstr ""
 "Comece com um visual e depois ajuste cores, formas e componentes. Aplicar "
 "uma predefinição substitui suas alterações de estilo atuais."
 
-#: admin/src/Appearance/Layout_Schema.php:184
+#: admin/src/Appearance/Layout_Schema.php:191
 msgid "Statistics"
 msgstr "Estatísticas"
 
@@ -3081,7 +3235,7 @@ msgstr "Assinaturas"
 msgid "Subscriptions you buy appear here."
 msgstr "As assinaturas que você comprar aparecem aqui."
 
-#: admin/src/Frontend/Preview_Data.php:316
+#: admin/src/Frontend/Preview_Data.php:324
 msgid "Subtotal:"
 msgstr "Subtotal:"
 
@@ -3101,7 +3255,7 @@ msgstr "Borda de sucesso"
 msgid "Success color"
 msgstr "Cor de sucesso"
 
-#: admin/src/Frontend/Preview_Data.php:246
+#: admin/src/Frontend/Preview_Data.php:254
 msgid "Sunglasses"
 msgstr "Óculos de sol"
 
@@ -3133,7 +3287,7 @@ msgstr "Sans-serif do sistema"
 msgid "System status"
 msgstr "Status do sistema"
 
-#: admin/src/Appearance/Layout_Schema.php:147
+#: admin/src/Appearance/Layout_Schema.php:154
 msgid "Table"
 msgstr "Tabela"
 
@@ -3149,7 +3303,7 @@ msgstr "Tablet"
 msgid "Tabs that use it will show a placeholder icon."
 msgstr "As abas que o usam exibirão um ícone provisório."
 
-#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Token_Schema.php:86
+#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:327 admin/src/Appearance/Token_Schema.php:86
 msgid "Text"
 msgstr "Texto"
 
@@ -3300,6 +3454,10 @@ msgstr ""
 "Isso não pode ser desfeito. Exporte suas configurações antes, caso precise "
 "delas."
 
+#: app/src/shared/ui/AgSessionItem.vue:24
+msgid "This device"
+msgstr "Este dispositivo"
+
 #: app/src/admin/pages/AppearancePage.vue:82
 msgid ""
 "This element has no style options of its own. Use Styles to change colors, "
@@ -3308,9 +3466,13 @@ msgstr ""
 "Este elemento não tem opções de estilo próprias. Use Estilos para alterar "
 "cores, fontes e cantos."
 
-#: admin/src/Customer/Account_Service.php:93
+#: admin/src/Customer/Account_Service.php:100
 msgid "This email address is already registered."
 msgstr "Este endereço de e-mail já está cadastrado."
+
+#: admin/src/Rest/Routes/Customer/Privacy_Request.php:86 admin/src/Rest/Routes/Customer/Sessions_Delete.php:82 admin/src/Rest/Routes/Customer/Sessions_List.php:61
+msgid "This feature is disabled."
+msgstr "Este recurso está desativado."
 
 #: admin/src/Settings/Field_Types.php:49
 msgid "This field is required."
@@ -3357,12 +3519,6 @@ msgstr ""
 msgid "This tab has its own submenu, so it stays at the top level."
 msgstr "Esta aba tem seu próprio submenu, então fica no nível principal."
 
-#: app/src/customer/views/AccountView.vue:105
-msgid ""
-"This will be how your name will be displayed in the account section and in "
-"reviews."
-msgstr "É assim que seu nome será exibido na seção da conta e nas avaliações."
-
 #: admin/src/Appearance/Component_Schema.php:78
 msgid "Title"
 msgstr "Título"
@@ -3391,15 +3547,15 @@ msgstr "Texto da dica"
 msgid "Top bar (Canvas dashboard)"
 msgstr "Barra superior (dashboard do Canvas)"
 
-#: admin/src/Appearance/Layout_Schema.php:158
+#: admin/src/Appearance/Layout_Schema.php:165
 msgid "Top center"
 msgstr "Superior central"
 
-#: admin/src/Appearance/Layout_Schema.php:159
+#: admin/src/Appearance/Layout_Schema.php:166
 msgid "Top left"
 msgstr "Superior esquerdo"
 
-#: admin/src/Appearance/Layout_Schema.php:157
+#: admin/src/Appearance/Layout_Schema.php:164
 msgid "Top right"
 msgstr "Superior direito"
 
@@ -3415,7 +3571,7 @@ msgstr "Total"
 msgid "Total spent"
 msgstr "Total gasto"
 
-#: admin/src/Frontend/Preview_Data.php:319 admin/src/Modules/Subscriptions/Subscriptions_Service.php:224
+#: admin/src/Frontend/Preview_Data.php:327 admin/src/Modules/Subscriptions/Subscriptions_Service.php:224
 msgid "Total:"
 msgstr "Total:"
 
@@ -3426,6 +3582,12 @@ msgstr "Trilha"
 #: app/src/customer/views/OrderView.vue:87
 msgid "Track shipment"
 msgstr "Rastrear envio"
+
+#: app/src/customer/layouts/GuestLayout.vue:19
+msgid "Track your orders, download your files and manage your account in one place."
+msgstr ""
+"Acompanhe seus pedidos, baixe seus arquivos e gerencie sua conta em um só "
+"lugar."
 
 #: admin/src/Appearance/Token_Schema.php:175
 msgid "Transition duration"
@@ -3447,7 +3609,7 @@ msgstr "Tente outros filtros."
 msgid "Turn optional features on or off."
 msgstr "Ative ou desative recursos opcionais."
 
-#: admin/src/Appearance/Layout_Schema.php:201
+#: admin/src/Appearance/Layout_Schema.php:208
 msgid "Two thirds"
 msgstr "Dois terços"
 
@@ -3467,9 +3629,17 @@ msgstr "Indisponível"
 msgid "Undo"
 msgstr "Desfazer"
 
+#: admin/src/Customer/Security_Service.php:216
+msgid "Unknown"
+msgstr "Desconhecido"
+
 #: admin/src/Customer/Address_Service.php:80 admin/src/Customer/Address_Service.php:112
 msgid "Unknown address type."
 msgstr "Tipo de endereço desconhecido."
+
+#: admin/src/Customer/Security_Service.php:129
+msgid "Unknown request."
+msgstr "Solicitação desconhecida."
 
 #: admin/src/Rest/Routes/Admin/Settings_Module_Get.php:41 admin/src/Settings/Repository.php:166
 msgid "Unknown settings module."
@@ -3540,6 +3710,10 @@ msgstr "Use uma medida CSS, como 8px, 0.5rem ou 150ms."
 #: app/src/admin/appearance/TokenControl.vue:83
 msgid "Use a hex color (#1f2937), rgb() or transparent."
 msgstr "Use uma cor hexadecimal (#1f2937), rgb() ou transparent."
+
+#: app/src/customer/views/AccountView.vue:252
+msgid "Use a long password you do not use anywhere else."
+msgstr "Use uma senha longa que você não usa em nenhum outro lugar."
 
 #: app/src/admin/pages/IconsPage.vue:97
 msgid "Use them in the navigation and in the dashboard shortcuts."
@@ -3658,25 +3832,43 @@ msgstr "Borda de alerta"
 msgid "Warning color"
 msgstr "Cor de alerta"
 
-#: admin/src/Frontend/Preview_Data.php:254
+#: admin/src/Frontend/Preview_Data.php:262
 msgid "We are preparing your order."
 msgstr "Estamos preparando seu pedido."
+
+#: app/src/customer/views/AccountView.vue:282
+msgid "We e-mail you a link to confirm; the file comes once the store prepares it."
+msgstr ""
+"Enviamos um link de confirmação por e-mail; o arquivo chega quando a loja "
+"prepará-lo."
+
+#: app/src/customer/views/AccountView.vue:351
+msgid ""
+"We e-mail you a link to confirm. After the store completes the request, "
+"your personal data is erased and cannot be recovered."
+msgstr ""
+"Enviamos um link de confirmação por e-mail. Depois que a loja concluir a "
+"solicitação, seus dados pessoais são apagados e não podem ser recuperados."
 
 #: app/src/shared/ui/AgPasswordInput.vue:29
 msgid "Weak"
 msgstr "Fraca"
 
-#: admin/src/Appearance/Component_Schema.php:335
+#: admin/src/Appearance/Component_Schema.php:343
 msgid "Weight"
 msgstr "Peso"
 
-#: admin/src/Appearance/Layout_Schema.php:183 admin/src/Modules/Dashboard/Dashboard_Module.php:104
+#: admin/src/Appearance/Layout_Schema.php:190 admin/src/Modules/Dashboard/Dashboard_Module.php:104
 msgid "Welcome message"
 msgstr "Mensagem de boas-vindas"
 
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:95
 msgid "Welcome title"
 msgstr "Título de boas-vindas"
+
+#: admin/src/Modules/General/General_Module.php:103
+msgid "What customers can do from their profile."
+msgstr "O que os clientes podem fazer pelo perfil."
 
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:58
 msgid "What customers see when they open their account."
@@ -3694,7 +3886,11 @@ msgstr "Onde e como o painel do cliente aparece."
 msgid "Where and how the panel replaces the My Account page."
 msgstr "Onde e como o painel substitui a página Minha conta."
 
-#: admin/src/Appearance/Layout_Schema.php:196
+#: app/src/customer/views/AccountView.vue:261
+msgid "Where your account is signed in right now."
+msgstr "Onde sua conta está conectada agora."
+
+#: admin/src/Appearance/Layout_Schema.php:203
 msgid "Widget widths"
 msgstr "Larguras dos widgets"
 
@@ -3720,7 +3916,7 @@ msgstr ""
 "Os endpoints do WooCommerce mantêm o slug definido nas configurações do "
 "WooCommerce."
 
-#: admin/src/Frontend/Preview_Data.php:242
+#: admin/src/Frontend/Preview_Data.php:250
 msgid "Wool scarf"
 msgstr "Cachecol de lã"
 
@@ -3735,6 +3931,10 @@ msgid ""
 msgstr ""
 "O WordPress substitui os arquivos instalados do Account Genius por esta "
 "versão e mantém o plugin ativo. As configurações e os dados são mantidos."
+
+#: admin/src/Customer/Security_Service.php:139
+msgid "You already have a request like this waiting. Check your e-mail."
+msgstr "Você já tem uma solicitação como esta aguardando. Confira seu e-mail."
 
 #: admin/src/Rest/Routes/Auth/Register.php:95
 msgid "You are already signed in."
@@ -3772,6 +3972,14 @@ msgstr "Você tem alterações não salvas."
 msgid "You have unsaved changes. Leave this screen and discard them?"
 msgstr "Você tem alterações não salvas. Sair desta tela e descartá-las?"
 
+#: app/src/customer/views/AccountView.vue:322
+msgid "You stay signed in on this device after the change."
+msgstr "Você continua conectado neste dispositivo após a alteração."
+
+#: app/src/customer/views/AccountView.vue:148
+msgid "You were signed out of the other devices."
+msgstr "Você saiu dos outros dispositivos."
+
 #: admin/src/Customer/Dashboard_Service.php:344
 #. translators: 1: card brand, 2: last 4 digits
 msgid "Your %1$s ending in %2$s expires soon"
@@ -3782,9 +3990,13 @@ msgstr "Seu %1$s final %2$s vence em breve"
 msgid "Your %1$s ending in %2$s has expired"
 msgstr "Seu %1$s final %2$s venceu"
 
-#: admin/src/Customer/Account_Service.php:104
+#: admin/src/Customer/Account_Service.php:111
 msgid "Your current password is incorrect."
 msgstr "Sua senha atual está incorreta."
+
+#: app/src/customer/views/AccountView.vue:277
+msgid "Your data"
+msgstr "Seus dados"
 
 #: app/src/admin/pages/IconsPage.vue:97
 msgid "Your icons"
@@ -3830,7 +4042,7 @@ msgstr ""
 "Sua licença não é válida para este site. Verifique a chave para voltar a "
 "receber atualizações."
 
-#: admin/src/Frontend/Preview_Data.php:253
+#: admin/src/Frontend/Preview_Data.php:261
 msgid "Your order is on its way."
 msgstr "Seu pedido está a caminho."
 
