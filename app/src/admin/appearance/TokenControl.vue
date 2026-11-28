@@ -4,6 +4,7 @@ import AgColorPicker from '@/shared/ui/AgColorPicker.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
+import AgTooltip from '@/shared/ui/AgTooltip.vue';
 import { __ } from '@/shared/i18n';
 import { optionList, referenceKey, type TokenDefinition, type TokenType } from '@/shared/tokens';
 
@@ -100,7 +101,9 @@ function reset(): void {
       <span class="ag:flex ag:items-center ag:gap-1.5 ag:text-sm ag:text-text">
         <span v-if="type === 'color'" class="ag:size-3.5 ag:shrink-0 ag:rounded-full ag:border ag:border-border" :style="{ background: literal }" aria-hidden="true" />
         {{ label }}
-        <span v-if="value !== undefined" class="ag:size-1.5 ag:rounded-full ag:bg-primary" :title="__('Changed')" />
+        <AgTooltip v-if="value !== undefined" :text="__('Changed')" :describe="false">
+          <span class="ag:size-1.5 ag:rounded-full ag:bg-primary"><span class="ag:sr-only">{{ __('Changed') }}</span></span>
+        </AgTooltip>
       </span>
       <AgIconButton v-if="value !== undefined" icon="refresh-cw" size="sm" :label="__('Back to the default')" @click="reset" />
     </div>

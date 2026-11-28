@@ -202,6 +202,15 @@ class Component_Schema {
 					$this->prop( 'warning', 'color', __( 'Warning color', 'wc-account-genius' ), '{color.warning}' ),
 				),
 			),
+			'tooltip'      => array(
+				'label'      => __( 'Tooltips', 'wc-account-genius' ),
+				'targets'    => array( 'tooltip' ),
+				'properties' => array(
+					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.secondary}' ),
+					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.secondary-contrast}' ),
+					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '6px' ),
+				),
+			),
 			'avatar'       => array(
 				'label'      => __( 'Avatar', 'wc-account-genius' ),
 				'targets'    => array( 'avatar', 'user-card' ),

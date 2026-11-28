@@ -6,6 +6,7 @@ import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgPaymentMethodCard from '@/shared/ui/AgPaymentMethodCard.vue';
+import AgTooltip from '@/shared/ui/AgTooltip.vue';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
@@ -104,17 +105,19 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
           <AgPaymentMethodCard :method="method">
             <template #actions>
               <AgButton v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default') }}</AgButton>
-              <AgButton
-                variant="ghost"
-                size="sm"
-                icon="trash"
-                :disabled="busy === method.id || method.can_delete === false"
-                :title="method.can_delete === false ? method.delete_warning : undefined"
-                data-ag-action="payment-method-delete"
-                @click="removing = method"
-              >
-                {{ __('Delete') }}
-              </AgButton>
+              <!-- Why the card can't be deleted, when it can't. -->
+              <AgTooltip :text="method.can_delete === false ? (method.delete_warning ?? '') : ''">
+                <AgButton
+                  variant="ghost"
+                  size="sm"
+                  icon="trash"
+                  :disabled="busy === method.id || method.can_delete === false"
+                  data-ag-action="payment-method-delete"
+                  @click="removing = method"
+                >
+                  {{ __('Delete') }}
+                </AgButton>
+              </AgTooltip>
             </template>
           </AgPaymentMethodCard>
           <p v-if="method.subscriptions" class="ag:px-1 ag:text-xs ag:text-muted" data-ag-widget="payment-method-subscriptions">

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
+import AgTooltip from './AgTooltip.vue';
 import { __, sprintf } from '@/shared/i18n';
 
 const props = withDefaults(
@@ -49,17 +50,18 @@ function onDrop(event: DragEvent): void {
 </script>
 
 <template>
-  <label
-    v-if="variant === 'bare'"
-    :for="id"
-    :title="label"
-    :class="['ag:cursor-pointer', disabled ? 'ag:pointer-events-none ag:opacity-60' : '']"
-    data-ag-component="file-upload"
-  >
-    <slot />
-    <span v-if="label" class="ag:sr-only">{{ label }}</span>
-    <input :id="id" type="file" class="ag:sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
-  </label>
+  <!-- The tooltip repeats the hidden label, so it isn't wired as a description. -->
+  <AgTooltip v-if="variant === 'bare'" :text="label" :describe="false">
+    <label
+      :for="id"
+      :class="['ag:cursor-pointer', disabled ? 'ag:pointer-events-none ag:opacity-60' : '']"
+      data-ag-component="file-upload"
+    >
+      <slot />
+      <span v-if="label" class="ag:sr-only">{{ label }}</span>
+      <input :id="id" type="file" class="ag:sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
+    </label>
+  </AgTooltip>
   <label
     v-else
     :for="id"

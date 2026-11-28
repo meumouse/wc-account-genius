@@ -8,7 +8,6 @@ import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import AgTabs from '@/shared/ui/AgTabs.vue';
-import AgTooltip from '@/shared/ui/AgTooltip.vue';
 import AppearancePreview from '../appearance/AppearancePreview.vue';
 import ComponentsPanel from '../appearance/ComponentsPanel.vue';
 import HistoryDialog from '../appearance/HistoryDialog.vue';
@@ -204,14 +203,10 @@ watch(component, () => (inspect.value = false));
         <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
           <div class="ag:w-48"><AgSelect v-model="view" :options="views" size="sm" :aria-label="__('Screen shown in the preview')" /></div>
           <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Device')">
-            <AgTooltip v-for="option in [{ value: 'desktop', icon: 'desktop', label: __('Desktop') }, { value: 'tablet', icon: 'tablet', label: __('Tablet') }, { value: 'phone', icon: 'mobile', label: __('Phone') }] as const" :key="option.value" :text="option.label" placement="bottom">
-              <AgIconButton :icon="option.icon" :label="option.label" size="sm" :variant="device === option.value ? 'secondary' : 'ghost'" :aria-pressed="device === option.value" @click="device = option.value" />
-            </AgTooltip>
+            <AgIconButton v-for="option in [{ value: 'desktop', icon: 'desktop', label: __('Desktop') }, { value: 'tablet', icon: 'tablet', label: __('Tablet') }, { value: 'phone', icon: 'mobile', label: __('Phone') }] as const" :key="option.value" :icon="option.icon" :label="option.label" size="sm" :variant="device === option.value ? 'secondary' : 'ghost'" :aria-pressed="device === option.value" tooltip="bottom" @click="device = option.value" />
           </div>
           <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Preview colors')">
-            <AgTooltip v-for="option in [{ value: 'layout', icon: 'palette', label: __('Colors of the layout setting') }, { value: 'light', icon: 'sun', label: __('Light colors') }, { value: 'dark', icon: 'moon', label: __('Dark colors') }] as const" :key="option.value" :text="option.label" placement="bottom">
-              <AgIconButton :icon="option.icon" :label="option.label" size="sm" :variant="previewTheme === option.value ? 'secondary' : 'ghost'" :aria-pressed="previewTheme === option.value" @click="previewTheme = option.value" />
-            </AgTooltip>
+            <AgIconButton v-for="option in [{ value: 'layout', icon: 'palette', label: __('Colors of the layout setting') }, { value: 'light', icon: 'sun', label: __('Light colors') }, { value: 'dark', icon: 'moon', label: __('Dark colors') }] as const" :key="option.value" :icon="option.icon" :label="option.label" size="sm" :variant="previewTheme === option.value ? 'secondary' : 'ghost'" :aria-pressed="previewTheme === option.value" tooltip="bottom" @click="previewTheme = option.value" />
           </div>
           <AgButton size="sm" :variant="inspect ? 'primary' : 'outline'" icon="cursor-click" :aria-pressed="inspect" @click="inspect = !inspect">{{ __('Select in preview') }}</AgButton>
         </div>

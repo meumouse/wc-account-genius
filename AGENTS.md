@@ -168,7 +168,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   palette trap the focus through `composables/useFocusTrap.ts`; `AgPopover` (anchored panel) and
   `AgDropdown` (menu built on it: links, router links, separators, arrow keys) close on outside clicks
   and Escape. Stacking order: popovers `z-[60]`, bottom bar `z-[9990]`, drawers `z-[99990]`, dialogs
-  `z-[99999]`, toasts above.
+  `z-[99999]`, toasts `z-[100000]`, select lists `z-[100010]`, tooltips `z-[100020]`.
+- **Tooltips, never `title`**: wrap the control in `AgTooltip` (no extra markup: its attributes land on
+  the control). It shows on hover and keyboard focus (not on touch taps), closes on Escape, flips when
+  there is no room and is teleported to the portal; colors from `--ag-tooltip-*`. `AgIconButton`
+  shows its `label` as a tooltip already (`tooltip` prop: side or `false`). Pass `:describe="false"`
+  when the text repeats the control's accessible name; otherwise it becomes its description.
 - Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
   the hash.
 - **Admin panel** (`src/admin`): `Admin\Menu` registers the top-level **Account Genius** menu with

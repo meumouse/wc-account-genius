@@ -7,6 +7,7 @@ import AgInput from '@/shared/ui/AgInput.vue';
 import AgModal from '@/shared/ui/AgModal.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import AgTabs from '@/shared/ui/AgTabs.vue';
+import AgTooltip from '@/shared/ui/AgTooltip.vue';
 import { iconKey, registerIconData } from '@/shared/icons/registry';
 import type { IconPack, IconRef } from '@/shared/icons/types';
 import { __ } from '@/shared/i18n';
@@ -84,17 +85,17 @@ function chooseCustom(ref: IconRef): void {
         <p v-if="failed" class="ag:text-sm ag:text-danger">{{ failed }}</p>
         <div v-else-if="!catalog" class="ag:grid ag:grid-cols-8 ag:gap-2"><AgSkeleton v-for="n in 16" :key="n" height="3rem" /></div>
         <div v-else class="ag:grid ag:max-h-[50vh] ag:grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] ag:gap-2 ag:overflow-y-auto">
-          <button
-            v-for="icon in results"
-            :key="icon.name"
-            type="button"
-            :title="icon.name"
-            class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:rounded-control ag:border ag:border-transparent ag:p-2 ag:text-text ag:hover:border-primary ag:hover:bg-primary/5 ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
-            @click="chooseBoxicon(icon.name, icon.svg)"
-          >
-            <svg :viewBox="icon.svg[0]" width="24" height="24" fill="currentColor" aria-hidden="true" v-html="icon.svg[1]" />
-            <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
-          </button>
+          <!-- The full name: the caption under the icon is truncated. -->
+          <AgTooltip v-for="icon in results" :key="icon.name" :text="icon.name" :describe="false">
+            <button
+              type="button"
+              class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:rounded-control ag:border ag:border-transparent ag:p-2 ag:text-text ag:hover:border-primary ag:hover:bg-primary/5 ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
+              @click="chooseBoxicon(icon.name, icon.svg)"
+            >
+              <svg :viewBox="icon.svg[0]" width="24" height="24" fill="currentColor" aria-hidden="true" v-html="icon.svg[1]" />
+              <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
+            </button>
+          </AgTooltip>
         </div>
         <p v-if="catalog && results.length >= 240" class="ag:text-xs ag:text-muted">{{ __('Showing the first results; refine the search to find more icons.') }}</p>
       </template>
@@ -104,17 +105,17 @@ function chooseCustom(ref: IconRef): void {
           <AgButton to="/icons" size="sm" variant="outline" @click="open = false">{{ __('Go to Icons') }}</AgButton>
         </AgEmptyState>
         <div v-else class="ag:grid ag:grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] ag:gap-2">
-          <button
-            v-for="icon in custom"
-            :key="icon.id"
-            type="button"
-            :title="icon.name"
-            class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:rounded-control ag:border ag:border-transparent ag:p-2 ag:text-text ag:hover:border-primary ag:hover:bg-primary/5"
-            @click="chooseCustom(icon.ref)"
-          >
-            <AgIcon :icon="icon.ref" :size="24" />
-            <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
-          </button>
+          <!-- The full name: the caption under the icon is truncated. -->
+          <AgTooltip v-for="icon in custom" :key="icon.id" :text="icon.name" :describe="false">
+            <button
+              type="button"
+              class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:rounded-control ag:border ag:border-transparent ag:p-2 ag:text-text ag:hover:border-primary ag:hover:bg-primary/5"
+              @click="chooseCustom(icon.ref)"
+            >
+              <AgIcon :icon="icon.ref" :size="24" />
+              <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
+            </button>
+          </AgTooltip>
         </div>
       </template>
     </div>
