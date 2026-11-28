@@ -23,7 +23,17 @@ class Field {
 	 * @since 3.0.0
 	 * @var string[]
 	 */
-	public const TYPES = array( 'text', 'textarea', 'number', 'toggle', 'select', 'multiselect', 'color', 'url', 'email', 'icon', 'list', 'repeater', 'object' );
+	public const TYPES = array( 'text', 'textarea', 'number', 'toggle', 'select', 'multiselect', 'color', 'url', 'email', 'icon', 'list', 'repeater', 'object', 'secret', 'copy' );
+
+	/**
+	 * Types whose value is never stored from the client as is: `secret` (write only: the admin client
+	 * gets an empty value and whether one is set) and `copy` (read only: the value comes from
+	 * `value_callback`, e.g. a URL to paste into another service).
+	 *
+	 * @since 3.0.0
+	 * @var string[]
+	 */
+	public const PROTECTED_TYPES = array( 'secret', 'copy' );
 
 	/**
 	 * Supported visibilities: public values reach the customer panel, private ones stay in the admin.
@@ -67,6 +77,8 @@ class Field {
 			'item_label'       => '',
 			'sanitize'         => null,
 			'validate'         => null,
+			// `copy` fields: callable returning the value shown (computed when read, never stored).
+			'value_callback'   => null,
 		), $definition );
 
 		if ( ! is_string( $field['key'] ) || ! preg_match( '/^[a-z][a-z0-9_]{0,63}$/', $field['key'] ) ) {
@@ -77,8 +89,13 @@ class Field {
 			throw new InvalidArgumentException( esc_html( sprintf( 'Unknown settings field type "%s" for "%s".', $field['type'], $field['key'] ) ) );
 		}
 
-		if ( ! in_array( $field['visibility'], self::VISIBILITIES, true ) ) {
+		// Secrets never reach the customer panel.
+		if ( ! in_array( $field['visibility'], self::VISIBILITIES, true ) || 'secret' === $field['type'] ) {
 			$field['visibility'] = 'private';
+		}
+
+		if ( ! is_callable( $field['value_callback'] ) ) {
+			$field['value_callback'] = null;
 		}
 
 		if ( in_array( $field['type'], array( 'repeater', 'object' ), true ) ) {
@@ -128,7 +145,7 @@ class Field {
 	public static function for_client( array $field ): array {
 		$options = self::options( $field );
 
-		unset( $field['sanitize'], $field['validate'], $field['options_callback'] );
+		unset( $field['sanitize'], $field['validate'], $field['options_callback'], $field['value_callback'] );
 
 		if ( ! empty( $field['fields'] ) ) {
 			$field['fields'] = array_map( array( self::class, 'for_client' ), $field['fields'] );

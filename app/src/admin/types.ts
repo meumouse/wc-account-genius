@@ -3,7 +3,7 @@ import type { IconData, IconRef } from '@/shared/icons/types';
 /** Settings field definition (Settings\Field::for_client()). */
 export interface FieldDefinition {
   key: string;
-  type: 'text' | 'textarea' | 'number' | 'toggle' | 'select' | 'multiselect' | 'color' | 'url' | 'email' | 'icon' | 'list' | 'repeater' | 'object';
+  type: 'text' | 'textarea' | 'number' | 'toggle' | 'select' | 'multiselect' | 'color' | 'url' | 'email' | 'icon' | 'list' | 'repeater' | 'object' | 'secret' | 'copy';
   label: string;
   description: string;
   default: unknown;
@@ -21,6 +21,13 @@ export interface FieldDefinition {
   integer: boolean;
   max_items: number | null;
   item_label: string;
+}
+
+/** Settings of a module: values, and which `secret` fields have a saved value (never sent back). */
+export interface ModuleSettings {
+  module: string;
+  values: Record<string, unknown>;
+  secrets?: Record<string, boolean>;
 }
 
 export interface ModuleSchema {
@@ -81,7 +88,7 @@ export interface Bootstrap {
   version: string;
   modules: ModuleInfo[];
   schema: Record<string, ModuleSchema>;
-  settings: Record<string, { module: string; values: Record<string, unknown> }>;
+  settings: Record<string, ModuleSettings>;
   license: LicenseSummary;
   roles: { value: string; label: string }[];
   icons: CustomIcon[];

@@ -91,9 +91,21 @@ class Repository {
 	 * @return array
 	 */
 	public function for_client( string $module ): array {
+		$values  = $this->values( $module );
+		$secrets = array();
+
+		// Secrets are write only: the client learns whether one is saved, never the value.
+		foreach ( $this->schema->fields( $module ) as $key => $field ) {
+			if ( 'secret' === $field['type'] ) {
+				$secrets[ $key ] = '' !== (string) ( $values[ $key ] ?? '' );
+				$values[ $key ]  = '';
+			}
+		}
+
 		return array(
-			'module' => $module,
-			'values' => (object) $this->values( $module ),
+			'module'  => $module,
+			'values'  => (object) $values,
+			'secrets' => (object) $secrets,
 		);
 	}
 
@@ -107,7 +119,7 @@ class Repository {
 	 * @return array|WP_Error Settings for the client, or a validation error.
 	 */
 	public function save( string $module, array $input ): array|WP_Error {
-		$input = $this->merge_objects( $module, $input );
+		$input = $this->merge_objects( $module, $this->protect( $module, $input ) );
 		$error = $this->validate( $module, $input );
 
 		if ( $error ) {
@@ -132,7 +144,7 @@ class Repository {
 		}
 
 		$stored            = $this->stored();
-		$stored[ $module ] = $new;
+		$stored[ $module ] = $this->storable( $module, $new );
 
 		update_option( self::OPTION, $stored, true );
 
@@ -166,7 +178,7 @@ class Repository {
 			return new WP_Error( 'account_genius_not_found', __( 'Unknown settings module.', 'wc-account-genius' ), array( 'status' => 404 ) );
 		}
 
-		$input  = $this->merge_objects( $module, $input );
+		$input  = $this->merge_objects( $module, $this->protect( $module, $input ) );
 		$fields = $this->schema->fields( $module );
 		$errors = array();
 
@@ -232,7 +244,8 @@ class Repository {
 	}
 
 	/**
-	 * Export every setting of the registered modules.
+	 * Export every setting of the registered modules. Secrets and computed `copy` values stay out:
+	 * an export file is shared and moved between sites.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -242,7 +255,11 @@ class Repository {
 		$settings = array();
 
 		foreach ( $this->schema->modules() as $module ) {
-			$settings[ $module ] = $this->values( $module );
+			$settings[ $module ] = array_filter(
+				$this->values( $module ),
+				fn( $key ) => ! in_array( $this->schema->field( $module, (string) $key )['type'] ?? '', Field::PROTECTED_TYPES, true ),
+				ARRAY_FILTER_USE_KEY
+			);
 		}
 
 		return $settings;
@@ -288,6 +305,55 @@ class Repository {
 		foreach ( $this->schema->fields( $module ) as $key => $field ) {
 			if ( 'object' === $field['type'] && is_array( $defaults[ $key ] ?? null ) && is_array( $values[ $key ] ?? null ) ) {
 				$values[ $key ] = array_merge( $defaults[ $key ], $values[ $key ] );
+			}
+
+			if ( 'copy' === $field['type'] ) {
+				$values[ $key ] = is_callable( $field['value_callback'] ) ? (string) call_user_func( $field['value_callback'], $field ) : (string) $field['default'];
+			}
+		}
+
+		return $values;
+	}
+
+	/**
+	 * Drop what the client may not write: `copy` values (computed) and empty `secret` values (the
+	 * client never gets the saved secret back, so an empty value keeps it; `null` removes it).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $module Module id.
+	 * @param array  $input Incoming values.
+	 * @return array
+	 */
+	private function protect( string $module, array $input ): array {
+		foreach ( $input as $key => $value ) {
+			$field = $this->schema->field( $module, (string) $key );
+
+			if ( ! $field ) {
+				continue;
+			}
+
+			if ( 'copy' === $field['type'] || ( 'secret' === $field['type'] && '' === $value ) ) {
+				unset( $input[ $key ] );
+			}
+		}
+
+		return $input;
+	}
+
+	/**
+	 * Values as stored: without the computed `copy` fields.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $module Module id.
+	 * @param array  $values Values.
+	 * @return array
+	 */
+	private function storable( string $module, array $values ): array {
+		foreach ( $this->schema->fields( $module ) as $key => $field ) {
+			if ( 'copy' === $field['type'] ) {
+				unset( $values[ $key ] );
 			}
 		}
 

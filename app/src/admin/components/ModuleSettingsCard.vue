@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, provide, ref, watch } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import SchemaForm from '../schema/SchemaForm.vue';
+import { savedSecretsKey } from '../schema/secrets';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
 import { ApiError } from '@/shared/api/client';
@@ -39,6 +40,8 @@ const schema = computed(() => {
     fields: full.fields.filter((field) => !props.excludeSections.includes(field.section)),
   };
 });
+provide(savedSecretsKey, computed(() => store.bootstrap?.settings[props.module]?.secrets ?? {}));
+
 const dirty = computed(() => JSON.stringify(values.value) !== JSON.stringify(store.values(props.module)));
 
 watch(

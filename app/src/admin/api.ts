@@ -1,6 +1,6 @@
 import { createApiClient } from '@/shared/api/client';
 import type { AppearancePayload, AppearanceValues } from '@/shared/tokens';
-import type { AppearanceVersion, Bootstrap, CustomIcon, ImportReport, LicenseSummary, ModuleInfo, StatusRow, Tab, TabsPayload, UpdateCheck, VersionRow } from './types';
+import type { AppearanceVersion, Bootstrap, CustomIcon, ImportReport, LicenseSummary, ModuleInfo, ModuleSettings, StatusRow, Tab, TabsPayload, UpdateCheck, VersionRow } from './types';
 
 const config = window.accountGeniusAdmin ?? { restUrl: '/wp-json/account-genius/v1/', nonce: '', adminUrl: '/wp-admin/', version: '' };
 
@@ -11,7 +11,7 @@ export const adminApi = {
   bootstrap: () => client.request<Bootstrap>('GET', 'admin/bootstrap'),
 
   saveSettings: (module: string, values: Record<string, unknown>) =>
-    client.request<{ module: string; values: Record<string, unknown> }>('PUT', `admin/settings/${module}`, values),
+    client.request<ModuleSettings>('PUT', `admin/settings/${module}`, values),
 
   setModule: (id: string, enabled: boolean) => client.request<ModuleInfo>('PUT', `admin/modules/${id}`, { enabled }),
 

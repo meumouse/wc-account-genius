@@ -108,17 +108,20 @@ class Whatsapp_Login_Service {
 	 * Errors of the WhatsApp number of a registration: missing (when required), invalid, or already
 	 * used by another account (neither could then sign in with it).
 	 *
+	 * Accounts created by a sign in through another service (Google) have no number to check: the
+	 * dashboard asks for it afterwards.
+	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param WP_Error $errors Errors so far.
-	 * @param array    $input Submitted fields (`phone`).
+	 * @param array    $input Submitted fields (`phone`, `source`).
 	 * @return WP_Error
 	 */
 	public function registration_errors( WP_Error $errors, array $input ): WP_Error {
 		$mode = $this->register_phone();
 		$raw  = trim( (string) ( $input['phone'] ?? '' ) );
 
-		if ( self::PHONE_HIDDEN === $mode || ( '' === $raw && self::PHONE_OPTIONAL === $mode ) ) {
+		if ( 'form' !== ( $input['source'] ?? 'form' ) || self::PHONE_HIDDEN === $mode || ( '' === $raw && self::PHONE_OPTIONAL === $mode ) ) {
 			return $errors;
 		}
 

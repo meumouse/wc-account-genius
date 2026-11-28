@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Modules;
 
 use MeuMouse\Account_Genius\Core\Container;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
+use MeuMouse\Account_Genius\Modules\Google_Login\Google_Login_Module;
 use MeuMouse\Account_Genius\Modules\Subscriptions\Subscriptions_Module;
 use MeuMouse\Account_Genius\Modules\Whatsapp_Login\Whatsapp_Login_Module;
 use MeuMouse\Account_Genius\Modules\Dashboard\Dashboard_Module;
@@ -198,6 +199,7 @@ class Module_Registry {
 			Avatar_Module::class,
 			Subscriptions_Module::class,
 			Whatsapp_Login_Module::class,
+			Google_Login_Module::class,
 		);
 	}
 

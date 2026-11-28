@@ -16,6 +16,14 @@ defined( 'ABSPATH' ) || exit;
 class Notices {
 
 	/**
+	 * Query argument of a notice carried by a redirect (see url()).
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	public const QUERY_ARG = 'ag_notice';
+
+	/**
 	 * Take the queued error notices (they are removed from the session).
 	 *
 	 * @since 3.0.0
@@ -67,5 +75,56 @@ class Notices {
 		wc_clear_notices();
 
 		return $notices;
+	}
+
+	/**
+	 * Add a notice to a redirect. For flows that end outside a WooCommerce session (a REST route the
+	 * browser is sent to, such as the Google sign in callback): only the code travels, and the panel
+	 * shows the message registered for it on `Account_Genius/Customer/Url_Notices`, so the URL can't
+	 * carry text of its own.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $url Redirect URL.
+	 * @param string $code Notice code.
+	 * @return string
+	 */
+	public static function url( string $url, string $code ): string {
+		return add_query_arg( self::QUERY_ARG, rawurlencode( $code ), $url );
+	}
+
+	/**
+	 * The notice of the current URL (see url()), when its code is registered.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<int, array{tone: string, message: string}>
+	 */
+	public static function from_url(): array {
+		$code = isset( $_GET[ self::QUERY_ARG ] ) ? sanitize_key( wp_unslash( $_GET[ self::QUERY_ARG ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read only: picks one of the registered messages.
+
+		if ( '' === $code ) {
+			return array();
+		}
+
+		/**
+		 * Filter the notices a redirect may show through `?ag_notice=<code>`.
+		 *
+		 * @since 3.0.0
+		 * @param array<string, array{tone: string, message: string}> $notices Notices keyed by code (tone: success, info, warning or error).
+		 */
+		$notices = (array) apply_filters( 'Account_Genius/Customer/Url_Notices', array() );
+		$notice  = $notices[ $code ] ?? null;
+
+		if ( ! is_array( $notice ) || '' === (string) ( $notice['message'] ?? '' ) ) {
+			return array();
+		}
+
+		return array(
+			array(
+				'tone'    => in_array( $notice['tone'] ?? '', array( 'success', 'info', 'warning', 'error' ), true ) ? $notice['tone'] : 'info',
+				'message' => Formatter::text( (string) $notice['message'] ),
+			),
+		);
 	}
 }

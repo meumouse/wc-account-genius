@@ -110,6 +110,9 @@ class Field_Types {
 			'list'        => array_values( array_filter( array_map( fn( $item ) => sanitize_text_field( (string) $item ), (array) $value ), 'strlen' ) ),
 			'repeater'    => array_values( array_map( fn( $row ) => self::sanitize_children( $field['fields'], (array) $row ), array_filter( (array) $value, 'is_array' ) ) ),
 			'object'      => self::sanitize_children( $field['fields'], (array) $value ),
+			// Keys and passwords keep their characters (sanitize_text_field() would drop "%xx" and tags).
+			'secret'      => trim( (string) preg_replace( '/[\x00-\x1F\x7F]/', '', (string) $value ) ),
+			'copy'        => '',
 			default       => sanitize_text_field( (string) $value ),
 		};
 	}

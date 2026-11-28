@@ -10,6 +10,8 @@ import IconField from './fields/IconField.vue';
 import ListField from './fields/ListField.vue';
 import RepeaterField from './fields/RepeaterField.vue';
 import ObjectField from './fields/ObjectField.vue';
+import SecretField from './fields/SecretField.vue';
+import CopyField from './fields/CopyField.vue';
 
 /**
  * Component of each settings field type. Add-ons register their own types through
@@ -29,6 +31,8 @@ const components = shallowReactive<Record<string, Component>>({
   list: ListField,
   repeater: RepeaterField,
   object: ObjectField,
+  secret: SecretField,
+  copy: CopyField,
 });
 
 export function fieldComponent(type: string): Component {

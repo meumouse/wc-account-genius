@@ -104,7 +104,9 @@ class Auth_Service {
 	 * Modules add their own fields through `Account_Genius/Auth/Register_Errors` (validation, field
 	 * errors), `Account_Genius/Auth/Register_Meta` (user meta saved with the account, before
 	 * `user_register` and `woocommerce_created_customer` run, so their listeners see it) and the
-	 * `Account_Genius/Auth/Before_Register` / `Account_Genius/Auth/Registered` actions.
+	 * `Account_Genius/Auth/Before_Register` / `Account_Genius/Auth/Registered` actions. Their `$input`
+	 * carries `source`: `form` here, the service (`google`) for accounts created by a sign in through
+	 * another service (register_external()).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -116,17 +118,78 @@ class Auth_Service {
 			return new WP_Error( 'account_genius_forbidden', __( 'Registration is not available.', 'wc-account-genius' ), array( 'status' => 403 ) );
 		}
 
-		$email    = sanitize_email( (string) ( $input['email'] ?? '' ) );
-		$username = $this->settings()['generate_username'] ? '' : sanitize_user( (string) ( $input['username'] ?? '' ) );
-		$password = $this->settings()['generate_password'] ? '' : (string) ( $input['password'] ?? '' );
+		$input['source'] = 'form';
+		$email           = sanitize_email( (string) ( $input['email'] ?? '' ) );
+		$username        = $this->settings()['generate_username'] ? '' : sanitize_user( (string) ( $input['username'] ?? '' ) );
+		$password        = $this->settings()['generate_password'] ? '' : (string) ( $input['password'] ?? '' );
+		$customer        = $this->create_customer( $email, $username, $password, $input );
 
+		if ( is_wp_error( $customer ) ) {
+			return $customer;
+		}
+
+		/** WooCommerce signs new customers in unless told otherwise. */
+		if ( (bool) apply_filters( 'woocommerce_registration_auth_new_customer', true, $customer ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+			wc_set_customer_auth_cookie( $customer );
+		}
+
+		return array( 'user_id' => $customer );
+	}
+
+	/**
+	 * Create a customer account for someone who signed in through another service (Google): the
+	 * username and the password are generated (WooCommerce's "new account" e-mail then carries the
+	 * link to set a password) and the name comes from the service. The caller signs the account in.
+	 *
+	 * Runs the same hooks as register(), with `source` set to the service.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $source Service id, e.g. `google`.
+	 * @param string $email Verified e-mail address.
+	 * @param array  $profile `first_name`, `last_name`.
+	 * @return int|WP_Error New user id; 403 when registration is closed, 422 on invalid data.
+	 */
+	public function register_external( string $source, string $email, array $profile = array() ): int|WP_Error {
+		if ( ! $this->settings()['registration_enabled'] ) {
+			return new WP_Error( 'account_genius_forbidden', __( 'Registration is not available.', 'wc-account-genius' ), array( 'status' => 403 ) );
+		}
+
+		$args = array_map( fn( $value ) => sanitize_text_field( (string) $value ), array_intersect_key( $profile, array_flip( array( 'first_name', 'last_name' ) ) ) );
+		$yes  = fn() => 'yes';
+
+		// Whatever the registration form asks for, these accounts get a generated username and password.
+		add_filter( 'pre_option_woocommerce_registration_generate_username', $yes );
+		add_filter( 'pre_option_woocommerce_registration_generate_password', $yes );
+
+		$customer = $this->create_customer( sanitize_email( $email ), '', '', array_merge( $args, array( 'email' => $email, 'source' => $source ) ), $args );
+
+		remove_filter( 'pre_option_woocommerce_registration_generate_username', $yes );
+		remove_filter( 'pre_option_woocommerce_registration_generate_password', $yes );
+
+		return $customer;
+	}
+
+	/**
+	 * Create the account through WooCommerce, with the panel's registration hooks around it.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $email E-mail.
+	 * @param string $username Username (empty: generated).
+	 * @param string $password Password (empty: generated).
+	 * @param array  $input Submitted fields, with `source`.
+	 * @param array  $args User data for wc_create_new_customer() (first and last name).
+	 * @return int|WP_Error New user id, or 422.
+	 */
+	private function create_customer( string $email, string $username, string $password, array $input, array $args = array() ): int|WP_Error {
 		/**
 		 * Filter the errors of a registration before the account is created. Give each error a `field`
 		 * in its data to show it under that field.
 		 *
 		 * @since 3.0.0
 		 * @param WP_Error $errors Errors (none by default).
-		 * @param array    $input  Submitted fields.
+		 * @param array    $input  Submitted fields; `source` is `form` or the sign in service.
 		 */
 		$errors = apply_filters( 'Account_Genius/Auth/Register_Errors', new WP_Error(), $input );
 
@@ -168,7 +231,7 @@ class Auth_Service {
 			add_filter( 'woocommerce_new_customer_data', $add_meta ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 		}
 
-		$customer = wc_create_new_customer( $email, $username, $password );
+		$customer = wc_create_new_customer( $email, $username, $password, $args );
 
 		remove_filter( 'woocommerce_new_customer_data', $add_meta );
 
@@ -190,16 +253,11 @@ class Auth_Service {
 		 *
 		 * @since 3.0.0
 		 * @param int   $customer_id New user id.
-		 * @param array $input       Submitted fields.
+		 * @param array $input       Submitted fields; `source` is `form` or the sign in service.
 		 */
 		do_action( 'Account_Genius/Auth/Registered', (int) $customer, $input );
 
-		/** WooCommerce signs new customers in unless told otherwise. */
-		if ( (bool) apply_filters( 'woocommerce_registration_auth_new_customer', true, $customer ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
-			wc_set_customer_auth_cookie( $customer );
-		}
-
-		return array( 'user_id' => (int) $customer );
+		return (int) $customer;
 	}
 
 	/**

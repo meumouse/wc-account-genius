@@ -86,7 +86,7 @@ class Boot_Payload {
 			// The preview may switch to the guest screens.
 			'auth'       => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
 			'reset'      => $logged_in ? null : $this->reset_link(),
-			'notices'    => $preview ? array() : Notices::take_all(),
+			'notices'    => $preview ? array() : array_merge( Notices::from_url(), Notices::take_all() ),
 			'store'      => array(
 				'name'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 				'logo'       => $this->logo(),
