@@ -74,6 +74,10 @@ export const customerApi = {
   lostPassword: (login: string) => client.request<{ sent: boolean }>('POST', 'auth/lost-password', { login }),
   resetPassword: (login: string, key: string, password: string) => client.request<{ reset: boolean }>('POST', 'auth/reset-password', { login, key, password }),
   logout: () => client.request<{ redirect: string }>('POST', 'auth/logout'),
+  googleStart: (remember: boolean) => client.request<{ url: string }>('POST', 'auth/google/start', { remember }),
+  googleLink: () => client.request<{ url: string }>('POST', 'customer/google/link'),
+  googleUnlink: () => client.request<{ google: null }>('DELETE', 'customer/google/link'),
+
   whatsappRequestCode: (phone: string) => client.request<WhatsappCodeSent>('POST', 'auth/whatsapp/request', { phone }),
   whatsappRegisterCode: (phone: string) => client.request<WhatsappCodeSent>('POST', 'auth/whatsapp/register-code', { phone }),
   whatsappAccountCode: (phone: string) => client.request<WhatsappCodeSent>('POST', 'customer/whatsapp/code', { phone }),

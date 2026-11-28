@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
+import AgDivider from '@/shared/ui/AgDivider.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
 import AgLink from '@/shared/ui/AgLink.vue';
@@ -10,6 +11,7 @@ import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
 import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
 import AuthFrame from '../../components/AuthFrame.vue';
+import GoogleButton from '../../components/auth/GoogleButton.vue';
 import WhatsappCodeForm from '../../components/auth/WhatsappCodeForm.vue';
 import WhatsappLogin from '../../components/auth/WhatsappLogin.vue';
 import { whatsappIcon } from '../../components/auth/whatsappIcon';
@@ -19,7 +21,7 @@ import { useWhatsappCode } from '../../composables/useWhatsappCode';
 import { ApiError } from '@/shared/api/client';
 import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../../stores/session';
-import type { WhatsappLoginConfig } from '../../types';
+import type { GoogleLoginConfig, WhatsappLoginConfig } from '../../types';
 
 const session = useSession();
 const route = useRoute();
@@ -38,6 +40,12 @@ const askPhone = computed(() => {
   const mode = whatsappModule.value ? (whatsappModule.value.register_phone ?? 'required') : 'hidden';
 
   return mode === 'hidden' ? null : mode;
+});
+/** Module google_login, while its credentials are set. */
+const google = computed(() => {
+  const config = session.boot.modules.google_login as unknown as GoogleLoginConfig | undefined;
+
+  return config?.ready ? config : null;
 });
 const method = ref<'whatsapp' | 'password'>(whatsapp.value && whatsapp.value.default_method !== 'password' ? 'whatsapp' : 'password');
 /** Step of the WhatsApp form: once the code is sent, the form itself says where it went. */
@@ -84,6 +92,18 @@ const {
   confirm: confirmSignup,
 } = useWhatsappCode();
 const notice = computed(() => message.value || signupMessage.value);
+
+/** "Continue with Google" on both screens, except while a WhatsApp code is being typed. */
+const showGoogle = computed(() => {
+  if (!google.value) {
+    return false;
+  }
+
+  return mode.value === 'register' ? signupStep.value === 'form' : !(whatsapp.value && method.value === 'whatsapp' && whatsappStep.value === 'code');
+});
+const googleBelow = computed(() => google.value?.button_position === 'bottom');
+const googleLabel = computed(() => (mode.value === 'register' ? __('Sign up with Google') : __('Continue with Google')));
+const startGoogle = () => customerApi.googleStart(login.value.remember);
 
 // A message about one form doesn't belong to the other.
 watch([mode, method], () => {
@@ -204,6 +224,11 @@ async function finishSignUp(): Promise<void> {
   >
     <AgNotice v-if="notice" tone="error">{{ notice }}</AgNotice>
 
+    <div v-if="showGoogle && !googleBelow" class="ag:flex ag:flex-col ag:gap-5">
+      <GoogleButton :start="startGoogle" :label="googleLabel" :size="buttonSize" @error="message = $event" />
+      <AgDivider :label="__('or')" />
+    </div>
+
     <WhatsappLogin v-if="mode === 'login' && whatsapp && method === 'whatsapp'" :config="whatsapp" :size="buttonSize" @password="method = 'password'" @step="whatsappStep = $event" />
 
     <form v-else-if="mode === 'login'" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signIn">
@@ -259,6 +284,11 @@ async function finishSignUp(): Promise<void> {
       </p>
       <AgButton type="submit" block :size="buttonSize" :loading="busy || signupBusy" data-ag-action="register">{{ __('Register') }}</AgButton>
     </form>
+
+    <div v-if="showGoogle && googleBelow" class="ag:flex ag:flex-col ag:gap-5">
+      <AgDivider :label="__('or')" />
+      <GoogleButton :start="startGoogle" :label="googleLabel" :size="buttonSize" @error="message = $event" />
+    </div>
 
     <template v-if="auth?.registration_enabled" #footer>
       <template v-if="mode === 'login'">

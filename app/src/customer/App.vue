@@ -34,7 +34,17 @@ const raised = computed(() => Boolean(session.user) && session.layout.mobile_nav
 watchEffect(() => setToastTimeout(Number(session.layout.toast_duration ?? 5000)));
 
 // WooCommerce notices queued for this page (after "order again", a payment, a redirect…).
-onMounted(() => session.boot.notices.forEach((notice) => toasts.show(notice.tone, notice.message)));
+onMounted(() => {
+  session.boot.notices.forEach((notice) => toasts.show(notice.tone, notice.message));
+
+  // A notice carried by a redirect (`?ag_notice=`, see Notices::url() in PHP) shows once.
+  const url = new URL(window.location.href);
+
+  if (url.searchParams.has('ag_notice')) {
+    url.searchParams.delete('ag_notice');
+    window.history.replaceState(window.history.state, '', url.toString());
+  }
+});
 </script>
 
 <template>

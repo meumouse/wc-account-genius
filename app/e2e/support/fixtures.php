@@ -160,6 +160,22 @@ if ( 'setup' === $account_genius_command ) {
 
 	account_genius_e2e_mode( (string) ( $args[1] ?? 'canvas' ), is_array( $account_genius_layout ) ? $account_genius_layout : array() );
 	account_genius_e2e_out( array( 'mode' => (string) ( $args[1] ?? 'canvas' ) ) );
+} elseif ( 'google' === $account_genius_command ) {
+	// Sign in with Google with demo credentials (Google itself is never reached: the test intercepts it).
+	$account_genius_container = account_genius()->container();
+	$account_genius_on        = 'off' !== (string) ( $args[1] ?? 'on' );
+
+	$account_genius_container->get( 'modules' )->set_enabled( 'google_login', $account_genius_on );
+
+	if ( $account_genius_on ) {
+		$account_genius_container->get( 'settings' )->save( 'google_login', array(
+			'client_id'       => 'e2e-client.apps.googleusercontent.com',
+			'client_secret'   => 'e2e-secret',
+			'button_position' => (string) ( $args[2] ?? 'top' ),
+		) );
+	}
+
+	account_genius_e2e_out( array( 'google' => $account_genius_on ) );
 } elseif ( 'teardown' === $account_genius_command ) {
 	account_genius_e2e_clean();
 

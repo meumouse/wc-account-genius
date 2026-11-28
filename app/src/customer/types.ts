@@ -234,6 +234,23 @@ export interface WhatsappLoginConfig {
   resend_after?: number;
 }
 
+/** Module google_login. */
+export interface GoogleLoginConfig {
+  /** Client id and secret set, over HTTPS. */
+  ready: boolean;
+  button_position?: 'top' | 'bottom';
+  /** Signed in: the linked Google account, null when none. */
+  account?: GoogleAccount | null;
+  /** Signed in: whether this account may use Google (site managers may not). */
+  allowed?: boolean;
+}
+
+/** The Google account linked to a customer. */
+export interface GoogleAccount {
+  email: string;
+  linked_at: string;
+}
+
 /** A customer's WhatsApp number and whether they confirmed it with a code. */
 export interface WhatsappState {
   number: string;
