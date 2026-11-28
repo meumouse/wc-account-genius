@@ -124,6 +124,25 @@ account_genius_check_same( 'AB123BR', $account_genius_detail['tracking'][0]['num
 account_genius_check_same( 'Correios', $account_genius_detail['tracking'][0]['carrier'] ?? null, 'the carrier comes with the number' );
 account_genius_check_same( 'Invoice', $account_genius_detail['documents'][0]['label'] ?? null, 'plugins add order documents' );
 
+// Action links are URLs, not HTML: WooCommerce escapes them (`&amp;`) with wp_nonce_url().
+$account_genius_pending = wc_create_order( array( 'customer_id' => $account_genius_buyer ) );
+$account_genius_pending->add_product( $account_genius_mug, 1 );
+$account_genius_pending->calculate_totals();
+$account_genius_pending->update_status( 'pending' );
+
+$account_genius_created['pending'] = $account_genius_pending;
+
+$account_genius_urls = array_merge(
+	array_column( account_genius_rest( 'GET', '/customer/orders/' . $account_genius_pending->get_id(), array(), $account_genius_buyer )->get_data()['actions'] ?? array(), 'url', 'id' ),
+	array_column( account_genius_rest( 'GET', '/customer/orders/' . $account_genius_created['completed']->get_id(), array(), $account_genius_buyer )->get_data()['actions'] ?? array(), 'url', 'id' )
+);
+$account_genius_query = array();
+wp_parse_str( (string) wp_parse_url( (string) ( $account_genius_urls['cancel'] ?? '' ), PHP_URL_QUERY ), $account_genius_query );
+
+account_genius_check( isset( $account_genius_urls['cancel'], $account_genius_urls['order-again'] ), 'pending orders offer cancel, completed ones order again', $account_genius_urls );
+account_genius_check( array() === array_filter( $account_genius_urls, fn( $url ) => str_contains( (string) $url, '&amp;' ) ), 'action links have no HTML escaping', $account_genius_urls );
+account_genius_check_same( $account_genius_pending->get_id(), (int) ( $account_genius_query['order_id'] ?? 0 ), 'the cancel link carries the order for WooCommerce to read' );
+
 foreach ( $account_genius_created as $account_genius_order ) {
 	$account_genius_order->delete( true );
 }

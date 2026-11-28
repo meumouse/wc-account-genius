@@ -523,7 +523,7 @@ class Orders_Service {
 			$actions[] = array(
 				'id'    => (string) $id,
 				'label' => (string) ( $action['name'] ?? $id ),
-				'url'   => (string) $action['url'],
+				'url'   => $this->action_url( (string) $action['url'] ),
 			);
 		}
 
@@ -531,11 +531,24 @@ class Orders_Service {
 			$actions[] = array(
 				'id'    => 'order-again',
 				'label' => __( 'Order again', 'wc-account-genius' ),
-				'url'   => wp_nonce_url( add_query_arg( 'order_again', $order->get_id(), wc_get_cart_url() ), 'woocommerce-order_again' ),
+				'url'   => $this->action_url( wp_nonce_url( add_query_arg( 'order_again', $order->get_id(), wc_get_cart_url() ), 'woocommerce-order_again' ) ),
 			);
 		}
 
 		return $actions;
+	}
+
+	/**
+	 * An action link as the panel follows it: WooCommerce builds them for HTML (`wp_nonce_url()`
+	 * escapes `&` as `&amp;`), which breaks the query when the link is used as a URL.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $url Link from WooCommerce or a plugin.
+	 * @return string
+	 */
+	private function action_url( string $url ): string {
+		return html_entity_decode( $url, ENT_QUOTES, 'UTF-8' );
 	}
 
 	/**
