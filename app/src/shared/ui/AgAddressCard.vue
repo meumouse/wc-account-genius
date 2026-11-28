@@ -11,7 +11,7 @@ withDefaults(defineProps<{ title: string; lines: string[]; emptyText?: string }>
     data-ag-component="address-card"
   >
     <header class="ag:flex ag:items-center ag:justify-between ag:gap-3">
-      <h3 class="ag:flex ag:items-center ag:gap-2 ag:text-base ag:text-(--ag-card-title) ag:[font-weight:var(--ag-heading-weight)]">
+      <h3 class="ag:flex ag:items-center ag:gap-2 ag:text-base ag:text-(--ag-card-title) ag:font-(--ag-heading-weight)">
         <AgIcon icon="map" :size="20" class="ag:text-primary" />
         {{ title }}
       </h3>

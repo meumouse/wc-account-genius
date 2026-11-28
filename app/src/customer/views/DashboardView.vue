@@ -140,7 +140,7 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
   <div class="ag:grid ag:grid-cols-1 ag:gap-6 ag:@2xl:grid-cols-6 ag:@4xl:grid-cols-12" data-ag-view="dashboard">
     <template v-for="widget in widgets" :key="widget">
       <AgCard v-if="widget === 'welcome'" :class="span(widget)" data-ag-widget="welcome">
-        <h1 class="ag:text-xl ag:leading-tight ag:text-(--ag-heading-color) ag:[font-weight:var(--ag-heading-weight)] ag:@2xl:text-2xl">{{ title }}</h1>
+        <h1 class="ag:text-xl ag:leading-tight ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight) ag:@2xl:text-2xl">{{ title }}</h1>
         <p class="ag:mt-2 ag:whitespace-pre-line ag:text-muted">
           {{ settings.welcome_text || __('From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details.', 'wc-account-genius') }}
         </p>

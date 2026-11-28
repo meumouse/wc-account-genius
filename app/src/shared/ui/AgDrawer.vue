@@ -55,7 +55,7 @@ const placement = computed(
       @keydown="onKeydown"
     >
       <header v-if="!hideHeader" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:border-b ag:border-border ag:px-4 ag:py-3">
-        <h2 :id="`${id}-title`" class="ag:text-base ag:text-text ag:[font-weight:var(--ag-heading-weight)]">{{ title }}</h2>
+        <h2 :id="`${id}-title`" class="ag:text-base ag:text-text ag:font-(--ag-heading-weight)">{{ title }}</h2>
         <AgIconButton icon="x" :label="__('Close', 'wc-account-genius')" size="sm" @click="open = false" />
       </header>
       <h2 v-else :id="`${id}-title`" class="ag:sr-only">{{ title }}</h2>

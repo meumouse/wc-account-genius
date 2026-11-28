@@ -22,7 +22,7 @@ const plain = useAuthPlain();
         <p v-if="plain" class="ag:mb-3 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.2em] ag:text-primary">{{ __('Customer area', 'wc-account-genius') }}</p>
         <h1
           :class="[
-            'ag:leading-tight ag:text-(--ag-heading-color) ag:[font-weight:var(--ag-heading-weight)]',
+            'ag:leading-tight ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight)',
             plain ? 'ag:text-[2rem] ag:sm:text-[2.5rem]' : 'ag:text-xl',
           ]"
         >

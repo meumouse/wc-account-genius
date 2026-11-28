@@ -46,7 +46,7 @@ const icon = (value: unknown) => (Array.isArray(value) || !value ? null : (value
 
       <template v-else-if="data">
         <section v-for="block in data.sections" :key="block.id" :data-ag-section="block.type" class="ag:flex ag:flex-col ag:gap-3">
-          <h2 v-if="block.title && block.type !== 'cta'" class="ag:text-lg ag:text-(--ag-heading-color) ag:[font-weight:var(--ag-heading-weight)]">{{ block.title }}</h2>
+          <h2 v-if="block.title && block.type !== 'cta'" class="ag:text-lg ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight)">{{ block.title }}</h2>
 
           <AgCard v-if="block.type === 'text'">
             <div class="ag-raw entry-content" v-html="block.html" />

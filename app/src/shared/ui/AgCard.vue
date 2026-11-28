@@ -22,7 +22,7 @@ withDefaults(
       :class="['ag:flex ag:flex-wrap ag:items-start ag:justify-between ag:gap-3', flush ? 'ag:p-(--ag-card-padding) ag:pb-4' : 'ag:px-(--ag-card-padding) ag:pt-(--ag-card-padding) ag:pb-4']"
     >
       <div class="ag:min-w-0">
-        <h2 v-if="title" class="ag:text-lg ag:leading-tight ag:text-(--ag-card-title) ag:[font-weight:var(--ag-heading-weight)]">{{ title }}</h2>
+        <h2 v-if="title" class="ag:text-lg ag:leading-tight ag:text-(--ag-card-title) ag:font-(--ag-heading-weight)">{{ title }}</h2>
         <p v-if="description" class="ag:mt-1 ag:text-sm ag:text-muted">{{ description }}</p>
       </div>
       <div v-if="$slots.actions" class="ag:flex ag:shrink-0 ag:items-center ag:gap-2"><slot name="actions" /></div>

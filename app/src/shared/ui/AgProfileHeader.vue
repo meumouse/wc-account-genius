@@ -14,7 +14,7 @@ withDefaults(defineProps<{ name: string; email?: string; meta?: string }>(), { e
     <div class="ag:flex ag:flex-col ag:items-center ag:gap-5 ag:text-center ag:@xl:flex-row ag:@xl:text-left">
       <div class="ag:shrink-0"><slot name="avatar" /></div>
       <div class="ag:min-w-0 ag:flex-1">
-        <h2 class="ag:truncate ag:text-xl ag:text-(--ag-heading-color) ag:[font-weight:var(--ag-heading-weight)]">{{ name }}</h2>
+        <h2 class="ag:truncate ag:text-xl ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight)">{{ name }}</h2>
         <p v-if="email" class="ag:truncate ag:text-sm ag:text-muted">{{ email }}</p>
         <p v-if="meta" class="ag:mt-1 ag:text-xs ag:text-muted">{{ meta }}</p>
       </div>
