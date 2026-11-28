@@ -196,7 +196,6 @@ class V2_Migrator {
 		return array_merge( array(
 			'replace_default_template_my_account' => 'yes',
 			'primary_main_color'                  => '#008aff',
-			'enable_icons'                        => 'yes',
 			'display_background_slanted'          => 'yes',
 			'enable_upload_avatar'                => 'yes',
 		), is_array( $stored ) ? $stored : array() );
@@ -212,8 +211,7 @@ class V2_Migrator {
 	 */
 	private function migrate_settings( array $legacy ): array {
 		$values = array(
-			'enable_panel'   => 'yes' === $legacy['replace_default_template_my_account'],
-			'show_nav_icons' => 'yes' === $legacy['enable_icons'],
+			'enable_panel' => 'yes' === $legacy['replace_default_template_my_account'],
 		);
 
 		$result = $this->settings->save( General_Module::ID, $values );

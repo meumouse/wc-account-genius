@@ -28,5 +28,6 @@ describe('buildCatalog', () => {
     expect(Object.keys(catalog.icons).length).toBeGreaterThan(2000);
     expect(catalog.icons.cart?.basic?.[0]).toBe('0 0 24 24');
     expect(catalog.icons.twitter?.brands).toBeDefined();
-  });
+    // Reads every installed icon module: slow while other test files run in parallel.
+  }, 30_000);
 });

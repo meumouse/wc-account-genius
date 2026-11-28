@@ -14,7 +14,7 @@ import { useSession } from '../stores/session';
  * Navigation + content, arranged by the layout options: sidebar on the left or right, or tabs on top.
  */
 const session = useSession();
-const { tree, activeId, showIcons } = useNavigation();
+const { tree, activeId } = useNavigation();
 
 usePageTrail();
 
@@ -60,7 +60,6 @@ const grid = computed(() => {
           :active-id="activeId"
           :orientation="position === 'top' ? 'horizontal' : 'vertical'"
           :variant="variant"
-          :show-icons="showIcons"
           :label="__('Account', 'wc-account-genius')"
         />
       </div>

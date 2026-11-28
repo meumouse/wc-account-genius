@@ -72,8 +72,6 @@ export function useNavigation() {
 
   const active = computed(() => items.value.find((item) => item.id === activeId.value) ?? null);
 
-  const showIcons = computed(() => session.settings('general').show_nav_icons !== false);
-
   if (!countsRequested && session.user && session.navigation.some((item) => item.count)) {
     countsRequested = true;
     customerApi
@@ -84,5 +82,5 @@ export function useNavigation() {
       });
   }
 
-  return { items, tree, activeId, active, showIcons };
+  return { items, tree, activeId, active };
 }

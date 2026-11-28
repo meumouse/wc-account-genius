@@ -24,7 +24,7 @@ const props = withDefaults(defineProps<{ collapsed?: boolean; hoverExpand?: bool
 defineEmits<{ close: [] }>();
 
 const session = useSession();
-const { tree, activeId, showIcons } = useNavigation();
+const { tree, activeId } = useNavigation();
 
 const peeking = ref(false);
 const compact = computed(() => props.collapsed && !props.inDrawer && !peeking.value);
@@ -70,7 +70,7 @@ const card = computed(() => ({
     </div>
 
     <div :class="['ag:min-h-0 ag:flex-1 ag:overflow-y-auto ag:overscroll-contain ag:pb-6 ag:pt-2', compact ? 'ag:px-2' : 'ag:px-4']">
-      <AgNavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
+      <AgNavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :label="__('Account', 'wc-account-genius')" />
     </div>
 
     <div v-if="card.title && !compact" class="ag:m-4 ag:mt-0 ag:rounded-(--ag-card-radius) ag:bg-(--ag-sidebar-card-bg) ag:p-4 ag:text-sm" data-ag-component="sidebar-card">

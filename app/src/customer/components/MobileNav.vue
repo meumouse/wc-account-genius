@@ -18,7 +18,7 @@ const props = withDefaults(defineProps<{ barOnly?: boolean }>(), { barOnly: fals
 
 const session = useSession();
 const route = useRoute();
-const { tree, activeId, active, showIcons } = useNavigation();
+const { tree, activeId, active } = useNavigation();
 const open = ref(false);
 
 /**
@@ -47,7 +47,7 @@ watch(() => route.fullPath, () => (open.value = false));
 
 <template>
   <div :class="barOnly ? 'ag:contents' : 'ag:@3xl:hidden'" data-ag-component="mobile-nav">
-    <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
+    <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account', 'wc-account-genius')" />
 
     <template v-else-if="style !== 'none'">
       <div v-if="style === 'drawer'" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-3 ag:py-2">
@@ -91,7 +91,7 @@ watch(() => route.fullPath, () => (open.value = false));
           <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
           <AgIconButton icon="x" :label="__('Close', 'wc-account-genius')" @click="open = false" />
         </div>
-        <AgNavMenu :items="tree" :active-id="activeId" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
+        <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account', 'wc-account-genius')" />
       </div>
     </AgDrawer>
   </div>

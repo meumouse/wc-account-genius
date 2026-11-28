@@ -90,19 +90,15 @@ class General_Module extends Abstract_Module {
 	 */
 	public function sections(): array {
 		return array(
-			'display'    => array(
+			'display'  => array(
 				'label'       => __( 'Display', 'wc-account-genius' ),
 				'description' => __( 'Where and how the customer panel appears.', 'wc-account-genius' ),
 			),
-			'navigation' => array(
-				'label'       => __( 'Navigation', 'wc-account-genius' ),
-				'description' => '',
-			),
-			'features'   => array(
+			'features' => array(
 				'label'       => __( 'Panel features', 'wc-account-genius' ),
 				'description' => '',
 			),
-			'account'    => array(
+			'account'  => array(
 				'label'       => __( 'Account security and privacy', 'wc-account-genius' ),
 				'description' => __( 'What customers can do from their profile.', 'wc-account-genius' ),
 			),
@@ -150,14 +146,6 @@ class General_Module extends Abstract_Module {
 				'visibility'  => 'public',
 				'default'     => false,
 				'depends_on'  => array( 'render_mode' => Render_Mode::CLASSIC ),
-			),
-			array(
-				'key'        => 'show_nav_icons',
-				'type'       => 'toggle',
-				'section'    => 'navigation',
-				'label'      => __( 'Show icons in the navigation', 'wc-account-genius' ),
-				'visibility' => 'public',
-				'default'    => true,
 			),
 			array(
 				'key'         => 'notifications',

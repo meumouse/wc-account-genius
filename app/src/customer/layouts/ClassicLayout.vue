@@ -22,7 +22,7 @@ import { useSession } from '../stores/session';
  * the width the theme gives the panel (container queries).
  */
 const session = useSession();
-const { tree, activeId, showIcons } = useNavigation();
+const { tree, activeId } = useNavigation();
 
 usePageTrail();
 
@@ -71,7 +71,7 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
             <div class="ag:p-4 ag:@3xl:hidden"><ProfileSummary compact /></div>
           </template>
           <div :class="['ag:hidden ag:@3xl:block', variant === 'divided' ? (session.layout.show_user_card ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : '') : 'ag:p-3']">
-            <AgNavMenu :items="tree" :active-id="activeId" :variant="variant" :show-icons="showIcons" :label="__('Account', 'wc-account-genius')" />
+            <AgNavMenu :items="tree" :active-id="activeId" :variant="variant" :label="__('Account', 'wc-account-genius')" />
           </div>
         </div>
         <MobileNav />
