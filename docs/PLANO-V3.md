@@ -403,6 +403,57 @@ O migrador é **idempotente** e **não apaga** as options da v2 até a 3.1, para
 - Documentação (docs.meumouse.com), changelog, assets da página do produto no MDS.
 - Release 3.0.0 pelo MDS + último release pelo JSON antigo (9.1).
 
+### Fase 9 — Login com Google (módulo `google_login`)
+
+Segue o molde do módulo `whatsapp_login`: um service é o único código que fala com o Google, as rotas usam o escopo `auth` com limite de tentativas, a sessão abre com `wp_set_auth_cookie` + `wp_login` e contas `manage_options` ficam de fora por padrão.
+
+**Decisões tomadas**
+
+1. **Módulo dedicado** `google_login`. A interface comum de provedores (`social_login`) só nasce quando chegar o segundo provedor.
+2. **Conta existente com o mesmo e-mail** é vinculada automaticamente quando o Google diz que o e-mail está verificado (`email_verified`). A opção `link_existing` permite trocar para "pedir a senha antes".
+3. **Cadastro pelo Google não exige o WhatsApp**, mesmo com `register_phone: required`: os hooks `Account_Genius/Auth/Register_*` recebem `source: google`, o módulo WhatsApp dispensa o número para cadastros externos e o `WhatsappVerifyBanner` pede depois.
+4. **Logo**: o "G" colorido oficial, como pedem as diretrizes de marca do Google (exceção à regra de tokens, como um asset de marca).
+5. **Fluxo**: OAuth 2.0 / OpenID Connect "authorization code" com PKCE, feito no servidor, com botão próprio (`AgButton`). O script do Google Identity Services fica de fora (código remoto, iframe que não aceita os tokens, One Tap depende de FedCM e cookies de terceiros); o One Tap pode entrar depois, como opção.
+
+**Fluxo**
+
+1. O cliente clica em "Continuar com Google": `POST /auth/google/start` (`remember`, `intent: login|link`). O servidor gera `state`, `code_verifier` e `nonce`, guarda num transient de uso único (10 min) e num cookie HttpOnly curto que liga o pedido ao navegador, e responde `{ url }`; o front faz `location.assign(url)`.
+2. O Google volta para `GET /wp-json/account-genius/v1/auth/google/callback`: o servidor valida o `state` contra o cookie, troca o `code` em `oauth2.googleapis.com/token` (`wp_remote_post`) e valida o `id_token` (`iss`, `aud`, `exp`, `nonce`, `email_verified`, `hd` quando há lista de domínios). Escopos `openid email profile`, sem refresh token; nenhum token do Google é guardado.
+3. Sessão aberta e 302 para a Minha Conta (ou para o retorno validado com `wp_validate_redirect`). Erros: `wc_add_notice` + 302, mostrados como toast pelo boot payload.
+4. Vincular pelo perfil: no REST o retorno do Google chega sem nonce (usuário 0), então o id do usuário fica no `state` (gravado em `start`, que tem nonce) e o retorno confere com `wp_validate_auth_cookie()` que é a mesma pessoa.
+
+**Qual conta abre**
+
+1. `sub` já vinculado (user meta `account_genius_google`: `sub`, e-mail, `linked_at`): entra.
+2. E-mail verificado de uma conta sem vínculo: segue `link_existing` (padrão: vincula e entra).
+3. Nenhuma conta: cria pelo `Auth_Service::register()`, respeitando `woocommerce_enable_myaccount_registration` e a opção `allow_register`; usuário e senha gerados, nome e sobrenome do token.
+4. `manage_options` bloqueado por padrão (filtro `Account_Genius/Google_Login/Allow_User`), para não contornar o 2FA dos administradores.
+
+**Backend**
+
+- `Modules/Google_Login/`: `Google_Login_Module`, `Google_Login_Service` e `Google_Client` (HTTP; endpoints num filtro, usado pelos testes).
+- Rotas `Auth/Google_Start`, `Auth/Google_Callback` e `Customer/Google_Link` (POST vincula, DELETE desvincula).
+- Tipos de campo novos no Settings, reutilizáveis: `secret` (só escrita: o GET devolve `{ set: true }`, salvar vazio mantém o valor, a exportação das Ferramentas omite; hoje o `Tools_Export` exporta todas as settings) e `copy` (só leitura, para a URI de redirecionamento que vai no Google Cloud).
+- Opções: `client_id`, `client_secret`, `button_position`, `allow_register`, `link_existing`, `allowed_domains` (Workspace), `import_name` (ligada), `import_avatar` (desligada: mais uma requisição e privacidade). Constantes `ACCOUNT_GENIUS_GOOGLE_CLIENT_ID` / `ACCOUNT_GENIUS_GOOGLE_CLIENT_SECRET` no wp-config têm prioridade.
+- `customer_config`: `ready` só com id, secret e HTTPS (ou localhost); logado, o estado do vínculo.
+- Exporter e eraser de privacidade (como `Customer/Phone.php`), limpeza do meta no `uninstall.php`, exemplo no `Preview_Data`.
+
+**Frontend**
+
+- `components/auth/GoogleButton.vue` (`AgButton` outline com o logo) e `AgDivider` "ou" na `LoginView`, no login e no cadastro, ao lado do WhatsApp.
+- Card "Contas conectadas" na `AccountView`: vincular e desvincular (`AgConfirmDialog`, que avisa para usar "Esqueci a senha" quando o cliente nunca definiu uma).
+- `customerApi.googleStart`, `googleLink`, `googleUnlink` e os tipos em `types.ts`.
+
+**Etapas**
+
+- **G1 — backend:** tipos de campo `secret` e `copy`, módulo, service, rotas e `tests/google-login-test.php` (Google simulado com `pre_http_request`: `state` inválido ou reutilizado, `aud`/`nonce` errados, token expirado, e-mail não verificado, domínio fora da lista, admin bloqueado, vínculo, criação, cadastro fechado).
+- **G2 — telas de login e cadastro:** botão, posição, erros como toast; teste Vitest do botão.
+- **G3 — perfil:** vincular e desvincular, privacidade, preview.
+- **G4 — fechamento:** AGENTS.md, `docs/extending.md` (hooks), documentação da API, traduções em `languages/manual/` (pt_BR, es_ES) e e2e com endpoint falso pelo filtro.
+- **Depois:** One Tap opcional, outros provedores (Apple, Facebook) e storefront headless do Headpress (na primeira versão o retorno sempre vai para a Minha Conta do WordPress).
+
+**Aceite:** um cliente novo cria a conta com o Google e cai no painel; um cliente com conta pelo e-mail entra com o Google e a conta fica vinculada; um administrador é recusado; vincular e desvincular funcionam pelo perfil; o client secret nunca aparece na API do admin nem na exportação.
+
 ---
 
 ## 12. Decisões a confirmar
@@ -425,3 +476,5 @@ O migrador é **idempotente** e **não apaga** as options da v2 até a 3.1, para
 | Sites v2 sem caminho de update | release ponte pelo JSON antigo + reativação automática da licença |
 | SEO/cache na Minha Conta | páginas já são `noindex` e privadas; `No_Cache` nas rotas REST |
 | Upload de SVG malicioso | sanitização no servidor, só para `manage_account_genius`, servido inline já limpo |
+| Login com Google tomando conta alheia (CSRF de login, e-mail não verificado) | `state` de uso único ligado ao navegador, PKCE, `nonce`, só e-mail verificado, admins fora por padrão |
+| Client secret do Google vazando | campo `secret` só de escrita, fora da exportação, ou constante no wp-config |
