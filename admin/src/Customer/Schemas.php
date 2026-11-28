@@ -183,9 +183,9 @@ class Schemas {
 	 */
 	public static function address(): array {
 		return array(
-			'type'    => array( 'type' => 'string', 'enum' => array( 'billing', 'shipping' ) ),
-			'country' => array( 'type' => 'string' ),
-			'fields'  => array(
+			'type'      => array( 'type' => 'string', 'enum' => array( 'billing', 'shipping' ) ),
+			'country'   => array( 'type' => 'string' ),
+			'fields'    => array(
 				'type'  => 'array',
 				'items' => array(
 					'type'       => 'object',
@@ -201,6 +201,25 @@ class Schemas {
 						'value'        => array( 'type' => 'string' ),
 						'reload'       => array( 'type' => 'boolean' ),
 					),
+				),
+			),
+			'notice'    => array( 'type' => 'string' ),
+			'options'   => array(
+				'type'  => 'array',
+				'items' => array(
+					'type'       => 'object',
+					'properties' => array(
+						'key'     => array( 'type' => 'string' ),
+						'label'   => array( 'type' => 'string' ),
+						'default' => array( 'type' => 'boolean' ),
+					),
+				),
+			),
+			'return_to' => array(
+				'type'       => array( 'object', 'null' ),
+				'properties' => array(
+					'endpoint' => array( 'type' => 'string' ),
+					'value'    => array( 'type' => 'string' ),
 				),
 			),
 		);
@@ -250,6 +269,17 @@ class Schemas {
 			),
 			'can_add' => array( 'type' => 'boolean' ),
 			'add_url' => array( 'type' => 'string' ),
+			'notices' => array(
+				'type'        => 'array',
+				'description' => 'After a change: what else changed (tone and message).',
+				'items'       => array(
+					'type'       => 'object',
+					'properties' => array(
+						'tone'    => array( 'type' => 'string' ),
+						'message' => array( 'type' => 'string' ),
+					),
+				),
+			),
 		);
 	}
 
@@ -265,11 +295,24 @@ class Schemas {
 
 		unset( $summary['date'] );
 
+		$summary['actions']['items']['properties']['confirm'] = array( 'type' => 'string', 'description' => 'Asked before following the link ("" for none).' );
+
 		return array_merge( $summary, array(
+			'name'         => array( 'type' => 'string', 'description' => 'First product, "and N more" when there are others.' ),
+			'current'      => array( 'type' => 'boolean', 'description' => 'Still runs (active, pending, on hold, pending cancellation).' ),
 			'recurring'    => array( 'type' => 'string' ),
 			'start'        => self::date(),
 			'next_payment' => self::date(),
 			'end'          => self::date(),
+			'trial_end'    => self::date(),
+			'manual'       => array( 'type' => 'boolean', 'description' => 'Renews manually (the customer pays each renewal).' ),
+			'gift'         => array(
+				'type'       => array( 'object', 'null' ),
+				'properties' => array(
+					'role' => array( 'type' => 'string', 'enum' => array( 'purchaser', 'recipient' ) ),
+					'name' => array( 'type' => 'string', 'description' => 'The other side: the recipient for the purchaser, the purchaser for the recipient.' ),
+				),
+			),
 		) );
 	}
 
@@ -281,15 +324,63 @@ class Schemas {
 	 * @return array
 	 */
 	public static function subscription(): array {
-		$order = self::order();
+		$order   = self::order();
+		$summary = self::subscription_summary();
+		$items   = $order['items'];
+		$related = self::order_summary();
 
-		return array_merge( self::subscription_summary(), array(
-			'items'            => $order['items'],
-			'totals'           => $order['totals'],
-			'payment_method'   => $order['payment_method'],
-			'billing_address'  => $order['billing_address'],
-			'shipping_address' => $order['shipping_address'],
-			'related_orders'   => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => self::order_summary() ) ),
+		$items['items']['properties']['line']    = array( 'type' => 'string', 'description' => 'Line total with the billing period.' );
+		$items['items']['properties']['actions'] = $summary['actions'];
+		$related['relation']                     = array(
+			'type'       => 'object',
+			'properties' => array(
+				'key'   => array( 'type' => 'string', 'enum' => array( 'parent', 'renewal', 'early_renewal', 'switch', 'resubscribe' ) ),
+				'label' => array( 'type' => 'string' ),
+			),
+		);
+
+		return array_merge( $summary, array(
+			'dates'                => array(
+				'type'  => 'array',
+				'items' => array(
+					'type'       => 'object',
+					'properties' => array(
+						'key'   => array( 'type' => 'string' ),
+						'label' => array( 'type' => 'string' ),
+						'date'  => self::date(),
+					),
+				),
+			),
+			'auto_renew'           => array(
+				'type'       => array( 'object', 'null' ),
+				'properties' => array(
+					'enabled'    => array( 'type' => 'boolean' ),
+					'can_toggle' => array( 'type' => 'boolean' ),
+					'staging'    => array( 'type' => 'boolean' ),
+				),
+			),
+			'items'                => $items,
+			'totals'               => $order['totals'],
+			'payment_method'       => $order['payment_method'],
+			'billing_address'      => $order['billing_address'],
+			'shipping_address'     => $order['shipping_address'],
+			'billing_email'        => $order['billing_email'],
+			'billing_phone'        => $order['billing_phone'],
+			'notes'                => $order['notes'],
+			'downloads'            => $order['downloads'],
+			'downloads_more'       => array( 'type' => 'boolean' ),
+			'related_orders'       => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => $related ) ),
+			'related_orders_total' => array( 'type' => 'integer' ),
+			'early_renewal'        => array(
+				'type'       => array( 'object', 'null' ),
+				'properties' => array(
+					'pay_url'      => array( 'type' => 'string', 'format' => 'uri' ),
+					'checkout_url' => array( 'type' => 'string', 'format' => 'uri' ),
+					'totals'       => array( 'type' => 'array' ),
+					'next_payment' => self::date(),
+					'payment'      => array( 'type' => 'string' ),
+				),
+			),
 		) );
 	}
 }

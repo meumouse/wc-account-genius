@@ -4,6 +4,8 @@ namespace MeuMouse\Account_Genius\Modules\Subscriptions;
 
 use MeuMouse\Account_Genius\Core\Container;
 use MeuMouse\Account_Genius\Modules\Abstract_Module;
+use MeuMouse\Account_Genius\Rest\Routes\Customer\Payment_Method_Subscriptions;
+use MeuMouse\Account_Genius\Rest\Routes\Customer\Subscription_Auto_Renew;
 use MeuMouse\Account_Genius\Rest\Routes\Customer\Subscription_Get;
 use MeuMouse\Account_Genius\Rest\Routes\Customer\Subscriptions_List;
 
@@ -11,8 +13,11 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * WooCommerce Subscriptions in the panel: the subscriptions list and detail render in Vue (instead
- * of the HTML of the plugin), with the actions Subscriptions offers (cancel, suspend, reactivate,
- * renew early, change payment method) as links it processes itself.
+ * of the HTML of the plugin), with everything its My Account pages offer: the actions (cancel,
+ * suspend, reactivate, resubscribe, renew early, change payment method or address) as links it
+ * processes itself, the auto-renew toggle, switching and removing items, dates, notes, downloads,
+ * related orders and gifts. Elsewhere in the panel (Panel_Integration): the subscriptions of an
+ * order, addresses and saved cards that update the subscriptions, notifications and search.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -113,6 +118,7 @@ class Subscriptions_Module extends Abstract_Module {
 	 */
 	public function register( Container $container ): void {
 		$container->set( 'customer.subscriptions', fn( Container $c ) => new Subscriptions_Service( $c->get( 'customer.orders' ) ) );
+		$container->set( 'subscriptions.panel', fn( Container $c ) => new Panel_Integration( $c->get( 'customer.subscriptions' ), $c->get( 'customer.payment_methods' ) ) );
 	}
 
 	/**
@@ -128,6 +134,8 @@ class Subscriptions_Module extends Abstract_Module {
 		add_filter( 'Account_Genius/Customer/Vue_Endpoints', $endpoints );
 		add_filter( 'Account_Genius/Customer/Endpoint_Keys', $endpoints );
 		add_filter( 'Account_Genius/Preview/Data', array( Subscriptions_Service::class, 'preview_data' ) );
+
+		account_genius()?->container()->get( 'subscriptions.panel' )->register_hooks();
 	}
 
 	/**
@@ -138,6 +146,6 @@ class Subscriptions_Module extends Abstract_Module {
 	 * @return string[]
 	 */
 	public function routes(): array {
-		return array( Subscriptions_List::class, Subscription_Get::class );
+		return array( Subscriptions_List::class, Subscription_Get::class, Subscription_Auto_Renew::class, Payment_Method_Subscriptions::class );
 	}
 }

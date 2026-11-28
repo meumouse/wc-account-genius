@@ -239,6 +239,18 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `Account_Genius/Whatsapp_Login/Verified`. Confirming only marks the number: Joinotify's order
   messages are unchanged. Every code step uses `components/auth/WhatsappCodeForm.vue` and
   `composables/useWhatsappCode.ts`.
+- **WooCommerce Subscriptions** (module `subscriptions`): `Modules\Subscriptions\Subscriptions_Service`
+  shapes the list and detail and runs the auto-renew toggle (POST /customer/subscriptions/{id}/auto-renew);
+  every other change is a link Subscriptions processes itself (status, items, switching, early
+  renewal: `early_renewal.pay_url` in the panel dialog), rebased on the subscription page and
+  unescaped by `link()`; `confirm` texts open `AgConfirmDialog` first. `Panel_Integration` does
+  what Subscriptions does on the classic pages but can't over REST (it reads `$_POST`/`$_GET`):
+  through `Account_Genius/Address/*` (a form opened with `?subscription=` updates that
+  subscription; the `update_all_subscriptions` option updates every active one),
+  `Account_Genius/Payment_Methods/*` (cards that renew subscriptions: counts, deletion moved to
+  another card or refused, POST /customer/payment-methods/{id}/subscriptions), order detail,
+  notifications and search. Gift recipients reach their subscriptions through `view_order`.
+  Links use the My Account page of the site, never `get_view_order_url()` (headless setups move it).
 - **Phone numbers** use `AgPhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
   formatting, mobile validation (`v-model:valid`). The library, its stylesheet and libphonenumber load
   on demand (never on the first screen); the widget sits in `.ag-raw` with theme-proof rules in

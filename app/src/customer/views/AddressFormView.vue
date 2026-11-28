@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useRouter } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
 import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
+import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgRadioGroup from '@/shared/ui/AgRadioGroup.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
@@ -22,6 +23,7 @@ import type { Address, AddressField } from '../types';
 const props = defineProps<{ type: 'billing' | 'shipping' }>();
 
 const session = useSession();
+const route = useRoute();
 const router = useRouter();
 const toasts = useToasts();
 const values = ref<Record<string, string>>({});
@@ -29,8 +31,17 @@ const errors = ref<Record<string, string>>({});
 const saving = ref(false);
 const reloading = ref(false);
 const address = ref<Address | null>(null);
+const options = ref<Record<string, boolean>>({});
 
-const { loading, error, reload } = useResource(async () => apply(await customerApi.address(props.type)), [() => props.type]);
+/**
+ * Where the form was opened from: the query of the page (e.g. `?subscription=123` from a
+ * subscription's "Change address"), passed to the API so modules can act on it.
+ */
+const context = computed<Record<string, string>>(() =>
+  Object.fromEntries(Object.entries(route.query).filter((entry): entry is [string, string] => typeof entry[1] === 'string')),
+);
+
+const { loading, error, reload } = useResource(async () => apply(await customerApi.address(props.type, '', context.value)), [() => props.type]);
 
 const title = computed(() => (props.type === 'billing' ? __('Billing address') : __('Shipping address')));
 const visible = computed(() => (address.value?.fields ?? []).filter((field) => field.type !== 'hidden'));
@@ -41,6 +52,7 @@ function apply(next: Address): Address {
 
   address.value = next;
   values.value = Object.fromEntries(next.fields.map((field) => [field.key, typed[field.key] ?? field.value]));
+  options.value = Object.fromEntries((next.options ?? []).map((option) => [option.key, options.value[option.key] ?? option.default]));
 
   return next;
 }
@@ -54,7 +66,7 @@ async function onCountry(field: AddressField): Promise<void> {
   reloading.value = true;
 
   try {
-    const next = await customerApi.address(props.type, values.value[field.key]);
+    const next = await customerApi.address(props.type, values.value[field.key], context.value);
     const state = next.fields.find((item) => item.key.endsWith('_state'));
 
     // A state of the previous country is meaningless now.
@@ -70,17 +82,28 @@ async function onCountry(field: AddressField): Promise<void> {
 
 watch(
   () => props.type,
-  () => (values.value = {}),
+  () => {
+    values.value = {};
+    options.value = {};
+  },
 );
+
+/** Where the form leaves to (back, cancel, after saving): the page a module named, or the addresses. */
+const backPath = computed(() => {
+  const target = address.value?.return_to;
+
+  return target ? session.endpointPath(target.endpoint, target.value) : session.endpointPath('edit-address');
+});
 
 async function save(): Promise<void> {
   saving.value = true;
   errors.value = {};
 
   try {
-    await customerApi.saveAddress(props.type, values.value);
+    address.value = await customerApi.saveAddress(props.type, values.value, context.value, options.value);
+
     toasts.success(__('Address changed successfully.'));
-    router.push(session.endpointPath('edit-address'));
+    router.push(backPath.value);
   } catch (reason) {
     if (reason instanceof ApiError) {
       errors.value = reason.fields;
@@ -95,9 +118,10 @@ async function save(): Promise<void> {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="address-form">
-    <AgPageHeader :title="title" back @back="router.push(session.endpointPath('edit-address'))" />
+    <AgPageHeader :title="title" back @back="router.push(backPath)" />
 
     <ViewState :loading="loading" :error="error" :lines="6" @retry="reload">
+      <AgNotice v-if="address?.notice" tone="info" class="ag:mb-4">{{ address.notice }}</AgNotice>
       <AgCard>
         <form class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2" :aria-busy="reloading" @submit.prevent="save">
           <div v-for="field in visible" :key="field.key" :class="field.width === 'half' ? '' : 'ag:@2xl:col-span-2'">
@@ -121,8 +145,11 @@ async function save(): Promise<void> {
               />
             </AgFormField>
           </div>
+          <div v-for="option in address?.options ?? []" :key="option.key" class="ag:@2xl:col-span-2" data-ag-widget="address-option">
+            <AgCheckbox v-model="options[option.key]" :label="option.label" />
+          </div>
           <div class="ag:flex ag:justify-end ag:gap-2 ag:@2xl:col-span-2">
-            <AgButton variant="ghost" :to="session.endpointPath('edit-address')">{{ __('Cancel') }}</AgButton>
+            <AgButton variant="ghost" :to="backPath">{{ __('Cancel') }}</AgButton>
             <AgButton type="submit" :loading="saving" :disabled="reloading">{{ __('Save address') }}</AgButton>
           </div>
         </form>

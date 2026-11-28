@@ -21,6 +21,12 @@ export interface Address {
   type: 'billing' | 'shipping';
   country: string;
   fields: AddressField[];
+  /** What saving does (e.g. it updates a subscription too). */
+  notice?: string;
+  /** Checkboxes shown under the fields; their state goes back with the save. */
+  options?: { key: string; label: string; default: boolean }[];
+  /** After a save: where to go instead of the addresses page. */
+  return_to?: { endpoint: string; value: string } | null;
 }
 
 export interface AccountDetails {
@@ -99,6 +105,8 @@ export interface PaymentMethods {
   methods: PaymentMethod[];
   can_add: boolean;
   add_url: string;
+  /** After a change: what else changed (e.g. the subscriptions now renew with another card). */
+  notices?: { tone: 'success' | 'info' | 'error'; message: string }[];
 }
 
 /** Change between the last 30 days and the 30 before (percent, null without a base). */

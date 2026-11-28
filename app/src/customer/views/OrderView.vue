@@ -117,6 +117,23 @@ const stopped = computed(() => {
         <AgCard v-if="order.notes.length" :title="__('Order updates')">
           <AgTimeline :items="order.notes.map((note, index) => ({ id: note.id, title: note.date.formatted, text: note.content, highlight: index === 0 }))" />
         </AgCard>
+
+        <AgCard v-if="order.subscriptions?.length" :title="__('Related subscriptions')" data-ag-widget="order-subscriptions">
+          <ul class="ag:divide-y ag:divide-border">
+            <li v-for="subscription in order.subscriptions" :key="subscription.id" class="ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:py-3 ag:first:pt-0 ag:last:pb-0">
+              <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col ag:gap-0.5">
+                <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
+                  <span class="ag:font-medium ag:text-text">{{ sprintf(__('Subscription #%s'), subscription.number) }}</span>
+                  <AgBadge :tone="subscription.status.tone">{{ subscription.status.label }}</AgBadge>
+                </p>
+                <p class="ag:text-sm ag:text-muted">
+                  {{ subscription.recurring }}<template v-if="subscription.next_payment"> · {{ sprintf(__('Next payment: %s'), subscription.next_payment.formatted) }}</template>
+                </p>
+              </div>
+              <AgButton :to="session.endpointPath('view-subscription', subscription.id)" variant="outline" size="sm" icon-end="chevron-right">{{ __('View') }}</AgButton>
+            </li>
+          </ul>
+        </AgCard>
       </template>
     </ViewState>
   </div>

@@ -7,11 +7,12 @@ import { customerApi } from '../../api';
 import { __, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
 import { useSession } from '../../stores/session';
-import type { Download, OrderSummary } from '../../types';
+import type { Download, OrderSummary, SubscriptionSummary } from '../../types';
 
 /**
  * Search of the panel: a field-like button (an icon on small screens) and Ctrl K / ⌘K open the
- * command palette. Pages come from the navigation; orders and downloads from GET /customer/search.
+ * command palette. Pages come from the navigation; orders, downloads and (Subscriptions module)
+ * subscriptions from GET /customer/search.
  */
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
 
@@ -22,6 +23,7 @@ const query = ref('');
 const loading = ref(false);
 const orders = ref<OrderSummary[]>([]);
 const downloads = ref<Download[]>([]);
+const subscriptions = ref<SubscriptionSummary[]>([]);
 const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent);
 
 let timer = 0;
@@ -35,6 +37,7 @@ watch(query, (value) => {
   if (term.length < 2) {
     orders.value = [];
     downloads.value = [];
+    subscriptions.value = [];
     loading.value = false;
 
     return;
@@ -50,10 +53,12 @@ watch(query, (value) => {
       if (current === ticket) {
         orders.value = result.orders;
         downloads.value = result.downloads;
+        subscriptions.value = result.subscriptions ?? [];
       }
     } catch {
       orders.value = [];
       downloads.value = [];
+      subscriptions.value = [];
     } finally {
       if (current === ticket) {
         loading.value = false;
@@ -78,6 +83,16 @@ const groups = computed<CommandGroup[]>(() => {
         description: `${order.date?.formatted ?? ''} · ${order.status.label} · ${order.total.formatted}`,
         icon: 'cart',
         to: session.endpointPath('view-order', order.id),
+      })),
+    },
+    {
+      label: __('Subscriptions'),
+      items: subscriptions.value.map((subscription) => ({
+        id: `subscription-${subscription.id}`,
+        label: sprintf(__('Subscription #%s'), subscription.number),
+        description: [subscription.name, subscription.status.label, subscription.recurring].filter(Boolean).join(' · '),
+        icon: 'repeat',
+        to: session.endpointPath('view-subscription', subscription.id),
       })),
     },
     {

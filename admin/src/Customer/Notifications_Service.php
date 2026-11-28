@@ -230,7 +230,7 @@ class Notifications_Service {
 			return;
 		}
 
-		$this->push( (int) $order->get_customer_id(), array(
+		$notification = array(
 			'type'  => 'order_note',
 			/* translators: %s: order number */
 			'title' => sprintf( __( 'New update on order #%s', 'wc-account-genius' ), $order->get_order_number() ),
@@ -238,7 +238,19 @@ class Notifications_Service {
 			'url'   => $order->get_view_order_url(),
 			'icon'  => 'message',
 			'tone'  => 'info',
-		) );
+		);
+
+		/**
+		 * Filter the notification of a note the store sent the customer. The order may be another
+		 * order type (a subscription): modules adjust the title for theirs.
+		 *
+		 * @since 3.0.0
+		 * @param array    $notification Title, text, url, icon, tone and type.
+		 * @param WC_Order $order Order (or another order type).
+		 */
+		$notification = (array) apply_filters( 'Account_Genius/Notifications/Customer_Note', $notification, $order );
+
+		$this->push( (int) $order->get_customer_id(), $notification );
 	}
 
 	/**

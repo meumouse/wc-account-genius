@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Rest\Routes\Customer;
 
+use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Schemas;
 use MeuMouse\Account_Genius\Rest\Abstract_Route;
 use WP_Error;
@@ -82,6 +83,16 @@ class Address_Update extends Abstract_Route {
 			return new WP_Error( 'account_genius_invalid_param', __( 'The request body must be a JSON object.', 'wc-account-genius' ), array( 'status' => 400 ) );
 		}
 
-		return $this->container->get( 'customer.addresses' )->save( get_current_user_id(), (string) $request['type'], $body );
+		$options = array();
+
+		foreach ( (array) ( $body['options'] ?? array() ) as $key => $checked ) {
+			$options[ sanitize_key( (string) $key ) ] = (bool) $checked;
+		}
+
+		$context = Address_Service::context( $body['context'] ?? array() );
+
+		unset( $body['options'], $body['context'] );
+
+		return $this->container->get( 'customer.addresses' )->save( get_current_user_id(), (string) $request['type'], $body, $context, $options );
 	}
 }

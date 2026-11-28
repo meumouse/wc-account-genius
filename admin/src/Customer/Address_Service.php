@@ -73,9 +73,11 @@ class Address_Service {
 	 * @param int    $user_id User id.
 	 * @param string $type billing or shipping.
 	 * @param string $country Country to build the fields for ('' for the saved one).
+	 * @param array  $context Where the form was opened from (the page's query, e.g. `subscription`),
+	 *                        for modules (see self::context()).
 	 * @return array|WP_Error
 	 */
-	public function get( int $user_id, string $type, string $country = '' ): array|WP_Error {
+	public function get( int $user_id, string $type, string $country = '', array $context = array() ): array|WP_Error {
 		if ( ! in_array( $type, $this->enabled_types(), true ) ) {
 			return new WP_Error( 'account_genius_not_found', __( 'Unknown address type.', 'wc-account-genius' ), array( 'status' => 404 ) );
 		}
@@ -90,11 +92,53 @@ class Address_Service {
 			$fields[] = $this->shape_field( (string) $key, (array) $field, $this->value( $customer, (string) $key ), $country, $countries );
 		}
 
-		return array(
-			'type'    => $type,
-			'country' => $country,
-			'fields'  => $fields,
+		$address = array(
+			'type'      => $type,
+			'country'   => $country,
+			'fields'    => $fields,
+			'notice'    => '',
+			'options'   => array(),
+			'return_to' => null,
 		);
+
+		/**
+		 * Filter an address form of the panel. Modules prefill values (`fields[].value`), explain what
+		 * saving does (`notice`), add checkboxes shown under the fields (`options`: key, label and
+		 * default; their state comes back to `Account_Genius/Address/Saved`) and send the customer
+		 * back somewhere else than the addresses page, on leaving and after saving (`return_to`: an
+		 * endpoint and its value, e.g. `array( 'endpoint' => 'view-subscription', 'value' => '123' )`).
+		 * After a save the context has `saved`.
+		 *
+		 * @since 3.0.0
+		 * @param array  $address Address form.
+		 * @param int    $user_id Customer.
+		 * @param string $type billing or shipping.
+		 * @param array  $context Context (self::context()).
+		 */
+		return (array) apply_filters( 'Account_Genius/Address/Response', $address, $user_id, $type, $context );
+	}
+
+	/**
+	 * Context of an address form: up to ten `key => text` pairs (the query of the page the form was
+	 * opened on), sanitized.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param mixed $context Raw context.
+	 * @return array<string, string>
+	 */
+	public static function context( $context ): array {
+		$clean = array();
+
+		foreach ( is_array( $context ) ? array_slice( $context, 0, 10, true ) : array() as $key => $value ) {
+			$key = sanitize_key( (string) $key );
+
+			if ( '' !== $key && is_scalar( $value ) ) {
+				$clean[ $key ] = sanitize_text_field( (string) $value );
+			}
+		}
+
+		return $clean;
 	}
 
 	/**
@@ -105,9 +149,11 @@ class Address_Service {
 	 * @param int    $user_id User id.
 	 * @param string $type billing or shipping.
 	 * @param array  $input Values keyed by field key (e.g. billing_first_name).
+	 * @param array  $context Context of the form (self::context()).
+	 * @param array  $options Checked state of the form's options (key => bool).
 	 * @return array|WP_Error The saved address, or 422 with the invalid fields.
 	 */
-	public function save( int $user_id, string $type, array $input ): array|WP_Error {
+	public function save( int $user_id, string $type, array $input, array $context = array(), array $options = array() ): array|WP_Error {
 		if ( ! in_array( $type, $this->enabled_types(), true ) ) {
 			return new WP_Error( 'account_genius_not_found', __( 'Unknown address type.', 'wc-account-genius' ), array( 'status' => 404 ) );
 		}
@@ -167,7 +213,20 @@ class Address_Service {
 
 		do_action( 'woocommerce_customer_save_address', $user_id, $type, $values, $customer ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
 
-		return $this->get( $user_id, $type );
+		/**
+		 * An address was saved from the panel. Modules act on the form's context and options here
+		 * (the Subscriptions module updates the addresses of the customer's subscriptions).
+		 *
+		 * @since 3.0.0
+		 * @param int    $user_id Customer.
+		 * @param string $type billing or shipping.
+		 * @param array  $values Saved values keyed by field key.
+		 * @param array  $context Context of the form.
+		 * @param array  $options Checked state of the form's options (key => bool).
+		 */
+		do_action( 'Account_Genius/Address/Saved', $user_id, $type, $values, $context, $options );
+
+		return $this->get( $user_id, $type, '', array_merge( $context, array( 'saved' => '1' ) ) );
 	}
 
 	/**

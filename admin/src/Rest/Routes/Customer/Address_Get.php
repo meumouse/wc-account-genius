@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Rest\Routes\Customer;
 
+use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Schemas;
 use MeuMouse\Account_Genius\Rest\Abstract_Route;
 use WP_Error;
@@ -46,6 +47,7 @@ class Address_Get extends Abstract_Route {
 	public function args(): array {
 		return array(
 			'country' => array( 'type' => 'string', 'pattern' => '^[A-Z]{0,2}$', 'default' => '' ),
+			'context' => array( 'type' => 'object', 'default' => array(), 'description' => 'Query of the page the form was opened on (e.g. subscription), for modules.' ),
 		);
 	}
 
@@ -69,6 +71,6 @@ class Address_Get extends Abstract_Route {
 	 * @return array|WP_Error
 	 */
 	public function handle( WP_REST_Request $request ) {
-		return $this->container->get( 'customer.addresses' )->get( get_current_user_id(), (string) $request['type'], (string) $request['country'] );
+		return $this->container->get( 'customer.addresses' )->get( get_current_user_id(), (string) $request['type'], (string) $request['country'], Address_Service::context( $request['context'] ) );
 	}
 }

@@ -16,6 +16,7 @@ defineProps<{ order: OrderSummary; to: string }>();
       <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
         <span class="ag:font-semibold ag:text-text">{{ sprintf(__('Order #%s'), order.number) }}</span>
         <AgBadge :tone="order.status.tone">{{ order.status.label }}</AgBadge>
+        <slot name="tags" />
       </p>
       <p class="ag:mt-1 ag:text-sm ag:text-muted">
         {{ order.date?.formatted }} · {{ sprintf(_n('%d item', '%d items', order.item_count), order.item_count) }}

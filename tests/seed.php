@@ -11,9 +11,11 @@
  * year in every status (pending, failed, on hold, processing, completed, cancelled, refunded and
  * partly refunded), shipping and tracking numbers, order notes, a coupon, downloadable products,
  * saved cards (one valid, one expiring, one expired), notifications, signed-in devices, a help
- * tab built from sections and, with WooCommerce Subscriptions, subscriptions. It turns the panel
- * features on (notifications, search, devices, privacy requests) after backing up the plugin
- * options. Running it again replaces the previous demo data. `clean` removes everything it made
+ * tab built from sections and, with WooCommerce Subscriptions, subscriptions in every state (active
+ * with two items, renewals and a note; in a free trial; on hold; ending; cancelled). It turns the
+ * panel features on (notifications, search, devices, privacy requests) and the Subscriptions
+ * features the panel shows (early renewal in a dialog, the auto-renew toggle) after backing up
+ * those options. Running it again replaces the previous demo data. `clean` removes everything it made
  * and restores the options. Emails are not sent while it runs.
  *
  * @since 3.0.0
@@ -31,7 +33,13 @@ const ACCOUNT_GENIUS_SEED_COUPON    = 'agseed10';
 const ACCOUNT_GENIUS_SEED_BACKUP    = 'account_genius_seed_backup';
 const ACCOUNT_GENIUS_SEED_DIRECTORY = 'account_genius_seed_download_directory';
 const ACCOUNT_GENIUS_SEED_MISSING   = '__account_genius_missing__';
-const ACCOUNT_GENIUS_SEED_OPTIONS   = array( 'account_genius_settings', 'account_genius_tabs' );
+const ACCOUNT_GENIUS_SEED_OPTIONS   = array(
+	'account_genius_settings',
+	'account_genius_tabs',
+	'woocommerce_subscriptions_enable_early_renewal',
+	'woocommerce_subscriptions_enable_early_renewal_via_modal',
+	'woocommerce_subscriptions_enable_auto_renewal_toggle',
+);
 
 /**
  * Print one line of progress.
@@ -651,7 +659,15 @@ function account_genius_seed_tabs(): void {
 }
 
 /**
- * Subscriptions (WooCommerce Subscriptions only): an active monthly one and one on hold.
+ * Subscriptions (WooCommerce Subscriptions only), newest first in the panel:
+ *
+ * - active, monthly, two items (so one can be removed), an initial order, two renewals and a note;
+ * - active, in a free trial that ends in ten days;
+ * - on hold, yearly (the dashboard asks to renew it);
+ * - pending cancellation, ending in twenty days;
+ * - cancelled (the "Ended" tab, with "Resubscribe").
+ *
+ * They renew manually: the dev site has no gateway that charges automatically.
  *
  * @param int                $user_id Customer.
  * @param WC_Product_Simple[] $products Products.
@@ -662,17 +678,31 @@ function account_genius_seed_subscriptions( int $user_id, array $products ): ?in
 		return null;
 	}
 
+	update_option( 'woocommerce_subscriptions_enable_early_renewal', 'yes' );
+	update_option( 'woocommerce_subscriptions_enable_early_renewal_via_modal', 'yes' );
+	update_option( 'woocommerce_subscriptions_enable_auto_renewal_toggle', 'yes' );
+
 	$addresses = account_genius_seed_addresses();
+	$days      = fn( int $days ) => gmdate( 'Y-m-d H:i:s', time() + $days * DAY_IN_SECONDS );
+	$specs     = array(
+		'cancelled'      => array( 'items' => array( 'notebook' ), 'period' => 'year', 'start' => -420, 'dates' => array() ),
+		'pending-cancel' => array( 'items' => array( 'mug' ), 'period' => 'month', 'start' => -200, 'dates' => array( 'end' => 20 ) ),
+		'on-hold'        => array( 'items' => array( 'lamp' ), 'period' => 'year', 'start' => -300, 'dates' => array( 'next_payment' => 65 ) ),
+		'trial'          => array( 'items' => array( 'presets' ), 'period' => 'month', 'start' => -20, 'dates' => array( 'trial_end' => 10, 'next_payment' => 10 ) ),
+		'active'         => array( 'items' => array( 'bottle', 'notebook' ), 'period' => 'month', 'start' => -120, 'dates' => array( 'next_payment' => 12 ) ),
+	);
 	$count     = 0;
 
-	foreach ( array( array( 'active', 'bottle', 'month', 120 ), array( 'on-hold', 'notebook', 'year', 300 ) ) as $spec ) {
-		$start        = time() - $spec[3] * DAY_IN_SECONDS;
+	foreach ( $specs as $state => $spec ) {
+		$start        = time() + $spec['start'] * DAY_IN_SECONDS;
+		$parent       = wc_create_order( array( 'customer_id' => $user_id ) );
 		$subscription = wcs_create_subscription( array(
 			'customer_id'      => $user_id,
 			'status'           => 'pending',
-			'billing_period'   => $spec[2],
+			'billing_period'   => $spec['period'],
 			'billing_interval' => 1,
 			'start_date'       => gmdate( 'Y-m-d H:i:s', $start ),
+			'order_id'         => $parent instanceof WC_Order ? $parent->get_id() : 0,
 		) );
 
 		if ( is_wp_error( $subscription ) ) {
@@ -680,16 +710,91 @@ function account_genius_seed_subscriptions( int $user_id, array $products ): ?in
 			continue;
 		}
 
-		$subscription->add_product( $products[ $spec[1] ], 1 );
+		foreach ( $spec['items'] as $key ) {
+			$subscription->add_product( $products[ $key ], 1 );
+
+			if ( $parent instanceof WC_Order ) {
+				$parent->add_product( $products[ $key ], 1 );
+			}
+		}
+
 		$subscription->set_address( $addresses['billing'], 'billing' );
 		$subscription->set_address( $addresses['shipping'], 'shipping' );
+		$subscription->set_requires_manual_renewal( true );
 		$subscription->calculate_totals();
-		$subscription->update_dates( array( 'next_payment' => gmdate( 'Y-m-d H:i:s', strtotime( 'month' === $spec[2] ? '+12 days' : '+65 days' ) ) ) );
-		$subscription->update_status( $spec[0] );
+
+		if ( $parent instanceof WC_Order ) {
+			$parent->set_address( $addresses['billing'], 'billing' );
+			$parent->set_address( $addresses['shipping'], 'shipping' );
+			$parent->set_date_created( $start );
+			$parent->calculate_totals();
+			$parent->set_status( 'completed' );
+			$parent->save();
+		}
+
+		$dates = array();
+
+		foreach ( $spec['dates'] as $type => $offset ) {
+			$dates[ $type ] = $days( $offset );
+		}
+
+		try {
+			account_genius_seed_subscription_state( $subscription, $state, $dates );
+		} catch ( Exception $exception ) {
+			WP_CLI::warning( sprintf( 'Subscription #%d (%s): %s', $subscription->get_id(), $state, $exception->getMessage() ) );
+		}
+
 		++$count;
 	}
 
 	return $count;
+}
+
+/**
+ * Put a seeded subscription in its state, with its dates, renewals and note.
+ *
+ * @param WC_Subscription $subscription Subscription (pending).
+ * @param string          $state active, trial, on-hold, pending-cancel or cancelled.
+ * @param array           $dates Dates to set (UTC, MySQL format).
+ * @return void
+ */
+function account_genius_seed_subscription_state( WC_Subscription $subscription, string $state, array $dates ): void {
+	$end = $dates['end'] ?? '';
+
+	unset( $dates['end'] );
+
+	if ( $dates ) {
+		$subscription->update_dates( $dates );
+	}
+
+	$subscription->update_status( 'active' );
+
+	if ( 'on-hold' === $state ) {
+		$subscription->update_status( 'on-hold' );
+	}
+
+	if ( 'active' === $state ) {
+		foreach ( array( -60, -30 ) as $offset ) {
+			$renewal = wcs_create_renewal_order( $subscription );
+
+			if ( $renewal instanceof WC_Order ) {
+				$renewal->set_date_created( time() + $offset * DAY_IN_SECONDS );
+				$renewal->set_status( 'completed' );
+				$renewal->save();
+			}
+		}
+
+		$subscription->add_order_note( 'Your next box ships with a new seasonal blend. Thanks for staying with us!', 1 );
+	}
+
+	if ( 'pending-cancel' === $state ) {
+		$subscription->update_dates( array( 'next_payment' => $end ) );
+		$subscription->update_status( 'pending-cancel' );
+	}
+
+	if ( 'cancelled' === $state ) {
+		$subscription->update_status( 'cancelled' );
+	}
 }
 
 /**

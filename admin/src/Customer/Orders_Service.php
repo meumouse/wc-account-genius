@@ -252,7 +252,7 @@ class Orders_Service {
 			);
 		}
 
-		return array_merge( $this->summary( $order ), array(
+		$detail = array_merge( $this->summary( $order ), array(
 			'items'            => $items,
 			'totals'           => $totals,
 			'payment_method'   => $order->get_payment_method_title(),
@@ -268,6 +268,17 @@ class Orders_Service {
 			'documents'        => $this->documents( $order ),
 			'invoices'         => $this->invoices( $order ),
 		) );
+
+		/**
+		 * Filter the detail of an order in the panel (GET /customer/orders/{id}). Modules add their
+		 * data here: the Subscriptions module adds `subscriptions`, the subscriptions the order created
+		 * or renewed.
+		 *
+		 * @since 3.0.0
+		 * @param array    $detail Order detail.
+		 * @param WC_Order $order Order.
+		 */
+		return (array) apply_filters( 'Account_Genius/Orders/Detail', $detail, $order );
 	}
 
 	/**
@@ -377,6 +388,7 @@ class Orders_Service {
 		 */
 		return array_values( (array) apply_filters( 'Account_Genius/Orders/Documents', array(), $order ) );
 	}
+
 	/**
 	 * Invoices of an order that plugins offer (fiscal notes from an ERP, PDF invoices), each shown
 	 * as a card with its number, date, reference to copy (an access key) and files.
@@ -559,7 +571,7 @@ class Orders_Service {
 	 * @param WC_Order_Item_Product $item Item.
 	 * @return array<int, array{label: string, value: string}>
 	 */
-	private function item_meta( WC_Order_Item_Product $item ): array {
+	public function item_meta( WC_Order_Item_Product $item ): array {
 		$meta = array();
 
 		foreach ( $item->get_all_formatted_meta_data() as $entry ) {
@@ -580,7 +592,7 @@ class Orders_Service {
 	 * @param WC_Order $order Order.
 	 * @return array[]
 	 */
-	private function downloads( WC_Order $order ): array {
+	public function downloads( WC_Order $order ): array {
 		return array_map( fn( $download ) => Downloads_Service::shape( $download ), array_values( $order->get_downloadable_items() ) );
 	}
 

@@ -22,8 +22,28 @@ msgstr ""
 msgid "%1$d of %2$d sites"
 msgstr ""
 
+#. translators: 1: number of subscriptions, 2: payment method (e.g. "Visa ending in 4242")
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:365
+msgid "%1$d subscription now renews with your %2$s."
+msgid_plural "%1$d subscriptions now renew with your %2$s."
+msgstr[0] ""
+msgstr[1] ""
+
+#: app/src/customer/views/PaymentMethodsView.vue:143
+msgid "%1$d subscription renews with another saved card. Renew it with your %2$s from now on?"
+msgid_plural "%1$d subscriptions renew with other saved cards. Renew them with your %2$s from now on?"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of subscriptions, 2: the other payment method (e.g. "Visa ending in 4242")
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:251
+msgid "%1$d subscription renews with this payment method. It will renew with your %2$s from now on."
+msgid_plural "%1$d subscriptions renew with this payment method. They will renew with your %2$s from now on."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: card brand, 2: last digits
-#: admin/src/Frontend/Preview_Data.php:473
+#: admin/src/Frontend/Preview_Data.php:474
 msgid "%1$s ending in %2$s"
 msgstr ""
 
@@ -49,7 +69,7 @@ msgstr[1] ""
 msgid "%d downloads left"
 msgstr ""
 
-#: app/src/shared/ui/AgOrderCard.vue:21
+#: app/src/shared/ui/AgOrderCard.vue:22
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] ""
@@ -63,13 +83,25 @@ msgstr ""
 msgid "%d properties, outlined in the preview."
 msgstr ""
 
+#. translators: %d: number of subscriptions
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:253
+msgid "%d subscription renews with this payment method and will need a new one."
+msgid_plural "%d subscriptions renew with this payment method and will need a new one."
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: %s: price
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:199
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:343
 msgid "%s / month"
 msgstr ""
 
+#. translators: %s: price
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:345
+msgid "%s / year"
+msgstr ""
+
 #. translators: %s: time difference, e.g. "5 mins"
-#: admin/src/Customer/Notifications_Service.php:143 admin/src/Frontend/Preview_Data.php:411
+#: admin/src/Customer/Notifications_Service.php:143 admin/src/Frontend/Preview_Data.php:412
 msgid "%s ago"
 msgstr ""
 
@@ -82,12 +114,12 @@ msgid "%s enabled."
 msgstr ""
 
 #. translators: %s: field label
-#: admin/src/Customer/Account_Service.php:100 admin/src/Customer/Address_Service.php:128
+#: admin/src/Customer/Account_Service.php:100 admin/src/Customer/Address_Service.php:174
 msgid "%s is a required field."
 msgstr ""
 
 #. translators: %s: field label
-#: admin/src/Customer/Address_Service.php:298 admin/src/Customer/Address_Service.php:312
+#: admin/src/Customer/Address_Service.php:357 admin/src/Customer/Address_Service.php:371
 msgid "%s is not valid."
 msgstr ""
 
@@ -105,6 +137,14 @@ msgstr ""
 
 #: admin/src/Appearance/Layout_Schema.php:180
 msgid "8 seconds"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:90
+msgid "A gift for %s."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:90
+msgid "A gift from %s."
 msgstr ""
 
 #: app/src/admin/components/TabEditor.vue:149
@@ -212,7 +252,7 @@ msgstr ""
 msgid "Activations"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:196 admin/src/Tools/Tools_Service.php:186 app/src/admin/pages/license/LicenseStatusCard.vue:34
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:351 admin/src/Tools/Tools_Service.php:186 app/src/admin/pages/license/LicenseStatusCard.vue:34 app/src/customer/views/SubscriptionsView.vue:30
 msgid "Active"
 msgstr ""
 
@@ -274,7 +314,7 @@ msgstr ""
 msgid "Add number"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:51
+#: app/src/customer/views/PaymentMethodsView.vue:96
 msgid "Add payment method"
 msgstr ""
 
@@ -302,7 +342,7 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
-#: app/src/customer/views/AddressFormView.vue:82
+#: app/src/customer/views/AddressFormView.vue:105
 msgid "Address changed successfully."
 msgstr ""
 
@@ -322,7 +362,7 @@ msgstr ""
 msgid "Admin layout pieces"
 msgstr ""
 
-#: app/src/customer/views/OrdersView.vue:140
+#: app/src/customer/views/OrdersView.vue:140 app/src/customer/views/SubscriptionsView.vue:32
 msgid "All"
 msgstr ""
 
@@ -374,7 +414,7 @@ msgstr ""
 msgid "Any date"
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:496
+#: admin/src/Frontend/Preview_Data.php:497
 msgid "Apartment 4B"
 msgstr ""
 
@@ -406,6 +446,10 @@ msgstr ""
 msgid "Are you sure you want to log out?"
 msgstr ""
 
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:575
+msgid "Are you sure you want to remove this item from your subscription?"
+msgstr ""
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:194
 msgid "As it appears on invoices."
 msgstr ""
@@ -420,6 +464,26 @@ msgstr ""
 
 #: admin/src/Rest/Middleware/Capability.php:38
 msgid "Authentication required."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:205 app/src/customer/views/SubscriptionView.vue:218
+msgid "Automatic renewal"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:164
+msgid "Automatic renewal can't be changed for this subscription."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:173 app/src/customer/views/SubscriptionView.vue:209
+msgid "Automatic renewal can't be turned on while the store is in staging mode."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:157
+msgid "Automatic renewal turned off. You will pay each renewal yourself."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:157
+msgid "Automatic renewal turned on."
 msgstr ""
 
 #: app/src/customer/components/shell/ColorSchemeToggle.vue:16
@@ -510,7 +574,7 @@ msgstr ""
 msgid "Base font size"
 msgstr ""
 
-#: admin/src/Customer/Orders_Service.php:292 admin/src/Frontend/Preview_Data.php:435
+#: admin/src/Customer/Orders_Service.php:307 admin/src/Frontend/Preview_Data.php:436
 msgid "Being prepared"
 msgstr ""
 
@@ -518,8 +582,12 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:545 app/src/customer/views/AccountView.vue:200 app/src/customer/views/AddressFormView.vue:35 app/src/customer/views/OrderView.vue:91 app/src/customer/views/SubscriptionView.vue:76
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:200 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
 msgid "Billing address"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:195
+msgid "Billing address updated by the subscriber from their account page."
 msgstr ""
 
 #: admin/src/Tools/Tools_Service.php:181
@@ -554,6 +622,16 @@ msgstr ""
 msgid "Borders"
 msgstr ""
 
+#. translators: %s: subscription number
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:144
+msgid "Both the billing address of subscription #%s and your default billing address for future purchases will be updated."
+msgstr ""
+
+#. translators: %s: subscription number
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:146
+msgid "Both the shipping address of subscription #%s and your default shipping address for future purchases will be updated."
+msgstr ""
+
 #: admin/src/Appearance/Layout_Schema.php:103
 msgid "Bottom bar"
 msgstr ""
@@ -586,7 +664,7 @@ msgstr ""
 msgid "Breadcrumb"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:244 app/src/customer/views/DashboardView.vue:215 app/src/customer/views/DownloadsView.vue:50 app/src/customer/views/OrdersView.vue:195 app/src/customer/views/SubscriptionsView.vue:30
+#: app/src/admin/pages/ComponentCatalogPage.vue:244 app/src/customer/views/DashboardView.vue:215 app/src/customer/views/DownloadsView.vue:50 app/src/customer/views/OrdersView.vue:195 app/src/customer/views/SubscriptionsView.vue:80
 msgid "Browse products"
 msgstr ""
 
@@ -610,15 +688,31 @@ msgstr ""
 msgid "Buy again"
 msgstr ""
 
+#: app/src/customer/views/SubscriptionView.vue:101
+msgid "By renewing your subscription early, your next payment will be on %s."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:102
+msgid "By renewing your subscription early, your scheduled payment on %s will be cancelled."
+msgstr ""
+
 #: app/src/admin/components/SectionsEditor.vue:24
 msgid "Call to action"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:206 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:336 app/src/customer/views/AccountView.vue:355 app/src/customer/views/AddressFormView.vue:125 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:336 app/src/customer/views/AccountView.vue:355 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:67 app/src/admin/pages/ComponentCatalogPage.vue:184 app/src/customer/views/OrdersView.vue:143
+#: app/src/customer/views/SubscriptionView.vue:109
+msgid "Cancel subscription"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:109
+msgid "Cancel this subscription?"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:373 app/src/admin/pages/ComponentCatalogPage.vue:67 app/src/admin/pages/ComponentCatalogPage.vue:184 app/src/customer/views/OrdersView.vue:143
 msgid "Cancelled"
 msgstr ""
 
@@ -690,7 +784,7 @@ msgstr ""
 msgid "Care guide (e-book)"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:83
+#: app/src/customer/views/OrderView.vue:95
 msgid "Carrier"
 msgstr ""
 
@@ -732,7 +826,7 @@ msgstr ""
 msgid "Changed"
 msgstr ""
 
-#: app/src/customer/api.ts:76 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96
+#: app/src/customer/api.ts:91 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96 app/src/customer/views/SubscriptionView.vue:127
 msgid "Changes are disabled in the preview."
 msgstr ""
 
@@ -852,7 +946,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:215
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:350 admin/src/Modules/Subscriptions/Subscriptions_Service.php:402
 msgid "Coffee club"
 msgstr ""
 
@@ -928,7 +1022,7 @@ msgstr ""
 msgid "Complete your profile"
 msgstr ""
 
-#: admin/src/Customer/Orders_Service.php:293 admin/src/Frontend/Preview_Data.php:436 app/src/admin/pages/ComponentCatalogPage.vue:65 app/src/admin/pages/ComponentCatalogPage.vue:181 app/src/customer/views/OrdersView.vue:142
+#: admin/src/Customer/Orders_Service.php:308 admin/src/Frontend/Preview_Data.php:437 app/src/admin/pages/ComponentCatalogPage.vue:65 app/src/admin/pages/ComponentCatalogPage.vue:181 app/src/customer/views/OrdersView.vue:142
 msgid "Completed"
 msgstr ""
 
@@ -1092,7 +1186,7 @@ msgstr ""
 msgid "Creates an export request in Tools → Export Personal Data after the customer confirms by e-mail."
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:257 admin/src/Frontend/Preview_Data.php:471 admin/src/Modules/Subscriptions/Subscriptions_Service.php:226
+#: admin/src/Frontend/Preview_Data.php:257 admin/src/Frontend/Preview_Data.php:472
 msgid "Credit card"
 msgstr ""
 
@@ -1134,6 +1228,14 @@ msgstr ""
 
 #: app/src/customer/views/AccountView.vue:223
 msgid "Customer since %s"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:185
+msgid "Customer turned off automatic renewals via their My Account page."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:184
+msgid "Customer turned on automatic renewals via their My Account page."
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:173
@@ -1236,7 +1338,7 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/views/PaymentMethodsView.vue:61 app/src/customer/views/PaymentMethodsView.vue:72
+#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/views/PaymentMethodsView.vue:116 app/src/customer/views/PaymentMethodsView.vue:133
 msgid "Delete"
 msgstr ""
 
@@ -1252,7 +1354,7 @@ msgstr ""
 msgid "Delete this item?"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:69
+#: app/src/customer/views/PaymentMethodsView.vue:130
 msgid "Delete this payment method?"
 msgstr ""
 
@@ -1276,7 +1378,7 @@ msgstr ""
 msgid "Desktop"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:101 app/src/customer/views/SubscriptionView.vue:64
+#: app/src/admin/pages/ComponentCatalogPage.vue:101 app/src/customer/views/SubscriptionView.vue:201
 msgid "Details"
 msgstr ""
 
@@ -1369,7 +1471,7 @@ msgstr ""
 msgid "Downloading versions needs an active license."
 msgstr ""
 
-#: admin/src/Account/Navigation_Counts.php:50 admin/src/Account/Tab_Repository.php:79 app/src/admin/pages/AppearancePage.vue:54 app/src/admin/pages/ComponentCatalogPage.vue:229 app/src/customer/components/shell/SearchPalette.vue:84 app/src/customer/views/DashboardView.vue:170 app/src/customer/views/DownloadsView.vue:47 app/src/customer/views/OrderView.vue:99
+#: admin/src/Account/Navigation_Counts.php:50 admin/src/Account/Tab_Repository.php:79 app/src/admin/pages/AppearancePage.vue:54 app/src/admin/pages/ComponentCatalogPage.vue:229 app/src/customer/components/shell/SearchPalette.vue:99 app/src/customer/views/DashboardView.vue:170 app/src/customer/views/DownloadsView.vue:47 app/src/customer/views/OrderView.vue:111 app/src/customer/views/SubscriptionView.vue:258
 msgid "Downloads"
 msgstr ""
 
@@ -1383,6 +1485,14 @@ msgstr ""
 
 #: admin/src/Settings/Field_Types.php:333
 msgid "Each item must be an object."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:211
+msgid "Each renewal is charged to your payment method."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:700
+msgid "Early renewal"
 msgstr ""
 
 #: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:182 app/src/customer/views/AccountView.vue:240 app/src/customer/views/AccountView.vue:263 app/src/customer/views/AddressesView.vue:23
@@ -1417,15 +1527,23 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:35
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:524
 msgid "End date"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionsView.vue:31
+msgid "Ended"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionsView.vue:57
+msgid "Ended on %s"
 msgstr ""
 
 #: app/src/admin/components/TabEditor.vue:160 app/src/admin/components/TabEditor.vue:213 app/src/admin/pages/NavigationPage.vue:35
 msgid "Endpoint"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionsView.vue:49
+#: app/src/customer/views/SubscriptionsView.vue:46
 msgid "Ends on %s"
 msgstr ""
 
@@ -1662,6 +1780,14 @@ msgstr ""
 msgid "Free shipping"
 msgstr ""
 
+#: app/src/customer/views/SubscriptionsView.vue:50
+msgid "Free trial until %s"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:73
+msgid "Free trial until %s."
+msgstr ""
+
 #: admin/src/Appearance/Preset_Registry.php:208
 msgid "Fresh"
 msgstr ""
@@ -1692,6 +1818,14 @@ msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:53
 msgid "Ghost text"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionsView.vue:65
+msgid "Gift for %s"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionsView.vue:65
+msgid "Gift from %s"
 msgstr ""
 
 #: app/src/admin/pages/ToolsPage.vue:145
@@ -1898,6 +2032,10 @@ msgstr ""
 msgid "Inherit from the theme"
 msgstr ""
 
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:386 admin/src/Modules/Subscriptions/Subscriptions_Service.php:688
+msgid "Initial order"
+msgstr ""
+
 #: admin/src/Appearance/Component_Schema.php:211
 msgid "Initials"
 msgstr ""
@@ -1930,6 +2068,18 @@ msgstr ""
 msgid "Invalid value."
 msgstr ""
 
+#: app/src/customer/views/OrderView.vue:81
+msgid "Invoice"
+msgstr ""
+
+#: app/src/customer/views/OrderView.vue:81
+msgid "Invoices"
+msgstr ""
+
+#: app/src/shared/ui/AgInvoiceItem.vue:24
+msgid "Issued on %s"
+msgstr ""
+
 #: app/src/admin/schema/fields/RepeaterField.vue:48
 msgid "item"
 msgstr ""
@@ -1958,7 +2108,7 @@ msgstr ""
 msgid "Item text (hover)"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:71 app/src/customer/views/SubscriptionView.vue:67
+#: app/src/customer/views/OrderView.vue:73 app/src/customer/views/SubscriptionView.vue:225
 msgid "Items"
 msgstr ""
 
@@ -2000,6 +2150,10 @@ msgstr ""
 
 #: admin/src/Customer/Account_Service.php:85 app/src/customer/views/AccountView.vue:246 app/src/customer/views/AccountView.vue:325
 msgid "Last name"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:395 admin/src/Modules/Subscriptions/Subscriptions_Service.php:522
+msgid "Last order date"
 msgstr ""
 
 #: app/src/admin/pages/license/LicenseVersionsCard.vue:148
@@ -2174,7 +2328,7 @@ msgstr ""
 msgid "Lost your password?"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:60
+#: app/src/customer/views/PaymentMethodsView.vue:106
 msgid "Make default"
 msgstr ""
 
@@ -2194,7 +2348,7 @@ msgstr ""
 msgid "Maximum width"
 msgstr ""
 
-#: admin/src/Appearance/Token_Schema.php:171
+#: admin/src/Appearance/Token_Schema.php:171 admin/src/Modules/Subscriptions/Subscriptions_Service.php:408
 msgid "Medium"
 msgstr ""
 
@@ -2379,6 +2533,11 @@ msgstr ""
 msgid "New update on order #1042"
 msgstr ""
 
+#. translators: %s: subscription number
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:447
+msgid "New update on subscription #%s"
+msgstr ""
+
 #: app/src/customer/views/OrdersView.vue:180
 msgid "Newest first"
 msgstr ""
@@ -2391,11 +2550,11 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:34
-msgid "Next payment"
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:396 admin/src/Modules/Subscriptions/Subscriptions_Service.php:523
+msgid "Next payment date"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionsView.vue:47
+#: app/src/customer/views/OrderView.vue:130 app/src/customer/views/SubscriptionsView.vue:54
 msgid "Next payment: %s"
 msgstr ""
 
@@ -2405,6 +2564,10 @@ msgstr ""
 
 #: admin/src/Appearance/Layout_Schema.php:198
 msgid "Next renewal (subscriptions)"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionsView.vue:54
+msgid "Next renewal: %s"
 msgstr ""
 
 #: app/src/admin/components/SectionsEditor.vue:80
@@ -2459,7 +2622,7 @@ msgstr ""
 msgid "No role selected: every customer sees the tab."
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:56
+#: app/src/customer/views/PaymentMethodsView.vue:101
 msgid "No saved methods found."
 msgstr ""
 
@@ -2467,7 +2630,7 @@ msgstr ""
 msgid "No saved versions yet"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionsView.vue:27
+#: app/src/customer/views/SubscriptionsView.vue:77
 msgid "No subscriptions yet"
 msgstr ""
 
@@ -2515,7 +2678,7 @@ msgstr ""
 msgid "Not verified"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:93
+#: app/src/customer/views/OrderView.vue:105
 msgid "Note"
 msgstr ""
 
@@ -2581,6 +2744,10 @@ msgstr ""
 msgid "Only when closed"
 msgstr ""
 
+#: app/src/shared/ui/AgInvoiceItem.vue:43
+msgid "Open"
+msgstr ""
+
 #: app/src/admin/components/TabEditor.vue:210
 msgid "Open in a new browser tab"
 msgstr ""
@@ -2621,7 +2788,7 @@ msgstr ""
 msgid "or"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:106 app/src/admin/pages/ComponentCatalogPage.vue:113 app/src/customer/views/OrdersView.vue:211 app/src/customer/views/OrderView.vue:41
+#: app/src/admin/pages/ComponentCatalogPage.vue:106 app/src/admin/pages/ComponentCatalogPage.vue:113 app/src/customer/views/OrdersView.vue:211 app/src/customer/views/OrderView.vue:43
 msgid "Order"
 msgstr ""
 
@@ -2630,7 +2797,7 @@ msgstr ""
 msgid "Order #%1$s is now %2$s"
 msgstr ""
 
-#: app/src/customer/components/shell/SearchPalette.vue:77 app/src/customer/views/OrderView.vue:41 app/src/shared/ui/AgOrderCard.vue:17 app/src/shared/ui/AgOrderRow.vue:23
+#: app/src/customer/components/shell/SearchPalette.vue:82 app/src/customer/views/OrderView.vue:43 app/src/shared/ui/AgOrderCard.vue:17 app/src/shared/ui/AgOrderRow.vue:23
 msgid "Order #%s"
 msgstr ""
 
@@ -2647,7 +2814,7 @@ msgstr ""
 msgid "Order #1042 is now completed"
 msgstr ""
 
-#: admin/src/Customer/Orders_Service.php:419 admin/src/Frontend/Preview_Data.php:278
+#: admin/src/Customer/Orders_Service.php:545 admin/src/Frontend/Preview_Data.php:278
 msgid "Order again"
 msgstr ""
 
@@ -2655,11 +2822,11 @@ msgstr ""
 msgid "Order details"
 msgstr ""
 
-#: admin/src/Customer/Orders_Service.php:172
+#: admin/src/Customer/Orders_Service.php:175
 msgid "Order not found."
 msgstr ""
 
-#: admin/src/Customer/Orders_Service.php:290 admin/src/Frontend/Preview_Data.php:433 app/src/admin/pages/ComponentCatalogPage.vue:120
+#: admin/src/Customer/Orders_Service.php:305 admin/src/Frontend/Preview_Data.php:434 app/src/admin/pages/ComponentCatalogPage.vue:120
 msgid "Order placed"
 msgstr ""
 
@@ -2675,7 +2842,7 @@ msgstr ""
 msgid "Order storage"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:105
+#: app/src/customer/views/OrderView.vue:117
 msgid "Order updates"
 msgstr ""
 
@@ -2683,7 +2850,7 @@ msgstr ""
 msgid "orders"
 msgstr ""
 
-#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:78 app/src/admin/pages/AppearancePage.vue:52 app/src/admin/pages/ComponentCatalogPage.vue:95 app/src/admin/pages/ComponentCatalogPage.vue:228 app/src/customer/components/shell/SearchPalette.vue:74 app/src/customer/views/DashboardView.vue:154 app/src/customer/views/OrdersView.vue:157 app/src/customer/views/OrdersView.vue:209
+#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:78 app/src/admin/pages/AppearancePage.vue:52 app/src/admin/pages/ComponentCatalogPage.vue:95 app/src/admin/pages/ComponentCatalogPage.vue:228 app/src/customer/components/shell/SearchPalette.vue:79 app/src/customer/views/DashboardView.vue:154 app/src/customer/views/OrdersView.vue:157 app/src/customer/views/OrdersView.vue:209
 msgid "Orders"
 msgstr ""
 
@@ -2771,7 +2938,7 @@ msgstr ""
 msgid "Page with blocks"
 msgstr ""
 
-#: app/src/customer/components/shell/SearchPalette.vue:72
+#: app/src/customer/components/shell/SearchPalette.vue:77
 msgid "Pages"
 msgstr ""
 
@@ -2807,27 +2974,41 @@ msgstr ""
 msgid "Paused"
 msgstr ""
 
-#: admin/src/Customer/Dashboard_Service.php:223 admin/src/Frontend/Preview_Data.php:227
+#: admin/src/Customer/Dashboard_Service.php:223 admin/src/Frontend/Preview_Data.php:227 app/src/customer/views/SubscriptionView.vue:304
 msgid "Pay now"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:425
+msgid "Pay the renewal order to keep your subscription active."
 msgstr ""
 
 #: app/src/admin/pages/ComponentCatalogPage.vue:115
 msgid "Payment"
 msgstr ""
 
-#: admin/src/Customer/Orders_Service.php:291 admin/src/Frontend/Preview_Data.php:434 app/src/admin/pages/ComponentCatalogPage.vue:121
+#: admin/src/Customer/Orders_Service.php:306 admin/src/Frontend/Preview_Data.php:435 app/src/admin/pages/ComponentCatalogPage.vue:121
 msgid "Payment confirmed"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:36
+#: app/src/customer/views/SubscriptionView.vue:57
 msgid "Payment method"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:42
+#: app/src/customer/views/PaymentMethodsView.vue:85
 msgid "Payment method deleted."
 msgstr ""
 
-#: admin/src/Customer/Payment_Methods_Service.php:107
+#. translators: 1: previous token, 2: new token
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:353
+msgid "Payment method meta updated after customer changed their default token and opted to update their subscriptions. Payment meta changed from %1$s to %2$s"
+msgstr ""
+
+#. translators: 1: deleted token, 2: new token
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:317
+msgid "Payment method meta updated after customer deleted a token from their My Account page. Payment meta changed from %1$s to %2$s"
+msgstr ""
+
+#: admin/src/Customer/Payment_Methods_Service.php:132 admin/src/Modules/Subscriptions/Panel_Integration.php:339
 msgid "Payment method not found."
 msgstr ""
 
@@ -2835,8 +3016,12 @@ msgstr ""
 msgid "Payment method:"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:81 admin/src/Customer/Dashboard_Service.php:389 app/src/admin/pages/AppearancePage.vue:58 app/src/customer/views/PaymentMethodsView.vue:49
+#: admin/src/Account/Tab_Repository.php:81 admin/src/Customer/Dashboard_Service.php:389 app/src/admin/pages/AppearancePage.vue:58 app/src/customer/views/PaymentMethodsView.vue:94
 msgid "Payment methods"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:734
+msgid "Payment:"
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:168
@@ -2871,7 +3056,7 @@ msgstr ""
 msgid "Pills"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:42
+#: app/src/customer/views/OrderView.vue:44
 msgid "Placed on %s"
 msgstr ""
 
@@ -2889,6 +3074,10 @@ msgstr ""
 
 #: app/src/admin/pages/ComponentCatalogPage.vue:197 app/src/admin/pages/license/LicenseStatusCard.vue:75
 msgid "Plan"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:692
+msgid "Plan change"
 msgstr ""
 
 #: admin/src/Customer/Account_Service.php:116
@@ -3011,7 +3200,7 @@ msgstr ""
 msgid "Published"
 msgstr ""
 
-#: app/src/shared/ui/AgOrderItems.vue:25
+#: app/src/shared/ui/AgOrderItems.vue:28
 msgid "Quantity"
 msgstr ""
 
@@ -3027,6 +3216,10 @@ msgstr ""
 msgid "Re-enter new password"
 msgstr ""
 
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:372
+msgid "Reading box"
+msgstr ""
+
 #: admin/src/Appearance/Layout_Schema.php:197 app/src/customer/views/DashboardView.vue:209
 msgid "Recent orders"
 msgstr ""
@@ -3039,7 +3232,7 @@ msgstr ""
 msgid "Recommended for single-color SVG icons."
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:32
+#: app/src/customer/views/SubscriptionView.vue:55
 msgid "Recurring total"
 msgstr ""
 
@@ -3063,15 +3256,19 @@ msgstr ""
 msgid "Registration is not available."
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:82
+#: app/src/customer/views/SubscriptionView.vue:272
 msgid "Related orders"
+msgstr ""
+
+#: app/src/customer/views/OrderView.vue:121
+msgid "Related subscriptions"
 msgstr ""
 
 #: app/src/customer/components/auth/WhatsappLogin.vue:82 app/src/customer/views/auth/LoginView.vue:217
 msgid "Remember me"
 msgstr ""
 
-#: app/src/admin/appearance/MediaControl.vue:78 app/src/admin/components/SectionsEditor.vue:88 app/src/admin/pages/NavigationPage.vue:183 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:579 app/src/admin/appearance/MediaControl.vue:78 app/src/admin/components/SectionsEditor.vue:88 app/src/admin/pages/NavigationPage.vue:183 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
 msgid "Remove"
 msgstr ""
 
@@ -3079,12 +3276,16 @@ msgstr ""
 msgid "Remove every Account Genius setting, tab and uploaded icon when the plugin is deleted."
 msgstr ""
 
-#: app/src/admin/components/SectionsEditor.vue:141
+#: app/src/admin/components/SectionsEditor.vue:141 app/src/customer/views/SubscriptionView.vue:113
 msgid "Remove item"
 msgstr ""
 
 #: app/src/customer/components/shell/ProfileSummary.vue:33
 msgid "Remove picture"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:113
+msgid "Remove this item?"
 msgstr ""
 
 #: app/src/admin/pages/NavigationPage.vue:203
@@ -3095,6 +3296,10 @@ msgstr ""
 msgid "Render mode"
 msgstr ""
 
+#: app/src/customer/views/SubscriptionView.vue:297
+msgid "Renew early"
+msgstr ""
+
 #: admin/src/Customer/Dashboard_Service.php:452
 msgid "Renew it to keep your benefits."
 msgstr ""
@@ -3102,6 +3307,24 @@ msgstr ""
 #: admin/src/Core/License.php:689 app/src/admin/pages/license/LicenseStatusCard.vue:165
 msgid "Renew license"
 msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:363
+msgid "Renew now"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:303
+msgid "Renew via the checkout"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:386 admin/src/Modules/Subscriptions/Subscriptions_Service.php:703
+msgid "Renewal"
+msgstr ""
+
+#: app/src/customer/views/PaymentMethodsView.vue:121
+msgid "Renews %d subscription automatically."
+msgid_plural "Renews %d subscriptions automatically."
+msgstr[0] ""
+msgstr[1] ""
 
 #: app/src/admin/appearance/MediaControl.vue:77
 msgid "Replace"
@@ -3181,12 +3404,24 @@ msgstr ""
 msgid "Restoring a version discards your unsaved changes (you can still undo)."
 msgstr ""
 
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:381
+msgid "Resubscribe"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:696
+msgid "Resubscription"
+msgstr ""
+
 #: app/src/admin/pages/NavigationPage.vue:172
 msgid "Review icon"
 msgstr ""
 
 #: admin/src/Appearance/Layout_Schema.php:92
 msgid "Right sidebar"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:408
+msgid "Roast"
 msgstr ""
 
 #: app/src/admin/pages/NavigationPage.vue:173
@@ -3221,7 +3456,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: app/src/customer/views/AddressFormView.vue:126
+#: app/src/customer/views/AddressFormView.vue:153
 msgid "Save address"
 msgstr ""
 
@@ -3249,7 +3484,7 @@ msgstr ""
 msgid "Scrolling tabs"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:163 app/src/customer/components/shell/SearchPalette.vue:104 app/src/shared/ui/AgCommandPalette.vue:104
+#: admin/src/Modules/General/General_Module.php:163 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:104
 msgid "Search"
 msgstr ""
 
@@ -3277,7 +3512,7 @@ msgstr ""
 msgid "Search pages, orders and downloads…"
 msgstr ""
 
-#: app/src/customer/components/shell/SearchPalette.vue:114 app/src/shared/ui/AgSelect.vue:339
+#: app/src/customer/components/shell/SearchPalette.vue:129 app/src/shared/ui/AgSelect.vue:339
 msgid "Search…"
 msgstr ""
 
@@ -3309,7 +3544,7 @@ msgstr ""
 msgid "Segmented controls"
 msgstr ""
 
-#: app/src/customer/views/AddressFormView.vue:110 app/src/shared/ui/AgSelect.vue:310
+#: app/src/customer/views/AddressFormView.vue:134 app/src/shared/ui/AgSelect.vue:310
 msgid "Select an option…"
 msgstr ""
 
@@ -3358,11 +3593,11 @@ msgstr ""
 msgid "Shape"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:79
+#: app/src/customer/views/OrderView.vue:91
 msgid "Shipment tracking"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:84
+#: app/src/customer/views/OrderView.vue:96
 msgid "Shipped on %s"
 msgstr ""
 
@@ -3370,8 +3605,12 @@ msgstr ""
 msgid "Shipping"
 msgstr ""
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:545 app/src/customer/views/AddressFormView.vue:35 app/src/customer/views/OrderView.vue:92 app/src/customer/views/SubscriptionView.vue:77
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:104 app/src/customer/views/SubscriptionView.vue:254
 msgid "Shipping address"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:196
+msgid "Shipping address updated by the subscriber from their account page."
 msgstr ""
 
 #: admin/src/Frontend/Preview_Data.php:345
@@ -3426,7 +3665,7 @@ msgstr ""
 msgid "Show the customer card in the navigation"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Module.php:70
+#: admin/src/Modules/Subscriptions/Subscriptions_Module.php:75
 msgid "Show WooCommerce Subscriptions in the panel design, with every action the customer can take."
 msgstr ""
 
@@ -3436,6 +3675,10 @@ msgstr ""
 
 #: app/src/admin/icons/IconPicker.vue:99
 msgid "Showing the first results; refine the search to find more icons."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:279
+msgid "Showing the latest %1$d of %2$d orders."
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:236
@@ -3563,7 +3806,7 @@ msgstr ""
 msgid "Some appearance values are invalid."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:146 admin/src/Customer/Address_Service.php:152
+#: admin/src/Customer/Account_Service.php:146 admin/src/Customer/Address_Service.php:198
 msgid "Some fields are invalid."
 msgstr ""
 
@@ -3619,7 +3862,7 @@ msgstr ""
 msgid "src/admin/ui: the admin screens only. The customer components below take the admin theme here."
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:33
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:394 admin/src/Modules/Subscriptions/Subscriptions_Service.php:521
 msgid "Start date"
 msgstr ""
 
@@ -3659,11 +3902,16 @@ msgstr ""
 msgid "Subscribe to the newsletter"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionView.vue:47
+#: app/src/customer/views/SubscriptionView.vue:169
 msgid "Subscription"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionsView.vue:41 app/src/customer/views/SubscriptionView.vue:47
+#. translators: 1: subscription number, 2: status
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:398
+msgid "Subscription #%1$s is now %2$s"
+msgstr ""
+
+#: app/src/customer/components/shell/SearchPalette.vue:92 app/src/customer/views/OrderView.vue:126 app/src/customer/views/SubscriptionsView.vue:94 app/src/customer/views/SubscriptionView.vue:169
 msgid "Subscription #%s"
 msgstr ""
 
@@ -3672,19 +3920,23 @@ msgstr ""
 msgid "Subscription #%s is on hold"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:79
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:140
 msgid "Subscription not found."
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Module.php:59 app/src/customer/views/SubscriptionsView.vue:21
+#: app/src/customer/views/SubscriptionView.vue:267
+msgid "Subscription updates"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Module.php:64 app/src/customer/components/shell/SearchPalette.vue:89 app/src/customer/views/SubscriptionsView.vue:71
 msgid "Subscriptions"
 msgstr ""
 
-#: app/src/customer/views/SubscriptionsView.vue:28
+#: app/src/customer/views/SubscriptionsView.vue:78
 msgid "Subscriptions you buy appear here."
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:344
+#: admin/src/Frontend/Preview_Data.php:344 admin/src/Modules/Subscriptions/Subscriptions_Service.php:413
 msgid "Subtotal:"
 msgstr ""
 
@@ -3716,8 +3968,16 @@ msgstr ""
 msgid "Surface"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:205
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:364
 msgid "Suspend"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:111
+msgid "Suspend subscription"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:111
+msgid "Suspend this subscription?"
 msgstr ""
 
 #: app/src/admin/pages/IconsPage.vue:82
@@ -3813,6 +4073,15 @@ msgstr ""
 msgid "The data will be kept when the plugin is deleted."
 msgstr ""
 
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:309
+msgid "The deleted payment method was used for automatic subscription payments, and there is no other saved payment method to renew them with. Change the payment method of your subscriptions to avoid failed renewals."
+msgstr ""
+
+#. translators: %s: the payment method now used (e.g. "Visa ending in 4242")
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:322
+msgid "The deleted payment method was used for automatic subscription payments. Your subscriptions now renew with your %s."
+msgstr ""
+
 #: app/src/admin/pages/ToolsPage.vue:172
 msgid "The environment Account Genius runs in."
 msgstr ""
@@ -3862,7 +4131,12 @@ msgstr ""
 msgid "The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working."
 msgstr ""
 
-#: admin/src/Rest/Routes/Admin/Appearance_Update.php:50 admin/src/Rest/Routes/Admin/Settings_Module_Update.php:49 admin/src/Rest/Routes/Admin/Tools_Import.php:50 admin/src/Rest/Routes/Customer/Address_Update.php:82
+#. translators: %s: subscription number
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:424
+msgid "The renewal payment of subscription #%s failed"
+msgstr ""
+
+#: admin/src/Rest/Routes/Admin/Appearance_Update.php:50 admin/src/Rest/Routes/Admin/Settings_Module_Update.php:49 admin/src/Rest/Routes/Admin/Tools_Import.php:50 admin/src/Rest/Routes/Customer/Address_Update.php:83
 msgid "The request body must be a JSON object."
 msgstr ""
 
@@ -3930,7 +4204,7 @@ msgstr ""
 msgid "This file is not an Account Genius export."
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:34
+#: app/src/customer/views/OrderView.vue:36
 msgid "This order is %s."
 msgstr ""
 
@@ -3942,7 +4216,15 @@ msgstr ""
 msgid "This password reset link is invalid or has expired. Request a new one."
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:34
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:508
+msgid "This payment method can't be deleted because it renews a subscription automatically. Add another payment method first."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:507
+msgid "This payment method can't be deleted because it renews a subscription automatically. Make another payment method the default first."
+msgstr ""
+
+#: app/src/customer/views/PaymentMethodsView.vue:61
 msgid "This payment method was successfully set as your default."
 msgstr ""
 
@@ -3952,6 +4234,18 @@ msgstr ""
 
 #: app/src/admin/pages/license/LicenseStatusCard.vue:200
 msgid "This site stops receiving updates and the activation is released, so the key can be used on another site. Every feature keeps working."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:69
+msgid "This subscription ends on %s and will not renew."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:177
+msgid "This subscription has no payment method that can renew it automatically. Change the payment method first."
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:77
+msgid "This subscription is on hold: no payments are taken and its benefits are paused until it is reactivated."
 msgstr ""
 
 #: app/src/admin/components/TabEditor.vue:181
@@ -4022,7 +4316,7 @@ msgstr ""
 msgid "Total spent"
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:347 admin/src/Modules/Subscriptions/Subscriptions_Service.php:224
+#: admin/src/Frontend/Preview_Data.php:347 admin/src/Modules/Subscriptions/Subscriptions_Service.php:414 admin/src/Modules/Subscriptions/Subscriptions_Service.php:431
 msgid "Total:"
 msgstr ""
 
@@ -4030,7 +4324,7 @@ msgstr ""
 msgid "Track"
 msgstr ""
 
-#: app/src/customer/views/OrderView.vue:87
+#: app/src/customer/views/OrderView.vue:99
 msgid "Track shipment"
 msgstr ""
 
@@ -4044,6 +4338,10 @@ msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:282
 msgid "Trend badges"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:525
+msgid "Trial end date"
 msgstr ""
 
 #: app/src/admin/appearance/AppearancePreview.vue:138 app/src/customer/components/ViewState.vue:19
@@ -4070,7 +4368,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: admin/src/Rest/Routes/Customer/Search_Get.php:92
+#: admin/src/Rest/Routes/Customer/Search_Get.php:97
 msgid "Type at least two characters."
 msgstr ""
 
@@ -4094,7 +4392,7 @@ msgstr ""
 msgid "Unknown"
 msgstr ""
 
-#: admin/src/Customer/Address_Service.php:80 admin/src/Customer/Address_Service.php:112
+#: admin/src/Customer/Address_Service.php:82 admin/src/Customer/Address_Service.php:158
 msgid "Unknown address type."
 msgstr ""
 
@@ -4130,6 +4428,22 @@ msgstr ""
 msgid "Update now"
 msgstr ""
 
+#: app/src/customer/views/PaymentMethodsView.vue:144
+msgid "Update subscriptions"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:157
+msgid "Update the billing address used for all future renewals of my active subscriptions"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Panel_Integration.php:158
+msgid "Update the shipping address used for all future renewals of my active subscriptions"
+msgstr ""
+
+#: app/src/customer/views/PaymentMethodsView.vue:142
+msgid "Update your subscriptions?"
+msgstr ""
+
 #: app/src/admin/pages/license/LicenseStatusCard.vue:95
 msgid "Updates"
 msgstr ""
@@ -4140,6 +4454,10 @@ msgstr ""
 
 #: app/src/admin/router/index.ts:29
 msgid "Updates and version downloads for Account Genius, delivered by MeuMouse."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:409 admin/src/Modules/Subscriptions/Subscriptions_Service.php:561
+msgid "Upgrade or downgrade"
 msgstr ""
 
 #: admin/src/Modules/Avatar/Avatar_Service.php:118
@@ -4259,12 +4577,20 @@ msgstr ""
 msgid "Very weak"
 msgstr ""
 
-#: app/src/customer/components/shell/NotificationBell.vue:69 app/src/customer/views/OrdersView.vue:232 app/src/customer/views/SubscriptionsView.vue:51 app/src/shared/ui/AgOrderCard.vue:25 app/src/shared/ui/AgOrderRow.vue:38
+#: app/src/customer/components/shell/NotificationBell.vue:69 app/src/customer/views/OrdersView.vue:232 app/src/customer/views/OrderView.vue:133 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/AgOrderCard.vue:26 app/src/shared/ui/AgOrderRow.vue:38
 msgid "View"
 msgstr ""
 
 #: app/src/customer/views/DashboardView.vue:211
 msgid "View all"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:263
+msgid "View all downloads"
+msgstr ""
+
+#: app/src/customer/views/SubscriptionView.vue:280
+msgid "View all orders"
 msgstr ""
 
 #: app/src/admin/App.vue:64
@@ -4277,6 +4603,10 @@ msgstr ""
 
 #: admin/src/Customer/Dashboard_Service.php:453 app/src/customer/views/DashboardView.vue:235
 msgid "View subscription"
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:416 admin/src/Modules/Subscriptions/Subscriptions_Service.php:433
+msgid "Visa ending in 4242"
 msgstr ""
 
 #: app/src/admin/components/TabEditor.vue:233 app/src/admin/pages/NavigationPage.vue:181
@@ -4487,6 +4817,10 @@ msgstr ""
 msgid "You have unsaved changes. Leave this screen and discard them?"
 msgstr ""
 
+#: app/src/customer/views/SubscriptionView.vue:212
+msgid "You pay each renewal yourself."
+msgstr ""
+
 #: app/src/customer/views/AccountView.vue:343
 msgid "You stay signed in on this device after the change."
 msgstr ""
@@ -4545,6 +4879,10 @@ msgstr ""
 msgid "Your name"
 msgstr ""
 
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:422
+msgid "Your next box ships with a new seasonal blend."
+msgstr ""
+
 #: admin/src/Frontend/Preview_Data.php:95 admin/src/Frontend/Preview_Data.php:281
 msgid "Your order is on its way."
 msgstr ""
@@ -4555,6 +4893,18 @@ msgstr ""
 
 #: admin/src/Rest/Middleware/Nonce.php:37
 msgid "Your session expired. Reload the page and try again."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:457
+msgid "Your subscription will be paused and no payments will be taken until you reactivate it."
+msgstr ""
+
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:456
+msgid "Your subscription will stop renewing. Depending on the store, you may keep access until the end of the current period."
+msgstr ""
+
+#: app/src/customer/views/PaymentMethodsView.vue:75
+msgid "Your subscriptions were updated."
 msgstr ""
 
 #: app/src/admin/pages/GeneralPage.vue:38

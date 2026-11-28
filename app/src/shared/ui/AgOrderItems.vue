@@ -1,9 +1,12 @@
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends OrderItem">
 import AgIcon from '@/shared/icons/AgIcon.vue';
-import type { Order } from '@/shared/commerce';
+import type { OrderItem } from '@/shared/commerce';
 import { __ } from '@/shared/i18n';
 
-defineProps<{ items: Order['items'] }>();
+/** Lines of an order or a subscription. The `actions` slot (per item) adds buttons under each line. */
+defineProps<{ items: T[] }>();
+
+defineSlots<{ actions?: (props: { item: T }) => unknown }>();
 </script>
 
 <template>
@@ -23,6 +26,9 @@ defineProps<{ items: Order['items'] }>();
           </div>
         </dl>
         <p class="ag:mt-1 ag:text-xs ag:text-muted">{{ __('Quantity') }}: {{ item.quantity }}</p>
+        <div v-if="$slots.actions" class="ag:mt-2 ag:flex ag:flex-wrap ag:gap-2 ag:empty:hidden">
+          <slot name="actions" :item="item" />
+        </div>
       </div>
       <p class="ag:text-sm ag:font-medium ag:text-text">{{ item.total.formatted }}</p>
     </li>

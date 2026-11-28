@@ -31,8 +31,20 @@ export const customerApi = {
   downloads: () => client.request<Download[]>('GET', 'customer/downloads'),
 
   addresses: () => client.request<Partial<Record<'billing' | 'shipping', AddressOverview>>>('GET', 'customer/addresses'),
-  address: (type: string, country = '') => client.request<Address>('GET', `customer/addresses/${type}${country ? `?country=${country}` : ''}`),
-  saveAddress: (type: string, values: Record<string, string>) => client.request<Address>('PUT', `customer/addresses/${type}`, values),
+  /** `context`: the query of the page the form was opened on (e.g. `subscription`), for modules. */
+  address: (type: string, country = '', context: Record<string, string> = {}) => {
+    const query = new URLSearchParams(country ? { country } : {});
+
+    for (const [key, value] of Object.entries(context)) {
+      query.set(`context[${key}]`, value);
+    }
+
+    const search = query.toString();
+
+    return client.request<Address>('GET', `customer/addresses/${type}${search ? `?${search}` : ''}`);
+  },
+  saveAddress: (type: string, values: Record<string, string>, context: Record<string, string> = {}, options: Record<string, boolean> = {}) =>
+    client.request<Address>('PUT', `customer/addresses/${type}`, { ...values, context, options }),
 
   account: () => client.request<AccountDetails>('GET', 'customer/account'),
   saveAccount: (values: Record<string, string>) => client.request<AccountDetails>('PUT', 'customer/account', values),
@@ -44,15 +56,18 @@ export const customerApi = {
   paymentMethods: () => client.request<PaymentMethods>('GET', 'customer/payment-methods'),
   deletePaymentMethod: (id: number) => client.request<PaymentMethods>('DELETE', `customer/payment-methods/${id}`),
   defaultPaymentMethod: (id: number) => client.request<PaymentMethods>('POST', `customer/payment-methods/${id}/default`),
+  /** Subscriptions module: renew with this method the subscriptions on the customer's other methods of its gateway. */
+  paymentMethodSubscriptions: (id: number) => client.request<PaymentMethods>('POST', `customer/payment-methods/${id}/subscriptions`),
 
   subscriptions: () => client.request<SubscriptionSummary[]>('GET', 'customer/subscriptions'),
   subscription: (id: number) => client.request<Subscription>('GET', `customer/subscriptions/${id}`),
+  subscriptionAutoRenew: (id: number, enabled: boolean) => client.request<Subscription>('POST', `customer/subscriptions/${id}/auto-renew`, { enabled }),
 
   tabContent: (id: string) => client.request<TabContent>('GET', `customer/tabs/${id}`),
 
   notifications: () => client.request<{ items: NotificationItem[]; unread: number }>('GET', 'customer/notifications'),
   readNotifications: (id = '') => client.request<{ items: NotificationItem[]; unread: number }>('POST', 'customer/notifications/read', { id }),
-  search: (q: string) => client.request<{ orders: OrderSummary[]; downloads: Download[] }>('GET', `customer/search?q=${encodeURIComponent(q)}`),
+  search: (q: string) => client.request<{ orders: OrderSummary[]; downloads: Download[]; subscriptions?: SubscriptionSummary[] }>('GET', `customer/search?q=${encodeURIComponent(q)}`),
 
   login: (login: string, password: string, remember: boolean) => client.request<{ user_id: number }>('POST', 'auth/login', { login, password, remember }),
   register: (values: { email: string; username?: string; password?: string; phone?: string; phone_code?: string; marketing_consent?: boolean }) => client.request<{ user_id: number }>('POST', 'auth/register', values),

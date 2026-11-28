@@ -46,7 +46,7 @@ Safari on iOS and Samsung Internet.
 | WooCommerce (HPOS and legacy storage) | Verified | Orders through the CRUD API only. |
 | Brazilian Market on WooCommerce | Verified | CPF/CNPJ and person type fields in the address forms (WooCommerce address fields). |
 | Headpress | Verified | Account pages reachable for administrators with `admin_bypass`; customers are sent to the headless front end by Headpress itself. |
-| WooCommerce Subscriptions | Handled | Native Vue views (Subscriptions module): list, detail, related orders and every customer action Subscriptions offers. |
+| WooCommerce Subscriptions | Handled | Native Vue views (Subscriptions module): list (active / ended), detail with dates, auto-renew toggle, items with switch and remove, notes, downloads, related orders by type, early renewal dialog, gifts (purchaser and recipient) and every customer action Subscriptions offers. Elsewhere: an order's subscriptions, addresses that update subscriptions, saved cards that renew them (deletion moved or refused), notifications and search. Checked with 9.4. |
 | WooCommerce Memberships, LearnDash, Dokan and other endpoint plugins | Works as-is | Their endpoints render their HTML inside the panel (`server`). |
 | Payment gateways (Stripe, Pagar.me, Mercado Pago…) | Works as-is | "Add payment method" is rendered by WooCommerce (`server`); saved cards are listed and managed by the panel. |
 | WPML (+ WooCommerce Multilingual) | Handled | Tab labels, content and link URLs are registered in String Translation; endpoint slugs and the My Account page follow WCML. |

@@ -70,8 +70,13 @@ class Search_Get extends Abstract_Route {
 	 */
 	public function schema(): array {
 		return Schemas::object( 'customer-search', array(
-			'orders'    => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::order_summary() ) ),
-			'downloads' => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::download() ) ),
+			'orders'        => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::order_summary() ) ),
+			'downloads'     => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => Schemas::download() ) ),
+			'subscriptions' => array(
+				'type'        => 'array',
+				'description' => 'Subscriptions module only.',
+				'items'       => array( 'type' => 'object', 'properties' => Schemas::subscription_summary() ),
+			),
 		) );
 	}
 
@@ -97,9 +102,20 @@ class Search_Get extends Abstract_Route {
 			fn( $download ) => str_contains( mb_strtolower( $download['product']['name'] . ' ' . $download['name'] ), $needle )
 		) );
 
-		return array(
+		$results = array(
 			'orders'    => $this->container->get( 'customer.orders' )->list( $user_id, 1, 5, '', array( 'search' => $term ) )['items'],
 			'downloads' => array_slice( $downloads, 0, 5 ),
 		);
+
+		/**
+		 * Filter the results of the panel search. Modules add their groups (the Subscriptions module
+		 * adds `subscriptions`).
+		 *
+		 * @since 3.0.0
+		 * @param array  $results Groups of results.
+		 * @param string $term Search term.
+		 * @param int    $user_id Customer.
+		 */
+		return (array) apply_filters( 'Account_Genius/Search/Results', $results, $term, $user_id );
 	}
 }

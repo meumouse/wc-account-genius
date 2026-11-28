@@ -105,6 +105,14 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Orders/Tracker` | `$tracker`, `$order` | Steps at the top of an order (add shipped, delivered…). |
 | `Account_Genius/Orders/Tracking` | `$tracking`, `$order` | Tracking numbers of an order: carrier, number, url, date. |
 | `Account_Genius/Orders/Documents` | `$documents`, `$order` | Other documents of an order (receipts, certificates), shown as buttons: label, url. |
+| `Account_Genius/Orders/Detail` | `$detail`, `$order` | Detail of GET /customer/orders/{id} (the Subscriptions module adds `subscriptions`). |
+| `Account_Genius/Address/Response` | `$address`, `$user_id`, `$type`, `$context` | An address form: prefill `fields[].value`, explain what saving does (`notice`), add checkboxes (`options`: key, label, default) and send the customer elsewhere on leaving or after saving (`return_to`: `endpoint`, `value`). `$context` is the query of the page the form was opened on; after a save it has `saved`. |
+| `Account_Genius/Payment_Methods/Method` | `$method`, `$token` | A saved payment method in the panel (add fields; the Subscriptions module adds `subscriptions`, `subscriptions_elsewhere`, `can_delete`, `delete_warning`). |
+| `Account_Genius/Payment_Methods/Can_Delete` | `$allowed`, `$token`, `$user_id` | Refuse deleting a saved payment method: return a `WP_Error` (with a status). |
+| `Account_Genius/Notifications/Customer_Note` | `$notification`, `$order` | Notification of a note the store sent; `$order` may be another order type (a subscription). |
+| `Account_Genius/Search/Results` | `$results`, `$term`, `$user_id` | Groups of the panel search (add yours). |
+| `Account_Genius/Subscriptions/Detail` | `$detail`, `$subscription` | Detail of GET /customer/subscriptions/{id}. |
+| `Account_Genius/Subscriptions/Confirmations` | `$confirmations` | Confirmation asked before a subscription action: action id => message (`cancel`, `suspend`; empty skips it). |
 | `Account_Genius/Orders/Invoices` | `$invoices`, `$order` | Invoices of an order, shown in an "Invoice" card: `id` and `title` (required), `description`, `date` (WC_DateTime, DateTimeInterface, timestamp or UTC string), `reference` (`label`, `value`: copyable, e.g. an NF-e access key) and `documents` (label, url). Bling ERP fills it with the authorized NF-e and NFS-e. |
 | `Account_Genius/Tabs/Localize` | `$tab` | A tab before it reaches customers (translations). |
 | `Account_Genius/Tabs/Content` | `$html`, `$tab` | Rendered HTML of a content tab. |
@@ -138,6 +146,9 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Settings/Reset` | `$module` | Settings reset. |
 | `Account_Genius/Tabs/Saved` | `$tabs` | Navigation saved. |
 | `Account_Genius/Appearance/Saved` | `$appearance` | Appearance saved. |
+| `Account_Genius/Address/Saved` | `$user_id`, `$type`, `$values`, `$context`, `$options` | An address was saved from the panel (act on the form's context and checked options). |
+| `Account_Genius/Payment_Methods/Deleted` | `$token`, `$user_id` | A saved payment method was deleted from the panel; WooCommerce notices added here reach the response. |
+| `Account_Genius/Subscriptions/Auto_Renew_Changed` | `$subscription`, `$enabled`, `$user_id` | Automatic renewal of a subscription was turned on or off from the panel. |
 | `Account_Genius/Frontend/Enqueue_Scripts` | `$handle` | Customer panel enqueued: enqueue add-on scripts. |
 | `Account_Genius/Admin/Enqueue_Scripts` | `$handle` | Admin panel enqueued. |
 | `Account_Genius/Integrations/Full_Width_Page` | — | A full-width My Account page was requested from the theme (Classic mode). |

@@ -46,8 +46,19 @@ export interface Download {
   expires: DateValue | null;
 }
 
+/** A line of an order or a subscription. */
+export interface OrderItem {
+  id: number;
+  name: string;
+  quantity: number;
+  total: Money;
+  image: string;
+  permalink: string;
+  meta: { label: string; value: string }[];
+}
+
 export interface Order extends OrderSummary {
-  items: { id: number; name: string; quantity: number; total: Money; image: string; permalink: string; meta: { label: string; value: string }[] }[];
+  items: OrderItem[];
   totals: { key: string; label: string; value: string }[];
   payment_method: string;
   customer_note: string;
@@ -64,6 +75,8 @@ export interface Order extends OrderSummary {
   documents: { label: string; url: string }[];
   /** Invoices from plugins, e.g. fiscal notes from an ERP (Account_Genius/Orders/Invoices). */
   invoices: OrderInvoice[];
+  /** Subscriptions the order created, renewed or changed (Subscriptions module). */
+  subscriptions?: SubscriptionSummary[];
 }
 
 /** An invoice of an order: number, date, a reference to copy (access key) and its files. */
@@ -97,28 +110,84 @@ export interface PaymentMethod {
   last4: string;
   expires: string;
   is_default: boolean;
+  /** Subscriptions module: subscriptions that renew with this method. */
+  subscriptions?: number;
+  /** Subscriptions module: subscriptions that renew with the customer's other methods of the gateway. */
+  subscriptions_elsewhere?: number;
+  /** Subscriptions module: false when it renews a subscription and there is no other method. */
+  can_delete?: boolean;
+  /** What deleting it changes, or why it can't be deleted. */
+  delete_warning?: string;
 }
 
 /** WooCommerce Subscriptions (Subscriptions module). */
+
+/** An action on a subscription or an item: a link Subscriptions processes, confirmed first when `confirm` is set. */
+export interface SubscriptionAction extends OrderAction {
+  confirm: string;
+}
+
 export interface SubscriptionSummary {
   id: number;
   number: string;
+  /** First product, "and N more" when there are others. */
+  name: string;
   status: OrderStatus;
+  /** Still runs: active, pending, on hold or pending cancellation. */
+  current: boolean;
   total: Money;
   /** Price with the billing period, e.g. "R$ 49,90 / month". */
   recurring: string;
   start: DateValue | null;
   next_payment: DateValue | null;
   end: DateValue | null;
+  /** Set while a free trial runs. */
+  trial_end: DateValue | null;
+  /** Renews manually: the customer pays each renewal. */
+  manual: boolean;
   item_count: number;
-  actions: OrderAction[];
+  /** A gift: the other side (the recipient for the purchaser, the purchaser for the recipient). */
+  gift: { role: 'purchaser' | 'recipient'; name: string } | null;
+  actions: SubscriptionAction[];
+}
+
+export interface SubscriptionItem extends OrderItem {
+  /** Line total with the billing period. */
+  line: string;
+  /** Switch (upgrade or downgrade) and remove. */
+  actions: SubscriptionAction[];
+}
+
+/** An order of a subscription and how it relates to it. */
+export interface SubscriptionOrder extends OrderSummary {
+  relation: { key: 'parent' | 'renewal' | 'early_renewal' | 'switch' | 'resubscribe'; label: string };
 }
 
 export interface Subscription extends SubscriptionSummary {
-  items: Order['items'];
+  /** Start, last order, next payment, end, trial end: the ones that are set. */
+  dates: { key: string; label: string; date: DateValue }[];
+  /** The auto-renew toggle, when the store offers it for this subscription. */
+  auto_renew: { enabled: boolean; can_toggle: boolean; staging: boolean } | null;
+  items: SubscriptionItem[];
   totals: Order['totals'];
+  /** Empty when there is no next payment. */
   payment_method: string;
   billing_address: string[];
   shipping_address: string[];
-  related_orders: OrderSummary[];
+  billing_email: string;
+  billing_phone: string;
+  notes: Order['notes'];
+  downloads: Download[];
+  /** More downloads than listed (see the Downloads page). */
+  downloads_more: boolean;
+  related_orders: SubscriptionOrder[];
+  related_orders_total: number;
+  /** Renewing early in a dialog: what it charges and the links that do it. */
+  early_renewal: {
+    pay_url: string;
+    checkout_url: string;
+    totals: Order['totals'];
+    next_payment: DateValue | null;
+    payment: string;
+  } | null;
 }
