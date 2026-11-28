@@ -158,6 +158,9 @@
 		"key": "All statuses"
 	},
 	{
+		"key": "Already have an account?"
+	},
+	{
 		"key": "Another tab already uses this id."
 	},
 	{
@@ -470,6 +473,9 @@
 		"key": "Could not reach the server. Check your connection and try again."
 	},
 	{
+		"key": "Create an account"
+	},
+	{
 		"key": "Credit card"
 	},
 	{
@@ -486,6 +492,9 @@
 	},
 	{
 		"key": "Custom value"
+	},
+	{
+		"key": "Customer area"
 	},
 	{
 		"key": "Customer panel"
@@ -581,6 +590,9 @@
 		"key": "Domain"
 	},
 	{
+		"key": "Don't have an account?"
+	},
+	{
 		"key": "Done on %s",
 		"note": "translators: %s: date"
 	},
@@ -672,6 +684,9 @@
 	},
 	{
 		"key": "Enter true or false."
+	},
+	{
+		"key": "Enter your username or email and your password."
 	},
 	{
 		"key": "Error"
@@ -1440,6 +1455,9 @@
 	},
 	{
 		"key": "Register"
+	},
+	{
+		"key": "Register to follow your orders and check out faster."
 	},
 	{
 		"key": "Registration is not available."

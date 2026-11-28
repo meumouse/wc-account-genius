@@ -324,8 +324,8 @@ class Component_Schema {
 				'label'      => __( 'Sign-in brand panel', 'wc-account-genius' ),
 				'targets'    => array( 'auth-panel' ),
 				'properties' => array(
-					$this->prop( 'panel-bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.primary}' ),
-					$this->prop( 'panel-text', 'color', __( 'Text', 'wc-account-genius' ), '{color.primary-contrast}' ),
+					$this->prop( 'panel-bg', 'color', __( 'Background', 'wc-account-genius' ), 'color-mix(in srgb, var(--ag-color-primary) 24%, #0c111d)' ),
+					$this->prop( 'panel-text', 'color', __( 'Text', 'wc-account-genius' ), '#ffffff' ),
 				),
 			),
 			'notification' => array(

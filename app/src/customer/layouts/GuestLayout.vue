@@ -1,15 +1,21 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, provide } from 'vue';
 import { RouterView } from 'vue-router';
+import AgIcon from '@/shared/icons/AgIcon.vue';
+import AgLink from '@/shared/ui/AgLink.vue';
+import ColorSchemeToggle from '../components/shell/ColorSchemeToggle.vue';
 import StoreBrand from '../components/shell/StoreBrand.vue';
+import { authPlainKey } from '../components/authFrame';
 import { __ } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 
 /**
  * Sign in, registration and password recovery.
  *
- * - Canvas, `auth_layout: split` (default): the form on one side, a brand panel (store name, title,
- *   text, optional image) on the other; the panel hides below 1024px.
+ * - Canvas, `auth_layout: split` (default): a visual panel on the left (the sign-in image edge to edge,
+ *   or the brand panel: store monogram, title and text over a fading grid; hidden below 1024px) and,
+ *   on the right, one column with the brand and the light/dark switch, the form straight on the page
+ *   and a footer (store link, copyright).
  * - Canvas, `centered`: a card centered on the page.
  * - Classic: a card inside the theme.
  */
@@ -17,32 +23,63 @@ const session = useSession();
 const split = computed(() => session.mode === 'canvas' && session.layout.auth_layout !== 'centered');
 const title = computed(() => session.layout.auth_title || session.boot.store.name);
 const text = computed(() => session.layout.auth_text || __('Track your orders, download your files and manage your account in one place.', 'wc-account-genius'));
+const image = computed(() => session.boot.store.auth_image ?? '');
+/** Over a photo, only the merchant's own words show (as a caption). */
+const caption = computed(() => Boolean(session.layout.auth_title || session.layout.auth_text));
+const initial = computed(() => session.boot.store.name.trim().charAt(0).toUpperCase() || 'A');
+const year = new Date().getFullYear();
+
+provide(authPlainKey, split);
 </script>
 
 <template>
   <div v-if="split" class="ag:grid ag:min-h-dvh ag:bg-(--ag-card-bg) ag:lg:grid-cols-2" data-ag-layout="guest-split">
-    <div class="ag:flex ag:flex-col ag:px-5 ag:py-8 ag:sm:px-10">
-      <StoreBrand />
-      <div class="ag:mx-auto ag:flex ag:w-full ag:max-w-md ag:flex-1 ag:flex-col ag:justify-center ag:py-10">
-        <RouterView />
+    <div class="ag:flex ag:min-h-dvh ag:flex-col ag:px-5 ag:py-6 ag:sm:px-10 ag:sm:py-10">
+      <div class="ag:mx-auto ag:flex ag:w-full ag:max-w-md ag:flex-1 ag:flex-col">
+        <div class="ag:flex ag:items-center ag:justify-between ag:gap-4">
+          <StoreBrand />
+          <ColorSchemeToggle v-if="session.layout.topbar_theme_toggle" />
+        </div>
+        <div class="ag:flex ag:flex-1 ag:flex-col ag:justify-center ag:py-12">
+          <RouterView />
+        </div>
+        <footer class="ag:flex ag:flex-col ag:items-center ag:gap-2 ag:text-center ag:text-xs ag:text-muted">
+          <AgLink :href="session.boot.urls.shop" muted>
+            <AgIcon icon="chevron-left" :size="16" />
+            {{ __('Back to store', 'wc-account-genius') }}
+          </AgLink>
+          <p class="ag:tracking-wide">© {{ session.boot.store.name }} · {{ year }}</p>
+        </footer>
       </div>
-      <a :href="session.boot.urls.shop" class="ag:text-sm ag:text-muted ag:hover:text-text">← {{ __('Back to store', 'wc-account-genius') }}</a>
     </div>
-    <aside class="ag:relative ag:hidden ag:overflow-hidden ag:bg-(--ag-auth-panel-bg) ag:text-(--ag-auth-panel-text) ag:lg:flex ag:lg:items-center ag:lg:justify-center" data-ag-component="auth-panel">
-      <!-- Decorative grid. -->
-      <svg aria-hidden="true" class="ag:absolute ag:inset-0 ag:size-full ag:opacity-15">
-        <defs>
-          <pattern id="ag-auth-grid" width="48" height="48" patternUnits="userSpaceOnUse">
-            <path d="M48 0H0V48" fill="none" stroke="currentColor" stroke-width="1" />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#ag-auth-grid)" />
-      </svg>
-      <div class="ag:relative ag:flex ag:max-w-md ag:flex-col ag:items-center ag:gap-6 ag:px-10 ag:text-center">
-        <img v-if="session.boot.store.auth_image" :src="session.boot.store.auth_image" alt="" class="ag:max-h-72 ag:w-auto ag:rounded-(--ag-card-radius) ag:object-contain" />
-        <h2 class="ag:text-3xl ag:font-semibold ag:leading-tight">{{ title }}</h2>
-        <p class="ag:text-base ag:opacity-85">{{ text }}</p>
-      </div>
+
+    <aside
+      class="ag:relative ag:hidden ag:overflow-hidden ag:bg-(--ag-auth-panel-bg) ag:text-(--ag-auth-panel-text) ag:lg:order-first ag:lg:flex ag:lg:items-center ag:lg:justify-center"
+      data-ag-component="auth-panel"
+    >
+      <template v-if="image">
+        <img :src="image" alt="" class="ag:absolute ag:inset-0 ag:size-full ag:object-cover" />
+        <div v-if="caption" class="ag:absolute ag:inset-x-0 ag:bottom-0 ag:flex ag:flex-col ag:gap-2 ag:bg-linear-to-t ag:from-black/70 ag:to-transparent ag:p-10 ag:pt-24 ag:text-white">
+          <h2 v-if="session.layout.auth_title" class="ag:text-3xl ag:font-semibold ag:leading-tight">{{ session.layout.auth_title }}</h2>
+          <p v-if="session.layout.auth_text" class="ag:max-w-md ag:opacity-85">{{ session.layout.auth_text }}</p>
+        </div>
+      </template>
+      <template v-else>
+        <!-- Decorative grid, fading towards the edges. -->
+        <svg aria-hidden="true" class="ag:absolute ag:inset-0 ag:size-full ag:opacity-10 ag:[mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]">
+          <defs>
+            <pattern id="ag-auth-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+              <path d="M48 0H0V48" fill="none" stroke="currentColor" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#ag-auth-grid)" />
+        </svg>
+        <div class="ag:relative ag:flex ag:max-w-md ag:flex-col ag:items-center ag:gap-5 ag:px-10 ag:text-center">
+          <span aria-hidden="true" class="ag:flex ag:size-14 ag:items-center ag:justify-center ag:rounded-2xl ag:bg-primary ag:text-2xl ag:font-bold ag:text-primary-contrast">{{ initial }}</span>
+          <h2 class="ag:text-3xl ag:font-semibold ag:leading-tight">{{ title }}</h2>
+          <p class="ag:text-base ag:opacity-70">{{ text }}</p>
+        </div>
+      </template>
     </aside>
   </div>
 
