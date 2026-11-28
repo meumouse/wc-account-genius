@@ -62,6 +62,17 @@ class Boot_Payload {
 			$icon_refs[] = $shortcut['icon'] ?? array();
 		}
 
+		/**
+		 * Filter the icons sent with the panel (runtime icons are never bundled: brand logos, icons a
+		 * module shows). Each is an icon reference, e.g. `array( 'source' => 'boxicons', 'name' =>
+		 * 'whatsapp', 'pack' => 'brands' )`.
+		 *
+		 * @since 3.0.0
+		 * @param array $icon_refs Icon references.
+		 * @param array $modules   Public data of the active modules.
+		 */
+		$icon_refs = (array) apply_filters( 'Account_Genius/Customer/Icon_Refs', $icon_refs, $modules );
+
 		$preview = Preview::is_active();
 
 		$payload = array(

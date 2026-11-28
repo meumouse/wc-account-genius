@@ -15,6 +15,7 @@ import AgProgress from '@/shared/ui/AgProgress.vue';
 import AgSegmented from '@/shared/ui/AgSegmented.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import { TONE_COLORS } from '@/shared/charts/scale';
+import WhatsappVerifyBanner from '../components/WhatsappVerifyBanner.vue';
 import { customerApi } from '../api';
 import { extraWidgets } from '../extensions';
 import { useNavigation } from '../composables/useNavigation';
@@ -138,6 +139,7 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
 
 <template>
   <div class="ag:grid ag:grid-cols-1 ag:gap-6 ag:@2xl:grid-cols-6 ag:@4xl:grid-cols-12" data-ag-view="dashboard">
+    <WhatsappVerifyBanner class="ag:col-span-full" />
     <template v-for="widget in widgets" :key="widget">
       <AgCard v-if="widget === 'welcome'" :class="span(widget)" data-ag-widget="welcome">
         <h1 class="ag:text-xl ag:leading-tight ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight) ag:@2xl:text-2xl">{{ title }}</h1>

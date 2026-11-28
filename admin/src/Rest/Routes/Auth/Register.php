@@ -52,11 +52,20 @@ class Register extends Abstract_Route {
 	 * @return array
 	 */
 	public function args(): array {
-		return array(
+		$args = array(
 			'email'    => array( 'type' => 'string', 'required' => true, 'maxLength' => 100 ),
 			'username' => array( 'type' => 'string', 'maxLength' => 60 ),
 			'password' => array( 'type' => 'string', 'maxLength' => 500 ),
 		);
+
+		/**
+		 * Filter the fields POST /auth/register accepts (modules add theirs, read back through the
+		 * `Account_Genius/Auth/Register_*` hooks).
+		 *
+		 * @since 3.0.0
+		 * @param array $args REST argument schema.
+		 */
+		return array_merge( (array) apply_filters( 'Account_Genius/Auth/Register_Args', array() ), $args );
 	}
 
 	/**

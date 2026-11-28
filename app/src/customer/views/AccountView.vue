@@ -16,6 +16,7 @@ import AgSessionItem from '@/shared/ui/AgSessionItem.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import ProfileSummary from '../components/shell/ProfileSummary.vue';
 import ViewState from '../components/ViewState.vue';
+import WhatsappNumberCard from '../components/WhatsappNumberCard.vue';
 import { customerApi } from '../api';
 import { useAvatar } from '../composables/useAvatar';
 import { ApiError } from '@/shared/api/client';
@@ -23,7 +24,7 @@ import { useResource } from '@/shared/composables/useResource';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../stores/session';
-import type { AccountDetails, AccountSession } from '../types';
+import type { AccountDetails, AccountSession, WhatsappLoginConfig, WhatsappState } from '../types';
 
 /**
  * Profile: who the customer is (avatar, name, completeness), personal information and password in
@@ -42,6 +43,24 @@ const { loading, error, reload } = useResource(async () => {
   return details.value;
 });
 const addresses = useResource(() => customerApi.addresses());
+
+/** WhatsApp number (module whatsapp_login), while Joinotify can send the confirmation codes. */
+const whatsapp = computed(() => {
+  const config = session.boot.modules.whatsapp_login as unknown as WhatsappLoginConfig | undefined;
+
+  return config?.ready ? config : null;
+});
+
+function whatsappConfirmed(state: WhatsappState): void {
+  if (details.value) {
+    details.value = { ...details.value, whatsapp: state, phone: state.number };
+  }
+
+  // The dashboard stops asking to confirm it.
+  if (whatsapp.value) {
+    whatsapp.value.account = state;
+  }
+}
 
 // Personal information dialog.
 const editing = ref(false);
@@ -231,6 +250,8 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
               ]"
             />
           </AgCard>
+
+          <WhatsappNumberCard v-if="whatsapp && details.whatsapp" :state="details.whatsapp" :config="whatsapp" @update="whatsappConfirmed" />
 
           <AgCard :title="__('Addresses')">
             <div v-if="addresses.loading.value" class="ag:grid ag:gap-3"><AgSkeleton v-for="n in 2" :key="n" height="4rem" /></div>

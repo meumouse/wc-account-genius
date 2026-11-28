@@ -55,7 +55,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
                            Compatibility, Dependencies, License (MDS), Logger, Vite_Manifest, Functions.php
   src/Settings/            Field, Field_Types, Schema_Registry, Repository (schema-driven settings)
   src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General,
-                           Dashboard, Avatar, Subscriptions)
+                           Dashboard, Avatar, Subscriptions, Whatsapp_Login)
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
   src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
@@ -221,6 +221,27 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
   the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`).
+- **Sign in with WhatsApp** (module `whatsapp_login`, requires Joinotify): `components/auth/WhatsappLogin.vue`
+  (`AgPhoneInput` → POST /auth/whatsapp/request, `AgOtpInput` → /auth/whatsapp/verify) on the sign-in
+  screen, first or second (`default_method`). `Modules\Whatsapp_Login\Whatsapp_Login_Service` is the
+  only code that touches Joinotify classes: Joinotify sends and checks the code (`Otp_Code`, its OTP
+  channel, sender and AUTHENTICATION template; its own login form may stay off); Account Genius finds
+  the account by number (strict match, one account only, no `manage_options` accounts by default),
+  rate limits and signs in. `boot.modules.whatsapp_login.ready` is false while Joinotify can't deliver.
+  Registration asks for the number too (`register_phone`: required, optional, hidden) through the
+  `Account_Genius/Auth/Register_*` hooks of `Auth_Service::register()`: unique, saved as `billing_phone`
+  and `joinotify_user_phone` before `user_register` (Joinotify's workflows and Cloud Sync read it), and
+  Joinotify's marketing consent checkbox shows when Cloud Sync asks for it.
+  Numbers are confirmed with a Joinotify code (`verify_register` on registration, the
+  `WhatsappNumberCard` in the profile, `WhatsappVerifyBanner` on the dashboard until done; a WhatsApp
+  sign in confirms too): `account_genius_whatsapp_verified` user meta, `whatsapp_state()`,
+  `Account_Genius/Whatsapp_Login/Verified`. Confirming only marks the number: Joinotify's order
+  messages are unchanged. Every code step uses `components/auth/WhatsappCodeForm.vue` and
+  `composables/useWhatsappCode.ts`.
+- **Phone numbers** use `AgPhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
+  formatting, mobile validation (`v-model:valid`). The library, its stylesheet and libphonenumber load
+  on demand (never on the first screen); the widget sits in `.ag-raw` with theme-proof rules in
+  `styles/customer.css`, and `build/scope-css-globals.ts` moves its `:root` variables to the mount points.
 - **Engagement**: `shell/NotificationBell` (`Customer\Notifications_Service`, user meta, 50 per
   customer), `shell/SearchPalette` (`AgCommandPalette`, Ctrl K / ⌘K: navigation in the browser,
   orders and downloads from `/customer/search`), the cart count in the top bar (`boot.cart`), the

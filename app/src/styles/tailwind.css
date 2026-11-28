@@ -36,6 +36,10 @@
   --color-warning: #d97706;
   --color-danger: #dc2626;
   --color-info: #0284c7;
+  --color-success-soft: #f0fdf4;
+  --color-warning-soft: #fffbeb;
+  --color-danger-soft: #fef2f2;
+  --color-info-soft: #f0f9ff;
 
   --radius-control: 0.5rem;
   --radius-card: 1rem;

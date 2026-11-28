@@ -8,12 +8,18 @@ import AgInput from '@/shared/ui/AgInput.vue';
 import AgLink from '@/shared/ui/AgLink.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
 import AuthFrame from '../../components/AuthFrame.vue';
+import WhatsappCodeForm from '../../components/auth/WhatsappCodeForm.vue';
+import WhatsappLogin from '../../components/auth/WhatsappLogin.vue';
+import { whatsappIcon } from '../../components/auth/whatsappIcon';
 import { useAuthPlain } from '../../components/authFrame';
 import { customerApi } from '../../api';
+import { useWhatsappCode } from '../../composables/useWhatsappCode';
 import { ApiError } from '@/shared/api/client';
-import { __ } from '@/shared/i18n';
+import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../../stores/session';
+import type { WhatsappLoginConfig } from '../../types';
 
 const session = useSession();
 const route = useRoute();
@@ -22,16 +28,69 @@ const auth = computed(() => session.boot.auth);
 /** Registration has its own address (`?action=register`), so it can be linked to. */
 const mode = computed<'login' | 'register'>(() => (auth.value?.registration_enabled && route.query.action === 'register' ? 'register' : 'login'));
 const buttonSize = computed(() => (plain.value ? 'lg' : 'md'));
+
+/** Module whatsapp_login (Joinotify), when on. */
+const whatsappModule = computed(() => session.boot.modules.whatsapp_login as unknown as WhatsappLoginConfig | undefined);
+/** Sign in with WhatsApp, while Joinotify can deliver the codes. */
+const whatsapp = computed(() => (whatsappModule.value?.ready ? whatsappModule.value : null));
+/** The WhatsApp number on registration: required, optional, or not asked (null). */
+const askPhone = computed(() => {
+  const mode = whatsappModule.value ? (whatsappModule.value.register_phone ?? 'required') : 'hidden';
+
+  return mode === 'hidden' ? null : mode;
+});
+const method = ref<'whatsapp' | 'password'>(whatsapp.value && whatsapp.value.default_method !== 'password' ? 'whatsapp' : 'password');
+/** Step of the WhatsApp form: once the code is sent, the form itself says where it went. */
+const whatsappStep = ref<'phone' | 'code'>('phone');
+const description = computed(() => {
+  if (mode.value === 'register') {
+    return signupStep.value === 'code' ? '' : __('Register to follow your orders and check out faster.');
+  }
+
+  if (whatsapp.value && method.value === 'whatsapp') {
+    if (whatsappStep.value === 'code') {
+      return '';
+    }
+
+    /* translators: %d: number of digits of the code */
+    return sprintf(__('Sign in with your WhatsApp: we send you a %d-digit code.'), whatsapp.value.code_length ?? 6);
+  }
+
+  return __('Enter your username or email and your password.');
+});
+
 const busy = ref(false);
 const message = ref('');
 const errors = ref<Record<string, string>>({});
 const login = ref({ login: '', password: '', remember: false });
-const register = ref({ email: '', username: '', password: '' });
+const register = ref({ email: '', username: '', password: '', phone: '', phoneValid: null as boolean | null, consent: false });
+
+/*
+ * Registration with a confirmed number: the form, then the code sent to the number; the account is
+ * created with the code. A number the server already accepted (another field was wrong) skips the
+ * code on the next try.
+ */
+const signupStep = ref<'form' | 'code'>('form');
+const confirmedPhone = ref('');
+const {
+  sent: signupSent,
+  code: signupCode,
+  busy: signupBusy,
+  message: signupMessage,
+  errors: signupErrors,
+  bindForm: bindSignupCode,
+  clear: clearSignup,
+  send: sendSignupCode,
+  confirm: confirmSignup,
+} = useWhatsappCode();
+const notice = computed(() => message.value || signupMessage.value);
 
 // A message about one form doesn't belong to the other.
-watch(mode, () => {
+watch([mode, method], () => {
   message.value = '';
   errors.value = {};
+  clearSignup();
+  signupStep.value = 'form';
 });
 
 /** A new auth cookie needs a new REST nonce: reload the account page. */
@@ -58,25 +117,96 @@ async function submit(task: () => Promise<unknown>): Promise<void> {
 }
 
 const signIn = () => submit(() => customerApi.login(login.value.login, login.value.password, login.value.remember));
-const signUp = () =>
-  submit(() =>
-    customerApi.register({
-      email: register.value.email,
-      ...(auth.value?.generate_username ? {} : { username: register.value.username }),
-      ...(auth.value?.generate_password ? {} : { password: register.value.password }),
-    }),
-  );
+/** The number is checked here first (intl-tel-input knows each country's mobile numbers). */
+function phoneError(): string {
+  if (!askPhone.value) {
+    return '';
+  }
+
+  if (register.value.phone === '') {
+    return askPhone.value === 'required' ? __('Enter your WhatsApp number.') : '';
+  }
+
+  return register.value.phoneValid === false ? __('Enter a valid WhatsApp number.') : '';
+}
+
+function signUp(): void {
+  const phone = phoneError();
+
+  if (phone !== '') {
+    message.value = '';
+    errors.value = { phone };
+
+    return;
+  }
+
+  message.value = '';
+  errors.value = {};
+
+  const withPhone = askPhone.value !== null && register.value.phone !== '';
+
+  if (withPhone && whatsappModule.value?.verify_signup && register.value.phone !== confirmedPhone.value) {
+    void sendSignupCode(() => customerApi.whatsappRegisterCode(register.value.phone), () => (signupStep.value = 'code'));
+
+    return;
+  }
+
+  void submit(() => customerApi.register(registration()));
+}
+
+/** Fields of POST /auth/register. */
+function registration(phoneCode = '') {
+  return {
+    email: register.value.email,
+    ...(auth.value?.generate_username ? {} : { username: register.value.username }),
+    ...(auth.value?.generate_password ? {} : { password: register.value.password }),
+    ...(askPhone.value && register.value.phone !== '' ? { phone: register.value.phone } : {}),
+    ...(phoneCode !== '' ? { phone_code: phoneCode } : {}),
+    ...(whatsappModule.value?.consent ? { marketing_consent: register.value.consent } : {}),
+  };
+}
+
+/** The code came in: create the account with it. */
+async function finishSignUp(): Promise<void> {
+  const created = await confirmSignup(() => customerApi.register(registration(signupCode.value)));
+
+  if (created) {
+    signupBusy.value = true;
+    done();
+
+    return;
+  }
+
+  const fields = { ...signupErrors.value };
+
+  // A wrong code stays on the code step; anything else goes back to the form (the number is accepted).
+  if (fields.phone_code) {
+    signupErrors.value = { code: fields.phone_code };
+
+    return;
+  }
+
+  if (!fields.phone) {
+    confirmedPhone.value = register.value.phone;
+  }
+
+  errors.value = fields;
+  signupErrors.value = {};
+  signupStep.value = 'form';
+}
 </script>
 
 <template>
   <AuthFrame
     :title="mode === 'login' ? __('Log in') : __('Create an account')"
-    :description="mode === 'login' ? __('Enter your username or email and your password.') : __('Register to follow your orders and check out faster.')"
+    :description="description"
     data-ag-view="login"
   >
-    <AgNotice v-if="message" tone="error">{{ message }}</AgNotice>
+    <AgNotice v-if="notice" tone="error">{{ notice }}</AgNotice>
 
-    <form v-if="mode === 'login'" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signIn">
+    <WhatsappLogin v-if="mode === 'login' && whatsapp && method === 'whatsapp'" :config="whatsapp" :size="buttonSize" @password="method = 'password'" @step="whatsappStep = $event" />
+
+    <form v-else-if="mode === 'login'" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signIn">
       <AgFormField :label="__('Username or email address')" :error="errors.login" required>
         <AgInput v-model="login.login" autocomplete="username" icon="user" />
       </AgFormField>
@@ -88,7 +218,25 @@ const signUp = () =>
         <AgLink :to="session.endpointPath('lost-password')">{{ __('Lost your password?') }}</AgLink>
       </div>
       <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Log in') }}</AgButton>
+      <AgButton v-if="whatsapp" variant="outline" block :size="buttonSize" :icon="whatsappIcon" data-ag-action="show-whatsapp-login" @click="method = 'whatsapp'">
+        {{ __('Sign in with WhatsApp') }}
+      </AgButton>
     </form>
+
+    <WhatsappCodeForm
+      v-else-if="signupStep === 'code'"
+      :ref="bindSignupCode"
+      v-model="signupCode"
+      :phone="signupSent?.phone ?? ''"
+      :code-length="signupSent?.code_length ?? whatsappModule?.code_length ?? 6"
+      :submit-label="__('Create account')"
+      :busy="signupBusy || busy"
+      :error="signupErrors.code"
+      :size="buttonSize"
+      @submit="finishSignUp"
+      @resend="signUp"
+      @change="(signupStep = 'form'), clearSignup()"
+    />
 
     <form v-else class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signUp">
       <AgFormField v-if="!auth?.generate_username" :label="__('Username')" :error="errors.username" required>
@@ -97,15 +245,19 @@ const signUp = () =>
       <AgFormField :label="__('Email address')" :error="errors.email" required>
         <AgInput v-model="register.email" type="email" autocomplete="email" icon="envelope" />
       </AgFormField>
+      <AgFormField v-if="askPhone" :label="__('WhatsApp')" :hint="__('To sign in with a code and receive updates about your orders.')" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
+        <AgPhoneInput v-model="register.phone" v-model:valid="register.phoneValid" :default-country="whatsappModule?.default_country" :size="buttonSize" />
+      </AgFormField>
       <AgFormField v-if="!auth?.generate_password" :label="__('Password')" :error="errors.password" required>
         <AgPasswordInput v-model="register.password" autocomplete="new-password" show-strength />
       </AgFormField>
       <p v-else class="ag:text-sm ag:text-muted">{{ __('A link to set a new password will be sent to your email address.') }}</p>
+      <AgCheckbox v-if="whatsappModule?.consent" v-model="register.consent" :label="whatsappModule.consent" data-ag-action="whatsapp-consent" />
       <p v-if="auth?.privacy_text" class="ag:text-xs ag:text-muted">
         {{ auth.privacy_text }}
         <AgLink v-if="auth.privacy_url" :href="auth.privacy_url" target="_blank">{{ __('Privacy policy') }}</AgLink>
       </p>
-      <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Register') }}</AgButton>
+      <AgButton type="submit" block :size="buttonSize" :loading="busy || signupBusy" data-ag-action="register">{{ __('Register') }}</AgButton>
     </form>
 
     <template v-if="auth?.registration_enabled" #footer>

@@ -1,7 +1,8 @@
 import { createApiClient } from '@/shared/api/client';
 import { __ } from '@/shared/i18n';
 import { isPreview, previewTransport } from './preview';
-import type { AccountDetails, AccountSession, NotificationItem, TabContent, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary } from './types';
+import type { WhatsappState } from './types';
+import type { AccountDetails, AccountSession, NotificationItem, TabContent, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary, WhatsappCodeSent } from './types';
 
 const config = window.accountGeniusCustomer;
 
@@ -54,10 +55,15 @@ export const customerApi = {
   search: (q: string) => client.request<{ orders: OrderSummary[]; downloads: Download[] }>('GET', `customer/search?q=${encodeURIComponent(q)}`),
 
   login: (login: string, password: string, remember: boolean) => client.request<{ user_id: number }>('POST', 'auth/login', { login, password, remember }),
-  register: (values: { email: string; username?: string; password?: string }) => client.request<{ user_id: number }>('POST', 'auth/register', values),
+  register: (values: { email: string; username?: string; password?: string; phone?: string; phone_code?: string; marketing_consent?: boolean }) => client.request<{ user_id: number }>('POST', 'auth/register', values),
   lostPassword: (login: string) => client.request<{ sent: boolean }>('POST', 'auth/lost-password', { login }),
   resetPassword: (login: string, key: string, password: string) => client.request<{ reset: boolean }>('POST', 'auth/reset-password', { login, key, password }),
   logout: () => client.request<{ redirect: string }>('POST', 'auth/logout'),
+  whatsappRequestCode: (phone: string) => client.request<WhatsappCodeSent>('POST', 'auth/whatsapp/request', { phone }),
+  whatsappRegisterCode: (phone: string) => client.request<WhatsappCodeSent>('POST', 'auth/whatsapp/register-code', { phone }),
+  whatsappAccountCode: (phone: string) => client.request<WhatsappCodeSent>('POST', 'customer/whatsapp/code', { phone }),
+  whatsappConfirm: (phone: string, code: string) => client.request<WhatsappState>('POST', 'customer/whatsapp/confirm', { phone, code }),
+  whatsappVerifyCode: (phone: string, code: string, remember: boolean) => client.request<{ user_id: number }>('POST', 'auth/whatsapp/verify', { phone, code, remember }),
 };
 
 /**

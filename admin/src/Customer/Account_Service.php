@@ -35,7 +35,14 @@ class Account_Service {
 
 		$registered = strtotime( (string) $user->user_registered . ' UTC' );
 
-		return array(
+		/**
+		 * Filter the account details GET /customer/account answers (modules add theirs).
+		 *
+		 * @since 3.0.0
+		 * @param array $details Details.
+		 * @param int   $user_id User id.
+		 */
+		return (array) apply_filters( 'Account_Genius/Account/Details', array(
 			'first_name'   => (string) $user->first_name,
 			'last_name'    => (string) $user->last_name,
 			'display_name' => (string) $user->display_name,
@@ -45,7 +52,7 @@ class Account_Service {
 				'iso'       => gmdate( DATE_ATOM, $registered ),
 				'formatted' => wp_date( (string) get_option( 'date_format' ), $registered ),
 			) : null,
-		);
+		), $user->ID );
 	}
 
 	/**

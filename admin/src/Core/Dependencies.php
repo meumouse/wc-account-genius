@@ -78,6 +78,10 @@ class Dependencies {
 				'label' => 'WooCommerce Memberships',
 				'check' => fn() => function_exists( 'wc_memberships' ),
 			),
+			'joinotify'                 => array(
+				'label' => 'Joinotify',
+				'check' => fn() => class_exists( '\MeuMouse\Joinotify\Otp_Login\Otp_Code' ),
+			),
 			'wpml'                      => array(
 				'label' => 'WPML',
 				'check' => fn() => defined( 'ICL_SITEPRESS_VERSION' ),

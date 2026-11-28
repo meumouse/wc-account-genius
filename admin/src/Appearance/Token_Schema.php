@@ -90,6 +90,11 @@ class Token_Schema {
 			$this->color( 'color.warning', __( 'Warning', 'wc-account-genius' ), '#d97706', '#fbbf24' ),
 			$this->color( 'color.danger', __( 'Danger', 'wc-account-genius' ), '#dc2626', '#f87171' ),
 			$this->color( 'color.info', __( 'Information', 'wc-account-genius' ), '#0284c7', '#38bdf8' ),
+			// Soft backgrounds of messages (notices, banners): pale in the light theme, tinted dark in the dark one.
+			$this->color( 'color.success-soft', __( 'Success background', 'wc-account-genius' ), '#f0fdf4', '#0f2b1d' ),
+			$this->color( 'color.warning-soft', __( 'Warning background', 'wc-account-genius' ), '#fffbeb', '#2d2310' ),
+			$this->color( 'color.danger-soft', __( 'Danger background', 'wc-account-genius' ), '#fef2f2', '#2f171a' ),
+			$this->color( 'color.info-soft', __( 'Information background', 'wc-account-genius' ), '#f0f9ff', '#0b2536' ),
 			array(
 				'key'     => 'font.family',
 				'var'     => '--ag-font-panel',

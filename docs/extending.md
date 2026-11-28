@@ -74,7 +74,7 @@ add_action( 'Account_Genius/Modules/Register', function( $registry ) {
 ```
 
 `requirements()` takes integration keys (`woocommerce-subscriptions`, `woocommerce-memberships`,
-`wpml`, `polylang`, or your own through `Account_Genius/Dependencies`); `routes()` lists route
+`joinotify`, `wpml`, `polylang`, or your own through `Account_Genius/Dependencies`); `routes()` lists route
 classes registered while the module is on; `boot()` runs only when it is available and enabled.
 
 ## PHP hooks
@@ -94,6 +94,7 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Frontend/Base_Path` | `$path` | Path the panel router is mounted on. |
 | `Account_Genius/Frontend/Server_Endpoint` | `$endpoint` | Endpoint rendered by PHP for the request. |
 | `Account_Genius/Customer/Boot_Payload` | `$payload`, `$user` | Data printed with the panel (add yours here). |
+| `Account_Genius/Customer/Icon_Refs` | `$icon_refs`, `$modules` | Icons sent with the panel (runtime icons are never bundled), e.g. a brand logo: `array( 'source' => 'boxicons', 'name' => 'whatsapp', 'pack' => 'brands' )`. |
 | `Account_Genius/Customer/Navigation` | `$items`, `$user` | Navigation items of a user. |
 | `Account_Genius/Customer/Vue_Endpoints` | `$endpoints` | Endpoints the panel renders in Vue. |
 | `Account_Genius/Navigation/Count_Sources` | `$sources` | Counters a tab can show: `key => array( 'label', 'callback' => fn( int $user_id ): int )`. |
@@ -112,6 +113,13 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Appearance/Presets` | `$presets` | Ready-made looks. |
 | `Account_Genius/Preview/Data` | `$data` | Sample answers of the appearance preview, keyed by route path. |
 | `Account_Genius/Security/Client_IP` | `$ip` | Client IP for rate limits (behind proxies). |
+| `Account_Genius/Account/Details` | `$details`, `$user_id` | Account details GET /customer/account answers (add yours). |
+| `Account_Genius/Auth/Register_Args` | `$args` | Extra fields POST /auth/register accepts (REST argument schema). |
+| `Account_Genius/Auth/Register_Errors` | `$errors`, `$input` | Refuse a registration: add errors to the `WP_Error`, with `array( 'field' => 'phone' )` as data to show one under its field. |
+| `Account_Genius/Auth/Register_Meta` | `$meta`, `$input` | User meta saved with a new account (`meta_input`: before `user_register` and `woocommerce_created_customer`). |
+| `Account_Genius/Whatsapp_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with a WhatsApp code (default: not accounts with `manage_options`). |
+| `Account_Genius/Whatsapp_Login/Phone_Meta_Keys` | `$keys` | User meta keys that hold a customer's WhatsApp number (after Joinotify's `Joinotify/Otp_Login/Phone_Meta_Keys`). |
+| `Account_Genius/Whatsapp_Login/Resend_After` | `$seconds` | Wait between two codes to the same number (default 60). |
 
 ### Actions
 
@@ -135,3 +143,7 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Core/Upgraded` | `$from`, `$to` | Plugin data installed or upgraded. |
 | `Account_Genius/Core/Deactivated` | — | Plugin deactivated. |
 | `Account_Genius/Migration/V2_Migrated` | `$report` | Version 2 data migrated. |
+| `Account_Genius/Auth/Before_Register` | `$input` | Right before an account is created through the panel. |
+| `Account_Genius/Auth/Registered` | `$customer_id`, `$input` | An account was created through the panel. |
+| `Account_Genius/Whatsapp_Login/Verified` | `$user_id`, `$phone` | A customer confirmed their WhatsApp number with a code (profile, registration or a WhatsApp sign in). |
+| `Account_Genius/Whatsapp_Login/Signed_In` | `$user`, `$phone` | A customer signed in with a WhatsApp code (after `wp_login`). |

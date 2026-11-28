@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@boxicons/vue": "^1.0.1",
+    "intl-tel-input": "^25.15.1",
     "pinia": "^4.1.0",
     "vue": "^3.5.44",
     "vue-router": "^5.4.0"

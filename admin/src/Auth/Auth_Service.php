@@ -101,9 +101,14 @@ class Auth_Service {
 	/**
 	 * Create a customer account and sign it in.
 	 *
+	 * Modules add their own fields through `Account_Genius/Auth/Register_Errors` (validation, field
+	 * errors), `Account_Genius/Auth/Register_Meta` (user meta saved with the account, before
+	 * `user_register` and `woocommerce_created_customer` run, so their listeners see it) and the
+	 * `Account_Genius/Auth/Before_Register` / `Account_Genius/Auth/Registered` actions.
+	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @param array $input email, username, password.
+	 * @param array $input email, username, password, plus the fields modules add.
 	 * @return array|WP_Error `{ user_id }`, 403 when registration is closed, 422 on invalid data.
 	 */
 	public function register( array $input ): array|WP_Error {
@@ -115,7 +120,57 @@ class Auth_Service {
 		$username = $this->settings()['generate_username'] ? '' : sanitize_user( (string) ( $input['username'] ?? '' ) );
 		$password = $this->settings()['generate_password'] ? '' : (string) ( $input['password'] ?? '' );
 
+		/**
+		 * Filter the errors of a registration before the account is created. Give each error a `field`
+		 * in its data to show it under that field.
+		 *
+		 * @since 3.0.0
+		 * @param WP_Error $errors Errors (none by default).
+		 * @param array    $input  Submitted fields.
+		 */
+		$errors = apply_filters( 'Account_Genius/Auth/Register_Errors', new WP_Error(), $input );
+
+		if ( $errors instanceof WP_Error && $errors->has_errors() ) {
+			$fields = array();
+
+			foreach ( $errors->get_error_codes() as $code ) {
+				$data = $errors->get_error_data( $code );
+				$fields[ is_array( $data ) && ! empty( $data['field'] ) ? (string) $data['field'] : 'form' ] = Formatter::text( $errors->get_error_message( $code ) );
+			}
+
+			return new WP_Error( 'account_genius_validation_failed', Formatter::text( $errors->get_error_message() ), array( 'status' => 422, 'fields' => $fields ) );
+		}
+
+		/**
+		 * Filter the user meta saved with a new account (WordPress `meta_input`: saved before
+		 * `user_register` runs).
+		 *
+		 * @since 3.0.0
+		 * @param array $meta  Meta key => value.
+		 * @param array $input Submitted fields.
+		 */
+		$meta     = (array) apply_filters( 'Account_Genius/Auth/Register_Meta', array(), $input );
+		$add_meta = function( $data ) use ( $meta ) {
+			$data['meta_input'] = array_merge( (array) ( $data['meta_input'] ?? array() ), $meta );
+
+			return $data;
+		};
+
+		/**
+		 * Fires right before the account is created.
+		 *
+		 * @since 3.0.0
+		 * @param array $input Submitted fields.
+		 */
+		do_action( 'Account_Genius/Auth/Before_Register', $input );
+
+		if ( ! empty( $meta ) ) {
+			add_filter( 'woocommerce_new_customer_data', $add_meta ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+		}
+
 		$customer = wc_create_new_customer( $email, $username, $password );
+
+		remove_filter( 'woocommerce_new_customer_data', $add_meta );
 
 		if ( is_wp_error( $customer ) ) {
 			$field = match ( $customer->get_error_code() ) {
@@ -129,6 +184,15 @@ class Auth_Service {
 
 			return new WP_Error( 'account_genius_validation_failed', $message, array( 'status' => 422, 'fields' => array( $field => $message ) ) );
 		}
+
+		/**
+		 * Fires after an account was created through the panel.
+		 *
+		 * @since 3.0.0
+		 * @param int   $customer_id New user id.
+		 * @param array $input       Submitted fields.
+		 */
+		do_action( 'Account_Genius/Auth/Registered', (int) $customer, $input );
 
 		/** WooCommerce signs new customers in unless told otherwise. */
 		if ( (bool) apply_filters( 'woocommerce_registration_auth_new_customer', true, $customer ) ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.

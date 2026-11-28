@@ -28,3 +28,64 @@
   box-sizing: border-box;
   padding-inline: clamp(1rem, 4vw, 2rem);
 }
+
+/*
+ * AgPhoneInput: intl-tel-input sits in `.ag-raw` (the reset would strip the library's own styles), so
+ * a theme's button, list and input rules could reach its parts. Keep them as the library draws them,
+ * in the input tokens.
+ */
+#ag-customer .iti__selected-country {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--ag-input-radius) 0 0 var(--ag-input-radius) !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+#ag-customer .iti__dropdown-content {
+  z-index: 60;
+  overflow: hidden;
+  border: 1px solid var(--ag-input-border);
+  border-radius: var(--ag-input-radius);
+  background: var(--ag-input-bg);
+  color: var(--ag-input-text);
+  box-shadow: var(--ag-dropdown-shadow);
+  font-size: 0.875rem;
+}
+
+#ag-customer .iti__country-list {
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+}
+
+#ag-customer .iti__country {
+  border-radius: calc(var(--ag-input-radius) - 2px);
+}
+
+#ag-customer .iti__search-input {
+  height: 2.5rem;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--ag-input-border);
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font: inherit;
+}
+
+#ag-customer .iti__search-input:focus {
+  outline: none;
+}
+
+/* The flag of the selected country at twice its size, drawn from the library's 2x sprite. */
+#ag-customer [data-ag-variant="phone"] .iti__selected-country .iti__flag {
+  --iti-path-flags-1x: var(--iti-path-flags-2x);
+  zoom: 2;
+}

@@ -30,6 +30,8 @@ export interface AccountDetails {
   email: string;
   /** Billing phone. */
   phone?: string;
+  /** WhatsApp number and whether the customer confirmed it (module whatsapp_login). */
+  whatsapp?: WhatsappState;
   registered?: DateValue | null;
   password_changed?: boolean;
 }
@@ -204,6 +206,40 @@ export interface Layout {
   topbar_cart: boolean;
   auth_title: string;
   auth_text: string;
+}
+
+/** `boot.modules.whatsapp_login` (Modules\Whatsapp_Login): sign in with a code sent by Joinotify. */
+export interface WhatsappLoginConfig {
+  /** Joinotify is active and can deliver codes. */
+  ready: boolean;
+  default_method?: 'whatsapp' | 'password';
+  default_country?: string;
+  /** The WhatsApp number on registration. */
+  register_phone?: 'required' | 'optional' | 'hidden';
+  /** Joinotify's marketing consent text, when the store asks for it; empty otherwise. */
+  consent?: string;
+  /** Registration confirms the number with a code. */
+  verify_signup?: boolean;
+  /** Signed in: the customer's number state. */
+  account?: WhatsappState;
+  code_length?: number;
+  resend_after?: number;
+}
+
+/** A customer's WhatsApp number and whether they confirmed it with a code. */
+export interface WhatsappState {
+  number: string;
+  verified: boolean;
+  verified_at: string | null;
+}
+
+/** Answer of POST /auth/whatsapp/request. */
+export interface WhatsappCodeSent {
+  /** Masked number the code went to. */
+  phone: string;
+  expires_in: number;
+  resend_in: number;
+  code_length: number;
 }
 
 /** Sample data of the appearance preview (Frontend\Preview_Data). */
