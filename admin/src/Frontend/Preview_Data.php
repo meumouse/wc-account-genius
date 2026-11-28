@@ -86,7 +86,7 @@ class Preview_Data {
 				'last_name'    => 'Morgan',
 				'display_name' => 'Alex Morgan',
 				'email'        => 'alex.morgan@example.com',
-				'phone'        => '(555) 010-2030',
+				'phone'        => '+12025550123',
 				'registered'   => Formatter::date( $this->date( 420 ) ),
 			),
 			'customer/notifications'     => array(

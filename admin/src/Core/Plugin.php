@@ -24,6 +24,7 @@ use MeuMouse\Account_Genius\Customer\Downloads_Service;
 use MeuMouse\Account_Genius\Customer\Orders_Service;
 use MeuMouse\Account_Genius\Customer\Payment_Methods_Service;
 use MeuMouse\Account_Genius\Customer\Notifications_Service;
+use MeuMouse\Account_Genius\Customer\Phone;
 use MeuMouse\Account_Genius\Customer\Security_Service;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Boot_Payload;
@@ -262,6 +263,7 @@ final class Plugin {
 		$c->get( 'rest' )->register_hooks();
 		$c->get( 'customer.dashboard' )->register_hooks();
 		$c->get( 'customer.notifications' )->register_hooks();
+		Phone::register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 

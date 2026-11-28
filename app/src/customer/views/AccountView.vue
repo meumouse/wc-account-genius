@@ -10,6 +10,7 @@ import AgModal from '@/shared/ui/AgModal.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
 import AgProfileHeader from '@/shared/ui/AgProfileHeader.vue';
 import AgProgress from '@/shared/ui/AgProgress.vue';
 import AgSessionItem from '@/shared/ui/AgSessionItem.vue';
@@ -23,6 +24,7 @@ import { ApiError } from '@/shared/api/client';
 import { useResource } from '@/shared/composables/useResource';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';
+import { useFormattedPhone } from '@/shared/phone';
 import { useSession } from '../stores/session';
 import type { AccountDetails, AccountSession, WhatsappLoginConfig, WhatsappState } from '../types';
 
@@ -62,29 +64,55 @@ function whatsappConfirmed(state: WhatsappState): void {
   }
 }
 
+// The account phone (international), shown the international way.
+const phoneLabel = useFormattedPhone(() => details.value?.phone ?? '');
+/** While WhatsApp sign in works, the phone is the WhatsApp number: a mobile one. */
+const phoneIsWhatsapp = computed(() => whatsapp.value !== null);
+
 // Personal information dialog.
 const editing = ref(false);
-const form = ref({ first_name: '', last_name: '', display_name: '', email: '' });
+const form = ref({ first_name: '', last_name: '', display_name: '', email: '', phone: '' });
+const phoneValid = ref<boolean | null>(null);
 const errors = ref<Record<string, string>>({});
 const saving = ref(false);
 
 function openEditor(): void {
   const current = details.value;
 
-  form.value = { first_name: current?.first_name ?? '', last_name: current?.last_name ?? '', display_name: current?.display_name ?? '', email: current?.email ?? '' };
+  form.value = {
+    first_name: current?.first_name ?? '',
+    last_name: current?.last_name ?? '',
+    display_name: current?.display_name ?? '',
+    email: current?.email ?? '',
+    phone: current?.phone ?? '',
+  };
   errors.value = {};
   editing.value = true;
 }
 
 async function saveDetails(): Promise<void> {
-  saving.value = true;
   errors.value = {};
+
+  // Only a number the customer typed is checked: a saved one (a landline billing phone) doesn't block the other fields.
+  if (form.value.phone !== '' && form.value.phone !== (details.value?.phone ?? '') && phoneValid.value === false) {
+    errors.value.phone = __('Enter a valid phone number, with the country code.');
+
+    return;
+  }
+
+  saving.value = true;
 
   try {
     const saved = await customerApi.saveAccount(form.value);
 
     details.value = { ...details.value, ...saved };
     session.setUser({ first_name: saved.first_name, last_name: saved.last_name, display_name: saved.display_name, email: saved.email });
+
+    // A new phone is a new WhatsApp number: the dashboard asks to confirm it.
+    if (whatsapp.value && saved.whatsapp) {
+      whatsapp.value.account = saved.whatsapp;
+    }
+
     editing.value = false;
     toasts.success(__('Account details changed successfully.'));
   } catch (reason) {
@@ -246,7 +274,7 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
                 { label: __('Last name'), value: details.last_name || '—' },
                 { label: __('Display name'), value: details.display_name || '—' },
                 { label: __('Email address'), value: details.email },
-                { label: __('Phone'), value: details.phone || '—' },
+                { label: __('Phone'), value: phoneLabel || '—' },
               ]"
             />
           </AgCard>
@@ -330,6 +358,9 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
         </AgFormField>
         <AgFormField :label="__('Email address')" :error="errors.email" required>
           <AgInput v-model="form.email" type="email" autocomplete="email" />
+        </AgFormField>
+        <AgFormField :label="__('Phone')" :hint="phoneIsWhatsapp ? __('Also your WhatsApp number: a new one needs to be confirmed.') : ''" :error="errors.phone">
+          <AgPhoneInput v-model="form.phone" v-model:valid="phoneValid" :default-country="session.boot.store.country" :mobile-only="phoneIsWhatsapp" />
         </AgFormField>
       </form>
       <template #footer>

@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Modules\Whatsapp_Login;
 
 use MeuMouse\Account_Genius\Core\Logger;
 use MeuMouse\Account_Genius\Customer\Formatter;
+use MeuMouse\Account_Genius\Customer\Phone;
 use MeuMouse\Account_Genius\Security\Rate_Limiter;
 use MeuMouse\Account_Genius\Settings\Repository;
 use MeuMouse\Joinotify\Cloud_Sync\Cloud_Sync;
@@ -24,9 +25,11 @@ defined( 'ABSPATH' ) || exit;
  * Joinotify class is used only through this service, while the module's `joinotify` requirement is
  * met.
  *
- * Accounts are matched strictly: the stored number (`billing_phone`, `joinotify_user_phone`), with
- * its formatting removed, must be the full international number, the national number, or the
- * national number with a leading trunk zero. A number shared by several accounts signs none of them in.
+ * The number is the customer's phone (`user_phone`, see `Phone`), kept in `joinotify_user_phone` too
+ * for Joinotify's workflows and contact sync; the billing phone stays the address's. Accounts are
+ * matched strictly: a stored number (`user_phone`, `billing_phone`, `joinotify_user_phone`), with its
+ * formatting removed, must be the full international number, the national number, or the national
+ * number with a leading trunk zero. A number shared by several accounts signs none of them in.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -69,6 +72,14 @@ class Whatsapp_Login_Service {
 	 * @var string
 	 */
 	private const SIGNUP_PROOF = 'account_genius_wa_signup_';
+
+	/**
+	 * Joinotify's user meta of the number (its workflows and contact sync read it).
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	public const JOINOTIFY_META = 'joinotify_user_phone';
 
 	/**
 	 * Constructor.
@@ -214,7 +225,7 @@ class Whatsapp_Login_Service {
 	}
 
 	/**
-	 * User meta of a registration: the number in every key Joinotify and the panel read it from.
+	 * User meta of a registration: the customer's phone and Joinotify's copy of it.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -224,7 +235,45 @@ class Whatsapp_Login_Service {
 	public function registration_meta( array $input ): array {
 		$phone = self::PHONE_HIDDEN === $this->register_phone() ? '' : $this->normalize( (string) ( $input['phone'] ?? '' ) );
 
-		return '' === $phone ? array() : array_fill_keys( $this->meta_keys(), $phone );
+		return '' === $phone ? array() : array( Phone::META => $phone, self::JOINOTIFY_META => $phone );
+	}
+
+	/**
+	 * Keep Joinotify's copy of the number in step with the customer's phone.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int    $user_id Customer.
+	 * @param string $phone International number; empty when removed.
+	 * @return void
+	 */
+	public function sync_joinotify( int $user_id, string $phone ): void {
+		if ( '' === $phone ) {
+			delete_user_meta( $user_id, self::JOINOTIFY_META );
+		} else {
+			update_user_meta( $user_id, self::JOINOTIFY_META, $phone );
+		}
+	}
+
+	/**
+	 * Errors of a new phone saved with the account details: another account using it (neither could
+	 * sign in with it). The number the customer already has passes (the other fields still save).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $errors Field => message.
+	 * @param array $input Submitted fields (`phone` normalized, absent when not sent).
+	 * @param int   $user_id Customer.
+	 * @return array
+	 */
+	public function account_errors( array $errors, array $input, int $user_id ): array {
+		$phone = (string) ( $input['phone'] ?? '' );
+
+		if ( '' !== $phone && empty( $errors['phone'] ) && Phone::get( $user_id ) !== $phone && ! empty( array_diff( $this->matching_users( $phone ), array( $user_id ) ) ) ) {
+			$errors['phone'] = __( 'Another account already uses this number.', 'wc-account-genius' );
+		}
+
+		return $errors;
 	}
 
 	/**
@@ -410,8 +459,8 @@ class Whatsapp_Login_Service {
 	}
 
 	/**
-	 * Confirm a number of a signed-in customer with the code it received: the number becomes theirs
-	 * (every meta key Joinotify and the panel read) and is marked verified.
+	 * Confirm a number of a signed-in customer with the code it received: the number becomes their
+	 * phone (and Joinotify's copy) and is marked verified.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -441,18 +490,17 @@ class Whatsapp_Login_Service {
 			return $checked;
 		}
 
-		foreach ( $this->meta_keys() as $key ) {
-			update_user_meta( $user_id, $key, $phone );
-		}
-
+		Phone::set( $user_id, $phone );
+		$this->sync_joinotify( $user_id, $phone );
 		$this->mark_verified( $user_id, $phone );
 
 		return $this->whatsapp_state( $user_id );
 	}
 
 	/**
-	 * The number of a customer and whether they confirmed it. A confirmation counts while the stored
-	 * number is still the confirmed one (a new billing phone at checkout needs a new confirmation).
+	 * The number of a customer and whether they confirmed it: their phone (`user_phone`; before they
+	 * ever saved one, Joinotify's copy or the billing phone). A confirmation counts while the number
+	 * is still the confirmed one (a new phone in the profile needs a new confirmation).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -460,14 +508,16 @@ class Whatsapp_Login_Service {
 	 * @return array{number: string, verified: bool, verified_at: ?string}
 	 */
 	public function whatsapp_state( int $user_id ): array {
-		$number = '';
+		$number = Phone::get( $user_id );
 
-		foreach ( array_reverse( $this->meta_keys() ) as $key ) {
-			$value = trim( (string) get_user_meta( $user_id, $key, true ) );
+		if ( ! metadata_exists( 'user', $user_id, Phone::META ) ) {
+			foreach ( array( self::JOINOTIFY_META, 'billing_phone' ) as $key ) {
+				$value = trim( (string) get_user_meta( $user_id, $key, true ) );
 
-			if ( '' !== $value ) {
-				$number = $value;
-				break;
+				if ( '' !== $value ) {
+					$number = $value;
+					break;
+				}
 			}
 		}
 
@@ -491,27 +541,7 @@ class Whatsapp_Login_Service {
 	 * @return string `+` and digits; empty when it can't be a number.
 	 */
 	public function international( string $stored ): string {
-		$stored = trim( $stored );
-		$digits = (string) preg_replace( '/\D+/', '', $stored );
-
-		if ( '' === $digits ) {
-			return '';
-		}
-
-		if ( str_starts_with( $stored, '+' ) || str_starts_with( $digits, '00' ) ) {
-			return $this->normalize( ltrim( $digits, '0' ) );
-		}
-
-		$country = $this->default_country();
-		$dial    = '' !== $country && function_exists( 'WC' ) && WC()->countries ? WC()->countries->get_country_calling_code( $country ) : '';
-		$dial    = (string) preg_replace( '/\D+/', '', (string) ( is_array( $dial ) ? reset( $dial ) : $dial ) );
-
-		// Already with the calling code in front (and a full national number after it).
-		if ( '' === $dial || ( str_starts_with( $digits, $dial ) && strlen( $digits ) - strlen( $dial ) >= 10 ) ) {
-			return $this->normalize( $digits );
-		}
-
-		return $this->normalize( $dial . ltrim( $digits, '0' ) );
+		return Phone::international( $stored );
 	}
 
 	/**
@@ -694,7 +724,7 @@ class Whatsapp_Login_Service {
 	 * @return string
 	 */
 	public function default_country(): string {
-		return function_exists( 'WC' ) && WC()->countries ? (string) WC()->countries->get_base_country() : '';
+		return Phone::store_country();
 	}
 
 	/**
@@ -776,10 +806,7 @@ class Whatsapp_Login_Service {
 	 * @return string
 	 */
 	public function normalize( string $phone ): string {
-		$digits = (string) preg_replace( '/\D+/', '', $phone );
-		$length = strlen( $digits );
-
-		return $length >= 8 && $length <= 15 ? '+' . $digits : '';
+		return Phone::normalize( $phone );
 	}
 
 	/**
@@ -840,14 +867,16 @@ class Whatsapp_Login_Service {
 	}
 
 	/**
-	 * User meta keys that hold a customer's number (Joinotify's list, then ours).
+	 * User meta keys an account is found by: the customer's phone, then Joinotify's list (the billing
+	 * phone and its own copy), then ours.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @return string[]
 	 */
 	private function meta_keys(): array {
-		$keys = (array) apply_filters( 'Joinotify/Otp_Login/Phone_Meta_Keys', array( 'billing_phone', 'joinotify_user_phone' ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Joinotify's own filter, so both plugins look in the same places.
+		$keys = (array) apply_filters( 'Joinotify/Otp_Login/Phone_Meta_Keys', array( 'billing_phone', self::JOINOTIFY_META ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Joinotify's own filter, so both plugins look in the same places.
+		$keys = array_merge( array( Phone::META ), $keys );
 
 		/**
 		 * Filter the user meta keys that hold a customer's WhatsApp number.

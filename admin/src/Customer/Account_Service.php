@@ -8,8 +8,9 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Account details of the current customer (names, display name, e-mail and password), saved the
- * way `WC_Form_Handler::save_account_details()` does, with its hooks.
+ * Account details of the current customer (names, display name, e-mail, phone and password), saved
+ * the way `WC_Form_Handler::save_account_details()` does, with its hooks. The phone is the account's
+ * own international number (`Phone`, user meta `user_phone`), not the billing address phone.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -47,7 +48,7 @@ class Account_Service {
 			'last_name'    => (string) $user->last_name,
 			'display_name' => (string) $user->display_name,
 			'email'        => (string) $user->user_email,
-			'phone'        => (string) get_user_meta( $user->ID, 'billing_phone', true ),
+			'phone'        => Phone::get( $user->ID ),
 			'registered'   => $registered ? array(
 				'iso'       => gmdate( DATE_ATOM, $registered ),
 				'formatted' => wp_date( (string) get_option( 'date_format' ), $registered ),
@@ -56,12 +57,13 @@ class Account_Service {
 	}
 
 	/**
-	 * Validate and save the account details. Changing the password needs the current one.
+	 * Validate and save the account details. Changing the password needs the current one; the phone
+	 * (international, `user_phone`) changes only when the input carries `phone`.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param int   $user_id User id.
-	 * @param array $input first_name, last_name, display_name, email, current_password, new_password.
+	 * @param array $input first_name, last_name, display_name, email, phone, current_password, new_password.
 	 * @return array|WP_Error The saved details plus `password_changed`, or 422 with the invalid fields.
 	 */
 	public function save( int $user_id, array $input ): array|WP_Error {
@@ -77,6 +79,9 @@ class Account_Service {
 		$email        = sanitize_email( (string) ( $input['email'] ?? '' ) );
 		$current      = (string) ( $input['current_password'] ?? '' );
 		$new_password = (string) ( $input['new_password'] ?? '' );
+		$has_phone    = array_key_exists( 'phone', $input ) && null !== $input['phone'];
+		$raw_phone    = $has_phone ? trim( (string) $input['phone'] ) : '';
+		$phone        = Phone::normalize( $raw_phone );
 		$errors       = array();
 
 		/** WooCommerce's list of required account fields (filterable by plugins). */
@@ -111,6 +116,10 @@ class Account_Service {
 			$errors['display_name'] = __( 'Display name cannot be changed to email address due to privacy concern.', 'wc-account-genius' );
 		}
 
+		if ( '' !== $raw_phone && '' === $phone ) {
+			$errors['phone'] = __( 'Enter a valid phone number, with the country code.', 'wc-account-genius' );
+		}
+
 		if ( '' !== $new_password ) {
 			if ( '' === $current ) {
 				$errors['current_password'] = __( 'Please enter your current password.', 'wc-account-genius' );
@@ -142,6 +151,16 @@ class Account_Service {
 
 		$errors = array_merge( $errors, Notices::take_errors() );
 
+		/**
+		 * Filter the errors of the account details, keyed by field (`phone`: the number, international).
+		 *
+		 * @since 3.0.0
+		 * @param array<string, string> $errors  Field => message.
+		 * @param array                 $input   Submitted fields; `phone` is normalized, and absent when not sent.
+		 * @param int                   $user_id User id.
+		 */
+		$errors = (array) apply_filters( 'Account_Genius/Account/Save_Errors', $errors, array_merge( $input, $has_phone ? array( 'phone' => $phone ) : array() ), $user_id );
+
 		if ( ! empty( $errors ) ) {
 			return new WP_Error( 'account_genius_validation_failed', __( 'Some fields are invalid.', 'wc-account-genius' ), array(
 				'status' => 422,
@@ -162,6 +181,10 @@ class Account_Service {
 			$customer->set_last_name( $last_name );
 			$customer->set_display_name( $display_name );
 			$customer->save();
+		}
+
+		if ( $has_phone ) {
+			Phone::set( $user_id, $phone );
 		}
 
 		do_action( 'woocommerce_save_account_details', $user_id ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.

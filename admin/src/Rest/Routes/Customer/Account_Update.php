@@ -10,7 +10,8 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * PUT /customer/account — save the account details; `new_password` needs `current_password`. After a
+ * PUT /customer/account — save the account details; `phone` (international, saved as `user_phone`)
+ * changes only when sent; `new_password` needs `current_password`. After a
  * password change (`password_changed`) the client reloads: the session cookie was renewed.
  *
  * @since 3.0.0
@@ -57,6 +58,7 @@ class Account_Update extends Abstract_Route {
 			'last_name'        => array( 'type' => 'string', 'maxLength' => 100 ),
 			'display_name'     => array( 'type' => 'string', 'maxLength' => 250 ),
 			'email'            => array( 'type' => 'string', 'maxLength' => 100 ),
+			'phone'            => array( 'type' => 'string', 'maxLength' => 40 ),
 			'current_password' => array( 'type' => 'string' ),
 			'new_password'     => array( 'type' => 'string' ),
 		);

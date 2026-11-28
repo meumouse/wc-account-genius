@@ -219,6 +219,9 @@ function account_genius_seed_customer( string $password ): int {
 
 	$customer->save();
 
+	// The account's own phone (profile), apart from the address phones.
+	update_user_meta( $user_id, MeuMouse\Account_Genius\Customer\Phone::META, '+5511987654321' );
+
 	if ( class_exists( 'Extra_Checkout_Fields_For_Brazil' ) ) {
 		foreach ( account_genius_seed_brazil_fields() as $key => $value ) {
 			update_user_meta( $user_id, $key, $value );

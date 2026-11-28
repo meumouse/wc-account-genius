@@ -121,6 +121,34 @@ $account_genius_ok = account_genius_rest( 'PUT', '/customer/account', $account_g
 account_genius_check( 200 === $account_genius_ok->get_status(), 'account details save', $account_genius_ok->get_data() );
 account_genius_check_same( 'Alice D', get_userdata( $account_genius_alice )->display_name, 'the display name is stored' );
 
+// Account phone: international, in its own meta (`user_phone`), apart from the billing phone.
+delete_user_meta( $account_genius_alice, 'user_phone' );
+account_genius_check( str_starts_with( (string) ( account_genius_rest( 'GET', '/customer/account', array(), $account_genius_alice )->get_data()['phone'] ?? '' ), '+' ), 'before one is saved, the billing phone shows, international' );
+
+$account_genius_details = array_intersect_key( $account_genius_account, array_flip( array( 'first_name', 'last_name', 'display_name', 'email' ) ) );
+$account_genius_bad_tel = account_genius_rest( 'PUT', '/customer/account', array_merge( $account_genius_details, array( 'phone' => '12-34' ) ), $account_genius_alice );
+
+account_genius_check( isset( $account_genius_bad_tel->get_data()['data']['fields']['phone'] ), 'an invalid phone is refused', $account_genius_bad_tel->get_data() );
+
+$account_genius_tel = account_genius_rest( 'PUT', '/customer/account', array_merge( $account_genius_details, array( 'phone' => '+55 (11) 91234-5678' ) ), $account_genius_alice );
+
+account_genius_check_same( '+5511912345678', $account_genius_tel->get_data()['phone'] ?? null, 'the phone saves in E.164', $account_genius_tel->get_data() );
+account_genius_check_same( '+5511912345678', get_user_meta( $account_genius_alice, 'user_phone', true ), 'in the user_phone meta' );
+account_genius_check_same( '11999999999', get_user_meta( $account_genius_alice, 'billing_phone', true ), 'the billing phone stays the address\'s' );
+
+account_genius_rest( 'PUT', '/customer/account', $account_genius_details, $account_genius_alice );
+account_genius_check_same( '+5511912345678', get_user_meta( $account_genius_alice, 'user_phone', true ), 'a save without the phone keeps it' );
+
+$account_genius_export = MeuMouse\Account_Genius\Customer\Phone::export( get_userdata( $account_genius_alice )->user_email );
+account_genius_check_same( '+5511912345678', $account_genius_export['data'][0]['data'][0]['value'] ?? null, 'the phone goes with the personal data export' );
+
+account_genius_rest( 'PUT', '/customer/account', array_merge( $account_genius_details, array( 'phone' => '' ) ), $account_genius_alice );
+account_genius_check_same( '', account_genius_rest( 'GET', '/customer/account', array(), $account_genius_alice )->get_data()['phone'] ?? null, 'a removed phone stays removed (the billing phone does not come back)' );
+
+update_user_meta( $account_genius_alice, 'user_phone', '+5511912345678' );
+account_genius_check( MeuMouse\Account_Genius\Customer\Phone::erase( get_userdata( $account_genius_alice )->user_email )['items_removed'], 'the personal data eraser removes it' );
+account_genius_check_same( '', get_user_meta( $account_genius_alice, 'user_phone', true ), 'and the phone is gone' );
+
 // Payment methods.
 $account_genius_token = new WC_Payment_Token_CC();
 $account_genius_token->set_token( 'tok_test_' . wp_generate_password( 6, false ) );

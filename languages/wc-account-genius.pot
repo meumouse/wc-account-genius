@@ -29,7 +29,7 @@ msgid_plural "%1$d subscriptions now renew with your %2$s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:143
+#: app/src/customer/views/PaymentMethodsView.vue:146
 msgid "%1$d subscription renews with another saved card. Renew it with your %2$s from now on?"
 msgid_plural "%1$d subscriptions renew with other saved cards. Renew them with your %2$s from now on?"
 msgstr[0] ""
@@ -114,7 +114,7 @@ msgid "%s enabled."
 msgstr ""
 
 #. translators: %s: field label
-#: admin/src/Customer/Account_Service.php:100 admin/src/Customer/Address_Service.php:174
+#: admin/src/Customer/Account_Service.php:105 admin/src/Customer/Address_Service.php:174
 msgid "%s is a required field."
 msgstr ""
 
@@ -175,11 +175,11 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:82 app/src/admin/pages/AppearancePage.vue:57 app/src/admin/pages/ComponentCatalogPage.vue:96 app/src/customer/views/AccountView.vue:216
+#: admin/src/Account/Tab_Repository.php:82 app/src/admin/pages/AppearancePage.vue:56 app/src/admin/pages/ComponentCatalogPage.vue:96 app/src/customer/views/AccountView.vue:244
 msgid "Account details"
 msgstr ""
 
-#: app/src/customer/preview.ts:95 app/src/customer/views/AccountView.vue:89
+#: app/src/customer/preview.ts:95 app/src/customer/views/AccountView.vue:117
 msgid "Account details changed successfully."
 msgstr ""
 
@@ -228,8 +228,12 @@ msgstr ""
 msgid "Account navigation"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:71
+#: admin/src/Customer/Account_Service.php:73
 msgid "Account not found."
+msgstr ""
+
+#: admin/src/Customer/Phone.php:81 admin/src/Customer/Phone.php:90
+msgid "Account phone"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:102
@@ -273,7 +277,7 @@ msgstr ""
 msgid "Active tab: %s"
 msgstr ""
 
-#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/components/WhatsappNumberCard.vue:75 app/src/customer/views/AccountView.vue:263 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/components/WhatsappNumberCard.vue:77 app/src/customer/views/AccountView.vue:291 app/src/customer/views/AddressesView.vue:23
 msgid "Add"
 msgstr ""
 
@@ -314,7 +318,7 @@ msgstr ""
 msgid "Add number"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:96
+#: app/src/customer/views/PaymentMethodsView.vue:97
 msgid "Add payment method"
 msgstr ""
 
@@ -346,11 +350,11 @@ msgstr ""
 msgid "Address changed successfully."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:56
+#: app/src/admin/pages/AppearancePage.vue:55
 msgid "Address form"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:80 app/src/admin/pages/AppearancePage.vue:55 app/src/customer/views/AccountView.vue:256 app/src/customer/views/AddressesView.vue:17
+#: admin/src/Account/Tab_Repository.php:80 app/src/admin/pages/AppearancePage.vue:54 app/src/customer/views/AccountView.vue:284 app/src/customer/views/AddressesView.vue:17
 msgid "Addresses"
 msgstr ""
 
@@ -374,11 +378,15 @@ msgstr ""
 msgid "Already have an account?"
 msgstr ""
 
+#: app/src/customer/views/AccountView.vue:362
+msgid "Also your WhatsApp number: a new one needs to be confirmed."
+msgstr ""
+
 #: app/src/admin/components/TabEditor.vue:79
 msgid "Always (by role only)"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:895
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:924
 msgid "An account already uses this WhatsApp number. Sign in instead."
 msgstr ""
 
@@ -396,6 +404,10 @@ msgstr ""
 
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:148
 msgid "Announcement link"
+msgstr ""
+
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:273
+msgid "Another account already uses this number."
 msgstr ""
 
 #: admin/src/Account/Tab_Repository.php:229 app/src/admin/components/TabEditor.vue:123
@@ -426,15 +438,15 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:123
+#: app/src/admin/pages/AppearancePage.vue:122
 msgid "Appearance imported. Review it in the preview and save."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:94
+#: app/src/admin/pages/AppearancePage.vue:93
 msgid "Appearance saved."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:229
+#: app/src/admin/pages/AppearancePage.vue:224
 msgid "Appearance settings"
 msgstr ""
 
@@ -446,7 +458,7 @@ msgstr ""
 msgid "Are you sure you want to log out?"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:575
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:582
 msgid "Are you sure you want to remove this item from your subscription?"
 msgstr ""
 
@@ -454,11 +466,11 @@ msgstr ""
 msgid "As it appears on invoices."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:124
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:126
 msgid "Ask for the WhatsApp number when a customer creates an account, so they can sign in with it and receive your Joinotify messages."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:310
+#: app/src/customer/views/AccountView.vue:338
 msgid "Ask the store to erase your personal data. Orders the law requires the store to keep stay."
 msgstr ""
 
@@ -490,7 +502,7 @@ msgstr ""
 msgid "Automatic theme (switch to light)"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:206
+#: admin/src/Appearance/Component_Schema.php:215
 msgid "Avatar"
 msgstr ""
 
@@ -498,7 +510,7 @@ msgstr ""
 msgid "Awaiting payment"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:302
+#: admin/src/Appearance/Component_Schema.php:311
 msgid "Axis labels"
 msgstr ""
 
@@ -518,15 +530,15 @@ msgstr ""
 msgid "Back to store"
 msgstr ""
 
-#: app/src/admin/appearance/TokenControl.vue:105
+#: app/src/admin/appearance/TokenControl.vue:108
 msgid "Back to the default"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:141
+#: app/src/admin/pages/AppearancePage.vue:140
 msgid "Back to the defaults. Save to keep it, or undo."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:121 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:218 admin/src/Appearance/Component_Schema.php:227 admin/src/Appearance/Component_Schema.php:239 admin/src/Appearance/Component_Schema.php:257 admin/src/Appearance/Component_Schema.php:318 admin/src/Appearance/Component_Schema.php:327
+#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:121 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:209 admin/src/Appearance/Component_Schema.php:227 admin/src/Appearance/Component_Schema.php:236 admin/src/Appearance/Component_Schema.php:248 admin/src/Appearance/Component_Schema.php:266 admin/src/Appearance/Component_Schema.php:327 admin/src/Appearance/Component_Schema.php:336
 msgid "Background"
 msgstr ""
 
@@ -582,7 +594,7 @@ msgstr ""
 msgid "Billing"
 msgstr ""
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:200 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:228 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
 msgid "Billing address"
 msgstr ""
 
@@ -602,7 +614,7 @@ msgstr ""
 msgid "Blocks"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:65 admin/src/Appearance/Component_Schema.php:77 admin/src/Appearance/Component_Schema.php:122 admin/src/Appearance/Component_Schema.php:135 admin/src/Appearance/Component_Schema.php:144 admin/src/Appearance/Component_Schema.php:228 admin/src/Appearance/Component_Schema.php:258
+#: admin/src/Appearance/Component_Schema.php:65 admin/src/Appearance/Component_Schema.php:77 admin/src/Appearance/Component_Schema.php:122 admin/src/Appearance/Component_Schema.php:135 admin/src/Appearance/Component_Schema.php:144 admin/src/Appearance/Component_Schema.php:237 admin/src/Appearance/Component_Schema.php:267
 msgid "Border"
 msgstr ""
 
@@ -610,11 +622,11 @@ msgstr ""
 msgid "Border (focus)"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:278
+#: admin/src/Appearance/Component_Schema.php:287
 msgid "Border (hover, linked cards)"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:259
+#: admin/src/Appearance/Component_Schema.php:268
 msgid "Border (hover)"
 msgstr ""
 
@@ -652,15 +664,15 @@ msgstr ""
 msgid "Boutique"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:63
+#: app/src/admin/icons/IconPicker.vue:64
 msgid "Boxicons"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:78
+#: app/src/admin/icons/IconPicker.vue:79
 msgid "Brands"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:244 app/src/shared/ui/AgBreadcrumb.vue:21
+#: admin/src/Appearance/Component_Schema.php:253 app/src/shared/ui/AgBreadcrumb.vue:21
 msgid "Breadcrumb"
 msgstr ""
 
@@ -700,7 +712,7 @@ msgstr ""
 msgid "Call to action"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:336 app/src/customer/views/AccountView.vue:355 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:367 app/src/customer/views/AccountView.vue:386 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr ""
 
@@ -806,7 +818,7 @@ msgstr ""
 msgid "Ceramic mug"
 msgstr ""
 
-#: app/src/admin/schema/fields/IconField.vue:27 app/src/customer/components/WhatsappNumberCard.vue:75
+#: app/src/admin/schema/fields/IconField.vue:27 app/src/customer/components/WhatsappNumberCard.vue:77
 msgid "Change"
 msgstr ""
 
@@ -814,15 +826,15 @@ msgstr ""
 msgid "Change number"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:275 app/src/customer/views/AccountView.vue:341 app/src/customer/views/AccountView.vue:356
+#: app/src/customer/views/AccountView.vue:303 app/src/customer/views/AccountView.vue:372 app/src/customer/views/AccountView.vue:387
 msgid "Change password"
 msgstr ""
 
-#: app/src/customer/components/shell/ProfileSummary.vue:40
+#: app/src/customer/components/shell/ProfileSummary.vue:48
 msgid "Change picture"
 msgstr ""
 
-#: app/src/admin/appearance/TokenControl.vue:103
+#: app/src/admin/appearance/TokenControl.vue:104 app/src/admin/appearance/TokenControl.vue:105
 msgid "Changed"
 msgstr ""
 
@@ -834,7 +846,7 @@ msgstr ""
 msgid "Chart type"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:292
+#: admin/src/Appearance/Component_Schema.php:301
 msgid "Charts"
 msgstr ""
 
@@ -862,7 +874,7 @@ msgstr ""
 msgid "Choose a file"
 msgstr ""
 
-#: app/src/shared/ui/AgFileUpload.vue:77
+#: app/src/shared/ui/AgFileUpload.vue:79
 msgid "Choose a file or drag it here"
 msgstr ""
 
@@ -878,7 +890,7 @@ msgstr ""
 msgid "Choose an endpoint"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:57
+#: app/src/admin/icons/IconPicker.vue:58
 msgid "Choose an icon"
 msgstr ""
 
@@ -910,11 +922,11 @@ msgstr ""
 msgid "Choose which blocks the dashboard shows, their order and their width. Widths apply on large screens; phones show one block per row."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:319
+#: admin/src/Appearance/Component_Schema.php:328
 msgid "Chosen background"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:320
+#: admin/src/Appearance/Component_Schema.php:329
 msgid "Chosen text"
 msgstr ""
 
@@ -946,7 +958,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:350 admin/src/Modules/Subscriptions/Subscriptions_Service.php:402
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:350 admin/src/Modules/Subscriptions/Subscriptions_Service.php:409
 msgid "Coffee club"
 msgstr ""
 
@@ -962,35 +974,35 @@ msgstr ""
 msgid "Collapsible content"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:342 admin/src/Appearance/Component_Schema.php:350 admin/src/Frontend/Preview_Data.php:259 app/src/admin/pages/ComponentCatalogPage.vue:206
+#: admin/src/Appearance/Component_Schema.php:351 admin/src/Appearance/Component_Schema.php:359 admin/src/Frontend/Preview_Data.php:259 app/src/admin/pages/ComponentCatalogPage.vue:206
 msgid "Color"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:343
+#: admin/src/Appearance/Component_Schema.php:352
 msgid "Color (hover)"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:295
+#: admin/src/Appearance/Component_Schema.php:304
 msgid "Color 1"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:296
+#: admin/src/Appearance/Component_Schema.php:305
 msgid "Color 2"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:297
+#: admin/src/Appearance/Component_Schema.php:306
 msgid "Color 3"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:298
+#: admin/src/Appearance/Component_Schema.php:307
 msgid "Color 4"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:299
+#: admin/src/Appearance/Component_Schema.php:308
 msgid "Color 5"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:300
+#: admin/src/Appearance/Component_Schema.php:309
 msgid "Color 6"
 msgstr ""
 
@@ -1010,7 +1022,7 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:212
+#: app/src/admin/pages/AppearancePage.vue:209
 msgid "Colors of the layout setting"
 msgstr ""
 
@@ -1018,7 +1030,7 @@ msgstr ""
 msgid "Colors to edit"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:230
+#: app/src/customer/views/AccountView.vue:258
 msgid "Complete your profile"
 msgstr ""
 
@@ -1038,7 +1050,7 @@ msgstr ""
 msgid "Component catalog"
 msgstr ""
 
-#: app/src/admin/appearance/ComponentsPanel.vue:68 app/src/admin/pages/AppearancePage.vue:46
+#: app/src/admin/appearance/ComponentsPanel.vue:68 app/src/admin/pages/AppearancePage.vue:45
 msgid "Components"
 msgstr ""
 
@@ -1050,7 +1062,7 @@ msgstr ""
 msgid "Configure the customer panel that replaces the WooCommerce My Account page: how it renders, its navigation, dashboard, appearance and icons."
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:73 app/src/shared/ui/AgConfirmDialog.vue:23
+#: app/src/customer/components/WhatsappNumberCard.vue:75 app/src/shared/ui/AgConfirmDialog.vue:23
 msgid "Confirm"
 msgstr ""
 
@@ -1062,7 +1074,7 @@ msgstr ""
 msgid "Confirm dialog"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:350
+#: app/src/customer/views/AccountView.vue:381
 msgid "Confirm new password"
 msgstr ""
 
@@ -1070,19 +1082,19 @@ msgstr ""
 msgid "Confirm now"
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:111
+#: app/src/customer/components/WhatsappNumberCard.vue:113
 msgid "Confirm number"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:136
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:138
 msgid "Confirm the number on registration"
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:89
+#: app/src/customer/components/WhatsappNumberCard.vue:91
 msgid "Confirm your number to receive updates about your orders on WhatsApp and to sign in with a code."
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:94
+#: app/src/customer/components/WhatsappNumberCard.vue:96
 msgid "Confirm your WhatsApp"
 msgstr ""
 
@@ -1090,11 +1102,11 @@ msgstr ""
 msgid "Confirm your WhatsApp number to receive updates about your orders."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:139
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:150
 msgid "Confirm your WhatsApp number with the code we sent to it."
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:82
+#: app/src/customer/components/WhatsappNumberCard.vue:84
 msgid "Confirmed"
 msgstr ""
 
@@ -1122,11 +1134,11 @@ msgstr ""
 msgid "Core modules cannot be disabled."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:41 admin/src/Appearance/Component_Schema.php:69 admin/src/Appearance/Component_Schema.php:79 admin/src/Appearance/Component_Schema.php:161 admin/src/Appearance/Component_Schema.php:178 admin/src/Appearance/Component_Schema.php:196 admin/src/Appearance/Component_Schema.php:209 admin/src/Appearance/Component_Schema.php:220 admin/src/Appearance/Component_Schema.php:229 admin/src/Appearance/Component_Schema.php:260
+#: admin/src/Appearance/Component_Schema.php:41 admin/src/Appearance/Component_Schema.php:69 admin/src/Appearance/Component_Schema.php:79 admin/src/Appearance/Component_Schema.php:161 admin/src/Appearance/Component_Schema.php:178 admin/src/Appearance/Component_Schema.php:196 admin/src/Appearance/Component_Schema.php:211 admin/src/Appearance/Component_Schema.php:218 admin/src/Appearance/Component_Schema.php:229 admin/src/Appearance/Component_Schema.php:238 admin/src/Appearance/Component_Schema.php:269
 msgid "Corners"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:240
+#: admin/src/Appearance/Component_Schema.php:249
 msgid "Corners (bottom panels)"
 msgstr ""
 
@@ -1138,7 +1150,7 @@ msgstr ""
 msgid "Cotton socks (3 pairs)"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:194
+#: app/src/admin/pages/AppearancePage.vue:193
 msgid "Could not load the appearance"
 msgstr ""
 
@@ -1198,11 +1210,11 @@ msgstr ""
 msgid "Current"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:249
+#: admin/src/Appearance/Component_Schema.php:258
 msgid "Current page"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:344
+#: app/src/customer/views/AccountView.vue:375
 msgid "Current password"
 msgstr ""
 
@@ -1210,7 +1222,7 @@ msgstr ""
 msgid "Custom icon"
 msgstr ""
 
-#: app/src/admin/appearance/TokenControl.vue:43
+#: app/src/admin/appearance/TokenControl.vue:44
 msgid "Custom value"
 msgstr ""
 
@@ -1226,7 +1238,7 @@ msgstr ""
 msgid "Customer panel preview"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:223
+#: app/src/customer/views/AccountView.vue:251
 msgid "Customer since %s"
 msgstr ""
 
@@ -1242,7 +1254,7 @@ msgstr ""
 msgid "Customers see where their account is signed in and can sign out of the other devices."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:74
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:76
 msgid "Customers sign in with a code sent to their WhatsApp by Joinotify, without a password. Codes use the sender and the AUTHENTICATION template set in Joinotify (Integrations → OTP Login)."
 msgstr ""
 
@@ -1282,7 +1294,7 @@ msgstr ""
 msgid "Dark by default, with a cyan accent."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:212
+#: app/src/admin/pages/AppearancePage.vue:209
 msgid "Dark colors"
 msgstr ""
 
@@ -1294,7 +1306,7 @@ msgstr ""
 msgid "Dark theme (switch to automatic)"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:77 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:51 app/src/admin/pages/ComponentCatalogPage.vue:94 app/src/admin/router/index.ts:21 app/src/customer/composables/usePageTrail.ts:25
+#: admin/src/Account/Tab_Repository.php:77 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:50 app/src/admin/pages/ComponentCatalogPage.vue:94 app/src/admin/router/index.ts:21 app/src/customer/composables/usePageTrail.ts:25
 msgid "Dashboard"
 msgstr ""
 
@@ -1338,7 +1350,7 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/views/PaymentMethodsView.vue:116 app/src/customer/views/PaymentMethodsView.vue:133
+#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/views/PaymentMethodsView.vue:118 app/src/customer/views/PaymentMethodsView.vue:136
 msgid "Delete"
 msgstr ""
 
@@ -1354,11 +1366,11 @@ msgstr ""
 msgid "Delete this item?"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:130
+#: app/src/customer/views/PaymentMethodsView.vue:133
 msgid "Delete this payment method?"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:309
+#: app/src/customer/views/AccountView.vue:337
 msgid "Delete your data"
 msgstr ""
 
@@ -1374,7 +1386,7 @@ msgstr ""
 msgid "Desk lamp"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:207
+#: app/src/admin/pages/AppearancePage.vue:206
 msgid "Desktop"
 msgstr ""
 
@@ -1382,11 +1394,11 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:206
+#: app/src/admin/pages/AppearancePage.vue:205
 msgid "Device"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:215
+#: admin/src/Appearance/Component_Schema.php:224
 msgid "Dialogs"
 msgstr ""
 
@@ -1410,11 +1422,11 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:86 app/src/customer/views/AccountView.vue:247 app/src/customer/views/AccountView.vue:328
+#: admin/src/Customer/Account_Service.php:91 app/src/customer/views/AccountView.vue:275 app/src/customer/views/AccountView.vue:356
 msgid "Display name"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:111
+#: admin/src/Customer/Account_Service.php:116
 msgid "Display name cannot be changed to email address due to privacy concern."
 msgstr ""
 
@@ -1426,7 +1438,7 @@ msgstr ""
 msgid "Dividers"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:130
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:132
 msgid "Do not ask"
 msgstr ""
 
@@ -1447,11 +1459,11 @@ msgstr ""
 msgid "Down %s"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:287
+#: admin/src/Appearance/Component_Schema.php:296
 msgid "Down background"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:288
+#: admin/src/Appearance/Component_Schema.php:297
 msgid "Down text"
 msgstr ""
 
@@ -1459,7 +1471,7 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:302
+#: app/src/customer/views/AccountView.vue:330
 msgid "Download a copy of your data"
 msgstr ""
 
@@ -1471,7 +1483,7 @@ msgstr ""
 msgid "Downloading versions needs an active license."
 msgstr ""
 
-#: admin/src/Account/Navigation_Counts.php:50 admin/src/Account/Tab_Repository.php:79 app/src/admin/pages/AppearancePage.vue:54 app/src/admin/pages/ComponentCatalogPage.vue:229 app/src/customer/components/shell/SearchPalette.vue:99 app/src/customer/views/DashboardView.vue:170 app/src/customer/views/DownloadsView.vue:47 app/src/customer/views/OrderView.vue:111 app/src/customer/views/SubscriptionView.vue:258
+#: admin/src/Account/Navigation_Counts.php:50 admin/src/Account/Tab_Repository.php:79 app/src/admin/pages/AppearancePage.vue:53 app/src/admin/pages/ComponentCatalogPage.vue:229 app/src/customer/components/shell/SearchPalette.vue:99 app/src/customer/views/DashboardView.vue:170 app/src/customer/views/DownloadsView.vue:47 app/src/customer/views/OrderView.vue:111 app/src/customer/views/SubscriptionView.vue:258
 msgid "Downloads"
 msgstr ""
 
@@ -1491,11 +1503,11 @@ msgstr ""
 msgid "Each renewal is charged to your payment method."
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:700
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:707
 msgid "Early renewal"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:182 app/src/customer/views/AccountView.vue:240 app/src/customer/views/AccountView.vue:263 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:182 app/src/customer/views/AccountView.vue:268 app/src/customer/views/AccountView.vue:291 app/src/customer/views/AddressesView.vue:23
 msgid "Edit"
 msgstr ""
 
@@ -1511,11 +1523,11 @@ msgstr ""
 msgid "Effects"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:87 app/src/customer/views/AccountView.vue:248 app/src/customer/views/AccountView.vue:331 app/src/customer/views/auth/LoginView.vue:245
+#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:276 app/src/customer/views/AccountView.vue:359 app/src/customer/views/auth/LoginView.vue:245
 msgid "Email address"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:117
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:119
 msgid "Email and password"
 msgstr ""
 
@@ -1527,7 +1539,7 @@ msgstr ""
 msgid "Enabled"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:524
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:531
 msgid "End date"
 msgstr ""
 
@@ -1585,11 +1597,15 @@ msgstr ""
 msgid "Enter a valid email address."
 msgstr ""
 
+#: admin/src/Customer/Account_Service.php:120 app/src/customer/views/AccountView.vue:98
+msgid "Enter a valid phone number, with the country code."
+msgstr ""
+
 #: admin/src/Settings/Field_Types.php:58 app/src/admin/appearance/LayoutPanel.vue:45 app/src/admin/components/TabEditor.vue:127
 msgid "Enter a valid URL, including https://."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:123 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:882 app/src/customer/components/WhatsappNumberCard.vue:51 app/src/customer/views/auth/LoginView.vue:130
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:134 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:911 app/src/customer/components/WhatsappNumberCard.vue:53 app/src/customer/views/auth/LoginView.vue:130
 msgid "Enter a valid WhatsApp number."
 msgstr ""
 
@@ -1622,7 +1638,7 @@ msgstr ""
 msgid "Enter your username or email and your password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:115 app/src/customer/views/auth/LoginView.vue:127
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:126 app/src/customer/views/auth/LoginView.vue:127
 msgid "Enter your WhatsApp number."
 msgstr ""
 
@@ -1654,7 +1670,7 @@ msgstr ""
 msgid "Every component of the shared library, in its states."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:363
+#: app/src/customer/views/AccountView.vue:394
 msgid "Every other device will need to sign in again. This device stays signed in."
 msgstr ""
 
@@ -1694,7 +1710,7 @@ msgstr ""
 msgid "Expires on %s"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:71
+#: app/src/admin/pages/AppearancePage.vue:70
 msgid "Export appearance"
 msgstr ""
 
@@ -1726,7 +1742,7 @@ msgstr ""
 msgid "Field row"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:77
+#: app/src/admin/icons/IconPicker.vue:78
 msgid "Filled"
 msgstr ""
 
@@ -1734,11 +1750,11 @@ msgstr ""
 msgid "Find your key in your MeuMouse account."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:84 app/src/customer/views/AccountView.vue:245 app/src/customer/views/AccountView.vue:322
+#: admin/src/Customer/Account_Service.php:89 app/src/customer/views/AccountView.vue:273 app/src/customer/views/AccountView.vue:350
 msgid "First name"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:111
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:113
 msgid "First sign in option"
 msgstr ""
 
@@ -1832,7 +1848,7 @@ msgstr ""
 msgid "Go back to the default configuration of the part you choose. This cannot be undone."
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:104
+#: app/src/admin/icons/IconPicker.vue:105
 msgid "Go to Icons"
 msgstr ""
 
@@ -1852,7 +1868,7 @@ msgstr ""
 msgid "Green accent on a light mint background."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:301
+#: admin/src/Appearance/Component_Schema.php:310
 msgid "Grid lines"
 msgstr ""
 
@@ -1884,7 +1900,7 @@ msgstr ""
 msgid "Heading weight"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:347
+#: admin/src/Appearance/Component_Schema.php:356
 msgid "Headings"
 msgstr ""
 
@@ -1920,7 +1936,7 @@ msgstr ""
 msgid "How the customer panel replaces the My Account page."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:328
+#: app/src/customer/views/AccountView.vue:356
 msgid "How your name appears in reviews and in your account."
 msgstr ""
 
@@ -1936,15 +1952,15 @@ msgstr ""
 msgid "Icon added."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:275
+#: admin/src/Appearance/Component_Schema.php:284
 msgid "Icon background"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:276
+#: admin/src/Appearance/Component_Schema.php:285
 msgid "Icon color"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:277
+#: admin/src/Appearance/Component_Schema.php:286
 msgid "Icon corners"
 msgstr ""
 
@@ -1984,7 +2000,7 @@ msgstr ""
 msgid "Image icons must be smaller than 1 MB."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:72
+#: app/src/admin/pages/AppearancePage.vue:71
 msgid "Import appearance"
 msgstr ""
 
@@ -2032,11 +2048,11 @@ msgstr ""
 msgid "Inherit from the theme"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:386 admin/src/Modules/Subscriptions/Subscriptions_Service.php:688
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:386 admin/src/Modules/Subscriptions/Subscriptions_Service.php:695
 msgid "Initial order"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:211
+#: admin/src/Appearance/Component_Schema.php:220
 msgid "Initials"
 msgstr ""
 
@@ -2088,7 +2104,7 @@ msgstr ""
 msgid "Item"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:91 admin/src/Appearance/Component_Schema.php:232
+#: admin/src/Appearance/Component_Schema.php:91 admin/src/Appearance/Component_Schema.php:241
 msgid "Item background (hover)"
 msgstr ""
 
@@ -2100,7 +2116,7 @@ msgstr ""
 msgid "Item icons"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:89 admin/src/Appearance/Component_Schema.php:231
+#: admin/src/Appearance/Component_Schema.php:89 admin/src/Appearance/Component_Schema.php:240
 msgid "Item text"
 msgstr ""
 
@@ -2148,11 +2164,11 @@ msgstr ""
 msgid "Last checked"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:85 app/src/customer/views/AccountView.vue:246 app/src/customer/views/AccountView.vue:325
+#: admin/src/Customer/Account_Service.php:90 app/src/customer/views/AccountView.vue:274 app/src/customer/views/AccountView.vue:353
 msgid "Last name"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:395 admin/src/Modules/Subscriptions/Subscriptions_Service.php:522
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:402 admin/src/Modules/Subscriptions/Subscriptions_Service.php:529
 msgid "Last order date"
 msgstr ""
 
@@ -2160,7 +2176,7 @@ msgstr ""
 msgid "Latest"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:47
+#: app/src/admin/pages/AppearancePage.vue:46
 msgid "Layout"
 msgstr ""
 
@@ -2232,7 +2248,7 @@ msgstr ""
 msgid "Light"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:212
+#: app/src/admin/pages/AppearancePage.vue:209
 msgid "Light colors"
 msgstr ""
 
@@ -2256,11 +2272,11 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:247 admin/src/Appearance/Component_Schema.php:339 app/src/admin/components/SectionsEditor.vue:25
+#: admin/src/Appearance/Component_Schema.php:256 admin/src/Appearance/Component_Schema.php:348 app/src/admin/components/SectionsEditor.vue:25
 msgid "Links"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:248
+#: admin/src/Appearance/Component_Schema.php:257
 msgid "Links (hover)"
 msgstr ""
 
@@ -2312,7 +2328,7 @@ msgstr ""
 msgid "Log out"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:59
+#: app/src/admin/pages/AppearancePage.vue:58
 msgid "Login and registration"
 msgstr ""
 
@@ -2320,7 +2336,7 @@ msgstr ""
 msgid "Long lists"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:60
+#: app/src/admin/pages/AppearancePage.vue:59
 msgid "Lost password"
 msgstr ""
 
@@ -2328,7 +2344,7 @@ msgstr ""
 msgid "Lost your password?"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:106
+#: app/src/customer/views/PaymentMethodsView.vue:107
 msgid "Make default"
 msgstr ""
 
@@ -2348,7 +2364,7 @@ msgstr ""
 msgid "Maximum width"
 msgstr ""
 
-#: admin/src/Appearance/Token_Schema.php:171 admin/src/Modules/Subscriptions/Subscriptions_Service.php:408
+#: admin/src/Appearance/Token_Schema.php:171 admin/src/Modules/Subscriptions/Subscriptions_Service.php:415
 msgid "Medium"
 msgstr ""
 
@@ -2360,11 +2376,11 @@ msgstr ""
 msgid "Menu button"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:224
+#: admin/src/Appearance/Component_Schema.php:233
 msgid "Menus and popovers"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:272
+#: admin/src/Appearance/Component_Schema.php:281
 msgid "Metric cards"
 msgstr ""
 
@@ -2380,7 +2396,7 @@ msgstr ""
 msgid "Missing"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:231
+#: app/src/customer/views/AccountView.vue:259
 msgid "Missing: %s"
 msgstr ""
 
@@ -2416,11 +2432,11 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:222
+#: app/src/admin/pages/AppearancePage.vue:217
 msgid "More actions"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:714
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:744
 msgid "More than one account uses this number. Please sign in with your email and password."
 msgstr ""
 
@@ -2448,11 +2464,11 @@ msgstr ""
 msgid "My Account page"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:64
+#: app/src/admin/icons/IconPicker.vue:65
 msgid "My icons"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:194 app/src/admin/pages/IconsPage.vue:85 app/src/customer/views/AccountView.vue:198
+#: app/src/admin/pages/ComponentCatalogPage.vue:194 app/src/admin/pages/IconsPage.vue:85 app/src/customer/views/AccountView.vue:226
 msgid "Name"
 msgstr ""
 
@@ -2516,11 +2532,11 @@ msgstr ""
 msgid "Never expires"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:347 app/src/customer/views/auth/LostPasswordView.vue:80
+#: app/src/customer/views/AccountView.vue:378 app/src/customer/views/auth/LostPasswordView.vue:80
 msgid "New password"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:115
+#: app/src/customer/views/AccountView.vue:143
 msgid "New passwords do not match."
 msgstr ""
 
@@ -2550,7 +2566,7 @@ msgstr ""
 msgid "Next page"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:396 admin/src/Modules/Subscriptions/Subscriptions_Service.php:523
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:403 admin/src/Modules/Subscriptions/Subscriptions_Service.php:530
 msgid "Next payment date"
 msgstr ""
 
@@ -2586,7 +2602,7 @@ msgstr ""
 msgid "No downloads match your search"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:122
+#: app/src/admin/icons/IconPicker.vue:123
 msgid "No icon"
 msgstr ""
 
@@ -2598,7 +2614,7 @@ msgstr ""
 msgid "No notifications yet."
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:81
+#: app/src/customer/components/WhatsappNumberCard.vue:83
 msgid "No number yet."
 msgstr ""
 
@@ -2622,7 +2638,7 @@ msgstr ""
 msgid "No role selected: every customer sees the tab."
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:101
+#: app/src/customer/views/PaymentMethodsView.vue:102
 msgid "No saved methods found."
 msgstr ""
 
@@ -2634,7 +2650,7 @@ msgstr ""
 msgid "No subscriptions yet"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:103
+#: app/src/admin/icons/IconPicker.vue:104
 msgid "No uploaded icons"
 msgstr ""
 
@@ -2658,7 +2674,7 @@ msgstr ""
 msgid "Not configured"
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:83
+#: app/src/customer/components/WhatsappNumberCard.vue:85
 msgid "Not confirmed"
 msgstr ""
 
@@ -2670,7 +2686,7 @@ msgstr ""
 msgid "Not set"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:262
+#: app/src/customer/views/AccountView.vue:290
 msgid "Not set yet."
 msgstr ""
 
@@ -2714,7 +2730,7 @@ msgstr ""
 msgid "Notices close after"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:332 admin/src/Modules/General/General_Module.php:154 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
+#: admin/src/Appearance/Component_Schema.php:341 admin/src/Modules/General/General_Module.php:154 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
 msgid "Notifications"
 msgstr ""
 
@@ -2772,7 +2788,7 @@ msgstr ""
 msgid "Option B"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:129 app/src/admin/pages/IconsPage.vue:86
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:131 app/src/admin/pages/IconsPage.vue:86
 msgid "Optional"
 msgstr ""
 
@@ -2818,7 +2834,7 @@ msgstr ""
 msgid "Order again"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:53
+#: app/src/admin/pages/AppearancePage.vue:52
 msgid "Order details"
 msgstr ""
 
@@ -2830,11 +2846,11 @@ msgstr ""
 msgid "Order placed"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:264 app/src/shared/ui/AgOrderTracker.vue:20
+#: admin/src/Appearance/Component_Schema.php:273 app/src/shared/ui/AgOrderTracker.vue:20
 msgid "Order progress"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:254
+#: admin/src/Appearance/Component_Schema.php:263
 msgid "Order rows"
 msgstr ""
 
@@ -2850,7 +2866,7 @@ msgstr ""
 msgid "orders"
 msgstr ""
 
-#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:78 app/src/admin/pages/AppearancePage.vue:52 app/src/admin/pages/ComponentCatalogPage.vue:95 app/src/admin/pages/ComponentCatalogPage.vue:228 app/src/customer/components/shell/SearchPalette.vue:79 app/src/customer/views/DashboardView.vue:154 app/src/customer/views/OrdersView.vue:157 app/src/customer/views/OrdersView.vue:209
+#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:78 app/src/admin/pages/AppearancePage.vue:51 app/src/admin/pages/ComponentCatalogPage.vue:95 app/src/admin/pages/ComponentCatalogPage.vue:228 app/src/customer/components/shell/SearchPalette.vue:79 app/src/customer/views/DashboardView.vue:154 app/src/customer/views/OrdersView.vue:157 app/src/customer/views/OrdersView.vue:209
 msgid "Orders"
 msgstr ""
 
@@ -2874,7 +2890,7 @@ msgstr ""
 msgid "Orders you place appear here."
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:76 app/src/admin/pages/ComponentCatalogPage.vue:163
+#: app/src/admin/icons/IconPicker.vue:77 app/src/admin/pages/ComponentCatalogPage.vue:163
 msgid "Outline"
 msgstr ""
 
@@ -2890,7 +2906,7 @@ msgstr ""
 msgid "Outline text"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:219
+#: admin/src/Appearance/Component_Schema.php:228
 msgid "Overlay"
 msgstr ""
 
@@ -2954,11 +2970,11 @@ msgstr ""
 msgid "Panel features"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:272 app/src/customer/views/auth/LoginView.vue:213 app/src/customer/views/auth/LoginView.vue:251
+#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:300 app/src/customer/views/auth/LoginView.vue:213 app/src/customer/views/auth/LoginView.vue:251
 msgid "Password"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:135
+#: app/src/customer/views/AccountView.vue:163
 msgid "Password changed. Reloading…"
 msgstr ""
 
@@ -2994,7 +3010,7 @@ msgstr ""
 msgid "Payment method"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:85
+#: app/src/customer/views/PaymentMethodsView.vue:86
 msgid "Payment method deleted."
 msgstr ""
 
@@ -3016,11 +3032,11 @@ msgstr ""
 msgid "Payment method:"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:81 admin/src/Customer/Dashboard_Service.php:389 app/src/admin/pages/AppearancePage.vue:58 app/src/customer/views/PaymentMethodsView.vue:94
+#: admin/src/Account/Tab_Repository.php:81 admin/src/Customer/Dashboard_Service.php:389 app/src/admin/pages/AppearancePage.vue:57 app/src/customer/views/PaymentMethodsView.vue:95
 msgid "Payment methods"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:734
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:741
 msgid "Payment:"
 msgstr ""
 
@@ -3036,11 +3052,11 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:238 app/src/customer/views/AccountView.vue:320
+#: app/src/customer/views/AccountView.vue:266 app/src/customer/views/AccountView.vue:348
 msgid "Personal information"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:207 app/src/customer/views/AccountView.vue:199 app/src/customer/views/AccountView.vue:249
+#: admin/src/Customer/Phone.php:120 app/src/admin/pages/AppearancePage.vue:206 app/src/customer/views/AccountView.vue:227 app/src/customer/views/AccountView.vue:277 app/src/customer/views/AccountView.vue:362
 msgid "Phone"
 msgstr ""
 
@@ -3064,7 +3080,7 @@ msgstr ""
 msgid "Placeholder"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:210
+#: admin/src/Appearance/Component_Schema.php:219
 msgid "Placeholder background"
 msgstr ""
 
@@ -3076,11 +3092,11 @@ msgstr ""
 msgid "Plan"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:692
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:699
 msgid "Plan change"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:116
+#: admin/src/Customer/Account_Service.php:125
 msgid "Please enter your current password."
 msgstr ""
 
@@ -3092,7 +3108,7 @@ msgstr ""
 msgid "Please enter your username or email address. You will receive a link to create a new password via email."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:105
+#: admin/src/Customer/Account_Service.php:110
 msgid "Please provide a valid email address."
 msgstr ""
 
@@ -3108,11 +3124,11 @@ msgstr ""
 msgid "Present"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:44
+#: app/src/admin/pages/AppearancePage.vue:43
 msgid "Presets"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:211
+#: app/src/admin/pages/AppearancePage.vue:208
 msgid "Preview colors"
 msgstr ""
 
@@ -3172,15 +3188,15 @@ msgstr ""
 msgid "Products you bought before"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:230
+#: app/src/customer/views/AccountView.vue:258
 msgid "Profile complete"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:228
+#: app/src/customer/views/AccountView.vue:256
 msgid "Profile completeness"
 msgstr ""
 
-#: admin/src/Modules/Avatar/Avatar_Module.php:47 app/src/customer/views/AccountView.vue:204
+#: admin/src/Modules/Avatar/Avatar_Module.php:47 app/src/customer/views/AccountView.vue:232
 msgid "Profile picture"
 msgstr ""
 
@@ -3192,7 +3208,7 @@ msgstr ""
 msgid "Profile pictures are disabled."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:308
+#: admin/src/Appearance/Component_Schema.php:317
 msgid "Progress"
 msgstr ""
 
@@ -3236,7 +3252,7 @@ msgstr ""
 msgid "Recurring total"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:221
+#: app/src/admin/pages/AppearancePage.vue:216
 msgid "Redo"
 msgstr ""
 
@@ -3268,7 +3284,7 @@ msgstr ""
 msgid "Remember me"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:579 app/src/admin/appearance/MediaControl.vue:78 app/src/admin/components/SectionsEditor.vue:88 app/src/admin/pages/NavigationPage.vue:183 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:586 app/src/admin/appearance/MediaControl.vue:78 app/src/admin/components/SectionsEditor.vue:88 app/src/admin/pages/NavigationPage.vue:183 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
 msgid "Remove"
 msgstr ""
 
@@ -3280,7 +3296,7 @@ msgstr ""
 msgid "Remove item"
 msgstr ""
 
-#: app/src/customer/components/shell/ProfileSummary.vue:33
+#: app/src/customer/components/shell/ProfileSummary.vue:41 app/src/customer/components/shell/ProfileSummary.vue:59
 msgid "Remove picture"
 msgstr ""
 
@@ -3290,6 +3306,10 @@ msgstr ""
 
 #: app/src/admin/pages/NavigationPage.vue:203
 msgid "Remove this tab?"
+msgstr ""
+
+#: app/src/customer/components/shell/ProfileSummary.vue:57
+msgid "Remove your profile picture?"
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:130
@@ -3316,11 +3336,11 @@ msgstr ""
 msgid "Renew via the checkout"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:386 admin/src/Modules/Subscriptions/Subscriptions_Service.php:703
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:386 admin/src/Modules/Subscriptions/Subscriptions_Service.php:710
 msgid "Renewal"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:121
+#: app/src/customer/views/PaymentMethodsView.vue:124
 msgid "Renews %d subscription automatically."
 msgid_plural "Renews %d subscriptions automatically."
 msgstr[0] ""
@@ -3334,23 +3354,23 @@ msgstr ""
 msgid "Replace the My Account page"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:305
+#: app/src/customer/views/AccountView.vue:333
 msgid "Request a copy"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:312 app/src/customer/views/AccountView.vue:373
+#: app/src/customer/views/AccountView.vue:340 app/src/customer/views/AccountView.vue:404
 msgid "Request deletion"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:185
+#: app/src/customer/views/AccountView.vue:213
 msgid "Request sent. Confirm it through the link we e-mailed you."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:371
+#: app/src/customer/views/AccountView.vue:402
 msgid "Request the deletion of your data?"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:128
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:130
 msgid "Required"
 msgstr ""
 
@@ -3392,7 +3412,7 @@ msgstr ""
 msgid "Reset the configuration?"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:74
+#: app/src/admin/pages/AppearancePage.vue:73
 msgid "Reset to defaults"
 msgstr ""
 
@@ -3408,7 +3428,7 @@ msgstr ""
 msgid "Resubscribe"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:696
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:703
 msgid "Resubscription"
 msgstr ""
 
@@ -3420,7 +3440,7 @@ msgstr ""
 msgid "Right sidebar"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:408
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:415
 msgid "Roast"
 msgstr ""
 
@@ -3452,7 +3472,7 @@ msgstr ""
 msgid "Sand"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:223 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/auth/LostPasswordView.vue:86
+#: app/src/admin/pages/AppearancePage.vue:218 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/auth/LostPasswordView.vue:86
 msgid "Save"
 msgstr ""
 
@@ -3460,11 +3480,11 @@ msgstr ""
 msgid "Save address"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:90 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:337
+#: app/src/admin/components/ModuleSettingsCard.vue:90 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:368
 msgid "Save changes"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:223 app/src/admin/pages/ComponentCatalogPage.vue:249
+#: app/src/admin/pages/AppearancePage.vue:218 app/src/admin/pages/ComponentCatalogPage.vue:249
 msgid "Saved"
 msgstr ""
 
@@ -3472,11 +3492,11 @@ msgstr ""
 msgid "Saved successfully."
 msgstr ""
 
-#: app/src/admin/appearance/HistoryDialog.vue:56 app/src/admin/pages/AppearancePage.vue:73
+#: app/src/admin/appearance/HistoryDialog.vue:56 app/src/admin/pages/AppearancePage.vue:72
 msgid "Saved versions"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:205
+#: app/src/admin/pages/AppearancePage.vue:204
 msgid "Screen shown in the preview"
 msgstr ""
 
@@ -3496,7 +3516,7 @@ msgstr ""
 msgid "Search downloads"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:69
+#: app/src/admin/icons/IconPicker.vue:70
 msgid "Search icons"
 msgstr ""
 
@@ -3536,11 +3556,11 @@ msgstr ""
 msgid "Secondary text"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:268
+#: app/src/customer/views/AccountView.vue:296
 msgid "Security"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:315
+#: admin/src/Appearance/Component_Schema.php:324
 msgid "Segmented controls"
 msgstr ""
 
@@ -3548,7 +3568,7 @@ msgstr ""
 msgid "Select an option…"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:216
+#: app/src/admin/pages/AppearancePage.vue:211
 msgid "Select in preview"
 msgstr ""
 
@@ -3557,15 +3577,15 @@ msgstr ""
 msgid "Selected %s"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:137
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:139
 msgid "Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile."
 msgstr ""
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:64 app/src/customer/components/WhatsappNumberCard.vue:102
+#: app/src/customer/components/auth/WhatsappLogin.vue:64 app/src/customer/components/WhatsappNumberCard.vue:104
 msgid "Send code"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:250
+#: admin/src/Appearance/Component_Schema.php:259
 msgid "Separators"
 msgstr ""
 
@@ -3585,7 +3605,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:80 admin/src/Appearance/Component_Schema.php:197 admin/src/Appearance/Component_Schema.php:230
+#: admin/src/Appearance/Component_Schema.php:80 admin/src/Appearance/Component_Schema.php:197 admin/src/Appearance/Component_Schema.php:239
 msgid "Shadow"
 msgstr ""
 
@@ -3673,7 +3693,7 @@ msgstr ""
 msgid "Showing %1$d of %2$d"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:99
+#: app/src/admin/icons/IconPicker.vue:100
 msgid "Showing the first results; refine the search to find more icons."
 msgstr ""
 
@@ -3681,7 +3701,7 @@ msgstr ""
 msgid "Showing the latest %1$d of %2$d orders."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:236
+#: admin/src/Appearance/Component_Schema.php:245
 msgid "Side panels"
 msgstr ""
 
@@ -3717,7 +3737,7 @@ msgstr ""
 msgid "Sign in with email and password"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:63 app/src/customer/views/auth/LoginView.vue:222
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:65 app/src/customer/views/auth/LoginView.vue:222
 msgid "Sign in with WhatsApp"
 msgstr ""
 
@@ -3726,19 +3746,19 @@ msgstr ""
 msgid "Sign in with your WhatsApp: we send you a %d-digit code."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:364
+#: app/src/customer/views/AccountView.vue:395
 msgid "Sign out"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:285
+#: app/src/customer/views/AccountView.vue:313
 msgid "Sign out of other devices"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:362
+#: app/src/customer/views/AccountView.vue:393
 msgid "Sign out of other devices?"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:324
+#: admin/src/Appearance/Component_Schema.php:333
 msgid "Sign-in brand panel"
 msgstr ""
 
@@ -3762,11 +3782,11 @@ msgstr ""
 msgid "Signed in on %s"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:281
+#: app/src/customer/views/AccountView.vue:309
 msgid "Signed-in devices"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:871
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:900
 msgid "Signing in with WhatsApp is not available right now. Please sign in with your email and password."
 msgstr ""
 
@@ -3806,7 +3826,7 @@ msgstr ""
 msgid "Some appearance values are invalid."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:146 admin/src/Customer/Address_Service.php:198
+#: admin/src/Customer/Account_Service.php:165 admin/src/Customer/Address_Service.php:198
 msgid "Some fields are invalid."
 msgstr ""
 
@@ -3862,7 +3882,7 @@ msgstr ""
 msgid "src/admin/ui: the admin screens only. The customer components below take the admin theme here."
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:394 admin/src/Modules/Subscriptions/Subscriptions_Service.php:521
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:401 admin/src/Modules/Subscriptions/Subscriptions_Service.php:528
 msgid "Start date"
 msgstr ""
 
@@ -3878,11 +3898,11 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:268
+#: admin/src/Appearance/Component_Schema.php:277
 msgid "Steps ahead"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:267
+#: admin/src/Appearance/Component_Schema.php:276
 msgid "Steps done"
 msgstr ""
 
@@ -3890,7 +3910,7 @@ msgstr ""
 msgid "Strong"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:45
+#: app/src/admin/pages/AppearancePage.vue:44
 msgid "Styles"
 msgstr ""
 
@@ -3936,7 +3956,7 @@ msgstr ""
 msgid "Subscriptions you buy appear here."
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:344 admin/src/Modules/Subscriptions/Subscriptions_Service.php:413
+#: admin/src/Frontend/Preview_Data.php:344 admin/src/Modules/Subscriptions/Subscriptions_Service.php:420
 msgid "Subtotal:"
 msgstr ""
 
@@ -4008,7 +4028,7 @@ msgstr ""
 msgid "Tables"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:207
+#: app/src/admin/pages/AppearancePage.vue:206
 msgid "Tablet"
 msgstr ""
 
@@ -4020,7 +4040,7 @@ msgstr ""
 msgid "Tell customers when an order changes status or the store adds a note to it (the bell in the top bar)."
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:328 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:21 app/src/admin/components/SectionsEditor.vue:100 app/src/admin/components/SectionsEditor.vue:133
+#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:210 admin/src/Appearance/Component_Schema.php:337 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:21 app/src/admin/components/SectionsEditor.vue:100 app/src/admin/components/SectionsEditor.vue:133
 msgid "Text"
 msgstr ""
 
@@ -4090,7 +4110,7 @@ msgstr ""
 msgid "The file could not be uploaded."
 msgstr ""
 
-#: app/src/shared/ui/AgFileUpload.vue:34
+#: app/src/shared/ui/AgFileUpload.vue:35
 msgid "The file is larger than %s KB."
 msgstr ""
 
@@ -4098,7 +4118,7 @@ msgstr ""
 msgid "The file is not a usable SVG icon."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:128 app/src/admin/pages/ToolsPage.vue:69
+#: app/src/admin/pages/AppearancePage.vue:127 app/src/admin/pages/ToolsPage.vue:69
 msgid "The file is not valid JSON."
 msgstr ""
 
@@ -4160,7 +4180,7 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:729
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:759
 msgid "This account cannot sign in with WhatsApp. Please use your email and password."
 msgstr ""
 
@@ -4172,7 +4192,7 @@ msgstr ""
 msgid "This cannot be undone. Export your settings first if you may need them."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:598
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:628
 msgid "This code is wrong or has expired. Check the message or ask for a new code."
 msgstr ""
 
@@ -4180,11 +4200,11 @@ msgstr ""
 msgid "This device"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:82
+#: app/src/admin/pages/AppearancePage.vue:81
 msgid "This element has no style options of its own. Use Styles to change colors, fonts and corners."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:107
+#: admin/src/Customer/Account_Service.php:112
 msgid "This email address is already registered."
 msgstr ""
 
@@ -4196,7 +4216,7 @@ msgstr ""
 msgid "This field is required."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:125
+#: app/src/admin/pages/AppearancePage.vue:124
 msgid "This file has no Account Genius appearance."
 msgstr ""
 
@@ -4224,7 +4244,7 @@ msgstr ""
 msgid "This payment method can't be deleted because it renews a subscription automatically. Make another payment method the default first."
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:61
+#: app/src/customer/views/PaymentMethodsView.vue:62
 msgid "This payment method was successfully set as your default."
 msgstr ""
 
@@ -4272,7 +4292,7 @@ msgstr ""
 msgid "Toasts"
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:61 admin/src/Auth/Auth_Service.php:218 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:908 admin/src/Rest/Middleware/Rate_Limit.php:42
+#: admin/src/Auth/Auth_Service.php:61 admin/src/Auth/Auth_Service.php:218 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:937 admin/src/Rest/Middleware/Rate_Limit.php:42
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
@@ -4280,12 +4300,16 @@ msgstr ""
 msgid "Tools"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:303
+#: admin/src/Appearance/Component_Schema.php:312
 msgid "Tooltip background"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:304 app/src/admin/pages/ComponentCatalogPage.vue:173
+#: admin/src/Appearance/Component_Schema.php:313 app/src/admin/pages/ComponentCatalogPage.vue:173
 msgid "Tooltip text"
+msgstr ""
+
+#: admin/src/Appearance/Component_Schema.php:206
+msgid "Tooltips"
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:130
@@ -4316,11 +4340,11 @@ msgstr ""
 msgid "Total spent"
 msgstr ""
 
-#: admin/src/Frontend/Preview_Data.php:347 admin/src/Modules/Subscriptions/Subscriptions_Service.php:414 admin/src/Modules/Subscriptions/Subscriptions_Service.php:431
+#: admin/src/Frontend/Preview_Data.php:347 admin/src/Modules/Subscriptions/Subscriptions_Service.php:421 admin/src/Modules/Subscriptions/Subscriptions_Service.php:438
 msgid "Total:"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:311
+#: admin/src/Appearance/Component_Schema.php:320
 msgid "Track"
 msgstr ""
 
@@ -4336,11 +4360,11 @@ msgstr ""
 msgid "Transition duration"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:282
+#: admin/src/Appearance/Component_Schema.php:291
 msgid "Trend badges"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:525
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:532
 msgid "Trial end date"
 msgstr ""
 
@@ -4384,7 +4408,7 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:220
+#: app/src/admin/pages/AppearancePage.vue:215
 msgid "Undo"
 msgstr ""
 
@@ -4408,7 +4432,7 @@ msgstr ""
 msgid "Unlimited downloads"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:335
+#: admin/src/Appearance/Component_Schema.php:344
 msgid "Unread dot"
 msgstr ""
 
@@ -4416,11 +4440,11 @@ msgstr ""
 msgid "Up %s"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:285
+#: admin/src/Appearance/Component_Schema.php:294
 msgid "Up background"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:286
+#: admin/src/Appearance/Component_Schema.php:295
 msgid "Up text"
 msgstr ""
 
@@ -4428,7 +4452,7 @@ msgstr ""
 msgid "Update now"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:144
+#: app/src/customer/views/PaymentMethodsView.vue:147
 msgid "Update subscriptions"
 msgstr ""
 
@@ -4440,7 +4464,7 @@ msgstr ""
 msgid "Update the shipping address used for all future renewals of my active subscriptions"
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:142
+#: app/src/customer/views/PaymentMethodsView.vue:145
 msgid "Update your subscriptions?"
 msgstr ""
 
@@ -4448,7 +4472,7 @@ msgstr ""
 msgid "Updates"
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:88
+#: app/src/customer/components/WhatsappNumberCard.vue:90
 msgid "Updates about your orders go to this number, and you can sign in with a code sent to it."
 msgstr ""
 
@@ -4456,7 +4480,7 @@ msgstr ""
 msgid "Updates and version downloads for Account Genius, delivered by MeuMouse."
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:409 admin/src/Modules/Subscriptions/Subscriptions_Service.php:561
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:416 admin/src/Modules/Subscriptions/Subscriptions_Service.php:568
 msgid "Upgrade or downgrade"
 msgstr ""
 
@@ -4472,7 +4496,7 @@ msgstr ""
 msgid "Upload file"
 msgstr ""
 
-#: app/src/admin/icons/IconPicker.vue:103
+#: app/src/admin/icons/IconPicker.vue:104
 msgid "Upload your own icons on the Icons screen."
 msgstr ""
 
@@ -4488,15 +4512,15 @@ msgstr ""
 msgid "Use a CSS length such as 72rem or 1200px."
 msgstr ""
 
-#: app/src/admin/appearance/TokenControl.vue:77
+#: app/src/admin/appearance/TokenControl.vue:78
 msgid "Use a CSS length such as 8px, 0.5rem or 150ms."
 msgstr ""
 
-#: app/src/admin/appearance/TokenControl.vue:83
+#: app/src/admin/appearance/TokenControl.vue:84
 msgid "Use a hex color (#1f2937), rgb() or transparent."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:273
+#: app/src/customer/views/AccountView.vue:301
 msgid "Use a long password you do not use anywhere else."
 msgstr ""
 
@@ -4510,6 +4534,10 @@ msgstr ""
 
 #: app/src/admin/appearance/MediaControl.vue:52
 msgid "Use this image"
+msgstr ""
+
+#: admin/src/Customer/Phone.php:118
+msgid "User"
 msgstr ""
 
 #: app/src/customer/views/auth/LoginView.vue:242
@@ -4533,7 +4561,7 @@ msgstr ""
 msgid "Valid until %s"
 msgstr ""
 
-#: app/src/admin/appearance/TokenControl.vue:110
+#: app/src/admin/appearance/TokenControl.vue:113
 msgid "Value source"
 msgstr ""
 
@@ -4605,7 +4633,7 @@ msgstr ""
 msgid "View subscription"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:416 admin/src/Modules/Subscriptions/Subscriptions_Service.php:433
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:423 admin/src/Modules/Subscriptions/Subscriptions_Service.php:440
 msgid "Visa ending in 4242"
 msgstr ""
 
@@ -4649,31 +4677,31 @@ msgstr ""
 msgid "We are preparing your order."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:715
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:745
 msgid "We could not find an account with this WhatsApp number. Check the number or sign in with your email and password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:375 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:409
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:424 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:458
 msgid "We could not send the code to your WhatsApp right now. Please try again in a moment."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:345
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:394
 msgid "We could not send the code to your WhatsApp right now. Please try again or sign in with your email and password."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:303
+#: app/src/customer/views/AccountView.vue:331
 msgid "We e-mail you a link to confirm; the file comes once the store prepares it."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:372
+#: app/src/customer/views/AccountView.vue:403
 msgid "We e-mail you a link to confirm. After the store completes the request, your personal data is erased and cannot be recovered."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:555
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:585
 msgid "We just sent you a code. Please wait a moment before asking for another one."
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:94
+#: app/src/customer/components/WhatsappNumberCard.vue:96
 msgid "We send a code to the number to confirm it is yours."
 msgstr ""
 
@@ -4681,7 +4709,7 @@ msgstr ""
 msgid "Weak"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:351
+#: admin/src/Appearance/Component_Schema.php:360
 msgid "Weight"
 msgstr ""
 
@@ -4701,7 +4729,7 @@ msgstr ""
 msgid "What customers see when they open their account."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:112
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:114
 msgid "What the sign in screen shows first. The other option stays one click away."
 msgstr ""
 
@@ -4709,15 +4737,15 @@ msgstr ""
 msgid "What to reset"
 msgstr ""
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:60 app/src/customer/components/WhatsappNumberCard.vue:71 app/src/customer/components/WhatsappNumberCard.vue:99 app/src/customer/views/auth/LoginView.vue:248
+#: app/src/customer/components/auth/WhatsappLogin.vue:60 app/src/customer/components/WhatsappNumberCard.vue:73 app/src/customer/components/WhatsappNumberCard.vue:101 app/src/customer/views/auth/LoginView.vue:248
 msgid "WhatsApp"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:116
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:118
 msgid "WhatsApp code"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:123
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:125
 msgid "WhatsApp on registration"
 msgstr ""
 
@@ -4729,7 +4757,7 @@ msgstr ""
 msgid "Where and how the panel replaces the My Account page."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:282
+#: app/src/customer/views/AccountView.vue:310
 msgid "Where your account is signed in right now."
 msgstr ""
 
@@ -4805,7 +4833,7 @@ msgstr ""
 msgid "You have the latest version."
 msgstr ""
 
-#: app/src/admin/pages/AppearancePage.vue:186
+#: app/src/admin/pages/AppearancePage.vue:185
 msgid "You have unsaved appearance changes. Leave without saving?"
 msgstr ""
 
@@ -4821,11 +4849,11 @@ msgstr ""
 msgid "You pay each renewal yourself."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:343
+#: app/src/customer/views/AccountView.vue:374
 msgid "You stay signed in on this device after the change."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:167
+#: app/src/customer/views/AccountView.vue:195
 msgid "You were signed out of the other devices."
 msgstr ""
 
@@ -4843,11 +4871,11 @@ msgstr ""
 msgid "Your changes were saved."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:118
+#: admin/src/Customer/Account_Service.php:127
 msgid "Your current password is incorrect."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:298
+#: app/src/customer/views/AccountView.vue:326
 msgid "Your data"
 msgstr ""
 
@@ -4879,7 +4907,7 @@ msgstr ""
 msgid "Your name"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:422
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:429
 msgid "Your next box ships with a new seasonal blend."
 msgstr ""
 
@@ -4891,19 +4919,23 @@ msgstr ""
 msgid "Your password has been reset successfully."
 msgstr ""
 
+#: app/src/customer/components/shell/ProfileSummary.vue:58
+msgid "Your picture is deleted and the default one shows in its place. You can upload a new one at any time."
+msgstr ""
+
 #: admin/src/Rest/Middleware/Nonce.php:37
 msgid "Your session expired. Reload the page and try again."
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:457
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:464
 msgid "Your subscription will be paused and no payments will be taken until you reactivate it."
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:456
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:463
 msgid "Your subscription will stop renewing. Depending on the store, you may keep access until the end of the current period."
 msgstr ""
 
-#: app/src/customer/views/PaymentMethodsView.vue:75
+#: app/src/customer/views/PaymentMethodsView.vue:76
 msgid "Your subscriptions were updated."
 msgstr ""
 
@@ -4911,6 +4943,6 @@ msgstr ""
 msgid "Your version 2 settings were imported"
 msgstr ""
 
-#: app/src/customer/components/WhatsappNumberCard.vue:65
+#: app/src/customer/components/WhatsappNumberCard.vue:67
 msgid "Your WhatsApp number is confirmed."
 msgstr ""

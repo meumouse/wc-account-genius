@@ -83,7 +83,10 @@ foreach ( array( $account_genius_customer, $account_genius_admin ) as $account_g
 	$account_genius_phones[ $account_genius_id ] = array(
 		'billing'   => get_user_meta( $account_genius_id, 'billing_phone', true ),
 		'joinotify' => get_user_meta( $account_genius_id, 'joinotify_user_phone', true ),
+		'user'      => metadata_exists( 'user', $account_genius_id, 'user_phone' ) ? get_user_meta( $account_genius_id, 'user_phone', true ) : null,
 	);
+
+	delete_user_meta( $account_genius_id, 'user_phone' );
 }
 
 update_user_meta( $account_genius_customer, 'billing_phone', '(11) 93141-5926' );
@@ -168,6 +171,7 @@ try {
 	$account_genius_register = fn( array $body ) => account_genius_rest( 'POST', '/auth/register', $body, 0, $account_genius_nonce );
 
 	update_user_meta( $account_genius_customer, 'billing_phone', '(11) 93141-5926' );
+	account_genius_test_clear_rate_limits(); // Registrations of an earlier run count for an hour.
 
 	$account_genius_missing = $account_genius_register( array( 'email' => 'ag_wa_reg1@example.test' ) );
 	$account_genius_taken   = $account_genius_register( array( 'email' => 'ag_wa_reg1@example.test', 'phone' => '+5511931415926' ) );
@@ -203,7 +207,8 @@ try {
 	}
 
 	account_genius_check_same( 200, $account_genius_created->get_status(), 'a new number creates the account', $account_genius_created->get_data() );
-	account_genius_check_same( '+5511982821717', get_user_meta( $account_genius_new_id, 'billing_phone', true ), 'the number is the billing phone' );
+	account_genius_check_same( '+5511982821717', get_user_meta( $account_genius_new_id, 'user_phone', true ), 'the number is the account phone' );
+	account_genius_check_same( '', get_user_meta( $account_genius_new_id, 'billing_phone', true ), 'the billing phone is left to the address' );
 	account_genius_check_same( '+5511982821717', get_user_meta( $account_genius_new_id, 'joinotify_user_phone', true ), 'and Joinotify\'s phone' );
 	account_genius_check_same( '+5511982821717', $GLOBALS['account_genius_test_seen_phone'], 'saved before user_register (Joinotify workflows and sync see it)' );
 	account_genius_check_same( array( $account_genius_new_id ), $account_genius_wa->matching_users( '+5511982821717' ), 'the new account signs in with it' );
@@ -224,14 +229,30 @@ try {
 	$account_genius_confirmed = account_genius_rest( 'POST', '/customer/whatsapp/confirm', array( 'phone' => '+5511973731212', 'code' => $GLOBALS['account_genius_test_otp'] ), $account_genius_customer );
 
 	account_genius_check_same( true, $account_genius_confirmed->get_data()['verified'] ?? null, 'the right code confirms the number', $account_genius_confirmed->get_data() );
-	account_genius_check_same( '+5511973731212', get_user_meta( $account_genius_customer, 'billing_phone', true ), 'the confirmed number is the billing phone' );
+	account_genius_check_same( '+5511973731212', get_user_meta( $account_genius_customer, 'user_phone', true ), 'the confirmed number is the account phone' );
+	account_genius_check_same( '(11) 93141-5926', get_user_meta( $account_genius_customer, 'billing_phone', true ), 'the billing phone stays' );
 	account_genius_check_same( '+5511973731212', get_user_meta( $account_genius_customer, 'joinotify_user_phone', true ), 'and Joinotify\'s phone' );
 	account_genius_check_same( true, account_genius_rest( 'GET', '/customer/account', array(), $account_genius_customer )->get_data()['whatsapp']['verified'] ?? null, 'the account details carry the state' );
 
-	// A new billing phone (checkout) is not the confirmed one any more.
-	update_user_meta( $account_genius_customer, 'billing_phone', '(11) 90000-1111' );
-	update_user_meta( $account_genius_customer, 'joinotify_user_phone', '' );
-	account_genius_check_same( false, $account_genius_wa->whatsapp_state( $account_genius_customer )['verified'], 'another number needs a new confirmation' );
+	// The phone of the profile is the WhatsApp number: one account per number, a new one needs a new confirmation.
+	$account_genius_details = array_merge(
+		array_intersect_key( account_genius_rest( 'GET', '/customer/account', array(), $account_genius_customer )->get_data(), array_flip( array( 'display_name', 'email' ) ) ),
+		array( 'first_name' => 'Wa', 'last_name' => 'Customer' )
+	);
+	$account_genius_shared  = account_genius_rest( 'PUT', '/customer/account', array_merge( $account_genius_details, array( 'phone' => '+5511982821717' ) ), $account_genius_customer );
+
+	account_genius_check( isset( $account_genius_shared->get_data()['data']['fields']['phone'] ), 'the profile refuses a number another account uses', $account_genius_shared->get_data() );
+
+	$account_genius_changed = account_genius_rest( 'PUT', '/customer/account', array_merge( $account_genius_details, array( 'phone' => '+55 11 90000-1111' ) ), $account_genius_customer );
+
+	account_genius_check_same( 200, $account_genius_changed->get_status(), 'the profile saves a new number' );
+	account_genius_check_same( false, $account_genius_changed->get_data()['whatsapp']['verified'] ?? null, 'another number needs a new confirmation' );
+	account_genius_check_same( '+5511900001111', get_user_meta( $account_genius_customer, 'joinotify_user_phone', true ), 'Joinotify\'s phone follows the profile' );
+	account_genius_check_same( array( $account_genius_customer ), $account_genius_wa->matching_users( '+5511900001111' ), 'the customer signs in with the new number' );
+
+	// A number the customer already has never blocks the other fields (a billing phone shared with family).
+	update_user_meta( $account_genius_admin, 'billing_phone', '(11) 90000-1111' );
+	account_genius_check_same( 200, account_genius_rest( 'PUT', '/customer/account', array_merge( $account_genius_details, array( 'phone' => '+5511900001111' ) ), $account_genius_customer )->get_status(), 'the current number saves with the other fields' );
 
 	remove_action( 'user_register', $account_genius_seen, 1 );
 	remove_filter( 'pre_option_woocommerce_enable_myaccount_registration', $account_genius_open );
@@ -242,6 +263,12 @@ try {
 		update_user_meta( $account_genius_id, 'billing_phone', $account_genius_phone['billing'] );
 		update_user_meta( $account_genius_id, 'joinotify_user_phone', $account_genius_phone['joinotify'] );
 		delete_user_meta( $account_genius_id, 'account_genius_whatsapp_verified' );
+
+		if ( null === $account_genius_phone['user'] ) {
+			delete_user_meta( $account_genius_id, 'user_phone' );
+		} else {
+			update_user_meta( $account_genius_id, 'user_phone', $account_genius_phone['user'] );
+		}
 	}
 
 	remove_filter( 'Joinotify/Otp_Login/Channels', $account_genius_channels );

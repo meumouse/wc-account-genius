@@ -238,6 +238,7 @@ class Schemas {
 			'last_name'        => array( 'type' => 'string' ),
 			'display_name'     => array( 'type' => 'string' ),
 			'email'            => array( 'type' => 'string', 'format' => 'email' ),
+			'phone'            => array( 'type' => 'string' ),
 			'password_changed' => array( 'type' => 'boolean' ),
 		);
 	}

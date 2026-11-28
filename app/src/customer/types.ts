@@ -34,7 +34,7 @@ export interface AccountDetails {
   last_name: string;
   display_name: string;
   email: string;
-  /** Billing phone. */
+  /** The account phone, international (`+5511987654321`; user meta `user_phone`). */
   phone?: string;
   /** WhatsApp number and whether the customer confirmed it (module whatsapp_login). */
   whatsapp?: WhatsappState;
@@ -273,7 +273,8 @@ export interface BootPayload {
   } | null;
   reset: { login: string; key: string; valid: boolean } | null;
   notices: { tone: 'success' | 'info' | 'error'; message: string }[];
-  store: { name: string; logo: string; auth_image?: string };
+  /** `country`: the store's country (ISO code), first in phone fields. */
+  store: { name: string; logo: string; auth_image?: string; country?: string };
   cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
 }

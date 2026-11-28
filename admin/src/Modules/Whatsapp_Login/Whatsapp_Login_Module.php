@@ -3,6 +3,7 @@
 namespace MeuMouse\Account_Genius\Modules\Whatsapp_Login;
 
 use MeuMouse\Account_Genius\Core\Container;
+use MeuMouse\Account_Genius\Customer\Phone;
 use MeuMouse\Account_Genius\Frontend\Preview;
 use MeuMouse\Account_Genius\Modules\Abstract_Module;
 use MeuMouse\Account_Genius\Rest\Routes\Auth\Whatsapp_Register_Code;
@@ -21,10 +22,11 @@ defined( 'ABSPATH' ) || exit;
  * sender and an approved AUTHENTICATION template). Joinotify's own login form doesn't need to be
  * turned on.
  *
- * Registration asks for the WhatsApp number too (`register_phone`), saved where Joinotify reads it
- * (`billing_phone`, `joinotify_user_phone`) before `user_register` runs, so Joinotify's workflows and
- * contact sync see it; when Joinotify asks customers for marketing consent, the form shows its
- * checkbox and Joinotify records the answer.
+ * Registration asks for the WhatsApp number too (`register_phone`), saved as the customer's phone
+ * (`user_phone`) and in Joinotify's copy (`joinotify_user_phone`) before `user_register` runs, so
+ * Joinotify's workflows and contact sync see it; a phone changed in the profile updates the copy.
+ * When Joinotify asks customers for marketing consent, the form shows its checkbox and Joinotify
+ * records the answer.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -186,7 +188,7 @@ class Whatsapp_Login_Module extends Abstract_Module {
 
 			if ( isset( $data['routes']['customer/account'] ) && is_array( $data['routes']['customer/account'] ) ) {
 				$data['routes']['customer/account']['whatsapp'] = array(
-					'number'      => '+5511961234567',
+					'number'      => (string) ( $data['routes']['customer/account']['phone'] ?? '' ),
 					'verified'    => true,
 					'verified_at' => gmdate( DATE_ATOM ),
 				);
@@ -197,6 +199,13 @@ class Whatsapp_Login_Module extends Abstract_Module {
 
 		// The WhatsApp logo of the buttons (a brand icon, sent with the panel).
 		add_filter( 'Account_Genius/Customer/Icon_Refs', fn( $refs ) => array_merge( (array) $refs, array( array( 'source' => 'boxicons', 'name' => 'whatsapp', 'pack' => 'brands' ) ) ) );
+
+		// The phone of the profile is the WhatsApp number: one account per number, Joinotify keeps a copy.
+		add_filter( 'Account_Genius/Account/Save_Errors', fn( $errors, $input, $user_id ) => $service()?->account_errors( (array) $errors, (array) $input, (int) $user_id ) ?? $errors, 10, 3 );
+		add_action( 'Account_Genius/Account/Phone_Changed', fn( $user_id, $phone ) => $service()?->sync_joinotify( (int) $user_id, (string) $phone ), 10, 2 );
+
+		// Joinotify's own sign in finds customers by their phone too.
+		add_filter( 'Joinotify/Otp_Login/Phone_Meta_Keys', fn( $keys ) => array_values( array_unique( array_merge( array( Phone::META ), (array) $keys ) ) ) ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Joinotify's filter.
 
 		add_filter( 'Account_Genius/Account/Details', function( $details, $user_id ) use ( $service ) {
 			$state = $service()?->whatsapp_state( (int) $user_id );

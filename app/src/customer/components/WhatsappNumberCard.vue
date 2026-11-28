@@ -13,6 +13,7 @@ import { customerApi } from '../api';
 import { useWhatsappCode } from '../composables/useWhatsappCode';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
+import { useFormattedPhone } from '@/shared/phone';
 import type { WhatsappLoginConfig, WhatsappState } from '../types';
 
 /**
@@ -32,6 +33,7 @@ const valid = ref<boolean | null>(null);
 const { sent, code, busy, message, errors, bindForm, clear, send, confirm } = useWhatsappCode();
 
 const hasNumber = computed(() => props.state.number !== '');
+const numberLabel = useFormattedPhone(() => props.state.number);
 
 /** Open the dialog: straight to the code for the current number, or to the number field. */
 function start(mode: 'confirm' | 'change'): void {
@@ -78,7 +80,7 @@ async function confirmNumber(): Promise<void> {
 
     <div class="ag:flex ag:flex-col ag:gap-2">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
-        <span class="ag:text-sm ag:font-medium ag:text-text">{{ hasNumber ? state.number : __('No number yet.') }}</span>
+        <span class="ag:text-sm ag:font-medium ag:text-text">{{ hasNumber ? numberLabel : __('No number yet.') }}</span>
         <AgBadge v-if="hasNumber && state.verified" tone="success" icon="check-circle">{{ __('Confirmed') }}</AgBadge>
         <AgBadge v-else-if="hasNumber" tone="warning" icon="alert-triangle">{{ __('Not confirmed') }}</AgBadge>
       </div>

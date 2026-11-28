@@ -6,10 +6,11 @@ import AgIcon from '@/shared/icons/AgIcon.vue';
 import { controlBase, controlSizes, useFieldContext, type ControlSize } from './form';
 
 /**
- * International mobile number on intl-tel-input (the library Joinotify uses): country picker with
+ * International phone number on intl-tel-input (the library Joinotify uses): country picker with
  * flags and search, dial code beside the number, formatting as you type and validation with Google's
  * libphonenumber. The model is the number in E.164 form (`+5511961234567`), empty while no digit is
- * typed; `valid` says whether it is a valid mobile number (null until the validation data loads).
+ * typed; `valid` says whether it is a valid number, mobile unless `mobile-only` is off (null until
+ * the validation data loads).
  *
  * The library, its stylesheet (flags included) and the validation data load on demand, outside the
  * first screen's bundle. The widget lives in `.ag-raw`, which the panel's reset skips (the reset
@@ -31,8 +32,10 @@ const props = withDefaults(
     /** Icon at the end of the field. */
     icon?: string;
     id?: string;
+    /** Only mobile numbers are valid (WhatsApp); off, any valid number (landlines too). */
+    mobileOnly?: boolean;
   }>(),
-  { defaultCountry: '', size: 'md', disabled: false, autocomplete: 'tel', icon: 'phone', id: undefined },
+  { defaultCountry: '', size: 'md', disabled: false, autocomplete: 'tel', icon: 'phone', id: undefined, mobileOnly: true },
 );
 
 const field = useFieldContext();
@@ -114,7 +117,7 @@ onMounted(async () => {
     useFullscreenPopup: false,
     fixDropdownWidth: true,
     autoPlaceholder: 'aggressive',
-    validationNumberTypes: ['MOBILE'],
+    validationNumberTypes: props.mobileOnly ? ['MOBILE'] : null,
     containerClass: 'ag:w-full',
     ...(i18n ? { i18n } : {}),
     loadUtils: () => import('intl-tel-input/utils'),

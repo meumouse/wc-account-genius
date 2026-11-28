@@ -222,8 +222,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
 - **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
-  completeness ring), personal information and password in `AgModal` dialogs, addresses, signed-in
-  devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
+  completeness ring), personal information (with the account phone) and password in `AgModal`
+  dialogs, addresses, signed-in devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
   the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`).
@@ -235,9 +235,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   the account by number (strict match, one account only, no `manage_options` accounts by default),
   rate limits and signs in. `boot.modules.whatsapp_login.ready` is false while Joinotify can't deliver.
   Registration asks for the number too (`register_phone`: required, optional, hidden) through the
-  `Account_Genius/Auth/Register_*` hooks of `Auth_Service::register()`: unique, saved as `billing_phone`
+  `Account_Genius/Auth/Register_*` hooks of `Auth_Service::register()`: unique, saved as `user_phone`
   and `joinotify_user_phone` before `user_register` (Joinotify's workflows and Cloud Sync read it), and
-  Joinotify's marketing consent checkbox shows when Cloud Sync asks for it.
+  Joinotify's marketing consent checkbox shows when Cloud Sync asks for it. The WhatsApp number is the
+  account phone (`Customer\Phone`), edited in the profile too: one account per number, Joinotify's copy
+  follows it (`Account_Genius/Account/Phone_Changed`).
   Numbers are confirmed with a Joinotify code (`verify_register` on registration, the
   `WhatsappNumberCard` in the profile, `WhatsappVerifyBanner` on the dashboard until done; a WhatsApp
   sign in confirms too): `account_genius_whatsapp_verified` user meta, `whatsapp_state()`,
@@ -257,9 +259,13 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   notifications and search. Gift recipients reach their subscriptions through `view_order`.
   Links use the My Account page of the site, never `get_view_order_url()` (headless setups move it).
 - **Phone numbers** use `AgPhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
-  formatting, mobile validation (`v-model:valid`). The library, its stylesheet and libphonenumber load
-  on demand (never on the first screen); the widget sits in `.ag-raw` with theme-proof rules in
-  `styles/customer.css`, and `build/scope-css-globals.ts` moves its `:root` variables to the mount points.
+  formatting, validation (`v-model:valid`; mobile only unless `:mobile-only="false"`). The library, its
+  stylesheet and libphonenumber load on demand (never on the first screen); the widget sits in `.ag-raw`
+  with theme-proof rules in `styles/customer.css`, and `build/scope-css-globals.ts` moves its `:root`
+  variables to the mount points. Numbers travel and are stored in E.164 (`+5511987654321`) and are shown
+  with `useFormattedPhone()` (`shared/phone.ts`). The account phone is `Customer\Phone`: user meta
+  `user_phone`, never `billing_phone` (the address's), part of the WordPress personal data export and
+  erasure.
 - **Engagement**: `shell/NotificationBell` (`Customer\Notifications_Service`, user meta, 50 per
   customer), `shell/SearchPalette` (`AgCommandPalette`, Ctrl K / ⌘K: navigation in the browser,
   orders and downloads from `/customer/search`), the cart count in the top bar (`boot.cart`), the

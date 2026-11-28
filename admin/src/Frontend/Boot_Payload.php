@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Frontend;
 
 use MeuMouse\Account_Genius\Core\Container;
 use MeuMouse\Account_Genius\Customer\Notices;
+use MeuMouse\Account_Genius\Customer\Phone;
 use MeuMouse\Account_Genius\Icons\Icon_Ref;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
 use WP_User;
@@ -90,6 +91,7 @@ class Boot_Payload {
 				'name'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 				'logo'       => $this->logo(),
 				'auth_image' => $this->auth_image(),
+				'country'    => Phone::store_country(),
 			),
 			'cart'       => $this->cart(),
 			'urls'       => array(
