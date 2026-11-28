@@ -6,8 +6,8 @@ shop managers; filter `Account_Genius/Capability`) and the REST nonce. Responses
 | Method | Route | Notes |
 |---|---|---|
 | GET | `/admin/bootstrap` | Modules, settings schemas and values, license summary, roles, uploaded icons, migration report, environment. Filter: `Account_Genius/Admin/Bootstrap`. |
-| GET | `/admin/settings/{module}` | `{ module, values }` |
-| PUT/PATCH | `/admin/settings/{module}` | Partial update; 422 with `data.fields`. Fires `Account_Genius/Settings/Saved`. |
+| GET | `/admin/settings/{module}` | `{ module, values, secrets }`. `secret` fields come back empty, `secrets.<key>` says whether one is saved; `copy` fields carry their computed value. |
+| PUT/PATCH | `/admin/settings/{module}` | Partial update; 422 with `data.fields`. An empty `secret` keeps the saved one and `null` removes it; `copy` values are ignored. Fires `Account_Genius/Settings/Saved`. |
 | GET | `/admin/modules` | Module descriptions (status, availability, settings). |
 | PUT/PATCH | `/admin/modules/{id}` | `{ enabled }`. 409 for core modules, 424 when unavailable. |
 | GET | `/admin/tabs` | `{ tabs, endpoints, icons, count_sources, conditions }` (the last two: `{ value, label }[]` for the tab editor) |

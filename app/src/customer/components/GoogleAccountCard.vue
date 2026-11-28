@@ -57,7 +57,7 @@ async function unlink(): Promise<void> {
       <AgButton v-if="props.account" variant="outline" size="sm" icon="unlink" data-ag-action="google-unlink" @click="confirming = true">{{ __('Unlink') }}</AgButton>
       <AgButton v-else variant="outline" size="sm" :loading="linking" data-ag-action="google-link" @click="link">
         <GoogleMark v-if="!linking" :size="16" />
-        {{ __('Link') }}
+        {{ __('Link account') }}
       </AgButton>
     </template>
 

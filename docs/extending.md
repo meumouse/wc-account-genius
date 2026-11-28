@@ -125,11 +125,15 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Account/Details` | `$details`, `$user_id` | Account details GET /customer/account answers (add yours). |
 | `Account_Genius/Account/Save_Errors` | `$errors`, `$input`, `$user_id` | Refuse account details: field => message. `$input['phone']` is the number normalized (`+` and digits), absent when not sent. |
 | `Account_Genius/Auth/Register_Args` | `$args` | Extra fields POST /auth/register accepts (REST argument schema). |
-| `Account_Genius/Auth/Register_Errors` | `$errors`, `$input` | Refuse a registration: add errors to the `WP_Error`, with `array( 'field' => 'phone' )` as data to show one under its field. |
+| `Account_Genius/Auth/Register_Errors` | `$errors`, `$input` | Refuse a registration: add errors to the `WP_Error`, with `array( 'field' => 'phone' )` as data to show one under its field. `$input['source']` is `form` for the registration form, or the sign in service (`google`) for accounts it creates (`Auth_Service::register_external()`): ask for form fields only when it is `form`. |
 | `Account_Genius/Auth/Register_Meta` | `$meta`, `$input` | User meta saved with a new account (`meta_input`: before `user_register` and `woocommerce_created_customer`). |
 | `Account_Genius/Whatsapp_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with a WhatsApp code (default: not accounts with `manage_options`). |
 | `Account_Genius/Whatsapp_Login/Phone_Meta_Keys` | `$keys` | User meta keys an account is found by from its WhatsApp number (`user_phone`, then Joinotify's `Joinotify/Otp_Login/Phone_Meta_Keys`). |
 | `Account_Genius/Whatsapp_Login/Resend_After` | `$seconds` | Wait between two codes to the same number (default 60). |
+| `Account_Genius/Customer/Url_Notices` | `$notices` | Notices a redirect may show through `?ag_notice=<code>` (`Customer\Notices::url()`): code => `array( 'tone' => 'success'\|'info'\|'warning'\|'error', 'message' => … )`. For flows that end outside a WooCommerce session, such as a REST route the browser is sent to. |
+| `Account_Genius/Google_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with Google or link a Google account (default: not accounts with `manage_options`). |
+| `Account_Genius/Google_Login/Endpoints` | `$endpoints` | Google's OAuth endpoints (`authorize`, `token`), e.g. for tests. |
+| `Account_Genius/Google_Login/Redirect_Uri` | `$uri` | Redirect URI sent to Google (default: the `/auth/google/callback` route); it must match the one registered in Google Cloud. |
 
 ### Actions
 
@@ -161,3 +165,6 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Account/Phone_Changed` | `$user_id`, `$phone`, `$previous` | The account phone (`user_phone`, international; empty when removed) changed: profile, WhatsApp confirmation or data erasure. |
 | `Account_Genius/Whatsapp_Login/Verified` | `$user_id`, `$phone` | A customer confirmed their WhatsApp number with a code (profile, registration or a WhatsApp sign in). |
 | `Account_Genius/Whatsapp_Login/Signed_In` | `$user`, `$phone` | A customer signed in with a WhatsApp code (after `wp_login`). |
+| `Account_Genius/Google_Login/Signed_In` | `$user`, `$identity`, `$created` | A customer signed in with Google (after `wp_login`); `$identity` holds the checked claims (`sub`, `email`, `email_verified`, `given_name`, `family_name`, `picture`, `hd`), `$created` whether the account was created by this sign in. |
+| `Account_Genius/Google_Login/Linked` | `$user_id`, `$identity` | A Google account was linked to a customer (first sign in, verified e-mail match or the account details). |
+| `Account_Genius/Google_Login/Unlinked` | `$user_id` | A customer removed their Google account (account details or data erasure). |

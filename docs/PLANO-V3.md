@@ -405,6 +405,8 @@ O migrador é **idempotente** e **não apaga** as options da v2 até a 3.1, para
 
 ### Fase 9 — Login com Google (módulo `google_login`)
 
+> Status: G1–G4 implementadas (28/11/2026). O teste end-to-end (`app/e2e/google.e2e.ts`) ainda precisa rodar com o site de desenvolvimento no ar.
+
 Segue o molde do módulo `whatsapp_login`: um service é o único código que fala com o Google, as rotas usam o escopo `auth` com limite de tentativas, a sessão abre com `wp_set_auth_cookie` + `wp_login` e contas `manage_options` ficam de fora por padrão.
 
 **Decisões tomadas**

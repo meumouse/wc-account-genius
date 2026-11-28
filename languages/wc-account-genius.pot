@@ -151,7 +151,7 @@ msgstr ""
 msgid "A group title starts a section of the menu: the tabs below it, up to the next group title, are listed under it."
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:254
+#: app/src/customer/views/auth/LoginView.vue:279
 msgid "A link to set a new password will be sent to your email address."
 msgstr ""
 
@@ -167,6 +167,10 @@ msgstr ""
 msgid "A search box (Ctrl K) that finds pages, orders and downloads."
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:148
+msgid "Above the form"
+msgstr ""
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:243
 msgid "Accordion"
 msgstr ""
@@ -175,11 +179,11 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:82 app/src/admin/pages/AppearancePage.vue:56 app/src/admin/pages/ComponentCatalogPage.vue:96 app/src/customer/views/AccountView.vue:244
+#: admin/src/Account/Tab_Repository.php:82 app/src/admin/pages/AppearancePage.vue:56 app/src/admin/pages/ComponentCatalogPage.vue:96 app/src/customer/views/AccountView.vue:258
 msgid "Account details"
 msgstr ""
 
-#: app/src/customer/preview.ts:95 app/src/customer/views/AccountView.vue:117
+#: app/src/customer/preview.ts:95 app/src/customer/views/AccountView.vue:131
 msgid "Account details changed successfully."
 msgstr ""
 
@@ -277,7 +281,7 @@ msgstr ""
 msgid "Active tab: %s"
 msgstr ""
 
-#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/components/WhatsappNumberCard.vue:77 app/src/customer/views/AccountView.vue:291 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/components/WhatsappNumberCard.vue:77 app/src/customer/views/AccountView.vue:307 app/src/customer/views/AddressesView.vue:23
 msgid "Add"
 msgstr ""
 
@@ -294,7 +298,7 @@ msgid "Add an icon"
 msgstr ""
 
 #. translators: %d: maximum number of items.
-#: admin/src/Settings/Field_Types.php:312
+#: admin/src/Settings/Field_Types.php:315
 msgid "Add at most %d items."
 msgstr ""
 
@@ -326,6 +330,10 @@ msgstr ""
 msgid "Add tab"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:137
+msgid "Add this address to \"Authorized redirect URIs\" in the OAuth client. Google requires HTTPS (except on localhost)."
+msgstr ""
+
 #: app/src/customer/views/DashboardView.vue:253
 msgid "Add to cart"
 msgstr ""
@@ -354,7 +362,7 @@ msgstr ""
 msgid "Address form"
 msgstr ""
 
-#: admin/src/Account/Tab_Repository.php:80 app/src/admin/pages/AppearancePage.vue:54 app/src/customer/views/AccountView.vue:284 app/src/customer/views/AddressesView.vue:17
+#: admin/src/Account/Tab_Repository.php:80 app/src/admin/pages/AppearancePage.vue:54 app/src/customer/views/AccountView.vue:300 app/src/customer/views/AddressesView.vue:17
 msgid "Addresses"
 msgstr ""
 
@@ -374,11 +382,15 @@ msgstr ""
 msgid "Allowed"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:269
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:173
+msgid "Allowed Google Workspace domains"
+msgstr ""
+
+#: app/src/customer/views/auth/LoginView.vue:299
 msgid "Already have an account?"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:362
+#: app/src/customer/views/AccountView.vue:378
 msgid "Also your WhatsApp number: a new one needs to be confirmed."
 msgstr ""
 
@@ -386,8 +398,12 @@ msgstr ""
 msgid "Always (by role only)"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:924
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:927
 msgid "An account already uses this WhatsApp number. Sign in instead."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:697
+msgid "An account with this email address already exists. Sign in with your password, then link your Google account in your account details."
 msgstr ""
 
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:121
@@ -406,7 +422,7 @@ msgstr ""
 msgid "Announcement link"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:273
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:276
 msgid "Another account already uses this number."
 msgstr ""
 
@@ -470,12 +486,20 @@ msgstr ""
 msgid "Ask for the WhatsApp number when a customer creates an account, so they can sign in with it and receive your Joinotify messages."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:338
+#: app/src/customer/views/AccountView.vue:354
 msgid "Ask the store to erase your personal data. Orders the law requires the store to keep stay."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:167
+msgid "Ask to sign in with the password and link it in the account details"
 msgstr ""
 
 #: admin/src/Rest/Middleware/Capability.php:38
 msgid "Authentication required."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:136
+msgid "Authorized redirect URI"
 msgstr ""
 
 #: app/src/customer/views/SubscriptionView.vue:205 app/src/customer/views/SubscriptionView.vue:218
@@ -590,11 +614,15 @@ msgstr ""
 msgid "Being prepared"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:149
+msgid "Below the form"
+msgstr ""
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:201
 msgid "Billing"
 msgstr ""
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:228 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:242 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
 msgid "Billing address"
 msgstr ""
 
@@ -688,6 +716,10 @@ msgstr ""
 msgid "Button link"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:143
+msgid "Button position"
+msgstr ""
+
 #: admin/src/Appearance/Component_Schema.php:38 app/src/admin/pages/ComponentCatalogPage.vue:159
 msgid "Buttons"
 msgstr ""
@@ -712,7 +744,7 @@ msgstr ""
 msgid "Call to action"
 msgstr ""
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:367 app/src/customer/views/AccountView.vue:386 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:383 app/src/customer/views/AccountView.vue:402 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr ""
 
@@ -826,7 +858,7 @@ msgstr ""
 msgid "Change number"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:303 app/src/customer/views/AccountView.vue:372 app/src/customer/views/AccountView.vue:387
+#: app/src/customer/views/AccountView.vue:319 app/src/customer/views/AccountView.vue:388 app/src/customer/views/AccountView.vue:403
 msgid "Change password"
 msgstr ""
 
@@ -838,7 +870,7 @@ msgstr ""
 msgid "Changed"
 msgstr ""
 
-#: app/src/customer/api.ts:91 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96 app/src/customer/views/SubscriptionView.vue:127
+#: app/src/customer/api.ts:95 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96 app/src/customer/views/SubscriptionView.vue:127
 msgid "Changes are disabled in the preview."
 msgstr ""
 
@@ -902,7 +934,7 @@ msgstr ""
 msgid "Choose an image to upload."
 msgstr ""
 
-#: admin/src/Settings/Field_Types.php:286 admin/src/Settings/Field_Types.php:293
+#: admin/src/Settings/Field_Types.php:289 admin/src/Settings/Field_Types.php:296
 msgid "Choose from the available options."
 msgstr ""
 
@@ -952,6 +984,14 @@ msgstr ""
 
 #: app/src/customer/views/OrdersView.vue:194
 msgid "Clear filters"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:120
+msgid "Client ID"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:129
+msgid "Client secret"
 msgstr ""
 
 #: app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/shell/AppSidebar.vue:72 app/src/shared/ui/AgDrawer.vue:59 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
@@ -1030,7 +1070,7 @@ msgstr ""
 msgid "Colors to edit"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:258
+#: app/src/customer/views/AccountView.vue:272
 msgid "Complete your profile"
 msgstr ""
 
@@ -1074,7 +1114,7 @@ msgstr ""
 msgid "Confirm dialog"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:381
+#: app/src/customer/views/AccountView.vue:397
 msgid "Confirm new password"
 msgstr ""
 
@@ -1102,7 +1142,7 @@ msgstr ""
 msgid "Confirm your WhatsApp number to receive updates about your orders."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:150
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:153
 msgid "Confirm your WhatsApp number with the code we sent to it."
 msgstr ""
 
@@ -1112,6 +1152,10 @@ msgstr ""
 
 #: app/src/admin/components/SectionsEditor.vue:95 app/src/admin/components/TabEditor.vue:202 app/src/admin/pages/DashboardPage.vue:96 app/src/admin/pages/NavigationPage.vue:36
 msgid "Content"
+msgstr ""
+
+#: app/src/customer/views/auth/LoginView.vue:105
+msgid "Continue with Google"
 msgstr ""
 
 #: admin/src/Appearance/Token_Schema.php:134
@@ -1130,7 +1174,7 @@ msgstr ""
 msgid "Copy"
 msgstr ""
 
-#: admin/src/Modules/Module_Registry.php:293
+#: admin/src/Modules/Module_Registry.php:295
 msgid "Core modules cannot be disabled."
 msgstr ""
 
@@ -1182,12 +1226,24 @@ msgstr ""
 msgid "Counter text"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:232
+#: app/src/customer/views/auth/LoginView.vue:257
 msgid "Create account"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:201 app/src/customer/views/auth/LoginView.vue:266
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:155
+msgid "Create accounts"
+msgstr ""
+
+#: app/src/customer/views/auth/LoginView.vue:221 app/src/customer/views/auth/LoginView.vue:296
 msgid "Create an account"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:156
+msgid "Create an account when someone signs in with a Google account the store does not know yet (while WooCommerce allows registration on the My Account page)."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:95
+msgid "Create an OAuth client of type \"Web application\" in Google Cloud (APIs & Services → Credentials), add the redirect URI below to it and paste its client ID and secret here."
 msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:191
@@ -1214,7 +1270,7 @@ msgstr ""
 msgid "Current page"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:375
+#: app/src/customer/views/AccountView.vue:391
 msgid "Current password"
 msgstr ""
 
@@ -1238,7 +1294,7 @@ msgstr ""
 msgid "Customer panel preview"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:251
+#: app/src/customer/views/AccountView.vue:265
 msgid "Customer since %s"
 msgstr ""
 
@@ -1252,6 +1308,10 @@ msgstr ""
 
 #: admin/src/Modules/General/General_Module.php:173
 msgid "Customers see where their account is signed in and can sign out of the other devices."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:70
+msgid "Customers sign in or create their account with their Google account, and link it in their account details. Needs an OAuth client from Google Cloud (APIs & Services → Credentials)."
 msgstr ""
 
 #: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:76
@@ -1350,6 +1410,11 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+#. translators: %s: name of a PHP constant.
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:113
+msgid "Defined in wp-config.php (%s): this field is ignored."
+msgstr ""
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/views/PaymentMethodsView.vue:118 app/src/customer/views/PaymentMethodsView.vue:136
 msgid "Delete"
 msgstr ""
@@ -1370,7 +1435,7 @@ msgstr ""
 msgid "Delete this payment method?"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:337
+#: app/src/customer/views/AccountView.vue:353
 msgid "Delete your data"
 msgstr ""
 
@@ -1406,7 +1471,7 @@ msgstr ""
 msgid "Disabled"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:89
+#: app/src/admin/components/ModuleSettingsCard.vue:92
 msgid "Discard"
 msgstr ""
 
@@ -1422,7 +1487,7 @@ msgstr ""
 msgid "Display"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:91 app/src/customer/views/AccountView.vue:275 app/src/customer/views/AccountView.vue:356
+#: admin/src/Customer/Account_Service.php:91 app/src/customer/views/AccountView.vue:289 app/src/customer/views/AccountView.vue:372
 msgid "Display name"
 msgstr ""
 
@@ -1442,11 +1507,11 @@ msgstr ""
 msgid "Do not ask"
 msgstr ""
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:79
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:175 app/src/admin/pages/license/LicenseStatusCard.vue:79
 msgid "Domain"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:265
+#: app/src/customer/views/auth/LoginView.vue:295
 msgid "Don't have an account?"
 msgstr ""
 
@@ -1471,8 +1536,12 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:330
+#: app/src/customer/views/AccountView.vue:346
 msgid "Download a copy of your data"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:188
+msgid "Download the picture of accounts created with Google as their profile picture (with the Profile picture module on). The store makes one more request to Google when the account is created."
 msgstr ""
 
 #: app/src/admin/pages/ToolsPage.vue:120
@@ -1495,7 +1564,7 @@ msgstr ""
 msgid "E-mail"
 msgstr ""
 
-#: admin/src/Settings/Field_Types.php:333
+#: admin/src/Settings/Field_Types.php:336
 msgid "Each item must be an object."
 msgstr ""
 
@@ -1507,7 +1576,7 @@ msgstr ""
 msgid "Early renewal"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:182 app/src/customer/views/AccountView.vue:268 app/src/customer/views/AccountView.vue:291 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:182 app/src/customer/views/AccountView.vue:282 app/src/customer/views/AccountView.vue:307 app/src/customer/views/AddressesView.vue:23
 msgid "Edit"
 msgstr ""
 
@@ -1523,7 +1592,7 @@ msgstr ""
 msgid "Effects"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:276 app/src/customer/views/AccountView.vue:359 app/src/customer/views/auth/LoginView.vue:245
+#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:290 app/src/customer/views/AccountView.vue:375 app/src/customer/views/auth/LoginView.vue:270
 msgid "Email address"
 msgstr ""
 
@@ -1555,6 +1624,10 @@ msgstr ""
 msgid "Endpoint"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:121
+msgid "Ends in .apps.googleusercontent.com."
+msgstr ""
+
 #: app/src/customer/views/SubscriptionsView.vue:46
 msgid "Ends on %s"
 msgstr ""
@@ -1580,12 +1653,12 @@ msgid "Enter a list of values."
 msgstr ""
 
 #. translators: %s: minimum value.
-#: admin/src/Settings/Field_Types.php:264
+#: admin/src/Settings/Field_Types.php:267
 msgid "Enter a number greater than or equal to %s."
 msgstr ""
 
 #. translators: %s: maximum value.
-#: admin/src/Settings/Field_Types.php:269
+#: admin/src/Settings/Field_Types.php:272
 msgid "Enter a number less than or equal to %s."
 msgstr ""
 
@@ -1597,7 +1670,7 @@ msgstr ""
 msgid "Enter a valid email address."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:120 app/src/customer/views/AccountView.vue:98
+#: admin/src/Customer/Account_Service.php:120 app/src/customer/views/AccountView.vue:112
 msgid "Enter a valid phone number, with the country code."
 msgstr ""
 
@@ -1605,7 +1678,7 @@ msgstr ""
 msgid "Enter a valid URL, including https://."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:134 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:911 app/src/customer/components/WhatsappNumberCard.vue:53 app/src/customer/views/auth/LoginView.vue:130
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:137 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:914 app/src/customer/components/WhatsappNumberCard.vue:53 app/src/customer/views/auth/LoginView.vue:150
 msgid "Enter a valid WhatsApp number."
 msgstr ""
 
@@ -1634,11 +1707,11 @@ msgstr ""
 msgid "Enter true or false."
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:59
+#: app/src/customer/views/auth/LoginView.vue:67
 msgid "Enter your username or email and your password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:126 app/src/customer/views/auth/LoginView.vue:127
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:129 app/src/customer/views/auth/LoginView.vue:147
 msgid "Enter your WhatsApp number."
 msgstr ""
 
@@ -1670,7 +1743,7 @@ msgstr ""
 msgid "Every component of the shared library, in its states."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:394
+#: app/src/customer/views/AccountView.vue:410
 msgid "Every other device will need to sign in again. This device stays signed in."
 msgstr ""
 
@@ -1680,6 +1753,10 @@ msgstr ""
 
 #: app/src/admin/pages/ToolsPage.vue:154
 msgid "Everything"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:162
+msgid "Existing account with the same email"
 msgstr ""
 
 #: app/src/shared/ui/AgNavMenu.vue:167
@@ -1742,6 +1819,10 @@ msgstr ""
 msgid "Field row"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:181
+msgid "Fill in the first and last name of accounts created with Google."
+msgstr ""
+
 #: app/src/admin/icons/IconPicker.vue:78
 msgid "Filled"
 msgstr ""
@@ -1750,7 +1831,7 @@ msgstr ""
 msgid "Find your key in your MeuMouse account."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:89 app/src/customer/views/AccountView.vue:273 app/src/customer/views/AccountView.vue:350
+#: admin/src/Customer/Account_Service.php:89 app/src/customer/views/AccountView.vue:287 app/src/customer/views/AccountView.vue:366
 msgid "First name"
 msgstr ""
 
@@ -1856,6 +1937,34 @@ msgstr ""
 msgid "Good"
 msgstr ""
 
+#: app/src/customer/components/GoogleAccountCard.vue:55
+msgid "Google"
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:66
+msgid "Google account"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:727
+msgid "Google account email"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:726
+msgid "Google account ID"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:728
+msgid "Google account linked on"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:94
+msgid "Google Cloud credentials"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:693
+msgid "Google has not verified the email address of this account. Please sign in with your email and password."
+msgstr ""
+
 #: admin/src/Appearance/Layout_Schema.php:137 admin/src/Appearance/Layout_Schema.php:148
 msgid "Gradient"
 msgstr ""
@@ -1936,7 +2045,7 @@ msgstr ""
 msgid "How the customer panel replaces the My Account page."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:356
+#: app/src/customer/views/AccountView.vue:372
 msgid "How your name appears in reviews and in your account."
 msgstr ""
 
@@ -2128,6 +2237,14 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
+#: app/src/admin/schema/fields/SecretField.vue:29
+msgid "Keep it"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:130
+msgid "Kept on the server: it is never shown again nor exported."
+msgstr ""
+
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:164 app/src/admin/components/SectionsEditor.vue:125 app/src/admin/components/TabEditor.vue:166
 msgid "Label"
 msgstr ""
@@ -2164,7 +2281,7 @@ msgstr ""
 msgid "Last checked"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:90 app/src/customer/views/AccountView.vue:274 app/src/customer/views/AccountView.vue:353
+#: admin/src/Customer/Account_Service.php:90 app/src/customer/views/AccountView.vue:288 app/src/customer/views/AccountView.vue:369
 msgid "Last name"
 msgstr ""
 
@@ -2272,6 +2389,26 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
+#: app/src/customer/components/GoogleAccountCard.vue:60
+msgid "Link account"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:166
+msgid "Link it and sign in"
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:73
+msgid "Link your Google account to sign in with one click, without a password."
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:67
+msgid "Linked"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:248 admin/src/Modules/Google_Login/Google_Login_Module.php:257
+msgid "Linked Google account"
+msgstr ""
+
 #: admin/src/Appearance/Component_Schema.php:256 admin/src/Appearance/Component_Schema.php:348 app/src/admin/components/SectionsEditor.vue:25
 msgid "Links"
 msgstr ""
@@ -2316,7 +2453,7 @@ msgstr ""
 msgid "Loading the preview…"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:201 app/src/customer/views/auth/LoginView.vue:220 app/src/customer/views/auth/LoginView.vue:270
+#: app/src/customer/views/auth/LoginView.vue:221 app/src/customer/views/auth/LoginView.vue:245 app/src/customer/views/auth/LoginView.vue:300
 msgid "Log in"
 msgstr ""
 
@@ -2340,7 +2477,7 @@ msgstr ""
 msgid "Lost password"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:218 app/src/customer/views/auth/LostPasswordView.vue:70
+#: app/src/customer/views/auth/LoginView.vue:243 app/src/customer/views/auth/LostPasswordView.vue:70
 msgid "Lost your password?"
 msgstr ""
 
@@ -2396,7 +2533,7 @@ msgstr ""
 msgid "Missing"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:259
+#: app/src/customer/views/AccountView.vue:273
 msgid "Missing: %s"
 msgstr ""
 
@@ -2408,7 +2545,7 @@ msgstr ""
 msgid "Modern"
 msgstr ""
 
-#: admin/src/Modules/Module_Registry.php:289
+#: admin/src/Modules/Module_Registry.php:291
 msgid "Module not found."
 msgstr ""
 
@@ -2436,7 +2573,7 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:744
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:747
 msgid "More than one account uses this number. Please sign in with your email and password."
 msgstr ""
 
@@ -2468,7 +2605,7 @@ msgstr ""
 msgid "My icons"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:194 app/src/admin/pages/IconsPage.vue:85 app/src/customer/views/AccountView.vue:226
+#: app/src/admin/pages/ComponentCatalogPage.vue:194 app/src/admin/pages/IconsPage.vue:85 app/src/customer/views/AccountView.vue:240
 msgid "Name"
 msgstr ""
 
@@ -2532,11 +2669,11 @@ msgstr ""
 msgid "Never expires"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:378 app/src/customer/views/auth/LostPasswordView.vue:80
+#: app/src/customer/views/AccountView.vue:394 app/src/customer/views/auth/LostPasswordView.vue:80
 msgid "New password"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:143
+#: app/src/customer/views/AccountView.vue:157
 msgid "New passwords do not match."
 msgstr ""
 
@@ -2678,6 +2815,10 @@ msgstr ""
 msgid "Not confirmed"
 msgstr ""
 
+#: app/src/customer/components/GoogleAccountCard.vue:66
+msgid "Not linked"
+msgstr ""
+
 #: admin/src/Tools/Tools_Service.php:169
 msgid "Not needed"
 msgstr ""
@@ -2686,7 +2827,7 @@ msgstr ""
 msgid "Not set"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:290
+#: app/src/customer/views/AccountView.vue:306
 msgid "Not set yet."
 msgstr ""
 
@@ -2756,6 +2897,14 @@ msgstr ""
 msgid "One third"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:694
+msgid "Only accounts of the allowed Google Workspace domains can sign in here."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:174
+msgid "Only accounts of these domains (e.g. example.com) can sign in with Google. Leave empty to accept any Google account."
+msgstr ""
+
 #: admin/src/Appearance/Layout_Schema.php:181
 msgid "Only when closed"
 msgstr ""
@@ -2800,7 +2949,7 @@ msgstr ""
 msgid "Optional short text next to the tab, such as “New”."
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:242
+#: app/src/admin/pages/ComponentCatalogPage.vue:242 app/src/customer/views/auth/LoginView.vue:229 app/src/customer/views/auth/LoginView.vue:289
 msgid "or"
 msgstr ""
 
@@ -2970,11 +3119,11 @@ msgstr ""
 msgid "Panel features"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:300 app/src/customer/views/auth/LoginView.vue:213 app/src/customer/views/auth/LoginView.vue:251
+#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:316 app/src/customer/views/auth/LoginView.vue:238 app/src/customer/views/auth/LoginView.vue:276
 msgid "Password"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:163
+#: app/src/customer/views/AccountView.vue:177
 msgid "Password changed. Reloading…"
 msgstr ""
 
@@ -3052,11 +3201,11 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:266 app/src/customer/views/AccountView.vue:348
+#: app/src/customer/views/AccountView.vue:280 app/src/customer/views/AccountView.vue:364
 msgid "Personal information"
 msgstr ""
 
-#: admin/src/Customer/Phone.php:120 app/src/admin/pages/AppearancePage.vue:206 app/src/customer/views/AccountView.vue:227 app/src/customer/views/AccountView.vue:277 app/src/customer/views/AccountView.vue:362
+#: admin/src/Customer/Phone.php:120 app/src/admin/pages/AppearancePage.vue:206 app/src/customer/views/AccountView.vue:241 app/src/customer/views/AccountView.vue:291 app/src/customer/views/AccountView.vue:378
 msgid "Phone"
 msgstr ""
 
@@ -3100,7 +3249,7 @@ msgstr ""
 msgid "Please enter your current password."
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:256
+#: admin/src/Auth/Auth_Service.php:314
 msgid "Please enter your password."
 msgstr ""
 
@@ -3160,7 +3309,7 @@ msgstr ""
 msgid "Primary text"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:258
+#: app/src/customer/views/auth/LoginView.vue:283
 msgid "Privacy policy"
 msgstr ""
 
@@ -3188,15 +3337,15 @@ msgstr ""
 msgid "Products you bought before"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:258
+#: app/src/customer/views/AccountView.vue:272
 msgid "Profile complete"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:256
+#: app/src/customer/views/AccountView.vue:270
 msgid "Profile completeness"
 msgstr ""
 
-#: admin/src/Modules/Avatar/Avatar_Module.php:47 app/src/customer/views/AccountView.vue:232
+#: admin/src/Modules/Avatar/Avatar_Module.php:47 app/src/customer/views/AccountView.vue:246
 msgid "Profile picture"
 msgstr ""
 
@@ -3260,15 +3409,15 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:260
+#: app/src/customer/views/auth/LoginView.vue:285
 msgid "Register"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:47
+#: app/src/customer/views/auth/LoginView.vue:55
 msgid "Register to follow your orders and check out faster."
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:116
+#: admin/src/Auth/Auth_Service.php:118 admin/src/Auth/Auth_Service.php:155
 msgid "Registration is not available."
 msgstr ""
 
@@ -3280,7 +3429,7 @@ msgstr ""
 msgid "Related subscriptions"
 msgstr ""
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:82 app/src/customer/views/auth/LoginView.vue:217
+#: app/src/customer/components/auth/WhatsappLogin.vue:82 app/src/customer/views/auth/LoginView.vue:242
 msgid "Remember me"
 msgstr ""
 
@@ -3298,6 +3447,10 @@ msgstr ""
 
 #: app/src/customer/components/shell/ProfileSummary.vue:41 app/src/customer/components/shell/ProfileSummary.vue:59
 msgid "Remove picture"
+msgstr ""
+
+#: app/src/admin/schema/fields/SecretField.vue:39
+msgid "Remove the saved value"
 msgstr ""
 
 #: app/src/customer/views/SubscriptionView.vue:113
@@ -3354,19 +3507,19 @@ msgstr ""
 msgid "Replace the My Account page"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:333
+#: app/src/customer/views/AccountView.vue:349
 msgid "Request a copy"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:340 app/src/customer/views/AccountView.vue:404
+#: app/src/customer/views/AccountView.vue:356 app/src/customer/views/AccountView.vue:420
 msgid "Request deletion"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:213
+#: app/src/customer/views/AccountView.vue:227
 msgid "Request sent. Confirm it through the link we e-mailed you."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:402
+#: app/src/customer/views/AccountView.vue:418
 msgid "Request the deletion of your data?"
 msgstr ""
 
@@ -3480,7 +3633,7 @@ msgstr ""
 msgid "Save address"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:90 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:368
+#: app/src/admin/components/ModuleSettingsCard.vue:93 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:384
 msgid "Save changes"
 msgstr ""
 
@@ -3494,6 +3647,10 @@ msgstr ""
 
 #: app/src/admin/appearance/HistoryDialog.vue:56 app/src/admin/pages/AppearancePage.vue:72
 msgid "Saved versions"
+msgstr ""
+
+#: app/src/admin/schema/fields/SecretField.vue:36
+msgid "Saved. Type a new value to replace it."
 msgstr ""
 
 #: app/src/admin/pages/AppearancePage.vue:204
@@ -3556,7 +3713,7 @@ msgstr ""
 msgid "Secondary text"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:296
+#: app/src/customer/views/AccountView.vue:312
 msgid "Security"
 msgstr ""
 
@@ -3601,7 +3758,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:62 app/src/admin/composables/useSettingsScreen.ts:64
+#: app/src/admin/components/ModuleSettingsCard.vue:65 app/src/admin/composables/useSettingsScreen.ts:64
 msgid "Settings saved."
 msgstr ""
 
@@ -3733,29 +3890,49 @@ msgstr ""
 msgid "Sign in"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:98
+msgid "Sign in and accounts"
+msgstr ""
+
 #: app/src/customer/components/auth/WhatsappLogin.vue:86
 msgid "Sign in with email and password"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:65 app/src/customer/views/auth/LoginView.vue:222
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:59
+msgid "Sign in with Google"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:188
+msgid "Sign in with Google is not available right now."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:689
+msgid "Sign in with Google was canceled."
+msgstr ""
+
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:65 app/src/customer/views/auth/LoginView.vue:247
 msgid "Sign in with WhatsApp"
 msgstr ""
 
 #. translators: %d: number of digits of the code
-#: app/src/customer/views/auth/LoginView.vue:56
+#: app/src/customer/views/auth/LoginView.vue:64
 msgid "Sign in with your WhatsApp: we send you a %d-digit code."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:395
+#: app/src/customer/views/AccountView.vue:411
 msgid "Sign out"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:313
+#: app/src/customer/views/AccountView.vue:329
 msgid "Sign out of other devices"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:393
+#: app/src/customer/views/AccountView.vue:409
 msgid "Sign out of other devices?"
+msgstr ""
+
+#: app/src/customer/views/auth/LoginView.vue:105
+msgid "Sign up with Google"
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:333
@@ -3782,11 +3959,11 @@ msgstr ""
 msgid "Signed in on %s"
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:309
+#: app/src/customer/views/AccountView.vue:325
 msgid "Signed-in devices"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:900
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:903
 msgid "Signing in with WhatsApp is not available right now. Please sign in with your email and password."
 msgstr ""
 
@@ -3830,7 +4007,7 @@ msgstr ""
 msgid "Some fields are invalid."
 msgstr ""
 
-#: admin/src/Settings/Repository.php:198
+#: admin/src/Settings/Repository.php:210
 msgid "Some settings are invalid."
 msgstr ""
 
@@ -4073,6 +4250,10 @@ msgstr ""
 msgid "The Account Genius admin app has not been built. Run \"npm run build:app\" in the plugin directory, or install a release package."
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:698
+msgid "The account with this email address is linked to another Google account. Sign in with that Google account or with your password."
+msgstr ""
+
 #: app/src/admin/pages/ToolsPage.vue:109
 msgid "The browser did not allow copying. Select the rows and copy them by hand."
 msgstr ""
@@ -4106,7 +4287,7 @@ msgstr ""
 msgid "The environment Account Genius runs in."
 msgstr ""
 
-#: admin/src/Modules/Avatar/Avatar_Service.php:107
+#: admin/src/Modules/Avatar/Avatar_Service.php:109
 msgid "The file could not be uploaded."
 msgstr ""
 
@@ -4139,7 +4320,7 @@ msgid "The My Account page could not be shown here. A security plugin, a redirec
 msgstr ""
 
 #. translators: %d: size limit in KB
-#: admin/src/Modules/Avatar/Avatar_Service.php:112
+#: admin/src/Modules/Avatar/Avatar_Service.php:114
 msgid "The picture must be smaller than %d KB."
 msgstr ""
 
@@ -4164,6 +4345,14 @@ msgstr ""
 msgid "The request failed."
 msgstr ""
 
+#: app/src/admin/schema/fields/SecretField.vue:28
+msgid "The saved value will be removed when you save."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:690
+msgid "The sign in with Google took too long or was opened in another browser. Please try again."
+msgstr ""
+
 #: app/src/admin/pages/NavigationPage.vue:175
 msgid "The tabs below, up to the next group title, form this group."
 msgstr ""
@@ -4180,7 +4369,19 @@ msgstr ""
 msgid "Theme"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:759
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:696
+msgid "There is no account with this Google email address, and new accounts cannot be created this way."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:195
+msgid "This account cannot sign in with Google."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:695
+msgid "This account cannot sign in with Google. Please use your email and password."
+msgstr ""
+
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:762
 msgid "This account cannot sign in with WhatsApp. Please use your email and password."
 msgstr ""
 
@@ -4192,7 +4393,7 @@ msgstr ""
 msgid "This cannot be undone. Export your settings first if you may need them."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:628
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:631
 msgid "This code is wrong or has expired. Check the message or ask for a new code."
 msgstr ""
 
@@ -4224,6 +4425,10 @@ msgstr ""
 msgid "This file is not an Account Genius export."
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:699
+msgid "This Google account is already linked to another account."
+msgstr ""
+
 #: app/src/customer/views/OrderView.vue:36
 msgid "This order is %s."
 msgstr ""
@@ -4232,7 +4437,7 @@ msgstr ""
 msgid "This page does not exist in your account."
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:252 app/src/customer/views/auth/LostPasswordView.vue:77
+#: admin/src/Auth/Auth_Service.php:310 app/src/customer/views/auth/LostPasswordView.vue:77
 msgid "This password reset link is invalid or has expired. Request a new one."
 msgstr ""
 
@@ -4284,7 +4489,7 @@ msgstr ""
 msgid "Title and description on the left, the control on the right."
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:248
+#: app/src/customer/views/auth/LoginView.vue:273
 msgid "To sign in with a code and receive updates about your orders."
 msgstr ""
 
@@ -4292,7 +4497,7 @@ msgstr ""
 msgid "Toasts"
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:61 admin/src/Auth/Auth_Service.php:218 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:937 admin/src/Rest/Middleware/Rate_Limit.php:42
+#: admin/src/Auth/Auth_Service.php:61 admin/src/Auth/Auth_Service.php:276 admin/src/Modules/Google_Login/Google_Login_Service.php:692 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:940 admin/src/Rest/Middleware/Rate_Limit.php:42
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
@@ -4424,12 +4629,20 @@ msgstr ""
 msgid "Unknown request."
 msgstr ""
 
-#: admin/src/Rest/Routes/Admin/Settings_Module_Get.php:41 admin/src/Settings/Repository.php:166
+#: admin/src/Rest/Routes/Admin/Settings_Module_Get.php:41 admin/src/Settings/Repository.php:178
 msgid "Unknown settings module."
 msgstr ""
 
 #: app/src/customer/views/DownloadsView.vue:72 app/src/shared/ui/AgDownloadItem.vue:19
 msgid "Unlimited downloads"
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:57 app/src/customer/components/GoogleAccountCard.vue:81
+msgid "Unlink"
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:79
+msgid "Unlink your Google account?"
 msgstr ""
 
 #: admin/src/Appearance/Component_Schema.php:344
@@ -4484,7 +4697,7 @@ msgstr ""
 msgid "Upgrade or downgrade"
 msgstr ""
 
-#: admin/src/Modules/Avatar/Avatar_Service.php:118
+#: admin/src/Modules/Avatar/Avatar_Service.php:120
 msgid "Upload a JPG, PNG, GIF or WebP image."
 msgstr ""
 
@@ -4520,8 +4733,16 @@ msgstr ""
 msgid "Use a hex color (#1f2937), rgb() or transparent."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:301
+#: app/src/customer/views/AccountView.vue:317
 msgid "Use a long password you do not use anywhere else."
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:187
+msgid "Use the Google profile picture"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:180
+msgid "Use the name from Google"
 msgstr ""
 
 #: app/src/customer/components/auth/WhatsappLogin.vue:60
@@ -4536,11 +4757,11 @@ msgstr ""
 msgid "Use this image"
 msgstr ""
 
-#: admin/src/Customer/Phone.php:118
+#: admin/src/Customer/Phone.php:118 admin/src/Modules/Google_Login/Google_Login_Service.php:723
 msgid "User"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:242
+#: app/src/customer/views/auth/LoginView.vue:267
 msgid "Username"
 msgstr ""
 
@@ -4552,7 +4773,7 @@ msgstr ""
 msgid "Username or email"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:210
+#: app/src/customer/views/auth/LoginView.vue:235
 msgid "Username or email address"
 msgstr ""
 
@@ -4677,27 +4898,31 @@ msgstr ""
 msgid "We are preparing your order."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:745
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:748
 msgid "We could not find an account with this WhatsApp number. Check the number or sign in with your email and password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:424 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:458
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:427 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:461
 msgid "We could not send the code to your WhatsApp right now. Please try again in a moment."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:394
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:397
 msgid "We could not send the code to your WhatsApp right now. Please try again or sign in with your email and password."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:331
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:691
+msgid "We could not sign you in with Google. Please try again or use your email and password."
+msgstr ""
+
+#: app/src/customer/views/AccountView.vue:347
 msgid "We e-mail you a link to confirm; the file comes once the store prepares it."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:403
+#: app/src/customer/views/AccountView.vue:419
 msgid "We e-mail you a link to confirm. After the store completes the request, your personal data is erased and cannot be recovered."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:585
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:588
 msgid "We just sent you a code. Please wait a moment before asking for another one."
 msgstr ""
 
@@ -4737,7 +4962,7 @@ msgstr ""
 msgid "What to reset"
 msgstr ""
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:60 app/src/customer/components/WhatsappNumberCard.vue:73 app/src/customer/components/WhatsappNumberCard.vue:101 app/src/customer/views/auth/LoginView.vue:248
+#: app/src/customer/components/auth/WhatsappLogin.vue:60 app/src/customer/components/WhatsappNumberCard.vue:73 app/src/customer/components/WhatsappNumberCard.vue:101 app/src/customer/views/auth/LoginView.vue:273
 msgid "WhatsApp"
 msgstr ""
 
@@ -4749,6 +4974,10 @@ msgstr ""
 msgid "WhatsApp on registration"
 msgstr ""
 
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:163
+msgid "When the Google email belongs to an account that is not linked yet. Google confirms the address before this happens."
+msgstr ""
+
 #: admin/src/Modules/General/General_Module.php:95
 msgid "Where and how the customer panel appears."
 msgstr ""
@@ -4757,7 +4986,11 @@ msgstr ""
 msgid "Where and how the panel replaces the My Account page."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:310
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:144
+msgid "Where the \"Continue with Google\" button shows on the sign in and registration screens."
+msgstr ""
+
+#: app/src/customer/views/AccountView.vue:326
 msgid "Where your account is signed in right now."
 msgstr ""
 
@@ -4809,12 +5042,20 @@ msgstr ""
 msgid "You already have a request like this waiting. Check your e-mail."
 msgstr ""
 
-#: admin/src/Rest/Routes/Auth/Register.php:104 admin/src/Rest/Routes/Auth/Whatsapp_Register_Code.php:100 admin/src/Rest/Routes/Auth/Whatsapp_Request_Code.php:100
+#: admin/src/Rest/Routes/Auth/Google_Start.php:93 admin/src/Rest/Routes/Auth/Register.php:104 admin/src/Rest/Routes/Auth/Whatsapp_Register_Code.php:100 admin/src/Rest/Routes/Auth/Whatsapp_Request_Code.php:100
 msgid "You are already signed in."
 msgstr ""
 
 #: admin/src/Rest/Middleware/Capability.php:37
 msgid "You are not allowed to manage Account Genius."
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:71
+msgid "You can sign in with this Google account."
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:71
+msgid "You can sign in with this Google account. Linked on %s."
 msgstr ""
 
 #: admin/src/Rest/Routes/Admin/License_Rollback.php:66
@@ -4837,7 +5078,7 @@ msgstr ""
 msgid "You have unsaved appearance changes. Leave without saving?"
 msgstr ""
 
-#: app/src/admin/components/ModuleSettingsCard.vue:88 app/src/admin/ui/SettingsActionBar.vue:30
+#: app/src/admin/components/ModuleSettingsCard.vue:91 app/src/admin/ui/SettingsActionBar.vue:30
 msgid "You have unsaved changes."
 msgstr ""
 
@@ -4849,12 +5090,16 @@ msgstr ""
 msgid "You pay each renewal yourself."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:374
+#: app/src/customer/views/AccountView.vue:390
 msgid "You stay signed in on this device after the change."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:195
+#: app/src/customer/views/AccountView.vue:209
 msgid "You were signed out of the other devices."
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:80
+msgid "You will no longer be able to sign in with Google. If you never set a password, use “Lost your password?” on the sign in screen to create one."
 msgstr ""
 
 #. translators: 1: card brand, 2: last 4 digits
@@ -4875,8 +5120,16 @@ msgstr ""
 msgid "Your current password is incorrect."
 msgstr ""
 
-#: app/src/customer/views/AccountView.vue:326
+#: app/src/customer/views/AccountView.vue:342
 msgid "Your data"
+msgstr ""
+
+#: admin/src/Modules/Google_Login/Google_Login_Service.php:688
+msgid "Your Google account is linked. You can now sign in with it."
+msgstr ""
+
+#: app/src/customer/components/GoogleAccountCard.vue:45
+msgid "Your Google account is no longer linked."
 msgstr ""
 
 #: app/src/admin/pages/IconsPage.vue:97

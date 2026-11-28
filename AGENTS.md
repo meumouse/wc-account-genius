@@ -55,7 +55,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
                            Compatibility, Dependencies, License (MDS), Logger, Vite_Manifest, Functions.php
   src/Settings/            Field, Field_Types, Schema_Registry, Repository (schema-driven settings)
   src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General,
-                           Dashboard, Avatar, Subscriptions, Whatsapp_Login)
+                           Dashboard, Avatar, Subscriptions, Whatsapp_Login, Google_Login)
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
   src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
@@ -246,6 +246,22 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `Account_Genius/Whatsapp_Login/Verified`. Confirming only marks the number: Joinotify's order
   messages are unchanged. Every code step uses `components/auth/WhatsappCodeForm.vue` and
   `composables/useWhatsappCode.ts`.
+- **Sign in with Google** (module `google_login`, no plugin needed): `components/auth/GoogleButton.vue` (with
+  `GoogleMark`, Google's own colored G: the one brand mark outside the tokens) above or below the sign in
+  and registration forms (`button_position`) → POST /auth/google/start → Google → GET
+  /auth/google/callback, which redirects to My Account with `?ag_notice=<code>` (`Customer\Notices::url()`,
+  messages from `Account_Genius/Customer/Url_Notices`; `App.vue` drops the argument once shown).
+  `Modules\Google_Login\Google_Client` is the only code that talks to Google; `Google_Login_Service` runs
+  the OpenID Connect code flow with PKCE (single-use state transient bound to the browser by the
+  `account_genius_google` cookie; claims checked, signature not needed: the token comes from the token
+  endpoint over TLS), finds the account by Google id (`account_genius_google_sub` user meta), then by
+  verified e-mail (`link_existing`), or creates it with `Auth_Service::register_external()` (hooks get
+  `source: google`; the WhatsApp number is not asked for). No `manage_options` accounts by default, no
+  Google token stored. The account details link and unlink it (`GoogleAccountCard`, /customer/google/link);
+  `import_avatar` takes the Google picture through `Avatar_Service::upload( …, sideload: true )`.
+  The client secret is a `secret` settings field (write only: the admin gets `secrets.<key>`, an empty
+  value keeps it, `null` removes it, exports skip it) and the redirect URI a `copy` field (`value_callback`,
+  never stored); `ACCOUNT_GENIUS_GOOGLE_CLIENT_ID` / `_SECRET` in wp-config.php win over both.
 - **WooCommerce Subscriptions** (module `subscriptions`): `Modules\Subscriptions\Subscriptions_Service`
   shapes the list and detail and runs the auto-renew toggle (POST /customer/subscriptions/{id}/auto-renew);
   every other change is a link Subscriptions processes itself (status, items, switching, early
