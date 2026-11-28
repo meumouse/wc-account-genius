@@ -79,7 +79,7 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
     <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col">
       <AppTopbar :navigation-open="navigationOpen" @toggle-navigation="toggleNavigation" />
 
-      <main :class="['ag:flex-1 ag:px-4 ag:py-6 ag:sm:px-6 ag:lg:py-8', bottomBar ? 'ag:pb-24 ag:md:pb-8' : '']" data-ag-region="content">
+      <main :class="['ag:flex-1 ag:p-4 ag:md:p-6', bottomBar ? 'ag:pb-24 ag:md:pb-6' : '']" data-ag-region="content">
         <div class="ag:@container ag:mx-auto ag:flex ag:w-full ag:flex-col ag:gap-6" :style="{ maxWidth: session.layout.container_width }">
           <AnnouncementBanner />
           <RouterView />

@@ -83,7 +83,7 @@ class Layout_Schema {
 				'dark'  => __( 'Dark', 'wc-account-genius' ),
 				'auto'  => __( 'Follow the device', 'wc-account-genius' ),
 			), 'general' ),
-			$this->option( 'container_width', 'length', __( 'Maximum width', 'wc-account-genius' ), '72rem', 'general' ),
+			$this->option( 'container_width', 'length', __( 'Maximum width', 'wc-account-genius' ), '96rem', 'general' ),
 			$this->option( 'show_breadcrumb', 'toggle', __( 'Show the breadcrumb above the page titles', 'wc-account-genius' ), true, 'general' ),
 
 			// Navigation.

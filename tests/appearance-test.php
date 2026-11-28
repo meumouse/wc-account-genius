@@ -43,7 +43,7 @@ foreach ( $account_genius_tokens as $account_genius_key => $account_genius_token
 $account_genius_css = $account_genius_appearance->customer_css();
 
 account_genius_check( str_starts_with( $account_genius_css, '#ag-customer{' ), 'the stylesheet is scoped to the customer mount point' );
-account_genius_check( str_contains( $account_genius_css, '--ag-color-primary:#006ad4;' ), 'global tokens compile with their defaults' );
+account_genius_check( str_contains( $account_genius_css, '--ag-color-primary:#465fff;' ), 'global tokens compile with their defaults' );
 account_genius_check( str_contains( $account_genius_css, '--ag-button-primary-bg:var(--ag-color-primary);' ), 'component tokens reference global tokens through var()' );
 account_genius_check( str_contains( $account_genius_css, '#ag-customer[data-ag-theme="dark"]{' ), 'dark colors compile for data-ag-theme="dark"' );
 account_genius_check( str_contains( $account_genius_css, '@media (prefers-color-scheme:dark){#ag-customer[data-ag-theme="auto"]' ), 'the auto scheme follows the device' );
@@ -54,7 +54,7 @@ account_genius_check( ! str_contains( $account_genius_appearance->customer_css()
 
 // Saving.
 $account_genius_saved = $account_genius_appearance->save( array(
-	'tokens'     => array( 'color.primary' => '#FF5500', 'radius.card' => '0.75rem' ),
+	'tokens'     => array( 'color.primary' => '#FF5500', 'radius.card' => '1rem' ),
 	'components' => array( 'button.primary.bg' => '{color.secondary}', 'card.padding' => '2rem' ),
 	'layout'     => array( 'color_scheme' => 'dark', 'dashboard_widgets' => array( 'stats', 'nope', 'welcome' ) ),
 ) );

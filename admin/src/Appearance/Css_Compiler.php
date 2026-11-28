@@ -9,7 +9,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Every token and component property is emitted (defaults included), scoped to the mount point:
  *
- *     #ag-customer{--ag-color-primary:#006ad4;…;--ag-button-primary-bg:var(--ag-color-primary)}
+ *     #ag-customer{--ag-color-primary:#465fff;…;--ag-button-primary-bg:var(--ag-color-primary)}
  *     #ag-customer[data-ag-theme="dark"]{…dark colors…}
  *     @media (prefers-color-scheme:dark){#ag-customer[data-ag-theme="auto"]{…}}
  *

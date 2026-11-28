@@ -31,11 +31,11 @@ const menu = computed<DropdownItem[]>(() => {
       <button
         type="button"
         v-bind="attrs"
-        class="ag:flex ag:min-h-11 ag:items-center ag:gap-2 ag:rounded-full ag:p-1 ag:text-sm ag:text-text ag:transition-colors ag:hover:bg-surface-muted ag:focus-visible:outline-2 ag:focus-visible:outline-primary ag:sm:pr-2"
+        class="ag:flex ag:min-h-11 ag:items-center ag:gap-3 ag:rounded-full ag:text-sm ag:text-text ag:transition-colors ag:hover:text-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ag:sm:pr-1"
         :aria-label="sprintf(__('%s, account menu', 'wc-account-genius'), session.user.first_name || session.user.display_name)"
         @click="toggle"
       >
-        <AgAvatar :src="session.user.avatar" :name="session.user.display_name" :size="36" />
+        <AgAvatar :src="session.user.avatar" :name="session.user.display_name" :size="44" />
         <span class="ag:hidden ag:max-w-36 ag:truncate ag:font-medium ag:md:inline">{{ session.user.first_name || session.user.display_name }}</span>
         <AgIcon icon="chevron-down" :size="16" class="ag:hidden ag:text-muted ag:md:block" />
       </button>

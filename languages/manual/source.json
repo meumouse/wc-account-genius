@@ -380,9 +380,6 @@
 		"key": "Classic keeps your theme header and footer. Canvas shows the panel on its own screen."
 	},
 	{
-		"key": "Clean and bright, with a blue accent. The default look."
-	},
-	{
 		"key": "Close"
 	},
 	{
@@ -519,6 +516,9 @@
 	},
 	{
 		"key": "Dashboard"
+	},
+	{
+		"key": "Dashboard look: light gray page, bordered cards without shadows and a blue accent. The default look."
 	},
 	{
 		"key": "Dashboard widgets"
@@ -899,6 +899,9 @@
 		"key": "Item corners"
 	},
 	{
+		"key": "Item icons"
+	},
+	{
 		"key": "Item text"
 	},
 	{
@@ -1023,6 +1026,9 @@
 	},
 	{
 		"key": "Medium"
+	},
+	{
+		"key": "Menu"
 	},
 	{
 		"key": "Menu button"

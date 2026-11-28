@@ -40,38 +40,39 @@ const schemeLabel = computed(
 
 <template>
   <header
-    class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:px-3 ag:text-(--ag-topbar-text) ag:sm:gap-3 ag:sm:px-4 ag:lg:px-6"
+    class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:px-3 ag:text-(--ag-topbar-text) ag:sm:gap-4 ag:sm:px-4 ag:lg:h-[4.75rem] ag:lg:px-6"
     data-ag-component="topbar"
   >
     <AgIconButton
       icon="menu"
       variant="outline"
+      class="ag:max-sm:size-10"
       :label="__('Show or hide the navigation', 'wc-account-genius')"
       :aria-expanded="navigationOpen"
       data-ag-action="toggle-navigation"
       @click="$emit('toggle-navigation')"
     />
-    <span class="ag:contents ag:lg:hidden ag:max-[359px]:hidden"><StoreBrand class="ag:max-w-[40vw]" /></span>
+    <span class="ag:contents ag:lg:hidden ag:max-[419px]:hidden"><StoreBrand :compact="!wide" class="ag:max-w-[40vw]" /></span>
 
     <div class="ag:flex ag:min-w-0 ag:flex-1 ag:items-center ag:justify-end ag:md:justify-start">
       <SearchPalette v-if="general.search !== false" :compact="!wide" />
     </div>
 
-    <div class="ag:flex ag:shrink-0 ag:items-center ag:gap-1 ag:sm:gap-2">
+    <div class="ag:flex ag:shrink-0 ag:items-center ag:gap-1 ag:sm:gap-3">
       <!-- Components set their own display: the wrappers decide which version shows. -->
       <template v-if="session.layout.show_store_link">
-        <span class="ag:hidden ag:md:contents">
+        <span class="ag:hidden ag:lg:contents">
           <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">{{ __('Back to store', 'wc-account-genius') }}</AgButton>
         </span>
-        <span class="ag:contents ag:md:hidden">
-          <AgIconButton :href="session.boot.urls.shop" icon="store" :label="__('Back to store', 'wc-account-genius')" />
+        <span class="ag:contents ag:lg:hidden">
+          <AgIconButton :href="session.boot.urls.shop" icon="store" variant="outline" round class="ag:max-sm:size-10" :label="__('Back to store', 'wc-account-genius')" />
         </span>
       </template>
       <span v-if="session.layout.topbar_cart !== false && session.boot.urls.cart" class="ag:relative ag:inline-flex">
-        <AgIconButton :href="session.boot.urls.cart" icon="cart" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount, 'wc-account-genius'), cartCount) : __('Cart', 'wc-account-genius')" />
-        <span v-if="cartCount" aria-hidden="true" class="ag:pointer-events-none ag:absolute ag:-right-0.5 ag:-top-0.5 ag:flex ag:h-4.5 ag:min-w-4.5 ag:items-center ag:justify-center ag:rounded-full ag:bg-primary ag:px-1 ag:text-[10px] ag:font-semibold ag:text-primary-contrast">{{ cartCount > 99 ? '99+' : cartCount }}</span>
+        <AgIconButton :href="session.boot.urls.cart" icon="cart" variant="outline" round class="ag:max-sm:size-10" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount, 'wc-account-genius'), cartCount) : __('Cart', 'wc-account-genius')" />
+        <span v-if="cartCount" aria-hidden="true" class="ag:pointer-events-none ag:absolute ag:-right-1 ag:-top-1 ag:flex ag:h-4.5 ag:min-w-4.5 ag:items-center ag:justify-center ag:rounded-full ag:bg-primary ag:px-1 ag:text-[10px] ag:font-semibold ag:text-primary-contrast">{{ cartCount > 99 ? '99+' : cartCount }}</span>
       </span>
-      <AgIconButton v-if="session.layout.topbar_theme_toggle" :icon="schemeIcon" :label="schemeLabel" data-ag-action="color-scheme" @click="cycle" />
+      <AgIconButton v-if="session.layout.topbar_theme_toggle" :icon="schemeIcon" variant="outline" round class="ag:max-sm:size-10" :label="schemeLabel" data-ag-action="color-scheme" @click="cycle" />
       <NotificationBell v-if="general.notifications !== false" />
       <UserMenu />
     </div>

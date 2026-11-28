@@ -101,18 +101,18 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onShortcut));
 </script>
 
 <template>
-  <AgIconButton v-if="compact" icon="search" :label="__('Search', 'wc-account-genius')" @click="open = true" />
+  <AgIconButton v-if="compact" icon="search" variant="outline" round class="ag:shrink-0 ag:max-sm:size-10" :label="__('Search', 'wc-account-genius')" @click="open = true" />
   <button
     v-else
     type="button"
-    class="ag:flex ag:h-10 ag:w-full ag:max-w-sm ag:items-center ag:gap-2 ag:rounded-control ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:px-3 ag:text-sm ag:text-muted ag:transition-colors ag:hover:border-primary ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
+    class="ag:flex ag:h-11 ag:w-full ag:max-w-[27rem] ag:items-center ag:gap-3 ag:rounded-(--ag-input-radius) ag:border ag:border-(--ag-input-border) ag:bg-transparent ag:pl-4 ag:pr-2 ag:text-sm ag:text-muted ag:transition-colors ag:hover:border-primary ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
     aria-keyshortcuts="Control+K Meta+K"
     data-ag-component="search-trigger"
     @click="open = true"
   >
-    <AgIcon icon="search" :size="18" />
+    <AgIcon icon="search" :size="20" />
     <span class="ag:flex-1 ag:truncate ag:text-left">{{ __('Search…', 'wc-account-genius') }}</span>
-    <kbd class="ag:rounded ag:border ag:border-border ag:px-1.5 ag:py-0.5 ag:text-[11px]">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
+    <kbd class="ag:shrink-0 ag:whitespace-nowrap ag:rounded-(--ag-input-radius) ag:border ag:border-border ag:bg-surface-muted ag:px-2 ag:py-1 ag:font-sans ag:text-xs ag:leading-none ag:text-muted">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
   </button>
   <AgCommandPalette v-model:open="open" v-model:query="query" :groups="groups" :loading="loading" />
 </template>

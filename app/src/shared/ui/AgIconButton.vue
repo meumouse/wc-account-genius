@@ -20,24 +20,28 @@ const props = withDefaults(
     to?: string;
     /** Renders a plain link instead of a button. */
     href?: string;
+    /** A circle instead of the button corners. */
+    round?: boolean;
   }>(),
-  { variant: 'ghost', size: 'md', type: 'button', disabled: false, loading: false, to: undefined, href: undefined },
+  { variant: 'ghost', size: 'md', type: 'button', disabled: false, loading: false, to: undefined, href: undefined, round: false },
 );
+
+const classes = computed(() => iconButtonClasses(props.variant, props.size, props.round));
 
 const iconSize = computed(() => (props.size === 'lg' ? 24 : props.size === 'sm' ? 18 : 20));
 </script>
 
 <template>
-  <RouterLink v-if="to" :to="to" :class="iconButtonClasses(variant, size)" :aria-label="label" :title="label" data-ag-component="icon-button">
+  <RouterLink v-if="to" :to="to" :class="classes" :aria-label="label" :title="label" data-ag-component="icon-button">
     <AgIcon :icon="icon" :size="iconSize" />
   </RouterLink>
-  <a v-else-if="href" :href="href" :class="iconButtonClasses(variant, size)" :aria-label="label" :title="label" data-ag-component="icon-button">
+  <a v-else-if="href" :href="href" :class="classes" :aria-label="label" :title="label" data-ag-component="icon-button">
     <AgIcon :icon="icon" :size="iconSize" />
   </a>
   <button
     v-else
     :type="type"
-    :class="iconButtonClasses(variant, size)"
+    :class="classes"
     :disabled="disabled || loading"
     :aria-label="label"
     :title="label"

@@ -2,7 +2,7 @@
 import { computed } from 'vue';
 import { useSession } from '../../stores/session';
 
-/** Logo of the store (Canvas logo, else the theme logo) or its name; a monogram when compact. */
+/** Logo of the store (Canvas logo, else the theme logo) or its monogram and name; the monogram alone when compact. */
 withDefaults(defineProps<{ compact?: boolean }>(), { compact: false });
 
 const session = useSession();
@@ -17,6 +17,9 @@ const initial = computed(() => name.value.trim().charAt(0).toUpperCase() || 'A')
       <span class="ag:sr-only">{{ name }}</span>
     </span>
     <img v-else-if="session.boot.store.logo" :src="session.boot.store.logo" :alt="name" class="ag:h-9 ag:w-auto ag:max-w-44 ag:object-contain" />
-    <span v-else class="ag:truncate ag:text-lg ag:font-semibold ag:text-text">{{ name }}</span>
+    <template v-else>
+      <span aria-hidden="true" class="ag:flex ag:size-8 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-control ag:bg-primary ag:text-base ag:font-bold ag:text-primary-contrast">{{ initial }}</span>
+      <span class="ag:truncate ag:text-xl ag:font-semibold ag:text-text">{{ name }}</span>
+    </template>
   </a>
 </template>

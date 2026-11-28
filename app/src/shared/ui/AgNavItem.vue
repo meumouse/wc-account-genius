@@ -62,7 +62,8 @@ const compact = computed(() => props.variant === 'icons');
     :aria-current="active ? 'page' : undefined"
     :title="compact ? label : undefined"
     :class="[
-      'ag:relative ag:flex ag:items-center ag:gap-3 ag:whitespace-nowrap ag:transition-colors ag:duration-(--ag-duration)',
+      'ag:group ag:relative ag:flex ag:items-center ag:gap-3 ag:whitespace-nowrap ag:transition-colors ag:duration-(--ag-duration)',
+      variant === 'divided' ? '' : 'ag:font-medium',
       'ag:focus-visible:outline-2 ag:focus-visible:outline-offset-[-2px] ag:focus-visible:outline-primary',
       variant === 'divided' ? '' : 'ag:rounded-(--ag-nav-item-radius)',
       compact
@@ -83,7 +84,12 @@ const compact = computed(() => props.variant === 'icons');
     ]"
     data-ag-component="nav-item"
   >
-    <AgIcon v-if="icon && level === 0" :icon="icon" :size="20" class="ag:shrink-0" />
+    <AgIcon
+      v-if="icon && level === 0"
+      :icon="icon"
+      :size="22"
+      :class="['ag:shrink-0', active || branchActive || highlight ? '' : 'ag:text-(--ag-nav-item-icon) ag:transition-colors ag:group-hover:text-current']"
+    />
     <span :class="compact ? 'ag:sr-only' : 'ag:min-w-0 ag:flex-1 ag:truncate'">{{ label }}</span>
     <template v-if="!compact">
       <span v-if="badge !== undefined && badge !== ''" class="ag:rounded-(--ag-radius-badge) ag:bg-(--ag-nav-badge-bg) ag:px-2 ag:py-0.5 ag:text-[0.6875rem] ag:font-semibold ag:uppercase ag:tracking-wide ag:text-(--ag-nav-badge-text)">{{ badge }}</span>

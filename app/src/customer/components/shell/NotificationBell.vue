@@ -5,6 +5,7 @@ import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgList, { type ListItem } from '@/shared/ui/AgList.vue';
 import AgPopover from '@/shared/ui/AgPopover.vue';
 import AgSpinner from '@/shared/ui/AgSpinner.vue';
+import { iconButtonClasses } from '@/shared/ui/button';
 import { customerApi } from '../../api';
 import { __, _n, sprintf } from '@/shared/i18n';
 import type { NotificationItem } from '../../types';
@@ -87,11 +88,11 @@ function onListClick(event: MouseEvent): void {
         type="button"
         v-bind="attrs"
         :aria-label="unread ? sprintf(_n('Notifications: %d unread', 'Notifications: %d unread', unread, 'wc-account-genius'), unread) : __('Notifications', 'wc-account-genius')"
-        class="ag:relative ag:flex ag:size-10 ag:items-center ag:justify-center ag:rounded-full ag:text-text ag:transition-colors ag:hover:bg-surface-muted ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
+        :class="[iconButtonClasses('outline', 'md', true), 'ag:relative ag:max-sm:size-10']"
         @click="toggle(base)"
       >
         <AgIcon icon="bell" :size="20" />
-        <span v-if="unread" class="ag:absolute ag:right-2 ag:top-2 ag:flex ag:size-2.5 ag:rounded-full ag:bg-(--ag-notification-dot) ag:ring-2 ag:ring-(--ag-topbar-bg)" aria-hidden="true" />
+        <span v-if="unread" class="ag:absolute ag:right-0 ag:top-0.5 ag:flex ag:size-2.5 ag:rounded-full ag:bg-(--ag-notification-dot) ag:ring-2 ag:ring-(--ag-topbar-bg)" aria-hidden="true" />
       </button>
     </template>
 

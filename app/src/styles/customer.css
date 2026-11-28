@@ -3,10 +3,16 @@
 @source "../customer";
 @source "../shared";
 
-/* The panel inherits the theme typography unless the appearance settings pick a font. */
+/*
+ * The panel inherits the theme font family unless the appearance settings pick one. Weight and letter
+ * spacing are the panel's own: themes such as Twenty Twenty-Five set a light body weight (300) and a
+ * negative tracking that would wash out every label.
+ */
 #ag-customer {
   font-family: var(--ag-font-panel, inherit);
   font-size: var(--ag-font-size-base, 15px);
+  font-weight: 400;
+  letter-spacing: normal;
   color: var(--ag-color-text);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;

@@ -27,8 +27,8 @@ class Preset_Registry {
 		$presets = array(
 			'default'   => array(
 				'label'       => __( 'Genius', 'wc-account-genius' ),
-				'description' => __( 'Clean and bright, with a blue accent. The default look.', 'wc-account-genius' ),
-				'swatches'    => array( '#006ad4', '#f5f7fa', '#ffffff', '#1f2937' ),
+				'description' => __( 'Dashboard look: light gray page, bordered cards without shadows and a blue accent. The default look.', 'wc-account-genius' ),
+				'swatches'    => array( '#465fff', '#f9fafb', '#ffffff', '#1d2939' ),
 				'values'      => array(),
 			),
 			'modern'    => array(

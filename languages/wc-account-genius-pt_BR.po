@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-27 23:01+0000\n"
+"PO-Revision-Date: 2026-11-28 15:14+0000\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -39,7 +39,7 @@ msgstr "%1$s no %2$s"
 msgid "%d changes"
 msgstr "%d alterações"
 
-#: app/src/customer/views/DashboardView.vue:166
+#: app/src/customer/views/DashboardView.vue:225
 msgid "%d days"
 msgstr "%d dias"
 
@@ -95,6 +95,10 @@ msgstr "%s é um campo obrigatório."
 msgid "%s is not valid."
 msgstr "%s não é válido."
 
+#: app/src/customer/components/shell/UserMenu.vue:35
+msgid "%s, account menu"
+msgstr "%s, menu da conta"
+
 #: admin/src/Appearance/Layout_Schema.php:178
 msgid "3 seconds"
 msgstr "3 segundos"
@@ -135,11 +139,11 @@ msgstr ""
 msgid "A number next to the label, such as the order count."
 msgstr "Um número ao lado do rótulo, como a quantidade de pedidos."
 
-#: admin/src/Modules/General/General_Module.php:176
+#: admin/src/Modules/General/General_Module.php:164
 msgid "A search box (Ctrl K) that finds pages, orders and downloads."
 msgstr "Uma busca (Ctrl K) que encontra páginas, pedidos e downloads."
 
-#: app/src/customer/components/MobileNav.vue:50 app/src/customer/components/MobileNav.vue:63 app/src/customer/components/MobileNav.vue:94 app/src/customer/components/PanelShell.vue:64 app/src/customer/components/shell/AppSidebar.vue:73 app/src/customer/layouts/ClassicLayout.vue:74
+#: app/src/customer/components/MobileNav.vue:50 app/src/customer/components/MobileNav.vue:63 app/src/customer/components/MobileNav.vue:94 app/src/customer/components/PanelShell.vue:63 app/src/customer/components/shell/AppSidebar.vue:79 app/src/customer/layouts/ClassicLayout.vue:74
 msgid "Account"
 msgstr "Conta"
 
@@ -196,7 +200,7 @@ msgstr "Configurações do Account Genius"
 msgid "Account Genius tools"
 msgstr "Ferramentas do Account Genius"
 
-#: app/src/customer/components/MobileNav.vue:88 app/src/customer/components/shell/UserMenu.vue:29 app/src/customer/components/shell/UserMenu.vue:35
+#: app/src/customer/components/MobileNav.vue:88 app/src/customer/components/shell/UserMenu.vue:29
 msgid "Account menu"
 msgstr "Menu da conta"
 
@@ -208,7 +212,7 @@ msgstr "Navegação da conta"
 msgid "Account not found."
 msgstr "Conta não encontrada."
 
-#: admin/src/Modules/General/General_Module.php:106
+#: admin/src/Modules/General/General_Module.php:102
 msgid "Account security and privacy"
 msgstr "Segurança e privacidade da conta"
 
@@ -236,15 +240,15 @@ msgstr "Ativações"
 msgid "Active"
 msgstr "Ativo"
 
-#: admin/src/Appearance/Component_Schema.php:92
+#: admin/src/Appearance/Component_Schema.php:93
 msgid "Active item background"
 msgstr "Fundo do item ativo"
 
-#: admin/src/Appearance/Component_Schema.php:93
+#: admin/src/Appearance/Component_Schema.php:94
 msgid "Active item text"
 msgstr "Texto do item ativo"
 
-#: admin/src/Account/Navigation_Counts.php:57 app/src/customer/views/DashboardView.vue:104
+#: admin/src/Account/Navigation_Counts.php:57 app/src/customer/views/DashboardView.vue:163
 msgid "Active subscriptions"
 msgstr "Assinaturas ativas"
 
@@ -293,7 +297,7 @@ msgstr "Adicionar método de pagamento"
 msgid "Add tab"
 msgstr "Adicionar aba"
 
-#: app/src/customer/views/DashboardView.vue:192
+#: app/src/customer/views/DashboardView.vue:251
 msgid "Add to cart"
 msgstr "Adicionar ao carrinho"
 
@@ -413,15 +417,15 @@ msgstr "Autenticação necessária."
 msgid "Automatic theme (switch to light)"
 msgstr "Tema automático (mudar para claro)"
 
-#: admin/src/Appearance/Component_Schema.php:205
+#: admin/src/Appearance/Component_Schema.php:206
 msgid "Avatar"
 msgstr "Avatar"
 
-#: app/src/customer/views/DashboardView.vue:111
+#: app/src/customer/views/DashboardView.vue:170
 msgid "Awaiting payment"
 msgstr "Aguardando pagamento"
 
-#: admin/src/Appearance/Component_Schema.php:301
+#: admin/src/Appearance/Component_Schema.php:302
 msgid "Axis labels"
 msgstr "Rótulos dos eixos"
 
@@ -437,7 +441,7 @@ msgstr "Voltar ao painel"
 msgid "Back to login"
 msgstr "Voltar ao login"
 
-#: app/src/customer/components/shell/AppTopbar.vue:63 app/src/customer/components/shell/AppTopbar.vue:66 app/src/customer/layouts/CanvasLayout.vue:35 app/src/customer/layouts/GuestLayout.vue:29
+#: app/src/customer/components/shell/AppTopbar.vue:65 app/src/customer/components/shell/AppTopbar.vue:68 app/src/customer/layouts/CanvasLayout.vue:35 app/src/customer/layouts/GuestLayout.vue:29
 msgid "Back to store"
 msgstr "Voltar à loja"
 
@@ -449,7 +453,7 @@ msgstr "Voltar ao padrão"
 msgid "Back to the defaults. Save to keep it, or undo."
 msgstr "Padrões restaurados. Salve para manter ou desfaça."
 
-#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:120 admin/src/Appearance/Component_Schema.php:132 admin/src/Appearance/Component_Schema.php:141 admin/src/Appearance/Component_Schema.php:192 admin/src/Appearance/Component_Schema.php:217 admin/src/Appearance/Component_Schema.php:226 admin/src/Appearance/Component_Schema.php:238 admin/src/Appearance/Component_Schema.php:256 admin/src/Appearance/Component_Schema.php:317 admin/src/Appearance/Component_Schema.php:326
+#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:121 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:218 admin/src/Appearance/Component_Schema.php:227 admin/src/Appearance/Component_Schema.php:239 admin/src/Appearance/Component_Schema.php:257 admin/src/Appearance/Component_Schema.php:318 admin/src/Appearance/Component_Schema.php:327
 msgid "Background"
 msgstr "Fundo"
 
@@ -465,7 +469,7 @@ msgstr "Cantos dos selos"
 msgid "Badge text"
 msgstr "Texto do selo"
 
-#: admin/src/Appearance/Component_Schema.php:157
+#: admin/src/Appearance/Component_Schema.php:158
 msgid "Badges and order statuses"
 msgstr "Selos e status de pedidos"
 
@@ -473,7 +477,7 @@ msgstr "Selos e status de pedidos"
 msgid "Band behind the panel"
 msgstr "Faixa atrás do painel"
 
-#: admin/src/Appearance/Component_Schema.php:108
+#: admin/src/Appearance/Component_Schema.php:109
 msgid "Band color"
 msgstr "Cor da faixa"
 
@@ -485,7 +489,7 @@ msgstr "Altura da faixa"
 msgid "Bank transfer"
 msgstr "Transferência bancária"
 
-#: app/src/customer/views/DashboardView.vue:129
+#: app/src/customer/views/DashboardView.vue:188
 msgid "Bars"
 msgstr "Barras"
 
@@ -513,7 +517,7 @@ msgstr "Tipo de bloco"
 msgid "Blocks"
 msgstr "Blocos"
 
-#: admin/src/Appearance/Component_Schema.php:65 admin/src/Appearance/Component_Schema.php:77 admin/src/Appearance/Component_Schema.php:121 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:227 admin/src/Appearance/Component_Schema.php:257
+#: admin/src/Appearance/Component_Schema.php:65 admin/src/Appearance/Component_Schema.php:77 admin/src/Appearance/Component_Schema.php:122 admin/src/Appearance/Component_Schema.php:135 admin/src/Appearance/Component_Schema.php:144 admin/src/Appearance/Component_Schema.php:228 admin/src/Appearance/Component_Schema.php:258
 msgid "Border"
 msgstr "Borda"
 
@@ -521,11 +525,11 @@ msgstr "Borda"
 msgid "Border (focus)"
 msgstr "Borda (foco)"
 
-#: admin/src/Appearance/Component_Schema.php:277
+#: admin/src/Appearance/Component_Schema.php:278
 msgid "Border (hover, linked cards)"
 msgstr "Borda (ao passar o mouse, cards com link)"
 
-#: admin/src/Appearance/Component_Schema.php:258
+#: admin/src/Appearance/Component_Schema.php:259
 msgid "Border (hover)"
 msgstr "Borda (ao passar o mouse)"
 
@@ -561,11 +565,11 @@ msgstr "Boxicons"
 msgid "Brands"
 msgstr "Marcas"
 
-#: admin/src/Appearance/Component_Schema.php:243 app/src/shared/ui/AgBreadcrumb.vue:21
+#: admin/src/Appearance/Component_Schema.php:244 app/src/shared/ui/AgBreadcrumb.vue:21
 msgid "Breadcrumb"
 msgstr "Trilha de navegação"
 
-#: app/src/customer/views/DashboardView.vue:154 app/src/customer/views/DownloadsView.vue:50 app/src/customer/views/OrdersView.vue:195 app/src/customer/views/SubscriptionsView.vue:30
+#: app/src/customer/views/DashboardView.vue:213 app/src/customer/views/DownloadsView.vue:50 app/src/customer/views/OrdersView.vue:195 app/src/customer/views/SubscriptionsView.vue:30
 msgid "Browse products"
 msgstr "Ver produtos"
 
@@ -585,7 +589,7 @@ msgstr "Botões"
 msgid "Buttons shown in the shortcuts widget. Empty: the first navigation tabs."
 msgstr "Botões exibidos no widget de atalhos. Vazio: as primeiras abas da navegação."
 
-#: admin/src/Appearance/Layout_Schema.php:199 app/src/customer/views/DashboardView.vue:178
+#: admin/src/Appearance/Layout_Schema.php:199 app/src/customer/views/DashboardView.vue:237
 msgid "Buy again"
 msgstr "Compre de novo"
 
@@ -601,19 +605,19 @@ msgstr "Cancelar"
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: admin/src/Appearance/Component_Schema.php:169
+#: admin/src/Appearance/Component_Schema.php:170
 msgid "Cancelled / failed background"
 msgstr "Fundo de cancelado / malsucedido"
 
-#: admin/src/Appearance/Component_Schema.php:170
+#: admin/src/Appearance/Component_Schema.php:171
 msgid "Cancelled / failed text"
 msgstr "Texto de cancelado / malsucedido"
 
-#: admin/src/Modules/General/General_Module.php:140
+#: admin/src/Modules/General/General_Module.php:136
 msgid "Canvas (without theme header and footer)"
 msgstr "Canvas (sem cabeçalho e rodapé do tema)"
 
-#: admin/src/Appearance/Component_Schema.php:138
+#: admin/src/Appearance/Component_Schema.php:139
 msgid "Canvas header (simple layout)"
 msgstr "Cabeçalho do Canvas (layout simples)"
 
@@ -637,7 +641,7 @@ msgstr "Bolsa de lona"
 msgid "Capitalize"
 msgstr "Iniciais maiúsculas"
 
-#: admin/src/Appearance/Component_Schema.php:124
+#: admin/src/Appearance/Component_Schema.php:125
 msgid "Card background"
 msgstr "Fundo do card"
 
@@ -645,11 +649,11 @@ msgstr "Fundo do card"
 msgid "Card corners"
 msgstr "Cantos dos cartões"
 
-#: admin/src/Appearance/Component_Schema.php:112 admin/src/Appearance/Token_Schema.php:161
+#: admin/src/Appearance/Component_Schema.php:113 admin/src/Appearance/Token_Schema.php:161
 msgid "Card shadow"
 msgstr "Sombra dos cartões"
 
-#: admin/src/Appearance/Component_Schema.php:125
+#: admin/src/Appearance/Component_Schema.php:126
 msgid "Card title"
 msgstr "Título do card"
 
@@ -673,11 +677,11 @@ msgstr "Guia de cuidados (e-book)"
 msgid "Carrier"
 msgstr "Transportadora"
 
-#: app/src/customer/components/shell/AppTopbar.vue:70
+#: app/src/customer/components/shell/AppTopbar.vue:72
 msgid "Cart"
 msgstr "Carrinho"
 
-#: app/src/customer/components/shell/AppTopbar.vue:70
+#: app/src/customer/components/shell/AppTopbar.vue:72
 msgid "Cart: %d item"
 msgid_plural "Cart: %d items"
 msgstr[0] "Carrinho: %d item"
@@ -711,11 +715,11 @@ msgstr "Alterado"
 msgid "Changes are disabled in the preview."
 msgstr "Alterações estão desativadas na pré-visualização."
 
-#: app/src/customer/views/DashboardView.vue:127
+#: app/src/customer/views/DashboardView.vue:186
 msgid "Chart type"
 msgstr "Tipo de gráfico"
 
-#: admin/src/Appearance/Component_Schema.php:291
+#: admin/src/Appearance/Component_Schema.php:292
 msgid "Charts"
 msgstr "Gráficos"
 
@@ -795,19 +799,19 @@ msgstr ""
 "Escolha quais blocos o painel mostra, a ordem e a largura de cada um. As "
 "larguras valem em telas grandes; no celular cada bloco ocupa uma linha."
 
-#: admin/src/Appearance/Component_Schema.php:318
+#: admin/src/Appearance/Component_Schema.php:319
 msgid "Chosen background"
 msgstr "Fundo da opção escolhida"
 
-#: admin/src/Appearance/Component_Schema.php:319
+#: admin/src/Appearance/Component_Schema.php:320
 msgid "Chosen text"
 msgstr "Texto da opção escolhida"
 
-#: admin/src/Modules/General/General_Module.php:139
+#: admin/src/Modules/General/General_Module.php:135
 msgid "Classic (inside the theme)"
 msgstr "Classic (dentro do tema)"
 
-#: admin/src/Modules/General/General_Module.php:135
+#: admin/src/Modules/General/General_Module.php:131
 msgid ""
 "Classic keeps your theme header and footer. Canvas shows the panel on its "
 "own screen."
@@ -823,19 +827,15 @@ msgstr "Layout do Clássico"
 msgid "Classic mode"
 msgstr "Modo Clássico"
 
-#: admin/src/Appearance/Component_Schema.php:105
+#: admin/src/Appearance/Component_Schema.php:106
 msgid "Classic panel"
 msgstr "Painel Clássico"
-
-#: admin/src/Appearance/Preset_Registry.php:30
-msgid "Clean and bright, with a blue accent. The default look."
-msgstr "Limpo e claro, com destaque azul. O visual padrão."
 
 #: app/src/customer/views/OrdersView.vue:194
 msgid "Clear filters"
 msgstr "Limpar filtros"
 
-#: app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/shell/AppSidebar.vue:69 app/src/shared/ui/AgDrawer.vue:59 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
+#: app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/shell/AppSidebar.vue:72 app/src/shared/ui/AgDrawer.vue:59 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
 msgid "Close"
 msgstr "Fechar"
 
@@ -851,35 +851,35 @@ msgstr "Recolher %s"
 msgid "Collapsed to icons"
 msgstr "Recolhida em ícones"
 
-#: admin/src/Appearance/Component_Schema.php:341 admin/src/Appearance/Component_Schema.php:349 admin/src/Frontend/Preview_Data.php:259
+#: admin/src/Appearance/Component_Schema.php:342 admin/src/Appearance/Component_Schema.php:350 admin/src/Frontend/Preview_Data.php:259
 msgid "Color"
 msgstr "Cor"
 
-#: admin/src/Appearance/Component_Schema.php:342
+#: admin/src/Appearance/Component_Schema.php:343
 msgid "Color (hover)"
 msgstr "Cor (hover)"
 
-#: admin/src/Appearance/Component_Schema.php:294
+#: admin/src/Appearance/Component_Schema.php:295
 msgid "Color 1"
 msgstr "Cor 1"
 
-#: admin/src/Appearance/Component_Schema.php:295
+#: admin/src/Appearance/Component_Schema.php:296
 msgid "Color 2"
 msgstr "Cor 2"
 
-#: admin/src/Appearance/Component_Schema.php:296
+#: admin/src/Appearance/Component_Schema.php:297
 msgid "Color 3"
 msgstr "Cor 3"
 
-#: admin/src/Appearance/Component_Schema.php:297
+#: admin/src/Appearance/Component_Schema.php:298
 msgid "Color 4"
 msgstr "Cor 4"
 
-#: admin/src/Appearance/Component_Schema.php:298
+#: admin/src/Appearance/Component_Schema.php:299
 msgid "Color 5"
 msgstr "Cor 5"
 
-#: admin/src/Appearance/Component_Schema.php:299
+#: admin/src/Appearance/Component_Schema.php:300
 msgid "Color 6"
 msgstr "Cor 6"
 
@@ -891,7 +891,7 @@ msgstr "Esquema de cores"
 msgid "Colored header"
 msgstr "Cabeçalho colorido"
 
-#: admin/src/Appearance/Component_Schema.php:194
+#: admin/src/Appearance/Component_Schema.php:195
 msgid "Colored header text"
 msgstr "Texto do cabeçalho colorido"
 
@@ -915,11 +915,11 @@ msgstr "Complete seu perfil"
 msgid "Completed"
 msgstr "Concluído"
 
-#: admin/src/Appearance/Component_Schema.php:163
+#: admin/src/Appearance/Component_Schema.php:164
 msgid "Completed background"
 msgstr "Fundo de concluído"
 
-#: admin/src/Appearance/Component_Schema.php:164
+#: admin/src/Appearance/Component_Schema.php:165
 msgid "Completed text"
 msgstr "Texto de concluído"
 
@@ -976,11 +976,11 @@ msgstr "Copiar"
 msgid "Core modules cannot be disabled."
 msgstr "Módulos principais não podem ser desativados."
 
-#: admin/src/Appearance/Component_Schema.php:41 admin/src/Appearance/Component_Schema.php:69 admin/src/Appearance/Component_Schema.php:79 admin/src/Appearance/Component_Schema.php:160 admin/src/Appearance/Component_Schema.php:177 admin/src/Appearance/Component_Schema.php:195 admin/src/Appearance/Component_Schema.php:208 admin/src/Appearance/Component_Schema.php:219 admin/src/Appearance/Component_Schema.php:228 admin/src/Appearance/Component_Schema.php:259
+#: admin/src/Appearance/Component_Schema.php:41 admin/src/Appearance/Component_Schema.php:69 admin/src/Appearance/Component_Schema.php:79 admin/src/Appearance/Component_Schema.php:161 admin/src/Appearance/Component_Schema.php:178 admin/src/Appearance/Component_Schema.php:196 admin/src/Appearance/Component_Schema.php:209 admin/src/Appearance/Component_Schema.php:220 admin/src/Appearance/Component_Schema.php:229 admin/src/Appearance/Component_Schema.php:260
 msgid "Corners"
 msgstr "Cantos"
 
-#: admin/src/Appearance/Component_Schema.php:239
+#: admin/src/Appearance/Component_Schema.php:240
 msgid "Corners (bottom panels)"
 msgstr "Cantos (painéis inferiores)"
 
@@ -1014,15 +1014,15 @@ msgstr ""
 msgid "Counter"
 msgstr "Contador"
 
-#: admin/src/Appearance/Component_Schema.php:98
+#: admin/src/Appearance/Component_Schema.php:99
 msgid "Counter background"
 msgstr "Fundo do contador"
 
-#: admin/src/Appearance/Component_Schema.php:99
+#: admin/src/Appearance/Component_Schema.php:100
 msgid "Counter text"
 msgstr "Texto do contador"
 
-#: admin/src/Modules/General/General_Module.php:203
+#: admin/src/Modules/General/General_Module.php:191
 msgid ""
 "Creates an erasure request in Tools → Erase Personal Data. Nothing is "
 "deleted until you complete it."
@@ -1030,7 +1030,7 @@ msgstr ""
 "Cria uma solicitação em Ferramentas → Apagar dados pessoais. Nada é apagado "
 "até você concluí-la."
 
-#: admin/src/Modules/General/General_Module.php:194
+#: admin/src/Modules/General/General_Module.php:182
 msgid ""
 "Creates an export request in Tools → Export Personal Data after the "
 "customer confirms by e-mail."
@@ -1050,7 +1050,7 @@ msgstr "Classe CSS"
 msgid "Current"
 msgstr "Atual"
 
-#: admin/src/Appearance/Component_Schema.php:248
+#: admin/src/Appearance/Component_Schema.php:249
 msgid "Current page"
 msgstr "Página atual"
 
@@ -1078,7 +1078,7 @@ msgstr "Pré-visualização do painel do cliente"
 msgid "Customer since %s"
 msgstr "Cliente desde %s"
 
-#: admin/src/Modules/General/General_Module.php:185
+#: admin/src/Modules/General/General_Module.php:173
 msgid ""
 "Customers see where their account is signed in and can sign out of the "
 "other devices."
@@ -1142,6 +1142,14 @@ msgstr "Tema escuro (mudar para automático)"
 msgid "Dashboard"
 msgstr "Painel"
 
+#: admin/src/Appearance/Preset_Registry.php:30
+msgid ""
+"Dashboard look: light gray page, bordered cards without shadows and a blue "
+"accent. The default look."
+msgstr ""
+"Visual de dashboard: página cinza-clara, cards com borda e sem sombra e "
+"destaque azul. O visual padrão."
+
 #: admin/src/Appearance/Preset_Registry.php:36
 msgid "Dashboard look: light gray page, bordered cards without shadows, soft tints."
 msgstr ""
@@ -1160,7 +1168,7 @@ msgstr "Dashboard: barra lateral e barra superior"
 msgid "Date"
 msgstr "Data"
 
-#: app/src/customer/views/DashboardView.vue:167
+#: app/src/customer/views/DashboardView.vue:226
 msgid "Days until the next renewal"
 msgstr "Dias até a próxima renovação"
 
@@ -1180,7 +1188,7 @@ msgstr "Padrão"
 msgid "Delete"
 msgstr "Excluir"
 
-#: admin/src/Modules/General/General_Module.php:211
+#: admin/src/Modules/General/General_Module.php:199
 msgid "Delete data on uninstall"
 msgstr "Excluir dados ao desinstalar"
 
@@ -1216,7 +1224,7 @@ msgstr "Detalhes"
 msgid "Device"
 msgstr "Dispositivo"
 
-#: admin/src/Appearance/Component_Schema.php:214
+#: admin/src/Appearance/Component_Schema.php:215
 msgid "Dialogs"
 msgstr "Diálogos"
 
@@ -1250,11 +1258,11 @@ msgstr ""
 "O nome de exibição não pode ser alterado para o endereço de e-mail por "
 "questões de privacidade."
 
-#: admin/src/Appearance/Component_Schema.php:113
+#: admin/src/Appearance/Component_Schema.php:114
 msgid "Distance from the top while scrolling"
 msgstr "Distância do topo ao rolar"
 
-#: admin/src/Appearance/Component_Schema.php:96
+#: admin/src/Appearance/Component_Schema.php:97
 msgid "Dividers"
 msgstr "Divisórias"
 
@@ -1271,11 +1279,11 @@ msgstr "Concluído em %s"
 msgid "Down %s"
 msgstr "Queda de %s"
 
-#: admin/src/Appearance/Component_Schema.php:286
+#: admin/src/Appearance/Component_Schema.php:287
 msgid "Down background"
 msgstr "Fundo de queda"
 
-#: admin/src/Appearance/Component_Schema.php:287
+#: admin/src/Appearance/Component_Schema.php:288
 msgid "Down text"
 msgstr "Texto de queda"
 
@@ -1299,7 +1307,7 @@ msgstr ""
 msgid "Downloading versions needs an active license."
 msgstr "Baixar versões requer uma licença ativa."
 
-#: admin/src/Account/Navigation_Counts.php:50 admin/src/Account/Tab_Repository.php:79 app/src/admin/pages/AppearancePage.vue:54 app/src/customer/components/shell/SearchPalette.vue:84 app/src/customer/views/DashboardView.vue:109 app/src/customer/views/DownloadsView.vue:47 app/src/customer/views/OrderView.vue:99
+#: admin/src/Account/Navigation_Counts.php:50 admin/src/Account/Tab_Repository.php:79 app/src/admin/pages/AppearancePage.vue:54 app/src/customer/components/shell/SearchPalette.vue:84 app/src/customer/views/DashboardView.vue:168 app/src/customer/views/DownloadsView.vue:47 app/src/customer/views/OrderView.vue:99
 msgid "Downloads"
 msgstr "Downloads"
 
@@ -1415,15 +1423,15 @@ msgstr "Digite true ou false."
 msgid "Error"
 msgstr "Erro"
 
-#: admin/src/Appearance/Component_Schema.php:180
+#: admin/src/Appearance/Component_Schema.php:181
 msgid "Error background"
 msgstr "Fundo de erro"
 
-#: admin/src/Appearance/Component_Schema.php:181
+#: admin/src/Appearance/Component_Schema.php:182
 msgid "Error border"
 msgstr "Borda de erro"
 
-#: admin/src/Appearance/Component_Schema.php:199
+#: admin/src/Appearance/Component_Schema.php:200
 msgid "Error color"
 msgstr "Cor de erro"
 
@@ -1547,7 +1555,7 @@ msgstr "Frete grátis"
 msgid "Fresh"
 msgstr "Fresh"
 
-#: app/src/customer/views/DashboardView.vue:86
+#: app/src/customer/views/DashboardView.vue:145
 msgid ""
 "From your account dashboard you can view your recent orders, manage your "
 "addresses and edit your password and account details."
@@ -1555,7 +1563,7 @@ msgstr ""
 "A partir do painel da sua conta, você pode ver seus pedidos recentes, "
 "gerenciar seus endereços e editar sua senha e os detalhes da conta."
 
-#: admin/src/Appearance/Layout_Schema.php:210 admin/src/Modules/General/General_Module.php:148
+#: admin/src/Appearance/Layout_Schema.php:210 admin/src/Modules/General/General_Module.php:144
 msgid "Full width"
 msgstr "Largura total"
 
@@ -1601,7 +1609,7 @@ msgstr "Cinza"
 msgid "Green accent on a light mint background."
 msgstr "Destaque verde sobre um fundo verde-menta claro."
 
-#: admin/src/Appearance/Component_Schema.php:300
+#: admin/src/Appearance/Component_Schema.php:301
 msgid "Grid lines"
 msgstr "Linhas de grade"
 
@@ -1609,11 +1617,11 @@ msgstr "Linhas de grade"
 msgid "Group title"
 msgstr "Título de grupo"
 
-#: admin/src/Appearance/Component_Schema.php:97
+#: admin/src/Appearance/Component_Schema.php:98
 msgid "Group title background (rows with dividers)"
 msgstr "Fundo do título de grupo (linhas com divisórias)"
 
-#: admin/src/Appearance/Component_Schema.php:95
+#: admin/src/Appearance/Component_Schema.php:96
 msgid "Group titles"
 msgstr "Títulos de grupo"
 
@@ -1621,11 +1629,11 @@ msgstr "Títulos de grupo"
 msgid "Half"
 msgstr "Metade"
 
-#: admin/src/Appearance/Component_Schema.php:150
+#: admin/src/Appearance/Component_Schema.php:151
 msgid "Header background"
 msgstr "Fundo do cabeçalho"
 
-#: admin/src/Appearance/Component_Schema.php:151
+#: admin/src/Appearance/Component_Schema.php:152
 msgid "Header text"
 msgstr "Texto do cabeçalho"
 
@@ -1633,7 +1641,7 @@ msgstr "Texto do cabeçalho"
 msgid "Heading weight"
 msgstr "Peso dos títulos"
 
-#: admin/src/Appearance/Component_Schema.php:346
+#: admin/src/Appearance/Component_Schema.php:347
 msgid "Headings"
 msgstr "Títulos"
 
@@ -1673,15 +1681,15 @@ msgstr "Ícone"
 msgid "Icon added."
 msgstr "Ícone adicionado."
 
-#: admin/src/Appearance/Component_Schema.php:274
+#: admin/src/Appearance/Component_Schema.php:275
 msgid "Icon background"
 msgstr "Fundo do ícone"
 
-#: admin/src/Appearance/Component_Schema.php:275
+#: admin/src/Appearance/Component_Schema.php:276
 msgid "Icon color"
 msgstr "Cor do ícone"
 
-#: admin/src/Appearance/Component_Schema.php:276
+#: admin/src/Appearance/Component_Schema.php:277
 msgid "Icon corners"
 msgstr "Cantos do ícone"
 
@@ -1741,7 +1749,7 @@ msgstr "Importar configurações"
 msgid "Imported:"
 msgstr "Importado:"
 
-#: admin/src/Modules/General/General_Module.php:149
+#: admin/src/Modules/General/General_Module.php:145
 msgid ""
 "In Classic mode, let the panel use the full width of the page instead of "
 "the theme content column."
@@ -1757,15 +1765,15 @@ msgstr "Em andamento"
 msgid "Information"
 msgstr "Informação"
 
-#: admin/src/Appearance/Component_Schema.php:182
+#: admin/src/Appearance/Component_Schema.php:183
 msgid "Information background"
 msgstr "Fundo de informação"
 
-#: admin/src/Appearance/Component_Schema.php:183
+#: admin/src/Appearance/Component_Schema.php:184
 msgid "Information border"
 msgstr "Borda de informação"
 
-#: admin/src/Appearance/Component_Schema.php:200
+#: admin/src/Appearance/Component_Schema.php:201
 msgid "Information color"
 msgstr "Cor de informação"
 
@@ -1773,7 +1781,7 @@ msgstr "Cor de informação"
 msgid "Inherit from the theme"
 msgstr "Herdar do tema"
 
-#: admin/src/Appearance/Component_Schema.php:210
+#: admin/src/Appearance/Component_Schema.php:211
 msgid "Initials"
 msgstr "Iniciais"
 
@@ -1817,19 +1825,23 @@ msgstr "item"
 msgid "Item"
 msgstr "Item"
 
-#: admin/src/Appearance/Component_Schema.php:90 admin/src/Appearance/Component_Schema.php:231
+#: admin/src/Appearance/Component_Schema.php:91 admin/src/Appearance/Component_Schema.php:232
 msgid "Item background (hover)"
 msgstr "Fundo do item (hover)"
 
-#: admin/src/Appearance/Component_Schema.php:94
+#: admin/src/Appearance/Component_Schema.php:95
 msgid "Item corners"
 msgstr "Cantos dos itens"
 
-#: admin/src/Appearance/Component_Schema.php:89 admin/src/Appearance/Component_Schema.php:230
+#: admin/src/Appearance/Component_Schema.php:90
+msgid "Item icons"
+msgstr "Ícones dos itens"
+
+#: admin/src/Appearance/Component_Schema.php:89 admin/src/Appearance/Component_Schema.php:231
 msgid "Item text"
 msgstr "Texto do item"
 
-#: admin/src/Appearance/Component_Schema.php:91
+#: admin/src/Appearance/Component_Schema.php:92
 msgid "Item text (hover)"
 msgstr "Texto do item (hover)"
 
@@ -1841,11 +1853,11 @@ msgstr "Itens"
 msgid "Label"
 msgstr "Rótulo"
 
-#: admin/src/Appearance/Component_Schema.php:100
+#: admin/src/Appearance/Component_Schema.php:101
 msgid "Label background (\"New\")"
 msgstr "Fundo do selo (\"Novo\")"
 
-#: admin/src/Appearance/Component_Schema.php:101
+#: admin/src/Appearance/Component_Schema.php:102
 msgid "Label text (\"New\")"
 msgstr "Texto do selo (\"Novo\")"
 
@@ -1893,11 +1905,11 @@ msgstr "Carteira de couro"
 msgid "Left sidebar"
 msgstr "Barra lateral esquerda"
 
-#: admin/src/Modules/General/General_Module.php:193
+#: admin/src/Modules/General/General_Module.php:181
 msgid "Let customers request a copy of their data"
 msgstr "Permitir que os clientes peçam uma cópia dos dados"
 
-#: admin/src/Modules/General/General_Module.php:202
+#: admin/src/Modules/General/General_Module.php:190
 msgid "Let customers request the deletion of their data"
 msgstr "Permitir que os clientes peçam a exclusão dos dados"
 
@@ -1965,7 +1977,7 @@ msgstr "Cores claras"
 msgid "Light theme (switch to dark)"
 msgstr "Tema claro (mudar para escuro)"
 
-#: app/src/customer/views/DashboardView.vue:130
+#: app/src/customer/views/DashboardView.vue:189
 msgid "Line"
 msgstr "Linha"
 
@@ -1981,11 +1993,11 @@ msgstr "Sacola de linho"
 msgid "Link"
 msgstr "Link"
 
-#: admin/src/Appearance/Component_Schema.php:246 admin/src/Appearance/Component_Schema.php:338 app/src/admin/components/SectionsEditor.vue:25
+#: admin/src/Appearance/Component_Schema.php:247 admin/src/Appearance/Component_Schema.php:339 app/src/admin/components/SectionsEditor.vue:25
 msgid "Links"
 msgstr "Links"
 
-#: admin/src/Appearance/Component_Schema.php:247
+#: admin/src/Appearance/Component_Schema.php:248
 msgid "Links (hover)"
 msgstr "Links (ao passar o mouse)"
 
@@ -2057,7 +2069,7 @@ msgstr "Tornar padrão"
 msgid "Manage license"
 msgstr "Gerenciar licença"
 
-#: app/src/customer/components/shell/NotificationBell.vue:100
+#: app/src/customer/components/shell/NotificationBell.vue:101
 msgid "Mark all as read"
 msgstr "Marcar todas como lidas"
 
@@ -2073,15 +2085,19 @@ msgstr "Largura máxima"
 msgid "Medium"
 msgstr "Médio"
 
+#: app/src/customer/components/shell/AppSidebar.vue:77
+msgid "Menu"
+msgstr "Menu"
+
 #: admin/src/Appearance/Layout_Schema.php:102
 msgid "Menu button"
 msgstr "Botão de menu"
 
-#: admin/src/Appearance/Component_Schema.php:223
+#: admin/src/Appearance/Component_Schema.php:224
 msgid "Menus and popovers"
 msgstr "Menus e painéis flutuantes"
 
-#: admin/src/Appearance/Component_Schema.php:271
+#: admin/src/Appearance/Component_Schema.php:272
 msgid "Metric cards"
 msgstr "Cards de métricas"
 
@@ -2161,11 +2177,11 @@ msgstr "Meus ícones"
 msgid "Name"
 msgstr "Nome"
 
-#: admin/src/Appearance/Component_Schema.php:85 admin/src/Appearance/Layout_Schema.php:63 admin/src/Modules/General/General_Module.php:98 app/src/admin/pages/ToolsPage.vue:157 app/src/admin/router/index.ts:20
+#: admin/src/Appearance/Component_Schema.php:85 admin/src/Appearance/Layout_Schema.php:63 app/src/admin/pages/ToolsPage.vue:157 app/src/admin/router/index.ts:20
 msgid "Navigation"
 msgstr "Navegação"
 
-#: admin/src/Appearance/Component_Schema.php:111
+#: admin/src/Appearance/Component_Schema.php:112
 msgid "Navigation card width"
 msgstr "Largura do card de navegação"
 
@@ -2189,7 +2205,7 @@ msgstr "Abas de navegação"
 msgid "Navy accent, square corners, strong headings."
 msgstr "Destaque azul-marinho, cantos retos e títulos fortes."
 
-#: admin/src/Appearance/Layout_Schema.php:194 app/src/customer/views/DashboardView.vue:119
+#: admin/src/Appearance/Layout_Schema.php:194 app/src/customer/views/DashboardView.vue:178
 msgid "Needs your attention"
 msgstr "Precisa da sua atenção"
 
@@ -2197,11 +2213,11 @@ msgstr "Precisa da sua atenção"
 msgid "Nest the tab in the submenu of another tab."
 msgstr "Coloque a aba no submenu de outra aba."
 
-#: admin/src/Appearance/Component_Schema.php:161
+#: admin/src/Appearance/Component_Schema.php:162
 msgid "Neutral background"
 msgstr "Fundo neutro"
 
-#: admin/src/Appearance/Component_Schema.php:162
+#: admin/src/Appearance/Component_Schema.php:163
 msgid "Neutral text"
 msgstr "Texto neutro"
 
@@ -2250,7 +2266,7 @@ msgstr "Próximo pagamento"
 msgid "Next payment: %s"
 msgstr "Próximo pagamento: %s"
 
-#: app/src/customer/views/DashboardView.vue:161
+#: app/src/customer/views/DashboardView.vue:220
 msgid "Next renewal"
 msgstr "Próxima renovação"
 
@@ -2282,7 +2298,7 @@ msgstr "Sem ícone"
 msgid "No icons yet"
 msgstr "Nenhum ícone ainda"
 
-#: app/src/customer/components/shell/NotificationBell.vue:104
+#: app/src/customer/components/shell/NotificationBell.vue:105
 msgid "No notifications yet."
 msgstr "Nenhuma notificação ainda."
 
@@ -2294,7 +2310,7 @@ msgstr "Nenhuma opção encontrada"
 msgid "No orders found"
 msgstr "Nenhum pedido encontrado"
 
-#: app/src/customer/views/DashboardView.vue:144 app/src/customer/views/DashboardView.vue:153
+#: app/src/customer/views/DashboardView.vue:203 app/src/customer/views/DashboardView.vue:212
 msgid "No orders yet"
 msgstr "Nenhum pedido ainda"
 
@@ -2370,7 +2386,7 @@ msgstr "Kit de cadernos"
 msgid "Nothing found."
 msgstr "Nada encontrado."
 
-#: app/src/customer/views/DashboardView.vue:114
+#: app/src/customer/views/DashboardView.vue:173
 msgid "Nothing pending"
 msgstr "Nada pendente"
 
@@ -2382,7 +2398,7 @@ msgstr "Posição dos avisos"
 msgid "Notice style"
 msgstr "Estilo dos avisos"
 
-#: admin/src/Appearance/Component_Schema.php:174 admin/src/Appearance/Layout_Schema.php:67
+#: admin/src/Appearance/Component_Schema.php:175 admin/src/Appearance/Layout_Schema.php:67
 msgid "Notices"
 msgstr "Avisos"
 
@@ -2390,11 +2406,11 @@ msgstr "Avisos"
 msgid "Notices close after"
 msgstr "Os avisos fecham após"
 
-#: admin/src/Appearance/Component_Schema.php:331 admin/src/Modules/General/General_Module.php:166 app/src/customer/components/shell/NotificationBell.vue:84 app/src/customer/components/shell/NotificationBell.vue:89 app/src/customer/components/shell/NotificationBell.vue:99
+#: admin/src/Appearance/Component_Schema.php:332 admin/src/Modules/General/General_Module.php:154 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
 msgid "Notifications"
 msgstr "Notificações"
 
-#: app/src/customer/components/shell/NotificationBell.vue:89
+#: app/src/customer/components/shell/NotificationBell.vue:90
 msgid "Notifications: %d unread"
 msgid_plural "Notifications: %d unread"
 msgstr[0] "Notificações: %d não lida"
@@ -2474,11 +2490,11 @@ msgstr "Pedido não encontrado."
 msgid "Order placed"
 msgstr "Pedido feito"
 
-#: admin/src/Appearance/Component_Schema.php:263 app/src/shared/ui/AgOrderTracker.vue:20
+#: admin/src/Appearance/Component_Schema.php:264 app/src/shared/ui/AgOrderTracker.vue:20
 msgid "Order progress"
 msgstr "Andamento do pedido"
 
-#: admin/src/Appearance/Component_Schema.php:253
+#: admin/src/Appearance/Component_Schema.php:254
 msgid "Order rows"
 msgstr "Linhas de pedidos"
 
@@ -2490,11 +2506,11 @@ msgstr "Armazenamento de pedidos"
 msgid "Order updates"
 msgstr "Atualizações do pedido"
 
-#: app/src/customer/views/DashboardView.vue:145
+#: app/src/customer/views/DashboardView.vue:204
 msgid "orders"
 msgstr "pedidos"
 
-#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:78 app/src/admin/pages/AppearancePage.vue:52 app/src/customer/components/shell/SearchPalette.vue:74 app/src/customer/views/DashboardView.vue:93 app/src/customer/views/OrdersView.vue:157 app/src/customer/views/OrdersView.vue:209
+#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:78 app/src/admin/pages/AppearancePage.vue:52 app/src/customer/components/shell/SearchPalette.vue:74 app/src/customer/views/DashboardView.vue:152 app/src/customer/views/OrdersView.vue:157 app/src/customer/views/OrdersView.vue:209
 msgid "Orders"
 msgstr "Pedidos"
 
@@ -2502,7 +2518,7 @@ msgstr "Pedidos"
 msgid "Orders awaiting payment"
 msgstr "Pedidos aguardando pagamento"
 
-#: admin/src/Appearance/Layout_Schema.php:196 app/src/customer/views/DashboardView.vue:142 app/src/customer/views/DashboardView.vue:145
+#: admin/src/Appearance/Layout_Schema.php:196 app/src/customer/views/DashboardView.vue:201 app/src/customer/views/DashboardView.vue:204
 msgid "Orders by status"
 msgstr "Pedidos por status"
 
@@ -2510,7 +2526,7 @@ msgstr "Pedidos por status"
 msgid "Orders list"
 msgstr "Lista de pedidos"
 
-#: app/src/customer/views/DashboardView.vue:114
+#: app/src/customer/views/DashboardView.vue:173
 msgid "Orders you can still pay"
 msgstr "Pedidos que você ainda pode pagar"
 
@@ -2534,7 +2550,7 @@ msgstr "Borda do contorno (hover)"
 msgid "Outline text"
 msgstr "Texto do contorno"
 
-#: admin/src/Appearance/Component_Schema.php:218
+#: admin/src/Appearance/Component_Schema.php:219
 msgid "Overlay"
 msgstr "Sobreposição"
 
@@ -2550,11 +2566,11 @@ msgstr "Página %d"
 msgid "Page background"
 msgstr "Fundo da página"
 
-#: admin/src/Appearance/Component_Schema.php:109
+#: admin/src/Appearance/Component_Schema.php:110
 msgid "Page card background"
 msgstr "Fundo do card da página"
 
-#: admin/src/Appearance/Component_Schema.php:110
+#: admin/src/Appearance/Component_Schema.php:111
 msgid "Page card padding"
 msgstr "Espaçamento interno do card da página"
 
@@ -2586,11 +2602,11 @@ msgstr "Páginas"
 msgid "Pagination"
 msgstr "Paginação"
 
-#: app/src/customer/views/DashboardView.vue:123
+#: app/src/customer/views/DashboardView.vue:182
 msgid "Paid orders in the last 12 months"
 msgstr "Pedidos pagos nos últimos 12 meses"
 
-#: admin/src/Modules/General/General_Module.php:102
+#: admin/src/Modules/General/General_Module.php:98
 msgid "Panel features"
 msgstr "Recursos do painel"
 
@@ -2642,11 +2658,11 @@ msgstr "Método de pagamento:"
 msgid "Payment methods"
 msgstr "Métodos de pagamento"
 
-#: admin/src/Appearance/Component_Schema.php:167
+#: admin/src/Appearance/Component_Schema.php:168
 msgid "Pending / on hold background"
 msgstr "Fundo de pendente / aguardando"
 
-#: admin/src/Appearance/Component_Schema.php:168
+#: admin/src/Appearance/Component_Schema.php:169
 msgid "Pending / on hold text"
 msgstr "Texto de pendente / aguardando"
 
@@ -2686,7 +2702,7 @@ msgstr "Feito em %s"
 msgid "Placeholder"
 msgstr "Placeholder"
 
-#: admin/src/Appearance/Component_Schema.php:209
+#: admin/src/Appearance/Component_Schema.php:210
 msgid "Placeholder background"
 msgstr "Fundo do placeholder"
 
@@ -2770,11 +2786,11 @@ msgstr "Política de privacidade"
 msgid "Problem"
 msgstr "Problema"
 
-#: admin/src/Appearance/Component_Schema.php:165
+#: admin/src/Appearance/Component_Schema.php:166
 msgid "Processing background"
 msgstr "Fundo de processando"
 
-#: admin/src/Appearance/Component_Schema.php:166
+#: admin/src/Appearance/Component_Schema.php:167
 msgid "Processing text"
 msgstr "Texto de processando"
 
@@ -2782,7 +2798,7 @@ msgstr "Texto de processando"
 msgid "Product page"
 msgstr "Página do produto"
 
-#: app/src/customer/views/DashboardView.vue:179
+#: app/src/customer/views/DashboardView.vue:238
 msgid "Products you bought before"
 msgstr "Produtos que você já comprou"
 
@@ -2806,7 +2822,7 @@ msgstr "Foto de perfil atualizada."
 msgid "Profile pictures are disabled."
 msgstr "As fotos de perfil estão desativadas."
 
-#: admin/src/Appearance/Component_Schema.php:307
+#: admin/src/Appearance/Component_Schema.php:308
 msgid "Progress"
 msgstr "Progresso"
 
@@ -2830,7 +2846,7 @@ msgstr "Perguntas e respostas"
 msgid "Re-enter new password"
 msgstr "Digite a nova senha novamente"
 
-#: admin/src/Appearance/Layout_Schema.php:197 app/src/customer/views/DashboardView.vue:148
+#: admin/src/Appearance/Layout_Schema.php:197 app/src/customer/views/DashboardView.vue:207
 msgid "Recent orders"
 msgstr "Pedidos recentes"
 
@@ -2874,7 +2890,7 @@ msgstr "Lembrar de mim"
 msgid "Remove"
 msgstr "Remover"
 
-#: admin/src/Modules/General/General_Module.php:212
+#: admin/src/Modules/General/General_Module.php:200
 msgid ""
 "Remove every Account Genius setting, tab and uploaded icon when the plugin "
 "is deleted."
@@ -2894,7 +2910,7 @@ msgstr "Remover foto"
 msgid "Remove this tab?"
 msgstr "Remover esta aba?"
 
-#: admin/src/Modules/General/General_Module.php:134
+#: admin/src/Modules/General/General_Module.php:130
 msgid "Render mode"
 msgstr "Modo de exibição"
 
@@ -2910,7 +2926,7 @@ msgstr "Renovar licença"
 msgid "Replace"
 msgstr "Substituir"
 
-#: admin/src/Modules/General/General_Module.php:126
+#: admin/src/Modules/General/General_Module.php:122
 msgid "Replace the My Account page"
 msgstr "Substituir a página Minha conta"
 
@@ -2989,11 +3005,11 @@ msgstr "funções"
 msgid "Round shapes, pill buttons and a violet accent."
 msgstr "Formas arredondadas, botões em pílula e destaque violeta."
 
-#: admin/src/Appearance/Component_Schema.php:153
+#: admin/src/Appearance/Component_Schema.php:154
 msgid "Row background (hover)"
 msgstr "Fundo da linha (hover)"
 
-#: admin/src/Appearance/Component_Schema.php:152
+#: admin/src/Appearance/Component_Schema.php:153
 msgid "Row border"
 msgstr "Borda da linha"
 
@@ -3037,7 +3053,7 @@ msgstr "Tela exibida na pré-visualização"
 msgid "Scrolling tabs"
 msgstr "Abas com rolagem"
 
-#: admin/src/Modules/General/General_Module.php:175 app/src/customer/components/shell/SearchPalette.vue:104 app/src/customer/components/shell/SearchPalette.vue:109 app/src/shared/ui/AgCommandPalette.vue:104
+#: admin/src/Modules/General/General_Module.php:163 app/src/customer/components/shell/SearchPalette.vue:104 app/src/shared/ui/AgCommandPalette.vue:104
 msgid "Search"
 msgstr "Buscar"
 
@@ -3065,7 +3081,7 @@ msgstr "Buscar pedidos"
 msgid "Search pages, orders and downloads…"
 msgstr "Buscar páginas, pedidos e downloads…"
 
-#: app/src/customer/components/shell/SearchPalette.vue:115 app/src/shared/ui/AgSelect.vue:339
+#: app/src/customer/components/shell/SearchPalette.vue:114 app/src/shared/ui/AgSelect.vue:339
 msgid "Search…"
 msgstr "Pesquisar…"
 
@@ -3093,7 +3109,7 @@ msgstr "Texto secundário"
 msgid "Security"
 msgstr "Segurança"
 
-#: admin/src/Appearance/Component_Schema.php:314
+#: admin/src/Appearance/Component_Schema.php:315
 msgid "Segmented controls"
 msgstr "Controles segmentados"
 
@@ -3105,7 +3121,7 @@ msgstr "Selecione uma opção…"
 msgid "Select in preview"
 msgstr "Selecionar na pré-visualização"
 
-#: admin/src/Appearance/Component_Schema.php:249
+#: admin/src/Appearance/Component_Schema.php:250
 msgid "Separators"
 msgstr "Separadores"
 
@@ -3125,7 +3141,7 @@ msgstr "Configurações"
 msgid "Settings saved."
 msgstr "Configurações salvas."
 
-#: admin/src/Appearance/Component_Schema.php:80 admin/src/Appearance/Component_Schema.php:196 admin/src/Appearance/Component_Schema.php:229
+#: admin/src/Appearance/Component_Schema.php:80 admin/src/Appearance/Component_Schema.php:197 admin/src/Appearance/Component_Schema.php:230
 msgid "Shadow"
 msgstr "Sombra"
 
@@ -3153,17 +3169,13 @@ msgstr "Frete:"
 msgid "Shortcut"
 msgstr "Atalho"
 
-#: admin/src/Appearance/Layout_Schema.php:200 admin/src/Modules/Dashboard/Dashboard_Module.php:155 app/src/customer/views/DashboardView.vue:198
+#: admin/src/Appearance/Layout_Schema.php:200 admin/src/Modules/Dashboard/Dashboard_Module.php:155 app/src/customer/views/DashboardView.vue:257
 msgid "Shortcuts"
 msgstr "Atalhos"
 
 #: admin/src/Appearance/Layout_Schema.php:119
 msgid "Show a \"Back to store\" link"
 msgstr "Mostrar um link \"Voltar à loja\""
-
-#: admin/src/Modules/General/General_Module.php:158
-msgid "Show icons in the navigation"
-msgstr "Exibir ícones na navegação"
 
 #: app/src/admin/components/TabEditor.vue:180
 msgid "Show inside"
@@ -3173,7 +3185,7 @@ msgstr "Mostrar dentro de"
 msgid "Show only to"
 msgstr "Mostrar apenas para"
 
-#: app/src/customer/components/shell/AppTopbar.vue:49
+#: app/src/customer/components/shell/AppTopbar.vue:50
 msgid "Show or hide the navigation"
 msgstr "Mostrar ou ocultar a navegação"
 
@@ -3181,11 +3193,11 @@ msgstr "Mostrar ou ocultar a navegação"
 msgid "Show password"
 msgstr "Mostrar senha"
 
-#: admin/src/Modules/General/General_Module.php:184
+#: admin/src/Modules/General/General_Module.php:172
 msgid "Show signed-in devices"
 msgstr "Mostrar dispositivos conectados"
 
-#: admin/src/Modules/General/General_Module.php:127
+#: admin/src/Modules/General/General_Module.php:123
 msgid "Show the Account Genius panel instead of the WooCommerce templates."
 msgstr "Exibe o painel do Account Genius em vez dos templates do WooCommerce."
 
@@ -3219,11 +3231,11 @@ msgstr ""
 "Exibindo os primeiros resultados; refine a pesquisa para encontrar mais "
 "ícones."
 
-#: admin/src/Appearance/Component_Schema.php:235
+#: admin/src/Appearance/Component_Schema.php:236
 msgid "Side panels"
 msgstr "Painéis laterais"
 
-#: admin/src/Appearance/Component_Schema.php:117
+#: admin/src/Appearance/Component_Schema.php:118
 msgid "Sidebar (Canvas dashboard)"
 msgstr "Barra lateral (dashboard do Canvas)"
 
@@ -3259,7 +3271,7 @@ msgstr "Sair dos outros dispositivos"
 msgid "Sign out of other devices?"
 msgstr "Sair dos outros dispositivos?"
 
-#: admin/src/Appearance/Component_Schema.php:323
+#: admin/src/Appearance/Component_Schema.php:324
 msgid "Sign-in brand panel"
 msgstr "Painel da marca no login"
 
@@ -3359,11 +3371,11 @@ msgstr "Espaçamento"
 msgid "Spacing scale"
 msgstr "Escala de espaçamento"
 
-#: app/src/customer/views/DashboardView.vue:123
+#: app/src/customer/views/DashboardView.vue:182
 msgid "Spending"
 msgstr "Gastos"
 
-#: admin/src/Appearance/Layout_Schema.php:195 app/src/customer/views/DashboardView.vue:137 app/src/customer/views/DashboardView.vue:138
+#: admin/src/Appearance/Layout_Schema.php:195 app/src/customer/views/DashboardView.vue:196 app/src/customer/views/DashboardView.vue:197
 msgid "Spending per month"
 msgstr "Gastos por mês"
 
@@ -3391,11 +3403,11 @@ msgstr "Estatísticas"
 msgid "Status"
 msgstr "Status"
 
-#: admin/src/Appearance/Component_Schema.php:267
+#: admin/src/Appearance/Component_Schema.php:268
 msgid "Steps ahead"
 msgstr "Etapas seguintes"
 
-#: admin/src/Appearance/Component_Schema.php:266
+#: admin/src/Appearance/Component_Schema.php:267
 msgid "Steps done"
 msgstr "Etapas concluídas"
 
@@ -3444,15 +3456,15 @@ msgstr "Subtotal:"
 msgid "Success"
 msgstr "Sucesso"
 
-#: admin/src/Appearance/Component_Schema.php:178
+#: admin/src/Appearance/Component_Schema.php:179
 msgid "Success background"
 msgstr "Fundo de sucesso"
 
-#: admin/src/Appearance/Component_Schema.php:179
+#: admin/src/Appearance/Component_Schema.php:180
 msgid "Success border"
 msgstr "Borda de sucesso"
 
-#: admin/src/Appearance/Component_Schema.php:198
+#: admin/src/Appearance/Component_Schema.php:199
 msgid "Success color"
 msgstr "Cor de sucesso"
 
@@ -3492,7 +3504,7 @@ msgstr "Status do sistema"
 msgid "Table"
 msgstr "Tabela"
 
-#: admin/src/Appearance/Component_Schema.php:147
+#: admin/src/Appearance/Component_Schema.php:148
 msgid "Tables"
 msgstr "Tabelas"
 
@@ -3504,7 +3516,7 @@ msgstr "Tablet"
 msgid "Tabs that use it will show a placeholder icon."
 msgstr "As abas que o usam exibirão um ícone provisório."
 
-#: admin/src/Modules/General/General_Module.php:167
+#: admin/src/Modules/General/General_Module.php:155
 msgid ""
 "Tell customers when an order changes status or the store adds a note to it "
 "(the bell in the top bar)."
@@ -3512,7 +3524,7 @@ msgstr ""
 "Avisa os clientes quando um pedido muda de status ou a loja adiciona uma "
 "nota (o sino na barra superior)."
 
-#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:327 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:21 app/src/admin/components/SectionsEditor.vue:100 app/src/admin/components/SectionsEditor.vue:133
+#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:328 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:21 app/src/admin/components/SectionsEditor.vue:100 app/src/admin/components/SectionsEditor.vue:133
 msgid "Text"
 msgstr "Texto"
 
@@ -3732,7 +3744,7 @@ msgstr "Esta aba tem seu próprio submenu, então fica no nível principal."
 msgid "Title"
 msgstr "Título"
 
-#: admin/src/Appearance/Component_Schema.php:189
+#: admin/src/Appearance/Component_Schema.php:190
 msgid "Toasts"
 msgstr "Avisos flutuantes"
 
@@ -3744,15 +3756,15 @@ msgstr "Muitas tentativas. Aguarde um momento e tente novamente."
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: admin/src/Appearance/Component_Schema.php:302
+#: admin/src/Appearance/Component_Schema.php:303
 msgid "Tooltip background"
 msgstr "Fundo da dica"
 
-#: admin/src/Appearance/Component_Schema.php:303
+#: admin/src/Appearance/Component_Schema.php:304
 msgid "Tooltip text"
 msgstr "Texto da dica"
 
-#: admin/src/Appearance/Component_Schema.php:129
+#: admin/src/Appearance/Component_Schema.php:130
 msgid "Top bar (Canvas dashboard)"
 msgstr "Barra superior (dashboard do Canvas)"
 
@@ -3776,7 +3788,7 @@ msgstr "Abas no topo"
 msgid "Total"
 msgstr "Total"
 
-#: app/src/customer/views/DashboardView.vue:95
+#: app/src/customer/views/DashboardView.vue:154
 msgid "Total spent"
 msgstr "Total gasto"
 
@@ -3784,7 +3796,7 @@ msgstr "Total gasto"
 msgid "Total:"
 msgstr "Total:"
 
-#: admin/src/Appearance/Component_Schema.php:310
+#: admin/src/Appearance/Component_Schema.php:311
 msgid "Track"
 msgstr "Trilha"
 
@@ -3802,7 +3814,7 @@ msgstr ""
 msgid "Transition duration"
 msgstr "Duração da transição"
 
-#: admin/src/Appearance/Component_Schema.php:281
+#: admin/src/Appearance/Component_Schema.php:282
 msgid "Trend badges"
 msgstr "Selos de tendência"
 
@@ -3866,7 +3878,7 @@ msgstr "Módulo de configurações desconhecido."
 msgid "Unlimited downloads"
 msgstr "Downloads ilimitados"
 
-#: admin/src/Appearance/Component_Schema.php:334
+#: admin/src/Appearance/Component_Schema.php:335
 msgid "Unread dot"
 msgstr "Indicador de não lida"
 
@@ -3874,11 +3886,11 @@ msgstr "Indicador de não lida"
 msgid "Up %s"
 msgstr "Alta de %s"
 
-#: admin/src/Appearance/Component_Schema.php:284
+#: admin/src/Appearance/Component_Schema.php:285
 msgid "Up background"
 msgstr "Fundo de alta"
 
-#: admin/src/Appearance/Component_Schema.php:285
+#: admin/src/Appearance/Component_Schema.php:286
 msgid "Up text"
 msgstr "Texto de alta"
 
@@ -4005,11 +4017,11 @@ msgstr "As versões aparecem aqui depois que você salva a aparência."
 msgid "Very weak"
 msgstr "Muito fraca"
 
-#: app/src/customer/components/shell/NotificationBell.vue:68 app/src/customer/views/OrdersView.vue:232 app/src/customer/views/SubscriptionsView.vue:51 app/src/shared/ui/AgOrderCard.vue:25 app/src/shared/ui/AgOrderRow.vue:38
+#: app/src/customer/components/shell/NotificationBell.vue:69 app/src/customer/views/OrdersView.vue:232 app/src/customer/views/SubscriptionsView.vue:51 app/src/shared/ui/AgOrderCard.vue:25 app/src/shared/ui/AgOrderRow.vue:38
 msgid "View"
 msgstr "Ver"
 
-#: app/src/customer/views/DashboardView.vue:150
+#: app/src/customer/views/DashboardView.vue:209
 msgid "View all"
 msgstr "Ver tudo"
 
@@ -4017,11 +4029,11 @@ msgstr "Ver tudo"
 msgid "View customer panel"
 msgstr "Ver painel do cliente"
 
-#: app/src/customer/views/DashboardView.vue:192
+#: app/src/customer/views/DashboardView.vue:251
 msgid "View product"
 msgstr "Ver produto"
 
-#: admin/src/Customer/Dashboard_Service.php:453 app/src/customer/views/DashboardView.vue:174
+#: admin/src/Customer/Dashboard_Service.php:453 app/src/customer/views/DashboardView.vue:233
 msgid "View subscription"
 msgstr "Ver assinatura"
 
@@ -4033,7 +4045,7 @@ msgstr "Visível"
 msgid "Visible to"
 msgstr "Visível para"
 
-#: app/src/customer/views/DashboardView.vue:77
+#: app/src/customer/views/DashboardView.vue:80
 msgid "vs. previous 30 days"
 msgstr "vs. 30 dias anteriores"
 
@@ -4045,15 +4057,15 @@ msgstr "Tons quentes, fonte serifada e botões em maiúsculas."
 msgid "Warning"
 msgstr "Alerta"
 
-#: admin/src/Appearance/Component_Schema.php:184
+#: admin/src/Appearance/Component_Schema.php:185
 msgid "Warning background"
 msgstr "Fundo de alerta"
 
-#: admin/src/Appearance/Component_Schema.php:185
+#: admin/src/Appearance/Component_Schema.php:186
 msgid "Warning border"
 msgstr "Borda de alerta"
 
-#: admin/src/Appearance/Component_Schema.php:201
+#: admin/src/Appearance/Component_Schema.php:202
 msgid "Warning color"
 msgstr "Cor de alerta"
 
@@ -4079,7 +4091,7 @@ msgstr ""
 msgid "Weak"
 msgstr "Fraca"
 
-#: admin/src/Appearance/Component_Schema.php:350
+#: admin/src/Appearance/Component_Schema.php:351
 msgid "Weight"
 msgstr "Peso"
 
@@ -4091,7 +4103,7 @@ msgstr "Mensagem de boas-vindas"
 msgid "Welcome title"
 msgstr "Título de boas-vindas"
 
-#: admin/src/Modules/General/General_Module.php:107
+#: admin/src/Modules/General/General_Module.php:103
 msgid "What customers can do from their profile."
 msgstr "O que os clientes podem fazer pelo perfil."
 
@@ -4123,11 +4135,11 @@ msgstr "Larguras dos widgets"
 msgid "Widgets"
 msgstr "Widgets"
 
-#: admin/src/Appearance/Component_Schema.php:122 admin/src/Appearance/Component_Schema.php:197 app/src/admin/pages/DashboardPage.vue:89
+#: admin/src/Appearance/Component_Schema.php:123 admin/src/Appearance/Component_Schema.php:198 app/src/admin/pages/DashboardPage.vue:89
 msgid "Width"
 msgstr "Largura"
 
-#: admin/src/Appearance/Component_Schema.php:123
+#: admin/src/Appearance/Component_Schema.php:124
 msgid "Width when collapsed"
 msgstr "Largura recolhida"
 

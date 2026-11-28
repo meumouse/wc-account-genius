@@ -26,6 +26,9 @@ defineEmits<{ close: [] }>();
 const session = useSession();
 const { tree, activeId } = useNavigation();
 
+/** The menu opens with a group title; without merchant groups, a generic one (dashboard convention). */
+const ungrouped = computed(() => !tree.value[0]?.group);
+
 const peeking = ref(false);
 const compact = computed(() => props.collapsed && !props.inDrawer && !peeking.value);
 
@@ -64,12 +67,15 @@ const card = computed(() => ({
     @focusin="peek(true)"
     @focusout="onFocusOut"
   >
-    <div :class="['ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-3', compact ? 'ag:justify-center ag:px-2' : 'ag:px-5']">
+    <div :class="['ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-3 ag:lg:h-[4.75rem]', compact ? 'ag:justify-center ag:px-2' : 'ag:px-6']">
       <StoreBrand :compact="compact" />
       <AgIconButton v-if="inDrawer" icon="x" :label="__('Close', 'wc-account-genius')" size="sm" class="ag:ml-auto" @click="$emit('close')" />
     </div>
 
-    <div :class="['ag:min-h-0 ag:flex-1 ag:overflow-y-auto ag:overscroll-contain ag:pb-6 ag:pt-2', compact ? 'ag:px-2' : 'ag:px-4']">
+    <div :class="['ag:min-h-0 ag:flex-1 ag:overflow-y-auto ag:overscroll-contain ag:pb-6 ag:pt-6', compact ? 'ag:px-2' : 'ag:px-4']">
+      <p v-if="ungrouped && !compact" aria-hidden="true" class="ag:px-3 ag:pb-3 ag:text-xs ag:uppercase ag:tracking-wider ag:text-(--ag-nav-group-text)" data-ag-component="nav-group">
+        {{ __('Menu', 'wc-account-genius') }}
+      </p>
       <AgNavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :label="__('Account', 'wc-account-genius')" />
     </div>
 

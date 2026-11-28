@@ -36,14 +36,17 @@ const widgets = computed(() => session.layout.dashboard_widgets);
 const name = computed(() => session.user?.first_name || session.user?.display_name || '');
 const title = computed(() => (settings.value.welcome_title || __('Hello, {name}', 'wc-account-genius')).replace('{name}', name.value));
 
-/** Static class names only: Tailwind scans the source and can't see classes built at runtime. */
-const spans: Record<string, string> = {
-  full: 'ag:@2xl:col-span-6 ag:@4xl:col-span-12',
-  two_thirds: 'ag:@2xl:col-span-6 ag:@4xl:col-span-8',
-  half: 'ag:@2xl:col-span-3 ag:@4xl:col-span-6',
-  third: 'ag:@2xl:col-span-3 ag:@4xl:col-span-4',
+/**
+ * Grid classes per number of columns (of 12). Static class names only: Tailwind scans the source and
+ * can't see classes built at runtime.
+ */
+const spans: Record<number, string> = {
+  12: 'ag:@2xl:col-span-6 ag:@4xl:col-span-12',
+  8: 'ag:@2xl:col-span-6 ag:@4xl:col-span-8',
+  6: 'ag:@2xl:col-span-3 ag:@4xl:col-span-6',
+  4: 'ag:@2xl:col-span-3 ag:@4xl:col-span-4',
 };
-const span = (widget: string) => spans[session.layout.dashboard_sizes?.[widget] ?? 'full'] ?? spans.full;
+const columns: Record<string, number> = { full: 12, two_thirds: 8, half: 6, third: 4 };
 
 /** Path of a navigation item, when the customer has it. */
 const pathOf = (id: string) => items.value.find((item) => item.id === id)?.to;
@@ -75,6 +78,62 @@ const attention = computed<ListItem[]>(() =>
 );
 
 const trendLabel = __('vs. previous 30 days', 'wc-account-genius');
+
+/** Whether a widget renders now (some only have something to show once the data arrives). */
+function visible(widget: string): boolean {
+  switch (widget) {
+    case 'welcome':
+    case 'stats':
+    case 'spending':
+    case 'status_breakdown':
+    case 'recent_orders':
+      return true;
+    case 'attention':
+      return Boolean(data.value?.attention.length);
+    case 'next_renewal':
+      return Boolean(data.value?.next_renewal);
+    case 'buy_again':
+      return Boolean(data.value?.buy_again?.length);
+    case 'shortcuts':
+      return shortcuts.value.length > 0;
+    default:
+      return Boolean(extraWidgets[widget]);
+  }
+}
+
+/**
+ * Grid class of each widget shown. Widgets fill rows of 12 columns in order; when the next one doesn't
+ * fit (or a partner is hidden: no subscription, nothing needing attention), the last widget of the row
+ * takes the space left, so the grid never shows holes.
+ */
+const layout = computed(() => {
+  const rows: { widget: string; columns: number }[][] = [[]];
+
+  for (const widget of widgets.value.filter(visible)) {
+    const size = columns[session.layout.dashboard_sizes?.[widget] ?? 'full'] ?? 12;
+    const row = rows[rows.length - 1];
+    const used = row.reduce((total, entry) => total + entry.columns, 0);
+
+    if (used + size > 12) {
+      rows.push([{ widget, columns: size }]);
+    } else {
+      row.push({ widget, columns: size });
+    }
+  }
+
+  const classes: Record<string, string> = {};
+
+  for (const row of rows.filter((entry) => entry.length)) {
+    const last = row[row.length - 1];
+
+    last.columns += 12 - row.reduce((total, entry) => total + entry.columns, 0);
+    row.forEach((entry) => (classes[entry.widget] = spans[entry.columns] ?? spans[12]));
+  }
+
+  return classes;
+});
+
+const span = (widget: string) => layout.value[widget] ?? spans[12];
 </script>
 
 <template>

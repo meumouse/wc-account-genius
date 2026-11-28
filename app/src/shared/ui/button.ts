@@ -6,8 +6,9 @@
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
+/** Shared by buttons and icon buttons; the corners are added apart (round icon buttons ignore the token). */
 export const buttonBase =
-  'ag:inline-flex ag:items-center ag:justify-center ag:gap-2 ag:whitespace-nowrap ag:select-none ag:rounded-(--ag-button-radius) ' +
+  'ag:inline-flex ag:items-center ag:justify-center ag:gap-2 ag:whitespace-nowrap ag:select-none ' +
   'ag:[font-weight:var(--ag-button-font-weight)] ag:[text-transform:var(--ag-button-text-transform)] ag:leading-none ' +
   'ag:transition-colors ag:duration-(--ag-duration) ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ' +
   'ag:disabled:opacity-50 ag:disabled:cursor-not-allowed ag:aria-busy:cursor-progress';
@@ -29,14 +30,15 @@ export const buttonSizes: Record<ButtonSize, string> = {
 
 export const iconButtonSizes: Record<ButtonSize, string> = {
   sm: 'ag:size-8',
-  md: 'ag:size-10',
+  md: 'ag:size-11',
   lg: 'ag:size-12',
 };
 
 export function buttonClasses(variant: ButtonVariant = 'primary', size: ButtonSize = 'md', block = false): string {
-  return `${buttonBase} ${buttonVariants[variant]} ${buttonSizes[size]}${block ? ' ag:w-full' : ''}`;
+  return `${buttonBase} ag:rounded-(--ag-button-radius) ${buttonVariants[variant]} ${buttonSizes[size]}${block ? ' ag:w-full' : ''}`;
 }
 
-export function iconButtonClasses(variant: ButtonVariant = 'ghost', size: ButtonSize = 'md'): string {
-  return `${buttonBase} ${buttonVariants[variant]} ${iconButtonSizes[size]} ag:p-0`;
+/** `round`: a circle whatever the button corners (the top bar actions). */
+export function iconButtonClasses(variant: ButtonVariant = 'ghost', size: ButtonSize = 'md', round = false): string {
+  return `${buttonBase} ${round ? 'ag:rounded-full' : 'ag:rounded-(--ag-button-radius)'} ${buttonVariants[variant]} ${iconButtonSizes[size]} ag:p-0`;
 }
