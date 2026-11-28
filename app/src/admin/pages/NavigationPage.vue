@@ -32,11 +32,11 @@ const dragIndex = ref<number | null>(null);
 
 const dirty = computed(() => JSON.stringify(tabs.value) !== saved.value);
 const typeLabels = computed(() => ({
-  endpoint: __('Endpoint', 'wc-account-genius'),
-  content: __('Content', 'wc-account-genius'),
-  link: __('Link', 'wc-account-genius'),
-  heading: __('Group title', 'wc-account-genius'),
-  sections: __('Blocks', 'wc-account-genius'),
+  endpoint: __('Endpoint'),
+  content: __('Content'),
+  link: __('Link'),
+  heading: __('Group title'),
+  sections: __('Blocks'),
 }));
 
 const labelOf = (id: string) => tabs.value.find((tab) => tab.id === id)?.label ?? id;
@@ -130,11 +130,11 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
 
 <template>
   <div class="ag:grid ag:gap-6">
-    <SectionCard plain :title="__('Navigation tabs', 'wc-account-genius')" :description="__('Drag to reorder. WooCommerce tabs can be hidden but not removed.', 'wc-account-genius')">
+    <SectionCard plain :title="__('Navigation tabs')" :description="__('Drag to reorder. WooCommerce tabs can be hidden but not removed.')">
       <template #actions>
         <div class="ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton icon="plus" size="sm" variant="outline" @click="edit(null, 'heading')">{{ __('Add group title', 'wc-account-genius') }}</AgButton>
-          <AgButton icon="plus" size="sm" @click="edit(null)">{{ __('Add tab', 'wc-account-genius') }}</AgButton>
+          <AgButton icon="plus" size="sm" variant="outline" @click="edit(null, 'heading')">{{ __('Add group title') }}</AgButton>
+          <AgButton icon="plus" size="sm" @click="edit(null)">{{ __('Add tab') }}</AgButton>
         </div>
       </template>
 
@@ -164,23 +164,23 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
             <p :class="['ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:font-semibold', tab.type === 'heading' ? 'ag:text-xs ag:uppercase ag:tracking-wider ag:text-slate-500' : 'ag:text-[15px] ag:text-slate-800']">
               {{ tab.label }}
               <AgBadge>{{ typeLabels[tab.type] }}</AgBadge>
-              <AgBadge v-if="tab.parent" tone="neutral">{{ __('Inside', 'wc-account-genius') }}: {{ labelOf(tab.parent) }}</AgBadge>
+              <AgBadge v-if="tab.parent" tone="neutral">{{ __('Inside') }}: {{ labelOf(tab.parent) }}</AgBadge>
               <AgBadge v-if="tab.badge" tone="info">{{ tab.badge }}</AgBadge>
-              <AgBadge v-if="tab.count" tone="neutral">{{ __('Counter', 'wc-account-genius') }}: {{ sourceLabel(tab.count) }}</AgBadge>
-              <AgBadge v-if="tab.condition" tone="warning">{{ __('Conditional', 'wc-account-genius') }}</AgBadge>
+              <AgBadge v-if="tab.count" tone="neutral">{{ __('Counter') }}: {{ sourceLabel(tab.count) }}</AgBadge>
+              <AgBadge v-if="tab.condition" tone="warning">{{ __('Conditional') }}</AgBadge>
               <AgBadge v-if="tab.native" tone="info">WooCommerce</AgBadge>
-              <AgBadge v-if="tab.legacy_icon" tone="warning">{{ __('Review icon', 'wc-account-genius') }}</AgBadge>
-              <AgBadge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles', 'wc-account-genius') }}</AgBadge>
+              <AgBadge v-if="tab.legacy_icon" tone="warning">{{ __('Review icon') }}</AgBadge>
+              <AgBadge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles') }}</AgBadge>
             </p>
-            <p v-if="tab.type === 'heading'" class="ag:truncate ag:text-xs ag:text-muted">{{ __('The tabs below, up to the next group title, form this group.', 'wc-account-genius') }}</p>
+            <p v-if="tab.type === 'heading'" class="ag:truncate ag:text-xs ag:text-muted">{{ __('The tabs below, up to the next group title, form this group.') }}</p>
             <p v-else class="ag:truncate ag:text-xs ag:text-muted">{{ tab.type === 'link' ? tab.url : tab.endpoint === 'dashboard' ? '/' : `/${tab.type === 'endpoint' ? tab.endpoint : tab.id}` }}</p>
           </div>
           <div class="ag:flex ag:items-center ag:gap-1">
-            <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up', 'wc-account-genius')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
-            <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down', 'wc-account-genius')" size="sm" :disabled="index === tabs.length - 1" @click="move(index, index + 1)" />
-            <AgSwitch v-model="tab.enabled" :label="__('Visible', 'wc-account-genius')" class="ag:mx-2" />
-            <AgIconButton icon="edit" :label="__('Edit', 'wc-account-genius')" size="sm" @click="edit(tab)" />
-            <AgIconButton v-if="!tab.native" icon="trash" :label="__('Remove', 'wc-account-genius')" size="sm" @click="removing = tab" />
+            <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
+            <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === tabs.length - 1" @click="move(index, index + 1)" />
+            <AgSwitch v-model="tab.enabled" :label="__('Visible')" class="ag:mx-2" />
+            <AgIconButton icon="edit" :label="__('Edit')" size="sm" @click="edit(tab)" />
+            <AgIconButton v-if="!tab.native" icon="trash" :label="__('Remove')" size="sm" @click="removing = tab" />
           </div>
         </li>
       </ul>
@@ -200,10 +200,10 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
 
     <AgConfirmDialog
       :open="removing !== null"
-      :title="__('Remove this tab?', 'wc-account-genius')"
+      :title="__('Remove this tab?')"
       :message="removing?.label"
       danger
-      :confirm-label="__('Remove', 'wc-account-genius')"
+      :confirm-label="__('Remove')"
       @update:open="!$event && (removing = null)"
       @confirm="remove(removing?.id ?? ''); removing = null"
     />

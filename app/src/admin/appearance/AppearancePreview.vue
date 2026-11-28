@@ -121,22 +121,22 @@ defineExpose({ reload: load });
   <div class="ag:relative ag:flex ag:h-full ag:min-h-0 ag:justify-center ag:overflow-auto ag:bg-surface-muted ag:p-3" data-ag-preview>
     <iframe
       ref="frame"
-      :title="__('Customer panel preview', 'wc-account-genius')"
+      :title="__('Customer panel preview')"
       :style="{ width, maxWidth: '100%' }"
       class="ag:h-full ag:min-h-[480px] ag:shrink-0 ag:rounded-card ag:border ag:border-border ag:bg-white ag:transition-[width] ag:duration-300"
     />
 
     <div v-if="!ready && !failed" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:gap-3 ag:bg-surface-muted/80 ag:text-sm ag:text-muted">
       <AgSpinner :size="20" />
-      {{ __('Loading the preview…', 'wc-account-genius') }}
+      {{ __('Loading the preview…') }}
     </div>
 
     <div v-if="failed" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:p-6">
-      <AgNotice tone="warning" :title="__('The preview did not load', 'wc-account-genius')" class="ag:max-w-md">
-        <p>{{ __('The My Account page could not be shown here. A security plugin, a redirect or a page cache may block it.', 'wc-account-genius') }}</p>
+      <AgNotice tone="warning" :title="__('The preview did not load')" class="ag:max-w-md">
+        <p>{{ __('The My Account page could not be shown here. A security plugin, a redirect or a page cache may block it.') }}</p>
         <div class="ag:mt-3 ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton size="sm" variant="outline" icon="refresh-cw" @click="load">{{ __('Try again', 'wc-account-genius') }}</AgButton>
-          <AgButton size="sm" variant="ghost" icon-end="arrow-up-right" :href="url" target="_blank">{{ __('Open in a new tab', 'wc-account-genius') }}</AgButton>
+          <AgButton size="sm" variant="outline" icon="refresh-cw" @click="load">{{ __('Try again') }}</AgButton>
+          <AgButton size="sm" variant="ghost" icon-end="arrow-up-right" :href="url" target="_blank">{{ __('Open in a new tab') }}</AgButton>
         </div>
       </AgNotice>
     </div>

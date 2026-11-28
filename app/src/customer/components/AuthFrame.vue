@@ -19,7 +19,7 @@ const plain = useAuthPlain();
   <component :is="plain ? 'div' : AgCard" data-ag-component="auth-frame">
     <div :class="['ag:flex ag:flex-col', plain ? 'ag:gap-8' : 'ag:gap-6']">
       <header>
-        <p v-if="plain" class="ag:mb-3 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.2em] ag:text-primary">{{ __('Customer area', 'wc-account-genius') }}</p>
+        <p v-if="plain" class="ag:mb-3 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.2em] ag:text-primary">{{ __('Customer area') }}</p>
         <h1
           :class="[
             'ag:leading-tight ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight)',

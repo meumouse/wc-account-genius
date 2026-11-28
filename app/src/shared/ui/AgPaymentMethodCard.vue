@@ -49,10 +49,10 @@ const card = computed(() => Boolean(props.method.last4));
       <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:font-medium ag:text-text">
         <span class="ag:capitalize">{{ method.brand || method.label }}</span>
         <span v-if="method.last4" class="ag:font-mono ag:text-sm ag:text-muted">•••• {{ method.last4 }}</span>
-        <AgBadge v-if="method.is_default" tone="success">{{ __('Default', 'wc-account-genius') }}</AgBadge>
+        <AgBadge v-if="method.is_default" tone="success">{{ __('Default') }}</AgBadge>
       </p>
       <p class="ag:text-xs ag:text-muted">
-        {{ method.gateway }}<template v-if="method.expires"> · {{ sprintf(__('Expires %s', 'wc-account-genius'), method.expires) }}</template>
+        {{ method.gateway }}<template v-if="method.expires"> · {{ sprintf(__('Expires %s'), method.expires) }}</template>
       </p>
     </div>
     <div class="ag:flex ag:items-center ag:gap-1"><slot name="actions" /></div>

@@ -31,7 +31,7 @@ function take(files: FileList | null | undefined): void {
   }
 
   if (props.maxBytes > 0 && file.size > props.maxBytes) {
-    emit('error', sprintf(__('The file is larger than %s KB.', 'wc-account-genius'), Math.round(props.maxBytes / 1024)));
+    emit('error', sprintf(__('The file is larger than %s KB.'), Math.round(props.maxBytes / 1024)));
 
     return;
   }
@@ -74,7 +74,7 @@ function onDrop(event: DragEvent): void {
     @drop.prevent="onDrop"
   >
     <AgIcon icon="arrow-out-up-square-half" :size="28" class="ag:text-muted" />
-    <span class="ag:text-sm ag:font-medium ag:text-text"><slot>{{ __('Choose a file or drag it here', 'wc-account-genius') }}</slot></span>
+    <span class="ag:text-sm ag:font-medium ag:text-text"><slot>{{ __('Choose a file or drag it here') }}</slot></span>
     <span v-if="hint" class="ag:text-xs ag:text-muted">{{ hint }}</span>
     <input :id="id" type="file" class="ag:sr-only" :accept="accept" :disabled="disabled" @change="take(($event.target as HTMLInputElement).files); ($event.target as HTMLInputElement).value = ''" />
   </label>

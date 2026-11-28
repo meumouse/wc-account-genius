@@ -45,7 +45,7 @@ function resetComponent(): void {
 <template>
   <div v-if="store.values" class="ag:flex ag:flex-col ag:gap-3" data-ag-panel="components">
     <template v-if="!component">
-      <p class="ag:text-xs ag:text-muted">{{ __('Pick a component, or turn on "Select in preview" and click it in the preview.', 'wc-account-genius') }}</p>
+      <p class="ag:text-xs ag:text-muted">{{ __('Pick a component, or turn on "Select in preview" and click it in the preview.') }}</p>
       <ul class="ag:flex ag:flex-col ag:gap-1">
         <li v-for="item in store.payload?.components ?? []" :key="item.id">
           <button
@@ -65,12 +65,12 @@ function resetComponent(): void {
 
     <template v-else>
       <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
-        <AgButton variant="ghost" size="sm" icon="chevron-left" @click="selected = ''">{{ __('Components', 'wc-account-genius') }}</AgButton>
-        <AgButton v-if="overrides(component.id)" variant="ghost" size="sm" icon="refresh-cw" @click="resetComponent">{{ __('Reset', 'wc-account-genius') }}</AgButton>
+        <AgButton variant="ghost" size="sm" icon="chevron-left" @click="selected = ''">{{ __('Components') }}</AgButton>
+        <AgButton v-if="overrides(component.id)" variant="ghost" size="sm" icon="refresh-cw" @click="resetComponent">{{ __('Reset') }}</AgButton>
       </div>
       <div>
         <h3 class="ag:text-base ag:font-semibold ag:text-text">{{ component.label }}</h3>
-        <p class="ag:text-xs ag:text-muted">{{ sprintf(__('%d properties, outlined in the preview.', 'wc-account-genius'), component.properties.length) }}</p>
+        <p class="ag:text-xs ag:text-muted">{{ sprintf(__('%d properties, outlined in the preview.'), component.properties.length) }}</p>
       </div>
       <div class="ag:divide-y ag:divide-border">
         <TokenControl

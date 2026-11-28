@@ -20,11 +20,11 @@ const icon = computed(() => ({ mobile: 'mobile', tablet: 'tablet' })[props.devic
     </span>
     <div class="ag:min-w-0 ag:flex-1">
       <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-sm ag:font-medium ag:text-text">
-        {{ sprintf(__('%1$s on %2$s', 'wc-account-genius'), browser, os) }}
-        <AgBadge v-if="current" tone="success">{{ __('This device', 'wc-account-genius') }}</AgBadge>
+        {{ sprintf(__('%1$s on %2$s'), browser, os) }}
+        <AgBadge v-if="current" tone="success">{{ __('This device') }}</AgBadge>
       </p>
       <p class="ag:text-xs ag:text-muted">
-        <template v-if="login">{{ sprintf(__('Signed in on %s', 'wc-account-genius'), login) }}</template>
+        <template v-if="login">{{ sprintf(__('Signed in on %s'), login) }}</template>
         <template v-if="ip"> · {{ ip }}</template>
       </p>
     </div>

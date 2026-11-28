@@ -27,7 +27,7 @@ export const previewTransport: Transport | undefined = preview
       const [route, search = ''] = path.replace(/^\/+/, '').split('?');
 
       if (method !== 'GET') {
-        throw new ApiError(__('Changes are disabled in the preview.', 'wc-account-genius'), 'account_genius_preview', 403);
+        throw new ApiError(__('Changes are disabled in the preview.'), 'account_genius_preview', 403);
       }
 
       if (route.startsWith('customer/tabs/')) {
@@ -35,7 +35,7 @@ export const previewTransport: Transport | undefined = preview
       }
 
       if (!(route in preview.data.routes)) {
-        throw new ApiError(__('This screen has no sample data in the preview.', 'wc-account-genius'), 'account_genius_not_found', 404);
+        throw new ApiError(__('This screen has no sample data in the preview.'), 'account_genius_not_found', 404);
       }
 
       const data = preview.data.routes[route];
@@ -92,9 +92,9 @@ export function setupPreview(router: Router, session: ReturnType<typeof useSessi
     const options = keepOpen ? { timeout: 0 } : {};
 
     samples = [
-      toasts.success(__('Account details changed successfully.', 'wc-account-genius'), options),
-      toasts.info(__('Changes are disabled in the preview.', 'wc-account-genius'), options),
-      toasts.error(__('Passwords do not match.', 'wc-account-genius'), options),
+      toasts.success(__('Account details changed successfully.'), options),
+      toasts.info(__('Changes are disabled in the preview.'), options),
+      toasts.error(__('Passwords do not match.'), options),
     ];
   };
 

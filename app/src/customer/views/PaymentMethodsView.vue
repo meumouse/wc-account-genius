@@ -31,7 +31,7 @@ async function run(id: number, task: () => Promise<NonNullable<typeof data.value
   }
 }
 
-const makeDefault = (method: PaymentMethod) => run(method.id, () => customerApi.defaultPaymentMethod(method.id), __('This payment method was successfully set as your default.', 'wc-account-genius'));
+const makeDefault = (method: PaymentMethod) => run(method.id, () => customerApi.defaultPaymentMethod(method.id), __('This payment method was successfully set as your default.'));
 
 async function remove(): Promise<void> {
   const method = removing.value;
@@ -39,26 +39,26 @@ async function remove(): Promise<void> {
   removing.value = null;
 
   if (method) {
-    await run(method.id, () => customerApi.deletePaymentMethod(method.id), __('Payment method deleted.', 'wc-account-genius'));
+    await run(method.id, () => customerApi.deletePaymentMethod(method.id), __('Payment method deleted.'));
   }
 }
 </script>
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="payment-methods">
-    <AgPageHeader :title="__('Payment methods', 'wc-account-genius')">
+    <AgPageHeader :title="__('Payment methods')">
       <template v-if="data?.can_add" #actions>
-        <AgButton :href="data.add_url" icon="plus" size="sm">{{ __('Add payment method', 'wc-account-genius') }}</AgButton>
+        <AgButton :href="data.add_url" icon="plus" size="sm">{{ __('Add payment method') }}</AgButton>
       </template>
     </AgPageHeader>
 
     <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
-      <AgEmptyState v-if="data && data.methods.length === 0" icon="credit-card" :title="__('No saved methods found.', 'wc-account-genius')" />
+      <AgEmptyState v-if="data && data.methods.length === 0" icon="credit-card" :title="__('No saved methods found.')" />
       <div v-else-if="data" class="ag:flex ag:flex-col ag:gap-3">
         <AgPaymentMethodCard v-for="method in data.methods" :key="method.id" :method="method">
           <template #actions>
-            <AgButton v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default', 'wc-account-genius') }}</AgButton>
-            <AgButton variant="ghost" size="sm" icon="trash" :disabled="busy === method.id" @click="removing = method">{{ __('Delete', 'wc-account-genius') }}</AgButton>
+            <AgButton v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default') }}</AgButton>
+            <AgButton variant="ghost" size="sm" icon="trash" :disabled="busy === method.id" @click="removing = method">{{ __('Delete') }}</AgButton>
           </template>
         </AgPaymentMethodCard>
       </div>
@@ -66,10 +66,10 @@ async function remove(): Promise<void> {
 
     <AgConfirmDialog
       :open="removing !== null"
-      :title="__('Delete this payment method?', 'wc-account-genius')"
+      :title="__('Delete this payment method?')"
       :message="removing ? `${removing.brand || removing.label} ${removing.last4 ? '•••• ' + removing.last4 : ''}` : ''"
       danger
-      :confirm-label="__('Delete', 'wc-account-genius')"
+      :confirm-label="__('Delete')"
       @update:open="!$event && (removing = null)"
       @confirm="remove"
     />

@@ -22,7 +22,7 @@ export function usePageTrail() {
     }
 
     const home = tree.value.find((item) => item.id === 'dashboard');
-    const items: BreadcrumbItem[] = [{ label: home?.label ?? __('Dashboard', 'wc-account-genius'), to: '/' }];
+    const items: BreadcrumbItem[] = [{ label: home?.label ?? __('Dashboard'), to: '/' }];
     const link = (item: { label: string; to?: string; href?: string }): BreadcrumbItem => ({ label: item.label, to: item.to, href: item.href, current: Boolean(item.to) && item.to === route.path });
 
     for (const item of tree.value) {

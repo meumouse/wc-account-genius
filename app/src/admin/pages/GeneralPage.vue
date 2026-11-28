@@ -24,7 +24,7 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
 
   try {
     await store.setModule(module.id, enabled);
-    toasts.success(enabled ? sprintf(__('%s enabled.', 'wc-account-genius'), module.label) : sprintf(__('%s disabled.', 'wc-account-genius'), module.label));
+    toasts.success(enabled ? sprintf(__('%s enabled.'), module.label) : sprintf(__('%s disabled.'), module.label));
   } catch (error) {
     toasts.error(error instanceof Error ? error.message : String(error));
   } finally {
@@ -35,13 +35,13 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-12">
-    <AgNotice v-if="migration?.unmapped_icons?.length" tone="info" :title="__('Your version 2 settings were imported', 'wc-account-genius')">
-      {{ __('Some tab icons had no match in the new icon library and now use a placeholder. Review them on the Navigation screen.', 'wc-account-genius') }}
+    <AgNotice v-if="migration?.unmapped_icons?.length" tone="info" :title="__('Your version 2 settings were imported')">
+      {{ __('Some tab icons had no match in the new icon library and now use a placeholder. Review them on the Navigation screen.') }}
     </AgNotice>
 
-    <ModuleSettingsCard module="general" :exclude-sections="['tools']" :title="__('Customer panel', 'wc-account-genius')" :description="__('Where and how the panel replaces the My Account page.', 'wc-account-genius')" />
+    <ModuleSettingsCard module="general" :exclude-sections="['tools']" :title="__('Customer panel')" :description="__('Where and how the panel replaces the My Account page.')" />
 
-    <SectionCard v-if="optional.length" plain :title="__('Features', 'wc-account-genius')" :description="__('Turn optional features on or off.', 'wc-account-genius')">
+    <SectionCard v-if="optional.length" plain :title="__('Features')" :description="__('Turn optional features on or off.')">
       <ul class="ag:grid ag:gap-3 ag:@3xl:grid-cols-2">
         <li v-for="module in optional" :key="module.id" class="ag:flex ag:items-center ag:gap-4 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:p-4">
           <span class="ag:flex ag:size-11 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
@@ -50,8 +50,8 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
           <div class="ag:min-w-0 ag:flex-1">
             <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-[15px] ag:font-semibold ag:text-slate-800">
               {{ module.label }}
-              <AgBadge v-if="module.status === 'unavailable'" tone="warning">{{ __('Unavailable', 'wc-account-genius') }}</AgBadge>
-              <AgBadge v-else-if="module.status === 'error'" tone="danger">{{ __('Error', 'wc-account-genius') }}</AgBadge>
+              <AgBadge v-if="module.status === 'unavailable'" tone="warning">{{ __('Unavailable') }}</AgBadge>
+              <AgBadge v-else-if="module.status === 'error'" tone="danger">{{ __('Error') }}</AgBadge>
             </p>
             <p class="ag:mt-0.5 ag:text-[13px] ag:leading-5 ag:text-slate-500">{{ module.unavailable_reason || module.error || module.description }}</p>
           </div>

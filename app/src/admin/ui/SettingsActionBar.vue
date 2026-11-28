@@ -24,9 +24,9 @@ defineEmits<{ save: []; discard: [] }>();
     data-ag-component="admin-action-bar"
   >
     <AgButton size="lg" icon="save" :loading="saving" :disabled="!dirty" @click="$emit('save')">
-      {{ saveLabel ?? __('Save changes', 'wc-account-genius') }}
+      {{ saveLabel ?? __('Save changes') }}
     </AgButton>
-    <AgButton v-if="dirty && !saving" variant="ghost" size="lg" @click="$emit('discard')">{{ __('Discard changes', 'wc-account-genius') }}</AgButton>
-    <span v-if="dirty" class="ag:text-sm ag:text-slate-500" role="status">{{ __('You have unsaved changes.', 'wc-account-genius') }}</span>
+    <AgButton v-if="dirty && !saving" variant="ghost" size="lg" @click="$emit('discard')">{{ __('Discard changes') }}</AgButton>
+    <span v-if="dirty" class="ag:text-sm ag:text-slate-500" role="status">{{ __('You have unsaved changes.') }}</span>
   </div>
 </template>

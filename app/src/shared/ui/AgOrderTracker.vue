@@ -17,7 +17,7 @@ const stopped = computed(() => ['cancelled', 'refunded', 'failed'].includes(prop
 
 <template>
   <div class="ag:@container" data-ag-component="order-tracker">
-    <ol class="ag:flex ag:flex-col ag:gap-0 ag:@xl:flex-row" :aria-label="__('Order progress', 'wc-account-genius')">
+    <ol class="ag:flex ag:flex-col ag:gap-0 ag:@xl:flex-row" :aria-label="__('Order progress')">
       <li
         v-for="(step, index) in tracker.steps"
         :key="step.key"

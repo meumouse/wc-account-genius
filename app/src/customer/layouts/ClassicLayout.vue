@@ -52,7 +52,7 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
       data-ag-component="panel-shell"
     >
       <aside
-        :aria-label="__('Account navigation', 'wc-account-genius')"
+        :aria-label="__('Account navigation')"
         :class="['ag:flex ag:min-w-0 ag:flex-col ag:gap-4 ag:@3xl:sticky ag:@3xl:top-[calc(var(--wp-admin--admin-bar--height,0px)+var(--ag-panel-sticky-offset))]', position === 'right' ? 'ag:@3xl:order-2' : '']"
       >
         <div
@@ -71,7 +71,7 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
             <div class="ag:p-4 ag:@3xl:hidden"><ProfileSummary compact /></div>
           </template>
           <div :class="['ag:hidden ag:@3xl:block', variant === 'divided' ? (session.layout.show_user_card ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : '') : 'ag:p-3']">
-            <AgNavMenu :items="tree" :active-id="activeId" :variant="variant" :label="__('Account', 'wc-account-genius')" />
+            <AgNavMenu :items="tree" :active-id="activeId" :variant="variant" :label="__('Account')" />
           </div>
         </div>
         <MobileNav />

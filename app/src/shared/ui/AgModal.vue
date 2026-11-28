@@ -53,7 +53,7 @@ const { onKeydown } = useFocusTrap(open, dialog, close);
           <h2 :id="`${id}-title`" class="ag:text-lg ag:text-text ag:font-(--ag-heading-weight)">{{ title }}</h2>
           <p v-if="description" :id="`${id}-description`" class="ag:mt-1 ag:text-sm ag:text-muted">{{ description }}</p>
         </div>
-        <AgIconButton v-if="!persistent" icon="x" :label="__('Close', 'wc-account-genius')" size="sm" class="ag:-m-1" @click="close" />
+        <AgIconButton v-if="!persistent" icon="x" :label="__('Close')" size="sm" class="ag:-m-1" @click="close" />
       </header>
       <div class="ag:overflow-y-auto ag:px-5 ag:pb-5"><slot /></div>
       <footer v-if="$slots.footer" class="ag:flex ag:flex-wrap ag:justify-end ag:gap-2 ag:border-t ag:border-border ag:px-5 ag:py-4">

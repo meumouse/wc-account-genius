@@ -59,7 +59,7 @@ async function save(notify = true): Promise<boolean> {
     await store.saveSettings(props.module, values.value);
 
     if (notify) {
-      toasts.success(__('Settings saved.', 'wc-account-genius'));
+      toasts.success(__('Settings saved.'));
     }
 
     return true;
@@ -85,9 +85,9 @@ const inShell = useScreenForm({ dirty, save: () => save(false), discard });
   <SectionCard v-if="schema" :title="title" :description="description" :plain="inShell">
     <SchemaForm v-model="values" :schema="schema" :errors="errors" />
     <template v-if="!inShell" #footer>
-      <span v-if="dirty" class="ag:mr-auto ag:text-xs ag:text-muted">{{ __('You have unsaved changes.', 'wc-account-genius') }}</span>
-      <AgButton variant="ghost" :disabled="!dirty || saving" @click="discard">{{ __('Discard', 'wc-account-genius') }}</AgButton>
-      <AgButton :disabled="!dirty" :loading="saving" @click="save()">{{ __('Save changes', 'wc-account-genius') }}</AgButton>
+      <span v-if="dirty" class="ag:mr-auto ag:text-xs ag:text-muted">{{ __('You have unsaved changes.') }}</span>
+      <AgButton variant="ghost" :disabled="!dirty || saving" @click="discard">{{ __('Discard') }}</AgButton>
+      <AgButton :disabled="!dirty" :loading="saving" @click="save()">{{ __('Save changes') }}</AgButton>
     </template>
   </SectionCard>
 </template>

@@ -64,9 +64,9 @@ async function importSettings(file: File): Promise<void> {
   try {
     report.value = await adminApi.importSettings(JSON.parse(await file.text()));
     await store.load();
-    toasts.success(__('Import finished.', 'wc-account-genius'));
+    toasts.success(__('Import finished.'));
   } catch (error) {
-    toasts.error(error instanceof SyntaxError ? __('The file is not valid JSON.', 'wc-account-genius') : error instanceof Error ? error.message : String(error));
+    toasts.error(error instanceof SyntaxError ? __('The file is not valid JSON.') : error instanceof Error ? error.message : String(error));
   } finally {
     busy.value = '';
   }
@@ -79,7 +79,7 @@ async function reset(): Promise<void> {
     await adminApi.reset(scope.value);
     confirming.value = false;
     await store.load();
-    toasts.success(__('Reset done.', 'wc-account-genius'));
+    toasts.success(__('Reset done.'));
   } catch (error) {
     toasts.error(error instanceof Error ? error.message : String(error));
   } finally {
@@ -92,7 +92,7 @@ async function setDeleteData(enabled: boolean): Promise<void> {
 
   try {
     await store.saveSettings('general', { ...store.values('general'), delete_data_on_uninstall: enabled });
-    toasts.success(enabled ? __('The data will be deleted with the plugin.', 'wc-account-genius') : __('The data will be kept when the plugin is deleted.', 'wc-account-genius'));
+    toasts.success(enabled ? __('The data will be deleted with the plugin.') : __('The data will be kept when the plugin is deleted.'));
   } catch (error) {
     toasts.error(error instanceof Error ? error.message : String(error));
   } finally {
@@ -103,10 +103,10 @@ async function setDeleteData(enabled: boolean): Promise<void> {
 async function copyStatus(): Promise<void> {
   try {
     await navigator.clipboard.writeText((status.value ?? []).map((row) => `${row.label}: ${row.value}`).join('\n'));
-    toasts.success(__('Copied to the clipboard.', 'wc-account-genius'));
+    toasts.success(__('Copied to the clipboard.'));
   } catch {
     // No clipboard access (insecure origin, denied permission): the rows stay on screen to copy by hand.
-    toasts.error(__('The browser did not allow copying. Select the rows and copy them by hand.', 'wc-account-genius'));
+    toasts.error(__('The browser did not allow copying. Select the rows and copy them by hand.'));
   }
 }
 </script>
@@ -116,24 +116,24 @@ async function copyStatus(): Promise<void> {
   <div>
     <div class="ag:divide-y ag:divide-slate-100">
       <FieldRow
-        :label="__('Export settings', 'wc-account-genius')"
-        :description="__('Download the settings, features, navigation and appearance as JSON, to move them to another site.', 'wc-account-genius')"
+        :label="__('Export settings')"
+        :description="__('Download the settings, features, navigation and appearance as JSON, to move them to another site.')"
       >
         <div>
-          <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings', 'wc-account-genius') }}</AgButton>
+          <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings') }}</AgButton>
         </div>
       </FieldRow>
 
       <FieldRow
-        :label="__('Import settings', 'wc-account-genius')"
-        :description="__('Load a file exported from another site. The parts it contains replace the current ones.', 'wc-account-genius')"
+        :label="__('Import settings')"
+        :description="__('Load a file exported from another site. The parts it contains replace the current ones.')"
       >
         <div>
-          <FileButton accept="application/json,.json" icon="arrow-out-up-square-half" :loading="busy === 'import'" @select="importSettings">{{ __('Choose a file', 'wc-account-genius') }}</FileButton>
+          <FileButton accept="application/json,.json" icon="arrow-out-up-square-half" :loading="busy === 'import'" @select="importSettings">{{ __('Choose a file') }}</FileButton>
         </div>
         <AgNotice v-if="report" :tone="Object.keys(report.errors).length ? 'warning' : 'success'">
-          {{ __('Imported:', 'wc-account-genius') }} {{ report.imported.join(', ') || '—' }}
-          <span v-if="Object.keys(report.errors).length"><br />{{ __('Skipped (invalid):', 'wc-account-genius') }} {{ Object.keys(report.errors).join(', ') }}</span>
+          {{ __('Imported:') }} {{ report.imported.join(', ') || '—' }}
+          <span v-if="Object.keys(report.errors).length"><br />{{ __('Skipped (invalid):') }} {{ Object.keys(report.errors).join(', ') }}</span>
         </AgNotice>
       </FieldRow>
     </div>
@@ -141,25 +141,25 @@ async function copyStatus(): Promise<void> {
     <!-- Danger zone: actions that remove data. -->
     <div class="ag:mt-8 ag:divide-y ag:divide-red-100 ag:rounded-lg ag:border ag:border-red-200 ag:bg-red-50/40 ag:p-6">
       <FieldRow
-        :label="__('Reset settings', 'wc-account-genius')"
-        :description="__('Go back to the default configuration of the part you choose. This cannot be undone.', 'wc-account-genius')"
+        :label="__('Reset settings')"
+        :description="__('Go back to the default configuration of the part you choose. This cannot be undone.')"
        
       >
         <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
           <div class="ag:min-w-48 ag:flex-1">
             <AgSelect
               v-model="scope"
-              :aria-label="__('What to reset', 'wc-account-genius')"
+              :aria-label="__('What to reset')"
               :options="[
-                { value: 'all', label: __('Everything', 'wc-account-genius') },
-                { value: 'settings', label: __('Settings', 'wc-account-genius') },
-                { value: 'modules', label: __('Features', 'wc-account-genius') },
-                { value: 'tabs', label: __('Navigation', 'wc-account-genius') },
-                { value: 'appearance', label: __('Appearance', 'wc-account-genius') },
+                { value: 'all', label: __('Everything') },
+                { value: 'settings', label: __('Settings') },
+                { value: 'modules', label: __('Features') },
+                { value: 'tabs', label: __('Navigation') },
+                { value: 'appearance', label: __('Appearance') },
               ]"
             />
           </div>
-          <AgButton variant="danger" :loading="busy === 'reset'" @click="confirming = true">{{ __('Reset', 'wc-account-genius') }}</AgButton>
+          <AgButton variant="danger" :loading="busy === 'reset'" @click="confirming = true">{{ __('Reset') }}</AgButton>
         </div>
       </FieldRow>
 
@@ -169,9 +169,9 @@ async function copyStatus(): Promise<void> {
     </div>
 
     <div class="ag:mt-6 ag:border-t ag:border-slate-100 ag:pt-8">
-      <SectionCard :title="__('System status', 'wc-account-genius')" :description="__('The environment Account Genius runs in.', 'wc-account-genius')" flush>
+      <SectionCard :title="__('System status')" :description="__('The environment Account Genius runs in.')" flush>
         <template #actions>
-          <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy', 'wc-account-genius') }}</AgButton>
+          <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy') }}</AgButton>
         </template>
         <div v-if="!status" class="ag:grid ag:gap-2 ag:px-5 ag:pb-5"><AgSkeleton v-for="n in 6" :key="n" /></div>
         <dl v-else class="ag:divide-y ag:divide-slate-100 ag:border-t ag:border-slate-200">
@@ -179,7 +179,7 @@ async function copyStatus(): Promise<void> {
             <dt class="ag:text-slate-500">{{ row.label }}</dt>
             <dd class="ag:flex ag:items-center ag:gap-2 ag:text-right ag:font-medium ag:text-slate-800">
               {{ row.value }}
-              <AgBadge v-if="row.status !== 'ok'" :tone="row.status === 'error' ? 'danger' : 'warning'">{{ row.status === 'error' ? __('Problem', 'wc-account-genius') : __('Check', 'wc-account-genius') }}</AgBadge>
+              <AgBadge v-if="row.status !== 'ok'" :tone="row.status === 'error' ? 'danger' : 'warning'">{{ row.status === 'error' ? __('Problem') : __('Check') }}</AgBadge>
             </dd>
           </div>
         </dl>
@@ -188,11 +188,11 @@ async function copyStatus(): Promise<void> {
 
     <AgConfirmDialog
       v-model:open="confirming"
-      :title="__('Reset the configuration?', 'wc-account-genius')"
-      :message="__('This cannot be undone. Export your settings first if you may need them.', 'wc-account-genius')"
+      :title="__('Reset the configuration?')"
+      :message="__('This cannot be undone. Export your settings first if you may need them.')"
       danger
       :loading="busy === 'reset'"
-      :confirm-label="__('Reset', 'wc-account-genius')"
+      :confirm-label="__('Reset')"
       @confirm="reset"
     />
   </div>

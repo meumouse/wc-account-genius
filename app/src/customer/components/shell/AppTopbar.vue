@@ -36,7 +36,7 @@ const cartCount = computed(() => session.boot.cart?.count ?? 0);
       icon="menu"
       variant="outline"
       class="ag:max-sm:size-10"
-      :label="__('Show or hide the navigation', 'wc-account-genius')"
+      :label="__('Show or hide the navigation')"
       :aria-expanded="navigationOpen"
       data-ag-action="toggle-navigation"
       @click="$emit('toggle-navigation')"
@@ -51,14 +51,14 @@ const cartCount = computed(() => session.boot.cart?.count ?? 0);
       <!-- Components set their own display: the wrappers decide which version shows. -->
       <template v-if="session.layout.show_store_link">
         <span class="ag:hidden ag:lg:contents">
-          <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">{{ __('Back to store', 'wc-account-genius') }}</AgButton>
+          <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">{{ __('Back to store') }}</AgButton>
         </span>
         <span class="ag:contents ag:lg:hidden">
-          <AgIconButton :href="session.boot.urls.shop" icon="store" variant="outline" round class="ag:max-sm:size-10" :label="__('Back to store', 'wc-account-genius')" />
+          <AgIconButton :href="session.boot.urls.shop" icon="store" variant="outline" round class="ag:max-sm:size-10" :label="__('Back to store')" />
         </span>
       </template>
       <span v-if="session.layout.topbar_cart !== false && session.boot.urls.cart" class="ag:relative ag:inline-flex">
-        <AgIconButton :href="session.boot.urls.cart" icon="cart" variant="outline" round class="ag:max-sm:size-10" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount, 'wc-account-genius'), cartCount) : __('Cart', 'wc-account-genius')" />
+        <AgIconButton :href="session.boot.urls.cart" icon="cart" variant="outline" round class="ag:max-sm:size-10" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount), cartCount) : __('Cart')" />
         <span v-if="cartCount" aria-hidden="true" class="ag:pointer-events-none ag:absolute ag:-right-1 ag:-top-1 ag:flex ag:h-4.5 ag:min-w-4.5 ag:items-center ag:justify-center ag:rounded-full ag:bg-primary ag:px-1 ag:text-[10px] ag:font-semibold ag:text-primary-contrast">{{ cartCount > 99 ? '99+' : cartCount }}</span>
       </span>
       <ColorSchemeToggle v-if="session.layout.topbar_theme_toggle" class="ag:max-sm:size-10" />

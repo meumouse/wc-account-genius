@@ -11,9 +11,9 @@ const icon = computed(() => ({ light: 'sun', dark: 'moon', auto: 'contrast' })[s
 const label = computed(
   () =>
     ({
-      light: __('Light theme (switch to dark)', 'wc-account-genius'),
-      dark: __('Dark theme (switch to automatic)', 'wc-account-genius'),
-      auto: __('Automatic theme (switch to light)', 'wc-account-genius'),
+      light: __('Light theme (switch to dark)'),
+      dark: __('Dark theme (switch to automatic)'),
+      auto: __('Automatic theme (switch to light)'),
     })[scheme.value],
 );
 </script>

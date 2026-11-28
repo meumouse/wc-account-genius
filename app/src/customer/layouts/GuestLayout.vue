@@ -22,7 +22,7 @@ import { useSession } from '../stores/session';
 const session = useSession();
 const split = computed(() => session.mode === 'canvas' && session.layout.auth_layout !== 'centered');
 const title = computed(() => session.layout.auth_title || session.boot.store.name);
-const text = computed(() => session.layout.auth_text || __('Track your orders, download your files and manage your account in one place.', 'wc-account-genius'));
+const text = computed(() => session.layout.auth_text || __('Track your orders, download your files and manage your account in one place.'));
 const image = computed(() => session.boot.store.auth_image ?? '');
 /** Over a photo, only the merchant's own words show (as a caption). */
 const caption = computed(() => Boolean(session.layout.auth_title || session.layout.auth_text));
@@ -46,7 +46,7 @@ provide(authPlainKey, split);
         <footer class="ag:flex ag:flex-col ag:items-center ag:gap-2 ag:text-center ag:text-xs ag:text-muted">
           <AgLink :href="session.boot.urls.shop" muted>
             <AgIcon icon="chevron-left" :size="16" />
-            {{ __('Back to store', 'wc-account-genius') }}
+            {{ __('Back to store') }}
           </AgLink>
           <p class="ag:tracking-wide">© {{ session.boot.store.name }} · {{ year }}</p>
         </footer>

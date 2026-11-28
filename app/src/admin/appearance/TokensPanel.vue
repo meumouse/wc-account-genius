@@ -36,9 +36,9 @@ function literal(token: TokenDefinition) {
     <section v-for="group in groups" :key="group.id">
       <div class="ag:mb-1 ag:flex ag:items-center ag:justify-between ag:gap-2">
         <h3 class="ag:text-xs ag:font-semibold ag:tracking-wide ag:text-muted ag:uppercase">{{ group.label }}</h3>
-        <div v-if="group.id === 'colors'" class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Colors to edit', 'wc-account-genius')">
+        <div v-if="group.id === 'colors'" class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Colors to edit')">
           <button
-            v-for="option in [{ value: 'light', label: __('Light', 'wc-account-genius') }, { value: 'dark', label: __('Dark', 'wc-account-genius') }] as const"
+            v-for="option in [{ value: 'light', label: __('Light') }, { value: 'dark', label: __('Dark') }] as const"
             :key="option.value"
             type="button"
             :aria-pressed="scheme === option.value"
@@ -50,7 +50,7 @@ function literal(token: TokenDefinition) {
         </div>
       </div>
       <p v-if="group.id === 'colors' && scheme === 'dark'" class="ag:mb-1 ag:text-xs ag:text-muted">
-        {{ __('Dark colors apply when the color scheme is Dark, or Follow the device on a device in dark mode.', 'wc-account-genius') }}
+        {{ __('Dark colors apply when the color scheme is Dark, or Follow the device on a device in dark mode.') }}
       </p>
       <div class="ag:divide-y ag:divide-border">
         <TokenControl

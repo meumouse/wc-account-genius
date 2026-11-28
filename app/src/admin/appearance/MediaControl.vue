@@ -49,7 +49,7 @@ function choose(): void {
     return;
   }
 
-  const frame = wpMedia({ title: __('Choose an image', 'wc-account-genius'), library: { type: 'image' }, multiple: false, button: { text: __('Use this image', 'wc-account-genius') } });
+  const frame = wpMedia({ title: __('Choose an image'), library: { type: 'image' }, multiple: false, button: { text: __('Use this image') } });
 
   frame.on('select', () => {
     const attachment = frame.state().get('selection').first().toJSON();
@@ -74,8 +74,8 @@ watch(model, (value) => {
       <img v-if="url" :src="url" alt="" class="ag:max-h-full ag:max-w-full ag:object-contain" />
     </div>
     <div class="ag:flex ag:flex-wrap ag:gap-2">
-      <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace', 'wc-account-genius') : __('Choose', 'wc-account-genius') }}</AgButton>
-      <AgButton v-if="model" size="sm" variant="ghost" @click="model = 0">{{ __('Remove', 'wc-account-genius') }}</AgButton>
+      <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : __('Choose') }}</AgButton>
+      <AgButton v-if="model" size="sm" variant="ghost" @click="model = 0">{{ __('Remove') }}</AgButton>
     </div>
   </div>
 </template>

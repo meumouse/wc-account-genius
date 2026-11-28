@@ -8,7 +8,7 @@ const store = useAppearanceStore();
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-3" data-ag-panel="presets">
-    <p class="ag:text-xs ag:text-muted">{{ __('Start from a look, then adjust colors, shapes and components. Applying a preset replaces your current style changes.', 'wc-account-genius') }}</p>
+    <p class="ag:text-xs ag:text-muted">{{ __('Start from a look, then adjust colors, shapes and components. Applying a preset replaces your current style changes.') }}</p>
     <button
       v-for="preset in store.payload?.presets ?? []"
       :key="preset.id"

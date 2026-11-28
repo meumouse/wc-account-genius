@@ -67,7 +67,7 @@ export const customerApi = {
  */
 export async function uploadAvatar(file: File): Promise<{ url: string }> {
   if (isPreview) {
-    throw new Error(__('Changes are disabled in the preview.', 'wc-account-genius'));
+    throw new Error(__('Changes are disabled in the preview.'));
   }
 
   const body = new FormData();

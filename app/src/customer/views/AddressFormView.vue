@@ -32,7 +32,7 @@ const address = ref<Address | null>(null);
 
 const { loading, error, reload } = useResource(async () => apply(await customerApi.address(props.type)), [() => props.type]);
 
-const title = computed(() => (props.type === 'billing' ? __('Billing address', 'wc-account-genius') : __('Shipping address', 'wc-account-genius')));
+const title = computed(() => (props.type === 'billing' ? __('Billing address') : __('Shipping address')));
 const visible = computed(() => (address.value?.fields ?? []).filter((field) => field.type !== 'hidden'));
 
 /** Take the fields; values typed so far win over the saved ones for fields that still exist. */
@@ -79,7 +79,7 @@ async function save(): Promise<void> {
 
   try {
     await customerApi.saveAddress(props.type, values.value);
-    toasts.success(__('Address changed successfully.', 'wc-account-genius'));
+    toasts.success(__('Address changed successfully.'));
     router.push(session.endpointPath('edit-address'));
   } catch (reason) {
     if (reason instanceof ApiError) {
@@ -107,7 +107,7 @@ async function save(): Promise<void> {
                 v-if="field.type === 'select'"
                 v-model="values[field.key]"
                 :options="field.options"
-                :placeholder="field.placeholder || __('Select an option…', 'wc-account-genius')"
+                :placeholder="field.placeholder || __('Select an option…')"
                 @change="onCountry(field)"
               />
               <AgRadioGroup v-else-if="field.type === 'radio'" v-model="values[field.key]" :options="field.options" inline />
@@ -122,8 +122,8 @@ async function save(): Promise<void> {
             </AgFormField>
           </div>
           <div class="ag:flex ag:justify-end ag:gap-2 ag:@2xl:col-span-2">
-            <AgButton variant="ghost" :to="session.endpointPath('edit-address')">{{ __('Cancel', 'wc-account-genius') }}</AgButton>
-            <AgButton type="submit" :loading="saving" :disabled="reloading">{{ __('Save address', 'wc-account-genius') }}</AgButton>
+            <AgButton variant="ghost" :to="session.endpointPath('edit-address')">{{ __('Cancel') }}</AgButton>
+            <AgButton type="submit" :loading="saving" :disabled="reloading">{{ __('Save address') }}</AgButton>
           </div>
         </form>
       </AgCard>

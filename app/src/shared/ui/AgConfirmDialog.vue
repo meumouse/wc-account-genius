@@ -18,9 +18,9 @@ defineEmits<{ confirm: [] }>();
     <p v-if="message" class="ag:text-sm ag:text-muted">{{ message }}</p>
     <slot />
     <template #footer>
-      <AgButton variant="ghost" :disabled="loading" @click="open = false">{{ __('Cancel', 'wc-account-genius') }}</AgButton>
+      <AgButton variant="ghost" :disabled="loading" @click="open = false">{{ __('Cancel') }}</AgButton>
       <AgButton :variant="danger ? 'danger' : 'primary'" :loading="loading" @click="$emit('confirm')">
-        {{ confirmLabel || __('Confirm', 'wc-account-genius') }}
+        {{ confirmLabel || __('Confirm') }}
       </AgButton>
     </template>
   </AgModal>

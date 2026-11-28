@@ -53,8 +53,8 @@ onBeforeUnmount(() => observer?.disconnect());
       <slot />
     </div>
     <div v-if="canPrev || canNext" class="ag:mt-2 ag:flex ag:justify-end ag:gap-1">
-      <AgIconButton icon="chevron-left" size="sm" variant="outline" :label="__('Previous', 'wc-account-genius')" :disabled="!canPrev" @click="scroll(-1)" />
-      <AgIconButton icon="chevron-right" size="sm" variant="outline" :label="__('Next', 'wc-account-genius')" :disabled="!canNext" @click="scroll(1)" />
+      <AgIconButton icon="chevron-left" size="sm" variant="outline" :label="__('Previous')" :disabled="!canPrev" @click="scroll(-1)" />
+      <AgIconButton icon="chevron-right" size="sm" variant="outline" :label="__('Next')" :disabled="!canNext" @click="scroll(1)" />
     </div>
   </div>
 </template>

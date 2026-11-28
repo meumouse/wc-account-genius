@@ -28,15 +28,15 @@ const pages = computed(() => {
 </script>
 
 <template>
-  <nav v-if="totalPages > 1" :aria-label="__('Pagination', 'wc-account-genius')" class="ag:flex ag:items-center ag:justify-center ag:gap-1" data-ag-component="pagination">
-    <AgIconButton icon="chevron-left" :label="__('Previous page', 'wc-account-genius')" size="sm" :disabled="page <= 1" @click="page--" />
+  <nav v-if="totalPages > 1" :aria-label="__('Pagination')" class="ag:flex ag:items-center ag:justify-center ag:gap-1" data-ag-component="pagination">
+    <AgIconButton icon="chevron-left" :label="__('Previous page')" size="sm" :disabled="page <= 1" @click="page--" />
     <template v-for="(n, index) in pages" :key="`${n}-${index}`">
       <span v-if="n === 0" class="ag:px-1 ag:text-muted" aria-hidden="true">…</span>
       <button
         v-else
         type="button"
         :aria-current="n === page ? 'page' : undefined"
-        :aria-label="sprintf(__('Page %d', 'wc-account-genius'), n)"
+        :aria-label="sprintf(__('Page %d'), n)"
         :class="[
           'ag:inline-flex ag:size-8 ag:items-center ag:justify-center ag:rounded-control ag:text-sm ag:transition-colors',
           n === page ? 'ag:bg-primary ag:text-primary-contrast' : 'ag:text-muted ag:hover:bg-surface-muted ag:hover:text-text',
@@ -46,6 +46,6 @@ const pages = computed(() => {
         {{ n }}
       </button>
     </template>
-    <AgIconButton icon="chevron-right" :label="__('Next page', 'wc-account-genius')" size="sm" :disabled="page >= totalPages" @click="page++" />
+    <AgIconButton icon="chevron-right" :label="__('Next page')" size="sm" :disabled="page >= totalPages" @click="page++" />
   </nav>
 </template>

@@ -26,7 +26,7 @@ const strength = computed(() => {
   return Math.min(4, (value.length >= 12 ? 2 : value.length >= 8 ? 1 : 0) + Math.max(0, classes - 1));
 });
 
-const strengthLabel = computed(() => [__('Very weak', 'wc-account-genius'), __('Weak', 'wc-account-genius'), __('Fair', 'wc-account-genius'), __('Good', 'wc-account-genius'), __('Strong', 'wc-account-genius')][strength.value]);
+const strengthLabel = computed(() => [__('Very weak'), __('Weak'), __('Fair'), __('Good'), __('Strong')][strength.value]);
 const strengthColor = computed(() => ['ag:bg-danger', 'ag:bg-danger', 'ag:bg-warning', 'ag:bg-info', 'ag:bg-success'][strength.value]);
 </script>
 
@@ -36,7 +36,7 @@ const strengthColor = computed(() => ['ag:bg-danger', 'ag:bg-danger', 'ag:bg-war
       <template #end>
         <AgIconButton
           :icon="visible ? 'eye-slash' : 'eye'"
-          :label="visible ? __('Hide password', 'wc-account-genius') : __('Show password', 'wc-account-genius')"
+          :label="visible ? __('Hide password') : __('Show password')"
           size="sm"
           @click="visible = !visible"
         />

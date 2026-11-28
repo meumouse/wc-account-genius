@@ -18,7 +18,7 @@ defineProps<{ items: BreadcrumbItem[] }>();
 </script>
 
 <template>
-  <nav v-if="items.length > 1" :aria-label="__('Breadcrumb', 'wc-account-genius')" data-ag-component="breadcrumb">
+  <nav v-if="items.length > 1" :aria-label="__('Breadcrumb')" data-ag-component="breadcrumb">
     <ol class="ag:flex ag:flex-wrap ag:items-center ag:gap-1.5 ag:text-sm">
       <li v-for="(item, index) in items" :key="index" class="ag:flex ag:min-w-0 ag:items-center ag:gap-1.5">
         <AgIcon v-if="index > 0" icon="chevron-right" :size="16" class="ag:shrink-0 ag:text-(--ag-breadcrumb-separator)" />

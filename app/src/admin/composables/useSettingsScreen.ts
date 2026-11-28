@@ -61,7 +61,7 @@ export function provideSettingsScreen(): SettingsScreen {
       }
 
       if (!failed) {
-        toasts.success(__('Settings saved.', 'wc-account-genius'));
+        toasts.success(__('Settings saved.'));
       }
     },
     discardAll() {

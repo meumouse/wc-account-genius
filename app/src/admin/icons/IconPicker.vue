@@ -54,28 +54,28 @@ function chooseCustom(ref: IconRef): void {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Choose an icon', 'wc-account-genius')" size="lg">
+  <AgModal v-model:open="open" :title="__('Choose an icon')" size="lg">
     <div class="ag:flex ag:flex-col ag:gap-4">
       <AgTabs
         v-model="source"
         variant="pills"
         :tabs="[
-          { value: 'boxicons', label: __('Boxicons', 'wc-account-genius') },
-          { value: 'custom', label: __('My icons', 'wc-account-genius'), badge: store.customIcons.length },
+          { value: 'boxicons', label: __('Boxicons') },
+          { value: 'custom', label: __('My icons'), badge: store.customIcons.length },
         ]"
       />
       <div class="ag:flex ag:flex-wrap ag:gap-2">
         <div class="ag:min-w-48 ag:flex-1">
-          <AgInput v-model="query" type="search" icon="search" :placeholder="__('Search icons', 'wc-account-genius')" />
+          <AgInput v-model="query" type="search" icon="search" :placeholder="__('Search icons')" />
         </div>
         <AgTabs
           v-if="source === 'boxicons'"
           v-model="pack"
           variant="pills"
           :tabs="[
-            { value: 'basic', label: __('Outline', 'wc-account-genius') },
-            { value: 'filled', label: __('Filled', 'wc-account-genius') },
-            { value: 'brands', label: __('Brands', 'wc-account-genius') },
+            { value: 'basic', label: __('Outline') },
+            { value: 'filled', label: __('Filled') },
+            { value: 'brands', label: __('Brands') },
           ]"
         />
       </div>
@@ -96,12 +96,12 @@ function chooseCustom(ref: IconRef): void {
             <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
           </button>
         </div>
-        <p v-if="catalog && results.length >= 240" class="ag:text-xs ag:text-muted">{{ __('Showing the first results; refine the search to find more icons.', 'wc-account-genius') }}</p>
+        <p v-if="catalog && results.length >= 240" class="ag:text-xs ag:text-muted">{{ __('Showing the first results; refine the search to find more icons.') }}</p>
       </template>
 
       <template v-else>
-        <AgEmptyState v-if="custom.length === 0" icon="image" :title="__('No uploaded icons', 'wc-account-genius')" :description="__('Upload your own icons on the Icons screen.', 'wc-account-genius')">
-          <AgButton to="/icons" size="sm" variant="outline" @click="open = false">{{ __('Go to Icons', 'wc-account-genius') }}</AgButton>
+        <AgEmptyState v-if="custom.length === 0" icon="image" :title="__('No uploaded icons')" :description="__('Upload your own icons on the Icons screen.')">
+          <AgButton to="/icons" size="sm" variant="outline" @click="open = false">{{ __('Go to Icons') }}</AgButton>
         </AgEmptyState>
         <div v-else class="ag:grid ag:grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] ag:gap-2">
           <button
@@ -119,7 +119,7 @@ function chooseCustom(ref: IconRef): void {
       </template>
     </div>
     <template #footer>
-      <AgButton variant="ghost" @click="emit('select', null); open = false">{{ __('No icon', 'wc-account-genius') }}</AgButton>
+      <AgButton variant="ghost" @click="emit('select', null); open = false">{{ __('No icon') }}</AgButton>
     </template>
   </AgModal>
 </template>

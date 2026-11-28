@@ -26,11 +26,11 @@ async function logout(): Promise<void> {
 </script>
 
 <template>
-  <AgCard :title="__('Log out', 'wc-account-genius')" data-ag-view="logout">
-    <p class="ag:text-muted">{{ __('Are you sure you want to log out?', 'wc-account-genius') }}</p>
+  <AgCard :title="__('Log out')" data-ag-view="logout">
+    <p class="ag:text-muted">{{ __('Are you sure you want to log out?') }}</p>
     <div class="ag:mt-6 ag:flex ag:flex-wrap ag:gap-2">
-      <AgButton icon="arrow-out-right-square-half" :loading="busy" @click="logout">{{ __('Confirm and log out', 'wc-account-genius') }}</AgButton>
-      <AgButton variant="ghost" :disabled="busy" @click="router.push('/')">{{ __('Cancel', 'wc-account-genius') }}</AgButton>
+      <AgButton icon="arrow-out-right-square-half" :loading="busy" @click="logout">{{ __('Confirm and log out') }}</AgButton>
+      <AgButton variant="ghost" :disabled="busy" @click="router.push('/')">{{ __('Cancel') }}</AgButton>
     </div>
   </AgCard>
 </template>

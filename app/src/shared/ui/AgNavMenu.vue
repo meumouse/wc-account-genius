@@ -164,7 +164,7 @@ const iconFor = (item: NavMenuItem) => (props.showIcons || props.variant === 'ic
                 type="button"
                 :aria-expanded="expanded.has(item.id)"
                 :aria-controls="`${uid}-sub-${item.id}`"
-                :aria-label="sprintf(expanded.has(item.id) ? __('Collapse %s', 'wc-account-genius') : __('Expand %s', 'wc-account-genius'), item.label)"
+                :aria-label="sprintf(expanded.has(item.id) ? __('Collapse %s') : __('Expand %s'), item.label)"
                 class="ag:absolute ag:inset-y-0 ag:right-0 ag:flex ag:w-11 ag:items-center ag:justify-center ag:rounded-(--ag-nav-item-radius) ag:text-(--ag-nav-item-text) ag:transition-colors ag:hover:text-(--ag-nav-item-hover-text) ag:focus-visible:outline-2 ag:focus-visible:outline-offset-[-2px] ag:focus-visible:outline-primary"
                 @click="toggle(item.id)"
               >

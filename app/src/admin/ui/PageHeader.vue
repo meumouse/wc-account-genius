@@ -21,7 +21,7 @@ withDefaults(
   <header class="ag:flex ag:flex-col ag:gap-4 ag:@3xl:flex-row ag:@3xl:items-end ag:@3xl:justify-between" data-ag-component="admin-page-header">
     <div class="ag:flex ag:flex-col ag:gap-2">
       <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.22em] ag:text-shell-500">
-        <span>{{ eyebrow ?? __('Account Genius', 'wc-account-genius') }}</span>
+        <span>{{ eyebrow ?? __('Account Genius') }}</span>
         <slot name="meta" />
       </p>
       <div class="ag:flex ag:items-center ag:gap-3">

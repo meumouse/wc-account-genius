@@ -80,8 +80,9 @@ node languages/compile.mjs pt_BR
 ## How it works
 
 1. **Template.** `generate-pot.mjs` extracts every `__()`, `_e()`, `esc_html__()`, `esc_attr__()`,
-   `_x()` and `_n()` call with the literal `'wc-account-genius'` domain from `admin/src`, `wc-account-genius.php`,
-   `uninstall.php` and the Vue/TypeScript sources in `app/src`. `/* translators: ... */` comments
+   `_x()` and `_n()` call with the literal `'wc-account-genius'` domain from `admin/src`, `wc-account-genius.php`
+   and `uninstall.php`, and every `__()` / `_n()` call in the Vue/TypeScript sources in `app/src`, where
+   `shared/i18n` binds the domain and calls pass the text only. `/* translators: ... */` comments
    right above a call are kept as extracted comments.
 2. **Translation.** `translate.mjs` merges the template into each `wc-account-genius-<locale>.po` (new
    strings added, removed ones dropped) and is **incremental**: only entries with an empty `msgstr`

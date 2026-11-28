@@ -26,13 +26,13 @@ const menu = computed<DropdownItem[]>(() => {
 </script>
 
 <template>
-  <AgDropdown v-if="session.user" :items="menu" :label="__('Account menu', 'wc-account-genius')" width="16rem" data-ag-component="user-menu">
+  <AgDropdown v-if="session.user" :items="menu" :label="__('Account menu')" width="16rem" data-ag-component="user-menu">
     <template #trigger="{ toggle, attrs }">
       <button
         type="button"
         v-bind="attrs"
         class="ag:flex ag:min-h-11 ag:items-center ag:gap-3 ag:rounded-full ag:text-sm ag:text-text ag:transition-colors ag:hover:text-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ag:sm:pr-1"
-        :aria-label="sprintf(__('%s, account menu', 'wc-account-genius'), session.user.first_name || session.user.display_name)"
+        :aria-label="sprintf(__('%s, account menu'), session.user.first_name || session.user.display_name)"
         @click="toggle"
       >
         <AgAvatar :src="session.user.avatar" :name="session.user.display_name" :size="44" />

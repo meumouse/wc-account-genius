@@ -20,7 +20,7 @@ const props = withDefaults(
 const sizes = { xs: 24, sm: 32, md: 40, lg: 48, xl: 56 } as const;
 
 const pixels = computed(() => (typeof props.size === 'number' ? props.size : sizes[props.size]));
-const name = computed(() => props.label ?? __('Account Genius', 'wc-account-genius'));
+const name = computed(() => props.label ?? __('Account Genius'));
 const fills = computed(() => {
   if (props.variant === 'mono') {
     return { blue: 'currentColor', magenta: 'currentColor', navy: 'currentColor', sparkle: 'currentColor' };

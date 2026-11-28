@@ -47,7 +47,7 @@ async function save(): Promise<void> {
   message.value = '';
 
   if (password.value !== confirm.value) {
-    message.value = __('Passwords do not match.', 'wc-account-genius');
+    message.value = __('Passwords do not match.');
 
     return;
   }
@@ -67,40 +67,40 @@ async function save(): Promise<void> {
 
 <template>
   <AuthFrame
-    :title="reset ? __('Set a new password', 'wc-account-genius') : __('Lost your password?', 'wc-account-genius')"
-    :description="reset ? '' : __('Please enter your username or email address. You will receive a link to create a new password via email.', 'wc-account-genius')"
+    :title="reset ? __('Set a new password') : __('Lost your password?')"
+    :description="reset ? '' : __('Please enter your username or email address. You will receive a link to create a new password via email.')"
     data-ag-view="lost-password"
   >
     <AgNotice v-if="message" tone="error">{{ message }}</AgNotice>
 
     <template v-if="reset">
-      <AgNotice v-if="!reset.valid" tone="error">{{ __('This password reset link is invalid or has expired. Request a new one.', 'wc-account-genius') }}</AgNotice>
-      <AgNotice v-else-if="done" tone="success">{{ __('Your password has been reset successfully.', 'wc-account-genius') }}</AgNotice>
+      <AgNotice v-if="!reset.valid" tone="error">{{ __('This password reset link is invalid or has expired. Request a new one.') }}</AgNotice>
+      <AgNotice v-else-if="done" tone="success">{{ __('Your password has been reset successfully.') }}</AgNotice>
       <form v-else class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="save">
-        <AgFormField :label="__('New password', 'wc-account-genius')" required>
+        <AgFormField :label="__('New password')" required>
           <AgPasswordInput v-model="password" autocomplete="new-password" show-strength />
         </AgFormField>
-        <AgFormField :label="__('Re-enter new password', 'wc-account-genius')" required>
+        <AgFormField :label="__('Re-enter new password')" required>
           <AgPasswordInput v-model="confirm" autocomplete="new-password" />
         </AgFormField>
-        <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Save', 'wc-account-genius') }}</AgButton>
+        <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Save') }}</AgButton>
       </form>
     </template>
 
     <template v-else>
-      <AgNotice v-if="sent" tone="success">{{ __('If an account exists for this address, a password reset email is on its way. Check your inbox.', 'wc-account-genius') }}</AgNotice>
+      <AgNotice v-if="sent" tone="success">{{ __('If an account exists for this address, a password reset email is on its way. Check your inbox.') }}</AgNotice>
       <form v-else class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="request">
-        <AgFormField :label="__('Username or email', 'wc-account-genius')" required>
+        <AgFormField :label="__('Username or email')" required>
           <AgInput v-model="login" autocomplete="username" icon="envelope" />
         </AgFormField>
-        <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Reset password', 'wc-account-genius') }}</AgButton>
+        <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Reset password') }}</AgButton>
       </form>
     </template>
 
     <template #footer>
       <AgLink to="/" class="ag:font-medium">
         <AgIcon icon="chevron-left" :size="16" />
-        {{ __('Back to login', 'wc-account-genius') }}
+        {{ __('Back to login') }}
       </AgLink>
     </template>
   </AuthFrame>

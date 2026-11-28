@@ -81,18 +81,18 @@ useScreenForm({ dirty, save, discard: () => (widgets.value = JSON.parse(saved.va
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-12">
-    <SectionCard plain :title="__('Widgets', 'wc-account-genius')" :description="__('Choose which blocks the dashboard shows, their order and their width. Widths apply on large screens; phones show one block per row.', 'wc-account-genius')">
+    <SectionCard plain :title="__('Widgets')" :description="__('Choose which blocks the dashboard shows, their order and their width. Widths apply on large screens; phones show one block per row.')">
       <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 4" :key="n" height="3rem" /></div>
       <ul v-else class="ag:grid ag:gap-2 ag:@3xl:max-w-3xl">
         <li v-for="(widget, index) in widgets" :key="widget.id" class="ag:flex ag:items-center ag:gap-3 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:px-4 ag:py-3">
           <div class="ag:flex-1"><AgCheckbox v-model="widget.enabled" :label="widget.label" /></div>
-          <div class="ag:w-40"><AgSelect v-model="widget.size" :options="sizeOptions" size="sm" :aria-label="`${__('Width', 'wc-account-genius')}: ${widget.label}`" :disabled="!widget.enabled" /></div>
-          <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up', 'wc-account-genius')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
-          <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down', 'wc-account-genius')" size="sm" :disabled="index === widgets.length - 1" @click="move(index, index + 1)" />
+          <div class="ag:w-40"><AgSelect v-model="widget.size" :options="sizeOptions" size="sm" :aria-label="`${__('Width')}: ${widget.label}`" :disabled="!widget.enabled" /></div>
+          <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
+          <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === widgets.length - 1" @click="move(index, index + 1)" />
         </li>
       </ul>
     </SectionCard>
 
-    <ModuleSettingsCard module="dashboard" :title="__('Content', 'wc-account-genius')" :description="__('Texts and shortcuts of the dashboard widgets.', 'wc-account-genius')" />
+    <ModuleSettingsCard module="dashboard" :title="__('Content')" :description="__('Texts and shortcuts of the dashboard widgets.')" />
   </div>
 </template>

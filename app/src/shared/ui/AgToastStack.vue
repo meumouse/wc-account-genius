@@ -41,10 +41,10 @@ const placement = computed(() => {
 const fromTop = computed(() => props.position.startsWith('top'));
 
 const tones: Record<NoticeTone, { icon: string; title: string; fill: string; text: string; border: string }> = {
-  success: { icon: 'check-circle', title: __('Success', 'wc-account-genius'), fill: 'ag:bg-(--ag-toast-success)', text: 'ag:text-(--ag-toast-success)', border: 'ag:border-l-(--ag-toast-success)' },
-  error: { icon: 'alert-circle', title: __('Error', 'wc-account-genius'), fill: 'ag:bg-(--ag-toast-error)', text: 'ag:text-(--ag-toast-error)', border: 'ag:border-l-(--ag-toast-error)' },
-  info: { icon: 'info-circle', title: __('Information', 'wc-account-genius'), fill: 'ag:bg-(--ag-toast-info)', text: 'ag:text-(--ag-toast-info)', border: 'ag:border-l-(--ag-toast-info)' },
-  warning: { icon: 'alert-triangle', title: __('Warning', 'wc-account-genius'), fill: 'ag:bg-(--ag-toast-warning)', text: 'ag:text-(--ag-toast-warning)', border: 'ag:border-l-(--ag-toast-warning)' },
+  success: { icon: 'check-circle', title: __('Success'), fill: 'ag:bg-(--ag-toast-success)', text: 'ag:text-(--ag-toast-success)', border: 'ag:border-l-(--ag-toast-success)' },
+  error: { icon: 'alert-circle', title: __('Error'), fill: 'ag:bg-(--ag-toast-error)', text: 'ag:text-(--ag-toast-error)', border: 'ag:border-l-(--ag-toast-error)' },
+  info: { icon: 'info-circle', title: __('Information'), fill: 'ag:bg-(--ag-toast-info)', text: 'ag:text-(--ag-toast-info)', border: 'ag:border-l-(--ag-toast-info)' },
+  warning: { icon: 'alert-triangle', title: __('Warning'), fill: 'ag:bg-(--ag-toast-warning)', text: 'ag:text-(--ag-toast-warning)', border: 'ag:border-l-(--ag-toast-warning)' },
 };
 </script>
 
@@ -86,7 +86,7 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; tex
           >
             <AgIcon :icon="tones[toast.tone].icon" :size="20" />
             <span class="ag:mr-auto ag:min-w-0 ag:truncate ag:text-sm">{{ toast.title || tones[toast.tone].title }}</span>
-            <AgIconButton icon="x" :label="__('Close', 'wc-account-genius')" size="sm" @click="dismiss(toast.id)" />
+            <AgIconButton icon="x" :label="__('Close')" size="sm" @click="dismiss(toast.id)" />
           </header>
           <div class="ag:px-4 ag:py-3 ag:text-sm ag:leading-6">{{ toast.message }}</div>
         </template>
@@ -97,7 +97,7 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; tex
             <p v-if="toast.title" class="ag:font-semibold">{{ toast.title }}</p>
             <p>{{ toast.message }}</p>
           </div>
-          <AgIconButton icon="x" :label="__('Close', 'wc-account-genius')" size="sm" class="ag:-mt-0.5" @click="dismiss(toast.id)" />
+          <AgIconButton icon="x" :label="__('Close')" size="sm" class="ag:-mt-0.5" @click="dismiss(toast.id)" />
         </div>
 
         <div

@@ -28,8 +28,8 @@ const wide = computed(() => route.meta.wide === true);
 const header = computed(() =>
   currentPage === 'settings'
     ? {
-        title: __('Settings', 'wc-account-genius'),
-        description: __('Configure the customer panel that replaces the WooCommerce My Account page: how it renders, its navigation, dashboard, appearance and icons.', 'wc-account-genius'),
+        title: __('Settings'),
+        description: __('Configure the customer panel that replaces the WooCommerce My Account page: how it renders, its navigation, dashboard, appearance and icons.'),
       }
     : { title: pageScreens[currentPage].label(), description: pageScreens[currentPage].description?.() ?? '' },
 );
@@ -40,7 +40,7 @@ router.beforeEach((to, from) => {
     return true;
   }
 
-  return window.confirm(__('You have unsaved changes. Leave this screen and discard them?', 'wc-account-genius'));
+  return window.confirm(__('You have unsaved changes. Leave this screen and discard them?'));
 });
 
 window.addEventListener('beforeunload', (event) => {
@@ -61,7 +61,7 @@ onMounted(() => store.load());
         </template>
         <template v-if="store.bootstrap?.environment.my_account_url" #actions>
           <AgButton variant="outline" icon-end="arrow-up-right" :href="store.bootstrap.environment.my_account_url" target="_blank">
-            {{ __('View customer panel', 'wc-account-genius') }}
+            {{ __('View customer panel') }}
           </AgButton>
         </template>
       </PageHeader>
@@ -71,9 +71,9 @@ onMounted(() => store.load());
         <a :href="store.license.notice.link_url" class="ag:ml-1 ag:font-medium ag:text-primary ag:underline">{{ store.license.notice.link_text }}</a>
       </AgNotice>
 
-      <AgNotice v-if="store.error" tone="error" :title="__('Could not load the settings', 'wc-account-genius')">{{ store.error }}</AgNotice>
+      <AgNotice v-if="store.error" tone="error" :title="__('Could not load the settings')">{{ store.error }}</AgNotice>
 
-      <SectionTabs v-if="currentPage === 'settings'" :tabs="tabs" :active-id="activeId" :label="__('Account Genius settings', 'wc-account-genius')" />
+      <SectionTabs v-if="currentPage === 'settings'" :tabs="tabs" :active-id="activeId" :label="__('Account Genius settings')" />
 
       <SettingsPanel v-if="store.loading">
         <div class="ag:grid ag:gap-6">

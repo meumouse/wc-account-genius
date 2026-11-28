@@ -21,7 +21,7 @@ export function useAvatar() {
       const { url } = await uploadAvatar(file);
 
       session.setUser({ avatar: url, has_avatar: true });
-      toasts.success(__('Profile picture updated.', 'wc-account-genius'));
+      toasts.success(__('Profile picture updated.'));
     } catch (reason) {
       toasts.error(reason instanceof Error ? reason.message : String(reason));
     } finally {

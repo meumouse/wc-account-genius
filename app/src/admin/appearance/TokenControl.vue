@@ -40,7 +40,7 @@ const literal = computed(() => props.literal(current.value));
 const localError = ref('');
 
 const sourceOptions = computed(() => [
-  { value: '', label: __('Custom value', 'wc-account-genius') },
+  { value: '', label: __('Custom value') },
   ...props.references.map((token) => ({ value: token.key, label: token.label })),
 ]);
 
@@ -74,13 +74,13 @@ function set(value: string): void {
   localError.value = '';
 
   if (props.type === 'length' && !LENGTH.test(value)) {
-    localError.value = __('Use a CSS length such as 8px, 0.5rem or 150ms.', 'wc-account-genius');
+    localError.value = __('Use a CSS length such as 8px, 0.5rem or 150ms.');
 
     return;
   }
 
   if (props.type === 'color' && !COLOR.test(value)) {
-    localError.value = __('Use a hex color (#1f2937), rgb() or transparent.', 'wc-account-genius');
+    localError.value = __('Use a hex color (#1f2937), rgb() or transparent.');
 
     return;
   }
@@ -100,14 +100,14 @@ function reset(): void {
       <span class="ag:flex ag:items-center ag:gap-1.5 ag:text-sm ag:text-text">
         <span v-if="type === 'color'" class="ag:size-3.5 ag:shrink-0 ag:rounded-full ag:border ag:border-border" :style="{ background: literal }" aria-hidden="true" />
         {{ label }}
-        <span v-if="value !== undefined" class="ag:size-1.5 ag:rounded-full ag:bg-primary" :title="__('Changed', 'wc-account-genius')" />
+        <span v-if="value !== undefined" class="ag:size-1.5 ag:rounded-full ag:bg-primary" :title="__('Changed')" />
       </span>
-      <AgIconButton v-if="value !== undefined" icon="refresh-cw" size="sm" :label="__('Back to the default', 'wc-account-genius')" @click="reset" />
+      <AgIconButton v-if="value !== undefined" icon="refresh-cw" size="sm" :label="__('Back to the default')" @click="reset" />
     </div>
 
     <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
       <div v-if="references.length" class="ag:w-full">
-        <AgSelect :model-value="linked ?? ''" :options="sourceOptions" size="sm" :aria-label="__('Value source', 'wc-account-genius')" @update:model-value="setSource" />
+        <AgSelect :model-value="linked ?? ''" :options="sourceOptions" size="sm" :aria-label="__('Value source')" @update:model-value="setSource" />
       </div>
 
       <template v-if="!linked">

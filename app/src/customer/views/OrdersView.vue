@@ -137,10 +137,10 @@ customerApi
   });
 
 const tabs = computed(() => [
-  { value: '', label: __('All', 'wc-account-genius'), badge: counts.value[''] },
-  { value: 'open', label: __('In progress', 'wc-account-genius'), badge: counts.value.open },
-  { value: 'completed', label: __('Completed', 'wc-account-genius'), badge: counts.value.completed },
-  { value: 'closed', label: __('Cancelled', 'wc-account-genius'), badge: counts.value.closed },
+  { value: '', label: __('All'), badge: counts.value[''] },
+  { value: 'open', label: __('In progress'), badge: counts.value.open },
+  { value: 'completed', label: __('Completed'), badge: counts.value.completed },
+  { value: 'closed', label: __('Cancelled'), badge: counts.value.closed },
 ]);
 
 const tab = computed({ get: () => query.value.tab, set: (value: string) => setFilter('tab', value) });
@@ -154,31 +154,31 @@ const viewPath = (order: OrderSummary) => session.endpointPath('view-order', ord
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-5" data-ag-view="orders">
-    <AgPageHeader :title="__('Orders', 'wc-account-genius')" />
+    <AgPageHeader :title="__('Orders')" />
 
     <div class="ag:flex ag:flex-col ag:gap-3">
       <AgTabs v-model="tab" :tabs="tabs" />
       <div class="ag:grid ag:grid-cols-2 ag:gap-2 ag:@xl:grid-cols-[minmax(0,1fr)_11rem_11rem]" role="search">
         <AgInput
-          class="ag:col-span-2 ag:@xl:col-span-1" v-model="searchText" type="search" icon="search" size="sm" :placeholder="__('Search by number or product', 'wc-account-genius')" :aria-label="__('Search orders', 'wc-account-genius')" />
+          class="ag:col-span-2 ag:@xl:col-span-1" v-model="searchText" type="search" icon="search" size="sm" :placeholder="__('Search by number or product')" :aria-label="__('Search orders')" />
         <AgSelect
           v-model="period"
           size="sm"
-          :aria-label="__('Period', 'wc-account-genius')"
+          :aria-label="__('Period')"
           :options="[
-            { value: '', label: __('Any date', 'wc-account-genius') },
-            { value: '30d', label: __('Last 30 days', 'wc-account-genius') },
-            { value: '90d', label: __('Last 3 months', 'wc-account-genius') },
-            { value: '1y', label: __('Last 12 months', 'wc-account-genius') },
+            { value: '', label: __('Any date') },
+            { value: '30d', label: __('Last 30 days') },
+            { value: '90d', label: __('Last 3 months') },
+            { value: '1y', label: __('Last 12 months') },
           ]"
         />
         <AgSelect
           v-model="order"
           size="sm"
-          :aria-label="__('Sort', 'wc-account-genius')"
+          :aria-label="__('Sort')"
           :options="[
-            { value: 'desc', label: __('Newest first', 'wc-account-genius') },
-            { value: 'asc', label: __('Oldest first', 'wc-account-genius') },
+            { value: 'desc', label: __('Newest first') },
+            { value: 'asc', label: __('Oldest first') },
           ]"
         />
       </div>
@@ -188,11 +188,11 @@ const viewPath = (order: OrderSummary) => session.endpointPath('view-order', ord
       <AgEmptyState
         v-if="items.length === 0"
         icon="cart"
-        :title="__('No orders found', 'wc-account-genius')"
-        :description="filtered ? __('Try other filters.', 'wc-account-genius') : __('Orders you place appear here.', 'wc-account-genius')"
+        :title="__('No orders found')"
+        :description="filtered ? __('Try other filters.') : __('Orders you place appear here.')"
       >
-        <AgButton v-if="filtered" variant="outline" size="sm" @click="router.push(session.endpointPath('orders'))">{{ __('Clear filters', 'wc-account-genius') }}</AgButton>
-        <AgButton v-else :href="session.boot.urls.shop" size="sm">{{ __('Browse products', 'wc-account-genius') }}</AgButton>
+        <AgButton v-if="filtered" variant="outline" size="sm" @click="router.push(session.endpointPath('orders'))">{{ __('Clear filters') }}</AgButton>
+        <AgButton v-else :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</AgButton>
       </AgEmptyState>
 
       <template v-else>
@@ -206,13 +206,13 @@ const viewPath = (order: OrderSummary) => session.endpointPath('view-order', ord
 
         <AgCard v-else flush>
           <AgTable
-            :caption="__('Orders', 'wc-account-genius')"
+            :caption="__('Orders')"
             :columns="[
-              { key: 'number', label: __('Order', 'wc-account-genius') },
-              { key: 'date', label: __('Date', 'wc-account-genius') },
-              { key: 'status', label: __('Status', 'wc-account-genius') },
-              { key: 'total', label: __('Total', 'wc-account-genius'), align: 'right' },
-              { key: 'actions', label: __('Actions', 'wc-account-genius'), align: 'right', srOnly: true },
+              { key: 'number', label: __('Order') },
+              { key: 'date', label: __('Date') },
+              { key: 'status', label: __('Status') },
+              { key: 'total', label: __('Total'), align: 'right' },
+              { key: 'actions', label: __('Actions'), align: 'right', srOnly: true },
             ]"
             :rows="items"
             row-key="id"
@@ -224,18 +224,18 @@ const viewPath = (order: OrderSummary) => session.endpointPath('view-order', ord
             <template #cell-status="{ row }"><AgBadge :tone="row.status.tone">{{ row.status.label }}</AgBadge></template>
             <template #cell-total="{ row }">
               <span class="ag:font-medium">{{ row.total.formatted }}</span>
-              <span class="ag:block ag:text-xs ag:text-muted">{{ sprintf(__('%d items', 'wc-account-genius'), row.item_count) }}</span>
+              <span class="ag:block ag:text-xs ag:text-muted">{{ sprintf(__('%d items'), row.item_count) }}</span>
             </template>
             <template #cell-actions="{ row }">
               <div class="ag:flex ag:flex-wrap ag:justify-end ag:gap-2">
                 <AgButton v-for="action in row.actions.filter((entry: { id: string }) => entry.id === 'pay')" :key="action.id" :href="action.url" size="sm">{{ action.label }}</AgButton>
-                <AgButton :to="viewPath(row)" size="sm" variant="outline">{{ __('View', 'wc-account-genius') }}</AgButton>
+                <AgButton :to="viewPath(row)" size="sm" variant="outline">{{ __('View') }}</AgButton>
               </div>
             </template>
           </AgTable>
         </AgCard>
 
-        <AgLoadMore v-if="loadMore" :shown="items.length" :total="total" :loading="loadingMore" :label="__('Load more orders', 'wc-account-genius')" @more="more" />
+        <AgLoadMore v-if="loadMore" :shown="items.length" :total="total" :loading="loadingMore" :label="__('Load more orders')" @more="more" />
         <AgPagination v-else :model-value="page" :total-pages="totalPages" @update:model-value="goToPage" />
       </template>
     </ViewState>

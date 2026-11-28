@@ -14,13 +14,13 @@ const { data, loading, error, reload } = useResource(() => customerApi.addresses
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="addresses">
-    <AgPageHeader :title="__('Addresses', 'wc-account-genius')" :description="__('The following addresses will be used on the checkout page by default.', 'wc-account-genius')" />
+    <AgPageHeader :title="__('Addresses')" :description="__('The following addresses will be used on the checkout page by default.')" />
     <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
       <div v-if="data" class="ag:grid ag:gap-6 ag:@3xl:grid-cols-2">
         <AgAddressCard v-for="address in Object.values(data)" :key="address!.type" :title="address!.title" :lines="address!.lines">
           <template #actions>
             <AgButton :to="session.endpointPath('edit-address', address!.type)" variant="outline" size="sm" icon="edit">
-              {{ address!.lines.length ? __('Edit', 'wc-account-genius') : __('Add', 'wc-account-genius') }}
+              {{ address!.lines.length ? __('Edit') : __('Add') }}
             </AgButton>
           </template>
         </AgAddressCard>

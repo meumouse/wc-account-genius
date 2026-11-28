@@ -307,7 +307,7 @@ onBeforeUnmount(() => {
       @keydown="onKeydown"
     >
       <span :class="['ag:min-w-0 ag:flex-1 ag:truncate', selected ? '' : 'ag:text-(--ag-input-placeholder)']">
-        {{ selected?.label ?? placeholder ?? __('Select an option…', 'wc-account-genius') }}
+        {{ selected?.label ?? placeholder ?? __('Select an option…') }}
       </span>
       <AgIcon
         icon="chevron-down"
@@ -335,15 +335,15 @@ onBeforeUnmount(() => {
             autocomplete="off"
             :aria-controls="listId"
             :aria-activedescendant="active >= 0 ? optionId(active) : undefined"
-            :aria-label="__('Search options', 'wc-account-genius')"
-            :placeholder="__('Search…', 'wc-account-genius')"
+            :aria-label="__('Search options')"
+            :placeholder="__('Search…')"
             :class="[controlBase, controlSizes.sm]"
             @keydown="onKeydown"
           />
         </div>
 
         <ul :id="listId" role="listbox" :aria-labelledby="triggerId" class="ag:min-h-0 ag:flex-1 ag:overflow-y-auto ag:p-1">
-          <li v-if="filtered.length === 0" class="ag:px-3 ag:py-2 ag:text-sm ag:text-muted">{{ __('No options found', 'wc-account-genius') }}</li>
+          <li v-if="filtered.length === 0" class="ag:px-3 ag:py-2 ag:text-sm ag:text-muted">{{ __('No options found') }}</li>
           <li
             v-for="(option, index) in filtered"
             :id="optionId(index)"

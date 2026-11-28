@@ -31,22 +31,22 @@ const confirmDeactivate = ref(false);
 
 const badge = computed((): { tone: BadgeTone; label: string } => {
   if (props.license.active) {
-    return { tone: 'success', label: __('Active', 'wc-account-genius') };
+    return { tone: 'success', label: __('Active') };
   }
 
   if (!props.license.configured) {
-    return { tone: 'neutral', label: __('Unavailable', 'wc-account-genius') };
+    return { tone: 'neutral', label: __('Unavailable') };
   }
 
   switch (props.license.notice?.code) {
     case 'expired':
-      return { tone: 'warning', label: __('Expired', 'wc-account-genius') };
+      return { tone: 'warning', label: __('Expired') };
     case 'invalid':
-      return { tone: 'danger', label: __('Invalid', 'wc-account-genius') };
+      return { tone: 'danger', label: __('Invalid') };
     case 'unverified':
-      return { tone: 'warning', label: __('Not verified', 'wc-account-genius') };
+      return { tone: 'warning', label: __('Not verified') };
     default:
-      return { tone: 'neutral', label: __('Not activated', 'wc-account-genius') };
+      return { tone: 'neutral', label: __('Not activated') };
   }
 });
 
@@ -55,7 +55,7 @@ const notice = computed((): { tone: 'error' | 'warning'; message: string } | nul
   if (!props.license.configured) {
     return {
       tone: 'warning',
-      message: __('The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working.', 'wc-account-genius'),
+      message: __('The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working.'),
     };
   }
 
@@ -69,32 +69,32 @@ function date(value: string | null): string {
 
 const details = computed((): DescriptionItem[] => {
   const license = props.license;
-  const items: DescriptionItem[] = [{ key: 'key', label: __('License key', 'wc-account-genius'), value: license.key, mono: true }];
+  const items: DescriptionItem[] = [{ key: 'key', label: __('License key'), value: license.key, mono: true }];
 
   if (license.plan) {
-    items.push({ label: __('Plan', 'wc-account-genius'), value: license.plan });
+    items.push({ label: __('Plan'), value: license.plan });
   }
 
   if (license.domain) {
-    items.push({ label: __('Domain', 'wc-account-genius'), value: license.domain, mono: true });
+    items.push({ label: __('Domain'), value: license.domain, mono: true });
   }
 
   items.push({
-    label: __('Expires', 'wc-account-genius'),
-    value: license.expires_at ? date(license.expires_at) : license.active ? __('Never (lifetime)', 'wc-account-genius') : '—',
+    label: __('Expires'),
+    value: license.expires_at ? date(license.expires_at) : license.active ? __('Never (lifetime)') : '—',
   });
 
   if (license.activations.max !== null) {
     items.push({
-      label: __('Activations', 'wc-account-genius'),
-      value: sprintf(__('%1$d of %2$d sites', 'wc-account-genius'), license.activations.used ?? 0, license.activations.max),
+      label: __('Activations'),
+      value: sprintf(__('%1$d of %2$d sites'), license.activations.used ?? 0, license.activations.max),
     });
   }
 
   items.push(
-    { key: 'updates', label: __('Updates', 'wc-account-genius') },
-    { key: 'downloads', label: __('Version downloads', 'wc-account-genius') },
-    { label: __('Last checked', 'wc-account-genius'), value: license.checked_at ? new Date(license.checked_at).toLocaleString() : '—' },
+    { key: 'updates', label: __('Updates') },
+    { key: 'downloads', label: __('Version downloads') },
+    { label: __('Last checked'), value: license.checked_at ? new Date(license.checked_at).toLocaleString() : '—' },
   );
 
   return items;
@@ -106,7 +106,7 @@ function message(failure: unknown): string {
 
 async function activate(): Promise<void> {
   if (!key.value.trim()) {
-    error.value = __('Enter a license key.', 'wc-account-genius');
+    error.value = __('Enter a license key.');
     return;
   }
 
@@ -116,7 +116,7 @@ async function activate(): Promise<void> {
   try {
     store.setLicense(await adminApi.activateLicense(key.value.trim()));
     key.value = '';
-    toasts.success(__('License activated.', 'wc-account-genius'));
+    toasts.success(__('License activated.'));
   } catch (failure) {
     error.value = message(failure);
   } finally {
@@ -129,7 +129,7 @@ async function check(): Promise<void> {
 
   try {
     store.setLicense(await adminApi.checkLicense());
-    toasts.success(__('License checked.', 'wc-account-genius'));
+    toasts.success(__('License checked.'));
   } catch (failure) {
     toasts.error(message(failure));
   } finally {
@@ -142,7 +142,7 @@ async function deactivate(): Promise<void> {
 
   try {
     store.setLicense(await adminApi.deactivateLicense());
-    toasts.success(__('License deactivated on this site.', 'wc-account-genius'));
+    toasts.success(__('License deactivated on this site.'));
   } catch (failure) {
     toasts.error(message(failure));
   } finally {
@@ -154,18 +154,18 @@ async function deactivate(): Promise<void> {
 
 <template>
   <SectionCard
-    :title="__('License', 'wc-account-genius')"
-    :description="__('The license keeps Account Genius updated and lets you install other versions. Every feature works with or without it.', 'wc-account-genius')"
+    :title="__('License')"
+    :description="__('The license keeps Account Genius updated and lets you install other versions. Every feature works with or without it.')"
   >
     <template #title-extra>
       <AgBadge :tone="badge.tone">{{ badge.label }}</AgBadge>
     </template>
     <template v-if="license.has_key" #actions>
       <AgButton v-if="license.renew_url && !license.active" variant="primary" size="sm" icon-end="arrow-up-right" :href="license.renew_url" target="_blank">
-        {{ __('Renew license', 'wc-account-genius') }}
+        {{ __('Renew license') }}
       </AgButton>
-      <AgButton variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'check'" :disabled="!!busy" @click="check">{{ __('Check now', 'wc-account-genius') }}</AgButton>
-      <AgButton variant="ghost" size="sm" :disabled="!!busy" @click="confirmDeactivate = true">{{ __('Deactivate', 'wc-account-genius') }}</AgButton>
+      <AgButton variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'check'" :disabled="!!busy" @click="check">{{ __('Check now') }}</AgButton>
+      <AgButton variant="ghost" size="sm" :disabled="!!busy" @click="confirmDeactivate = true">{{ __('Deactivate') }}</AgButton>
     </template>
 
     <div class="ag:flex ag:flex-col ag:gap-5">
@@ -173,32 +173,32 @@ async function deactivate(): Promise<void> {
 
       <form v-if="!license.has_key && license.available" class="ag:flex ag:flex-wrap ag:items-start ag:gap-3" @submit.prevent="activate">
         <div class="ag:min-w-72 ag:flex-1">
-          <AgFormField :label="__('License key', 'wc-account-genius')" :hint="__('Find your key in your MeuMouse account.', 'wc-account-genius')" :error="error">
+          <AgFormField :label="__('License key')" :hint="__('Find your key in your MeuMouse account.')" :error="error">
             <AgInput v-model="key" autocomplete="off" />
           </AgFormField>
         </div>
-        <AgButton type="submit" class="ag:mt-7" :loading="busy === 'activate'">{{ __('Activate', 'wc-account-genius') }}</AgButton>
+        <AgButton type="submit" class="ag:mt-7" :loading="busy === 'activate'">{{ __('Activate') }}</AgButton>
       </form>
 
       <DescriptionList v-if="license.has_key" :items="details">
         <template #value-updates>
-          <AgBadge :tone="license.allows_updates ? 'success' : 'warning'">{{ license.allows_updates ? __('Delivered', 'wc-account-genius') : __('Paused', 'wc-account-genius') }}</AgBadge>
+          <AgBadge :tone="license.allows_updates ? 'success' : 'warning'">{{ license.allows_updates ? __('Delivered') : __('Paused') }}</AgBadge>
         </template>
         <template #value-downloads>
-          <AgBadge :tone="license.allows_downloads ? 'success' : 'warning'">{{ license.allows_downloads ? __('Allowed', 'wc-account-genius') : __('Paused', 'wc-account-genius') }}</AgBadge>
+          <AgBadge :tone="license.allows_downloads ? 'success' : 'warning'">{{ license.allows_downloads ? __('Allowed') : __('Paused') }}</AgBadge>
         </template>
       </DescriptionList>
 
       <p v-if="license.has_key && license.message && !license.active" class="ag:text-[13px] ag:text-slate-500">
-        {{ sprintf(__('Licensing server: %s', 'wc-account-genius'), license.message) }}
+        {{ sprintf(__('Licensing server: %s'), license.message) }}
       </p>
     </div>
 
     <AgConfirmDialog
       v-model:open="confirmDeactivate"
-      :title="__('Deactivate the license on this site?', 'wc-account-genius')"
-      :message="__('This site stops receiving updates and the activation is released, so the key can be used on another site. Every feature keeps working.', 'wc-account-genius')"
-      :confirm-label="__('Deactivate', 'wc-account-genius')"
+      :title="__('Deactivate the license on this site?')"
+      :message="__('This site stops receiving updates and the activation is released, so the key can be used on another site. Every feature keeps working.')"
+      :confirm-label="__('Deactivate')"
       danger
       :loading="busy === 'deactivate'"
       @confirm="deactivate"

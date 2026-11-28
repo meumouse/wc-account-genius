@@ -20,6 +20,6 @@ withDefaults(defineProps<{ title: string; lines: string[]; emptyText?: string }>
     <address v-if="lines.length" class="ag:text-sm ag:not-italic ag:leading-relaxed ag:text-muted">
       <span v-for="line in lines" :key="line" class="ag:block">{{ line }}</span>
     </address>
-    <p v-else class="ag:text-sm ag:text-muted">{{ emptyText || __('You have not set up this address yet.', 'wc-account-genius') }}</p>
+    <p v-else class="ag:text-sm ag:text-muted">{{ emptyText || __('You have not set up this address yet.') }}</p>
   </section>
 </template>

@@ -32,7 +32,7 @@ const background = computed(() => session.layout.canvas_background);
         <div class="ag:flex ag:items-center ag:gap-3">
           <span v-if="session.layout.show_store_link" class="ag:hidden ag:@2xl:contents">
             <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">
-              {{ __('Back to store', 'wc-account-genius') }}
+              {{ __('Back to store') }}
             </AgButton>
           </span>
           <AgUserCard v-if="session.user" :name="session.user.display_name" :avatar="session.user.avatar" compact />

@@ -60,7 +60,7 @@ const grid = computed(() => {
           :active-id="activeId"
           :orientation="position === 'top' ? 'horizontal' : 'vertical'"
           :variant="variant"
-          :label="__('Account', 'wc-account-genius')"
+          :label="__('Account')"
         />
       </div>
     </aside>

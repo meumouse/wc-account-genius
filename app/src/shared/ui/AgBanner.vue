@@ -31,6 +31,6 @@ const icons = { info: 'bell-ring', success: 'sparkles', warning: 'alert-triangle
       <p class="ag:whitespace-pre-line ag:text-sm ag:text-text">{{ text }}</p>
       <div v-if="actionLabel && actionUrl"><AgButton :href="actionUrl" size="sm" variant="outline">{{ actionLabel }}</AgButton></div>
     </div>
-    <AgIconButton v-if="dismissible" icon="x" size="sm" :label="__('Dismiss', 'wc-account-genius')" class="ag:-my-1 ag:shrink-0" @click="$emit('dismiss')" />
+    <AgIconButton v-if="dismissible" icon="x" size="sm" :label="__('Dismiss')" class="ag:-my-1 ag:shrink-0" @click="$emit('dismiss')" />
   </div>
 </template>

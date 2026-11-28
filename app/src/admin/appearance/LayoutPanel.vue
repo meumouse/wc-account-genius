@@ -29,7 +29,7 @@ const sections = computed(() => {
 
 function setLength(key: string, value: string): void {
   if (!/^(0|\d*\.?\d+(px|rem|em|%|vw))$/.test(value.trim())) {
-    errors.value[key] = __('Use a CSS length such as 72rem or 1200px.', 'wc-account-genius');
+    errors.value[key] = __('Use a CSS length such as 72rem or 1200px.');
 
     return;
   }
@@ -42,7 +42,7 @@ function setText(option: LayoutOption, value: string): void {
   const clean = value.trim();
 
   if (option.type === 'url' && clean !== '' && !/^(https?:\/\/|\/)/.test(clean)) {
-    errors.value[option.key] = __('Enter a valid URL, including https://.', 'wc-account-genius');
+    errors.value[option.key] = __('Enter a valid URL, including https://.');
 
     return;
   }

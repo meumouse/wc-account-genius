@@ -101,7 +101,7 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
       ref="panel"
       role="dialog"
       aria-modal="true"
-      :aria-label="__('Search', 'wc-account-genius')"
+      :aria-label="__('Search')"
       class="ag:relative ag:flex ag:max-h-[75dvh] ag:w-full ag:max-w-xl ag:flex-col ag:overflow-hidden ag:rounded-(--ag-modal-radius) ag:bg-(--ag-modal-bg) ag:shadow-xl ag:animate-ag-slide-up"
       @keydown="onKeydown"
     >
@@ -116,7 +116,7 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
           :aria-expanded="flat.length > 0"
           :aria-controls="`${id}-list`"
           :aria-activedescendant="flat.length ? `${id}-option-${active}` : undefined"
-          :placeholder="placeholder || __('Search pages, orders and downloads…', 'wc-account-genius')"
+          :placeholder="placeholder || __('Search pages, orders and downloads…')"
           class="ag:h-14 ag:min-w-0 ag:flex-1 ag:bg-transparent ag:text-base ag:text-text ag:outline-none ag:placeholder:text-muted"
         />
         <AgSpinner v-if="loading" :size="18" />
@@ -144,7 +144,7 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
           </div>
         </template>
         <p v-if="!flat.length && !loading" class="ag:px-3 ag:py-8 ag:text-center ag:text-sm ag:text-muted">
-          {{ query.trim().length ? __('Nothing found.', 'wc-account-genius') : __('Type to search.', 'wc-account-genius') }}
+          {{ query.trim().length ? __('Nothing found.') : __('Type to search.') }}
         </p>
       </div>
     </div>

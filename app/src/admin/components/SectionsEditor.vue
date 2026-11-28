@@ -18,11 +18,11 @@ import type { SectionBlockDraft } from '../types';
 const blocks = defineModel<SectionBlockDraft[]>({ required: true });
 
 const types = computed(() => [
-  { value: 'text', label: __('Text', 'wc-account-genius') },
-  { value: 'cards', label: __('Cards', 'wc-account-genius') },
-  { value: 'faq', label: __('Questions and answers', 'wc-account-genius') },
-  { value: 'cta', label: __('Call to action', 'wc-account-genius') },
-  { value: 'links', label: __('Links', 'wc-account-genius') },
+  { value: 'text', label: __('Text') },
+  { value: 'cards', label: __('Cards') },
+  { value: 'faq', label: __('Questions and answers') },
+  { value: 'cta', label: __('Call to action') },
+  { value: 'links', label: __('Links') },
 ]);
 
 const typeLabel = (type: string) => types.value.find((item) => item.value === type)?.label ?? type;
@@ -77,34 +77,34 @@ function remove(index: number): void {
 <template>
   <div class="ag:flex ag:flex-col ag:gap-4" data-ag-component="sections-editor">
     <p v-if="!blocks.length" class="ag:rounded-lg ag:border ag:border-dashed ag:border-slate-300 ag:p-4 ag:text-center ag:text-sm ag:text-muted">
-      {{ __('No blocks yet. Add the first one below.', 'wc-account-genius') }}
+      {{ __('No blocks yet. Add the first one below.') }}
     </p>
 
     <div v-for="(block, index) in blocks" :key="block.id" class="ag:flex ag:flex-col ag:gap-3 ag:rounded-lg ag:border ag:border-slate-200 ag:bg-shell-50 ag:p-4">
       <div class="ag:flex ag:items-center ag:gap-2">
         <span class="ag:flex-1 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-wider ag:text-slate-500">{{ typeLabel(block.type) }}</span>
-        <AgIconButton icon="chevron-left" class="ag:rotate-90" size="sm" :label="__('Move up', 'wc-account-genius')" :disabled="index === 0" @click="move(index, -1)" />
-        <AgIconButton icon="chevron-right" class="ag:rotate-90" size="sm" :label="__('Move down', 'wc-account-genius')" :disabled="index === blocks.length - 1" @click="move(index, 1)" />
-        <AgIconButton icon="trash" size="sm" :label="__('Remove', 'wc-account-genius')" @click="remove(index)" />
+        <AgIconButton icon="chevron-left" class="ag:rotate-90" size="sm" :label="__('Move up')" :disabled="index === 0" @click="move(index, -1)" />
+        <AgIconButton icon="chevron-right" class="ag:rotate-90" size="sm" :label="__('Move down')" :disabled="index === blocks.length - 1" @click="move(index, 1)" />
+        <AgIconButton icon="trash" size="sm" :label="__('Remove')" @click="remove(index)" />
       </div>
 
-      <AgFormField :label="__('Title', 'wc-account-genius')">
+      <AgFormField :label="__('Title')">
         <AgInput v-model="block.title" />
       </AgFormField>
 
-      <AgFormField v-if="block.type === 'text'" :label="__('Content', 'wc-account-genius')" :hint="__('HTML and shortcodes are allowed.', 'wc-account-genius')">
+      <AgFormField v-if="block.type === 'text'" :label="__('Content')" :hint="__('HTML and shortcodes are allowed.')">
         <AgTextarea v-model="block.content" :rows="6" monospace />
       </AgFormField>
 
       <div v-if="block.type === 'cta'" class="ag:grid ag:gap-3">
-        <AgFormField :label="__('Text', 'wc-account-genius')">
+        <AgFormField :label="__('Text')">
           <AgTextarea v-model="block.text" :rows="3" />
         </AgFormField>
         <div class="ag:grid ag:gap-3 ag:@2xl:grid-cols-2">
-          <AgFormField :label="__('Button label', 'wc-account-genius')">
+          <AgFormField :label="__('Button label')">
             <AgInput v-model="block.label" />
           </AgFormField>
-          <AgFormField :label="__('Button link', 'wc-account-genius')">
+          <AgFormField :label="__('Button link')">
             <AgInput v-model="block.url" type="url" :placeholder="urlPlaceholder" />
           </AgFormField>
         </div>
@@ -113,41 +113,41 @@ function remove(index: number): void {
       <div v-if="block.type === 'cards' || block.type === 'faq' || block.type === 'links'" class="ag:flex ag:flex-col ag:gap-3">
         <div v-for="(item, itemIndex) in block.items" :key="itemIndex" class="ag:grid ag:gap-3 ag:rounded-md ag:border ag:border-slate-200 ag:bg-white ag:p-3">
           <template v-if="block.type === 'faq'">
-            <AgFormField :label="__('Question', 'wc-account-genius')">
+            <AgFormField :label="__('Question')">
               <AgInput v-model="item.question" />
             </AgFormField>
-            <AgFormField :label="__('Answer', 'wc-account-genius')">
+            <AgFormField :label="__('Answer')">
               <AgTextarea v-model="item.answer" :rows="3" />
             </AgFormField>
           </template>
           <template v-else>
             <div class="ag:grid ag:gap-3 ag:@2xl:grid-cols-2">
-              <AgFormField :label="block.type === 'cards' ? __('Title', 'wc-account-genius') : __('Label', 'wc-account-genius')">
+              <AgFormField :label="block.type === 'cards' ? __('Title') : __('Label')">
                 <AgInput v-if="block.type === 'cards'" v-model="item.title" />
                 <AgInput v-else v-model="item.label" />
               </AgFormField>
-              <AgFormField :label="__('Link', 'wc-account-genius')">
+              <AgFormField :label="__('Link')">
                 <AgInput v-model="item.url" type="url" :placeholder="urlPlaceholder" />
               </AgFormField>
             </div>
-            <AgFormField v-if="block.type === 'cards'" :label="__('Text', 'wc-account-genius')">
+            <AgFormField v-if="block.type === 'cards'" :label="__('Text')">
               <AgTextarea v-model="item.text" :rows="2" />
             </AgFormField>
-            <AgFormField :label="__('Icon', 'wc-account-genius')">
+            <AgFormField :label="__('Icon')">
               <IconField :model-value="item.icon" @update:model-value="item.icon = $event as IconRef | []" />
             </AgFormField>
           </template>
           <div class="ag:flex ag:justify-end">
-            <AgButton variant="ghost" size="sm" icon="trash" @click="removeItem(block, itemIndex)">{{ __('Remove item', 'wc-account-genius') }}</AgButton>
+            <AgButton variant="ghost" size="sm" icon="trash" @click="removeItem(block, itemIndex)">{{ __('Remove item') }}</AgButton>
           </div>
         </div>
-        <div><AgButton variant="outline" size="sm" icon="plus" @click="addItem(block)">{{ __('Add item', 'wc-account-genius') }}</AgButton></div>
+        <div><AgButton variant="outline" size="sm" icon="plus" @click="addItem(block)">{{ __('Add item') }}</AgButton></div>
       </div>
     </div>
 
     <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
-      <div class="ag:w-56"><AgSelect v-model="adding" :options="types" size="sm" :aria-label="__('Block type', 'wc-account-genius')" /></div>
-      <AgButton size="sm" icon="plus" @click="add">{{ __('Add block', 'wc-account-genius') }}</AgButton>
+      <div class="ag:w-56"><AgSelect v-model="adding" :options="types" size="sm" :aria-label="__('Block type')" /></div>
+      <AgButton size="sm" icon="plus" @click="add">{{ __('Add block') }}</AgButton>
     </div>
   </div>
 </template>

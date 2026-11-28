@@ -62,9 +62,9 @@ const confirm = ref(false);
 const accordion = ref(true);
 
 const statuses = {
-  completed: { label: __('Completed', 'wc-account-genius'), tone: 'success' },
-  processing: { label: __('Processing', 'wc-account-genius'), tone: 'info' },
-  cancelled: { label: __('Cancelled', 'wc-account-genius'), tone: 'danger' },
+  completed: { label: __('Completed'), tone: 'success' },
+  processing: { label: __('Processing'), tone: 'info' },
+  cancelled: { label: __('Cancelled'), tone: 'danger' },
 } as const;
 
 type StatusKey = keyof typeof statuses;
@@ -76,67 +76,67 @@ const rows: { id: number; order: string; date: string; status: StatusKey; total:
 ];
 
 const dropdownItems = [
-  { id: 'edit', label: __('Edit', 'wc-account-genius'), icon: 'edit' },
-  { id: 'delete', label: __('Delete', 'wc-account-genius'), icon: 'trash', danger: true },
+  { id: 'edit', label: __('Edit'), icon: 'edit' },
+  { id: 'delete', label: __('Delete'), icon: 'trash', danger: true },
 ];
 
 const selectOptions = [
-  { value: 'a', label: __('Option A', 'wc-account-genius') },
-  { value: 'b', label: __('Option B', 'wc-account-genius') },
+  { value: 'a', label: __('Option A') },
+  { value: 'b', label: __('Option B') },
 ];
 
 const billingOptions = [
-  { value: 'monthly', label: __('Monthly', 'wc-account-genius') },
-  { value: 'yearly', label: __('Yearly', 'wc-account-genius'), description: __('Two months free', 'wc-account-genius') },
+  { value: 'monthly', label: __('Monthly') },
+  { value: 'yearly', label: __('Yearly'), description: __('Two months free') },
 ];
 
 const navItems: NavMenuItem[] = [
-  { id: 'dashboard', label: __('Dashboard', 'wc-account-genius'), href: '#', icon: { source: 'boxicons', name: 'home' } },
-  { id: 'orders', label: __('Orders', 'wc-account-genius'), href: '#', icon: { source: 'boxicons', name: 'cart' }, badge: 3 },
-  { id: 'account', label: __('Account details', 'wc-account-genius'), href: '#', icon: { source: 'boxicons', name: 'user' } },
+  { id: 'dashboard', label: __('Dashboard'), href: '#', icon: { source: 'boxicons', name: 'home' } },
+  { id: 'orders', label: __('Orders'), href: '#', icon: { source: 'boxicons', name: 'cart' }, badge: 3 },
+  { id: 'account', label: __('Account details'), href: '#', icon: { source: 'boxicons', name: 'user' } },
 ];
 
 const tabs = [
-  { value: 'one', label: __('Overview', 'wc-account-genius') },
-  { value: 'two', label: __('Details', 'wc-account-genius'), icon: 'info-circle' },
-  { value: 'three', label: __('History', 'wc-account-genius'), badge: 4 },
+  { value: 'one', label: __('Overview') },
+  { value: 'two', label: __('Details'), icon: 'info-circle' },
+  { value: 'three', label: __('History'), badge: 4 },
 ];
 
 const columns: TableColumn[] = [
-  { key: 'order', label: __('Order', 'wc-account-genius') },
-  { key: 'date', label: __('Date', 'wc-account-genius') },
-  { key: 'status', label: __('Status', 'wc-account-genius') },
-  { key: 'total', label: __('Total', 'wc-account-genius'), align: 'right' },
+  { key: 'order', label: __('Order') },
+  { key: 'date', label: __('Date') },
+  { key: 'status', label: __('Status') },
+  { key: 'total', label: __('Total'), align: 'right' },
 ];
 
 const descriptionItems = [
-  { label: __('Order', 'wc-account-genius'), value: '#1042' },
-  { label: __('Date', 'wc-account-genius'), value: '12/10/2026' },
-  { label: __('Payment', 'wc-account-genius'), value: 'Pix' },
-  { label: __('Shipping', 'wc-account-genius'), value: null },
+  { label: __('Order'), value: '#1042' },
+  { label: __('Date'), value: '12/10/2026' },
+  { label: __('Payment'), value: 'Pix' },
+  { label: __('Shipping'), value: null },
 ];
 
 const timelineItems = [
-  { id: 1, title: __('Order placed', 'wc-account-genius'), date: '10/10/2026', highlight: true },
-  { id: 2, title: __('Payment confirmed', 'wc-account-genius'), date: '10/10/2026', text: 'Pix' },
+  { id: 1, title: __('Order placed'), date: '10/10/2026', highlight: true },
+  { id: 2, title: __('Payment confirmed'), date: '10/10/2026', text: 'Pix' },
 ];
 
 function activeTabText(active: string): string {
   /* translators: %s: value of the active tab */
-  return sprintf(__('Active tab: %s', 'wc-account-genius'), active);
+  return sprintf(__('Active tab: %s'), active);
 }
 
 function selectedText(name: string): string {
   /* translators: %s: selected menu item or file name */
-  return sprintf(__('Selected %s', 'wc-account-genius'), name);
+  return sprintf(__('Selected %s'), name);
 }
 </script>
 
 <template>
   <div class="ag:grid ag:gap-6">
-    <AgPageHeader :title="__('Component catalog', 'wc-account-genius')" :description="__('Every component of the shared library, in its states.', 'wc-account-genius')" />
+    <AgPageHeader :title="__('Component catalog')" :description="__('Every component of the shared library, in its states.')" />
 
-    <SectionCard :eyebrow="__('Admin design system', 'wc-account-genius')" :title="__('Admin layout pieces', 'wc-account-genius')" :description="__('src/admin/ui: the admin screens only. The customer components below take the admin theme here.', 'wc-account-genius')">
+    <SectionCard :eyebrow="__('Admin design system')" :title="__('Admin layout pieces')" :description="__('src/admin/ui: the admin screens only. The customer components below take the admin theme here.')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-4">
         <BrandMark size="xs" />
         <BrandMark size="sm" />
@@ -147,77 +147,77 @@ function selectedText(name: string): string {
         <span class="ag:text-primary-700"><BrandMark size="md" variant="mono" /></span>
       </div>
       <div class="ag:divide-y ag:divide-slate-100">
-        <FieldRow :label="__('Field row', 'wc-account-genius')" :description="__('Title and description on the left, the control on the right.', 'wc-account-genius')">
-          <AgInput :placeholder="__('Placeholder', 'wc-account-genius')" />
+        <FieldRow :label="__('Field row')" :description="__('Title and description on the left, the control on the right.')">
+          <AgInput :placeholder="__('Placeholder')" />
         </FieldRow>
-        <FieldRow :label="__('With an error', 'wc-account-genius')" :description="__('Errors show below the control.', 'wc-account-genius')" :error="__('This field is required.', 'wc-account-genius')" required>
+        <FieldRow :label="__('With an error')" :description="__('Errors show below the control.')" :error="__('This field is required.')" required>
           <AgInput />
         </FieldRow>
       </div>
     </SectionCard>
 
-    <AgCard :title="__('Buttons', 'wc-account-genius')">
+    <AgCard :title="__('Buttons')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
-        <AgButton icon="home">{{ __('Primary', 'wc-account-genius') }}</AgButton>
-        <AgButton variant="secondary">{{ __('Secondary', 'wc-account-genius') }}</AgButton>
-        <AgButton variant="outline">{{ __('Outline', 'wc-account-genius') }}</AgButton>
-        <AgButton variant="ghost">{{ __('Ghost', 'wc-account-genius') }}</AgButton>
-        <AgButton variant="danger" icon="trash">{{ __('Danger', 'wc-account-genius') }}</AgButton>
-        <AgButton loading>{{ __('Loading', 'wc-account-genius') }}</AgButton>
-        <AgButton disabled>{{ __('Disabled', 'wc-account-genius') }}</AgButton>
-        <AgButton size="sm">{{ __('Small', 'wc-account-genius') }}</AgButton>
-        <AgButton size="lg" icon-end="chevron-right">{{ __('Large', 'wc-account-genius') }}</AgButton>
-        <AgIconButton icon="edit" :label="__('Edit', 'wc-account-genius')" />
-        <AgIconButton icon="trash" :label="__('Delete', 'wc-account-genius')" variant="danger" />
-        <AgLink href="#">{{ __('Link', 'wc-account-genius') }}</AgLink>
-        <AgTooltip :text="__('Tooltip text', 'wc-account-genius')"><AgButton variant="outline" size="sm">{{ __('Hover me', 'wc-account-genius') }}</AgButton></AgTooltip>
-        <AgDropdown :label="__('More', 'wc-account-genius')" :items="dropdownItems" @select="toasts.info(selectedText($event))" />
+        <AgButton icon="home">{{ __('Primary') }}</AgButton>
+        <AgButton variant="secondary">{{ __('Secondary') }}</AgButton>
+        <AgButton variant="outline">{{ __('Outline') }}</AgButton>
+        <AgButton variant="ghost">{{ __('Ghost') }}</AgButton>
+        <AgButton variant="danger" icon="trash">{{ __('Danger') }}</AgButton>
+        <AgButton loading>{{ __('Loading') }}</AgButton>
+        <AgButton disabled>{{ __('Disabled') }}</AgButton>
+        <AgButton size="sm">{{ __('Small') }}</AgButton>
+        <AgButton size="lg" icon-end="chevron-right">{{ __('Large') }}</AgButton>
+        <AgIconButton icon="edit" :label="__('Edit')" />
+        <AgIconButton icon="trash" :label="__('Delete')" variant="danger" />
+        <AgLink href="#">{{ __('Link') }}</AgLink>
+        <AgTooltip :text="__('Tooltip text')"><AgButton variant="outline" size="sm">{{ __('Hover me') }}</AgButton></AgTooltip>
+        <AgDropdown :label="__('More')" :items="dropdownItems" @select="toasts.info(selectedText($event))" />
       </div>
     </AgCard>
 
-    <AgCard :title="__('Badges, avatars and loading', 'wc-account-genius')">
+    <AgCard :title="__('Badges, avatars and loading')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
-        <AgBadge>{{ __('Neutral', 'wc-account-genius') }}</AgBadge>
-        <AgBadge tone="success" icon="check">{{ __('Completed', 'wc-account-genius') }}</AgBadge>
-        <AgBadge tone="info">{{ __('Processing', 'wc-account-genius') }}</AgBadge>
-        <AgBadge tone="warning">{{ __('On hold', 'wc-account-genius') }}</AgBadge>
-        <AgBadge tone="danger">{{ __('Cancelled', 'wc-account-genius') }}</AgBadge>
+        <AgBadge>{{ __('Neutral') }}</AgBadge>
+        <AgBadge tone="success" icon="check">{{ __('Completed') }}</AgBadge>
+        <AgBadge tone="info">{{ __('Processing') }}</AgBadge>
+        <AgBadge tone="warning">{{ __('On hold') }}</AgBadge>
+        <AgBadge tone="danger">{{ __('Cancelled') }}</AgBadge>
         <AgAvatar name="Maria Silva" />
         <AgAvatar name="João" :size="56" />
-        <AgSpinner :size="24" :label="__('Loading', 'wc-account-genius')" />
+        <AgSpinner :size="24" :label="__('Loading')" />
         <div class="ag:w-48"><AgSkeleton :lines="3" /></div>
       </div>
     </AgCard>
 
-    <AgCard :title="__('Form fields', 'wc-account-genius')">
+    <AgCard :title="__('Form fields')">
       <div class="ag:grid ag:gap-4 ag:@3xl:grid-cols-2">
-        <AgFormField :label="__('Name', 'wc-account-genius')" :hint="__('As it appears on invoices.', 'wc-account-genius')" required><AgInput v-model="text" :placeholder="__('Your name', 'wc-account-genius')" /></AgFormField>
-        <AgFormField :label="__('E-mail', 'wc-account-genius')" :error="__('Enter a valid email address.', 'wc-account-genius')"><AgInput v-model="email" type="email" icon="envelope" /></AgFormField>
-        <AgFormField :label="__('Password', 'wc-account-genius')"><AgPasswordInput v-model="password" autocomplete="new-password" show-strength /></AgFormField>
-        <AgFormField :label="__('Plan', 'wc-account-genius')">
+        <AgFormField :label="__('Name')" :hint="__('As it appears on invoices.')" required><AgInput v-model="text" :placeholder="__('Your name')" /></AgFormField>
+        <AgFormField :label="__('E-mail')" :error="__('Enter a valid email address.')"><AgInput v-model="email" type="email" icon="envelope" /></AgFormField>
+        <AgFormField :label="__('Password')"><AgPasswordInput v-model="password" autocomplete="new-password" show-strength /></AgFormField>
+        <AgFormField :label="__('Plan')">
           <AgSelect v-model="choice" :options="selectOptions" />
         </AgFormField>
-        <AgFormField :label="__('Notes', 'wc-account-genius')"><AgTextarea v-model="notes" /></AgFormField>
-        <AgFormField :label="__('Billing', 'wc-account-genius')" group>
+        <AgFormField :label="__('Notes')"><AgTextarea v-model="notes" /></AgFormField>
+        <AgFormField :label="__('Billing')" group>
           <AgRadioGroup v-model="radio" :options="billingOptions" />
         </AgFormField>
-        <AgCheckbox v-model="checked" :label="__('Subscribe to the newsletter', 'wc-account-genius')" :description="__('One e-mail a month.', 'wc-account-genius')" />
-        <AgFormField :label="__('Enabled', 'wc-account-genius')" inline><AgSwitch v-model="enabled" /></AgFormField>
-        <AgFormField :label="__('Color', 'wc-account-genius')"><AgColorPicker v-model="color" /></AgFormField>
-        <AgFileUpload :hint="__('PNG or JPG up to 2 MB', 'wc-account-genius')" :max-bytes="2097152" @select="toasts.success(selectedText($event.name))" @error="toasts.error($event)" />
+        <AgCheckbox v-model="checked" :label="__('Subscribe to the newsletter')" :description="__('One e-mail a month.')" />
+        <AgFormField :label="__('Enabled')" inline><AgSwitch v-model="enabled" /></AgFormField>
+        <AgFormField :label="__('Color')"><AgColorPicker v-model="color" /></AgFormField>
+        <AgFileUpload :hint="__('PNG or JPG up to 2 MB')" :max-bytes="2097152" @select="toasts.success(selectedText($event.name))" @error="toasts.error($event)" />
       </div>
     </AgCard>
 
-    <AgCard :title="__('Navigation and tabs', 'wc-account-genius')">
+    <AgCard :title="__('Navigation and tabs')">
       <div class="ag:grid ag:gap-6 ag:@3xl:grid-cols-[14rem_1fr]">
-        <AgNavMenu :label="__('Account', 'wc-account-genius')" active-id="orders" :items="navItems" />
+        <AgNavMenu :label="__('Account')" active-id="orders" :items="navItems" />
         <AgTabs v-model="tab" :tabs="tabs">
           <template #default="{ active }"><p class="ag:text-sm ag:text-muted">{{ activeTabText(active) }}</p></template>
         </AgTabs>
       </div>
     </AgCard>
 
-    <AgCard :title="__('Data', 'wc-account-genius')" flush>
+    <AgCard :title="__('Data')" flush>
       <AgTable :columns="columns" :rows="rows" row-key="id">
         <template #cell-status="{ row }"><AgBadge :tone="statuses[row.status].tone">{{ statuses[row.status].label }}</AgBadge></template>
       </AgTable>
@@ -225,44 +225,44 @@ function selectedText(name: string): string {
     </AgCard>
 
     <div class="ag:grid ag:gap-4 ag:@3xl:grid-cols-3">
-      <AgStatTile :label="__('Orders', 'wc-account-genius')" value="24" icon="cart" />
-      <AgStatTile :label="__('Downloads', 'wc-account-genius')" value="8" icon="arrow-in-down-square-half" />
-      <AgStatTile :label="__('Total spent', 'wc-account-genius')" value="R$ 2.340,00" icon="receipt" :hint="__('Since 2023', 'wc-account-genius')" />
+      <AgStatTile :label="__('Orders')" value="24" icon="cart" />
+      <AgStatTile :label="__('Downloads')" value="8" icon="arrow-in-down-square-half" />
+      <AgStatTile :label="__('Total spent')" value="R$ 2.340,00" icon="receipt" :hint="__('Since 2023')" />
     </div>
 
-    <AgCard :title="__('Lists and states', 'wc-account-genius')">
+    <AgCard :title="__('Lists and states')">
       <div class="ag:grid ag:gap-6 ag:@3xl:grid-cols-2">
-        <AgSection :title="__('Description list', 'wc-account-genius')">
+        <AgSection :title="__('Description list')">
           <AgDescriptionList :columns="2" :items="descriptionItems" />
         </AgSection>
-        <AgSection :title="__('Timeline', 'wc-account-genius')">
+        <AgSection :title="__('Timeline')">
           <AgTimeline :items="timelineItems" />
         </AgSection>
       </div>
-      <AgDivider :label="__('or', 'wc-account-genius')" class="ag:my-6" />
-      <AgAccordion v-model:open="accordion" :title="__('Accordion', 'wc-account-genius')" :description="__('Collapsible content', 'wc-account-genius')"><p class="ag:text-sm ag:text-muted">{{ __('Hidden content.', 'wc-account-genius') }}</p></AgAccordion>
-      <AgEmptyState :title="__('No orders yet', 'wc-account-genius')" :description="__('Orders you place appear here.', 'wc-account-genius')" icon="cart"><AgButton size="sm">{{ __('Browse products', 'wc-account-genius') }}</AgButton></AgEmptyState>
+      <AgDivider :label="__('or')" class="ag:my-6" />
+      <AgAccordion v-model:open="accordion" :title="__('Accordion')" :description="__('Collapsible content')"><p class="ag:text-sm ag:text-muted">{{ __('Hidden content.') }}</p></AgAccordion>
+      <AgEmptyState :title="__('No orders yet')" :description="__('Orders you place appear here.')" icon="cart"><AgButton size="sm">{{ __('Browse products') }}</AgButton></AgEmptyState>
     </AgCard>
 
-    <AgCard :title="__('Feedback', 'wc-account-genius')">
+    <AgCard :title="__('Feedback')">
       <div class="ag:grid ag:gap-3">
-        <AgNotice tone="success" :title="__('Saved', 'wc-account-genius')">{{ __('Your changes were saved.', 'wc-account-genius') }}</AgNotice>
-        <AgNotice tone="error" dismissible>{{ __('Something went wrong.', 'wc-account-genius') }}</AgNotice>
-        <AgNotice tone="info">{{ __('Information notice.', 'wc-account-genius') }}</AgNotice>
-        <AgNotice tone="warning">{{ __('Warning notice.', 'wc-account-genius') }}</AgNotice>
+        <AgNotice tone="success" :title="__('Saved')">{{ __('Your changes were saved.') }}</AgNotice>
+        <AgNotice tone="error" dismissible>{{ __('Something went wrong.') }}</AgNotice>
+        <AgNotice tone="info">{{ __('Information notice.') }}</AgNotice>
+        <AgNotice tone="warning">{{ __('Warning notice.') }}</AgNotice>
         <div class="ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton variant="outline" @click="toasts.success(__('Saved successfully.', 'wc-account-genius'))">{{ __('Success toast', 'wc-account-genius') }}</AgButton>
-          <AgButton variant="outline" @click="toasts.error(__('Could not save.', 'wc-account-genius'))">{{ __('Error toast', 'wc-account-genius') }}</AgButton>
-          <AgButton variant="outline" @click="modal = true">{{ __('Open modal', 'wc-account-genius') }}</AgButton>
-          <AgButton variant="outline" @click="confirm = true">{{ __('Confirm dialog', 'wc-account-genius') }}</AgButton>
+          <AgButton variant="outline" @click="toasts.success(__('Saved successfully.'))">{{ __('Success toast') }}</AgButton>
+          <AgButton variant="outline" @click="toasts.error(__('Could not save.'))">{{ __('Error toast') }}</AgButton>
+          <AgButton variant="outline" @click="modal = true">{{ __('Open modal') }}</AgButton>
+          <AgButton variant="outline" @click="confirm = true">{{ __('Confirm dialog') }}</AgButton>
         </div>
       </div>
     </AgCard>
 
-    <AgModal v-model:open="modal" :title="__('Modal title', 'wc-account-genius')" :description="__('Optional description.', 'wc-account-genius')">
-      <AgFormField :label="__('Field', 'wc-account-genius')"><AgInput v-model="text" /></AgFormField>
-      <template #footer><AgButton variant="ghost" @click="modal = false">{{ __('Cancel', 'wc-account-genius') }}</AgButton><AgButton @click="modal = false">{{ __('Save', 'wc-account-genius') }}</AgButton></template>
+    <AgModal v-model:open="modal" :title="__('Modal title')" :description="__('Optional description.')">
+      <AgFormField :label="__('Field')"><AgInput v-model="text" /></AgFormField>
+      <template #footer><AgButton variant="ghost" @click="modal = false">{{ __('Cancel') }}</AgButton><AgButton @click="modal = false">{{ __('Save') }}</AgButton></template>
     </AgModal>
-    <AgConfirmDialog v-model:open="confirm" :title="__('Delete this item?', 'wc-account-genius')" :message="__('This cannot be undone.', 'wc-account-genius')" danger :confirm-label="__('Delete', 'wc-account-genius')" @confirm="confirm = false" />
+    <AgConfirmDialog v-model:open="confirm" :title="__('Delete this item?')" :message="__('This cannot be undone.')" danger :confirm-label="__('Delete')" @confirm="confirm = false" />
   </div>
 </template>

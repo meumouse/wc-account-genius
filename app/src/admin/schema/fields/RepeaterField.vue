@@ -34,18 +34,18 @@ function move(index: number, step: number): void {
   <div class="ag:flex ag:flex-col ag:gap-3">
     <div v-for="(row, index) in rows" :key="index" class="ag:rounded-control ag:border ag:border-border ag:p-4">
       <div class="ag:mb-3 ag:flex ag:items-center ag:justify-between ag:gap-2">
-        <span class="ag:text-xs ag:font-medium ag:uppercase ag:tracking-wide ag:text-muted">{{ sprintf('%s %d', field.item_label || __('Item', 'wc-account-genius'), index + 1) }}</span>
+        <span class="ag:text-xs ag:font-medium ag:uppercase ag:tracking-wide ag:text-muted">{{ sprintf('%s %d', field.item_label || __('Item'), index + 1) }}</span>
         <div class="ag:flex ag:gap-1">
-          <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up', 'wc-account-genius')" size="sm" :disabled="index === 0" @click="move(index, -1)" />
-          <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down', 'wc-account-genius')" size="sm" :disabled="index === rows.length - 1" @click="move(index, 1)" />
-          <AgIconButton icon="trash" :label="__('Remove', 'wc-account-genius')" size="sm" @click="model = rows.filter((_, i) => i !== index)" />
+          <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, -1)" />
+          <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === rows.length - 1" @click="move(index, 1)" />
+          <AgIconButton icon="trash" :label="__('Remove')" size="sm" @click="model = rows.filter((_, i) => i !== index)" />
         </div>
       </div>
       <ObjectField :model-value="row" :field="field" @update:model-value="update(index, $event)" />
     </div>
     <div>
       <AgButton variant="outline" size="sm" icon="plus" :disabled="full" @click="add">
-        {{ sprintf(__('Add %s', 'wc-account-genius'), (field.item_label || __('item', 'wc-account-genius')).toLowerCase()) }}
+        {{ sprintf(__('Add %s'), (field.item_label || __('item')).toLowerCase()) }}
       </AgButton>
     </div>
   </div>

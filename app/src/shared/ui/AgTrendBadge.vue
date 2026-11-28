@@ -25,7 +25,7 @@ const text = computed(() => {
       'ag:inline-flex ag:items-center ag:gap-0.5 ag:rounded-(--ag-radius-badge) ag:px-2 ag:py-0.5 ag:text-xs ag:font-medium ag:tabular-nums',
       good ? 'ag:bg-(--ag-trend-up-bg) ag:text-(--ag-trend-up-text)' : 'ag:bg-(--ag-trend-down-bg) ag:text-(--ag-trend-down-text)',
     ]"
-    :aria-label="sprintf(up ? __('Up %s', 'wc-account-genius') : __('Down %s', 'wc-account-genius'), text.slice(1))"
+    :aria-label="sprintf(up ? __('Up %s') : __('Down %s'), text.slice(1))"
     data-ag-component="trend-badge"
   >
     <AgIcon :icon="up ? 'arrow-up' : 'arrow-down'" :size="14" />

@@ -24,7 +24,7 @@ const icon = computed<IconRef | null>(() => {
       <AgIcon v-if="icon" :icon="icon" :size="22" />
       <span v-else class="ag:text-xs ag:text-muted">—</span>
     </span>
-    <AgButton variant="outline" size="sm" @click="picking = true">{{ icon ? __('Change', 'wc-account-genius') : __('Choose icon', 'wc-account-genius') }}</AgButton>
+    <AgButton variant="outline" size="sm" @click="picking = true">{{ icon ? __('Change') : __('Choose icon') }}</AgButton>
     <IconPicker v-model:open="picking" @select="model = $event ?? []" />
   </div>
 </template>

@@ -255,8 +255,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may
   be translated).
-- i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, always with the literal `'wc-account-genius'`
-  domain.
+- i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, which binds the `wc-account-genius` domain:
+  pass the text only (`__('Save changes')`, `_n('%d item', '%d items', count)`), never the domain, and
+  always as quoted literals so the `.pot` extractor picks them up.
 
 ### 4.1 Tailwind CSS 4
 

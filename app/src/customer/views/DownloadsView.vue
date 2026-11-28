@@ -44,22 +44,22 @@ const unavailable = (download: Download) => download.remaining === 0 || (downloa
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="downloads">
-    <AgPageHeader :title="__('Downloads', 'wc-account-genius')" />
+    <AgPageHeader :title="__('Downloads')" />
     <ViewState :loading="loading" :error="error" @retry="reload">
-      <AgEmptyState v-if="data && data.length === 0" icon="arrow-in-down-square-half" :title="__('No downloads available yet', 'wc-account-genius')">
-        <AgButton :href="session.boot.urls.shop" size="sm">{{ __('Browse products', 'wc-account-genius') }}</AgButton>
+      <AgEmptyState v-if="data && data.length === 0" icon="arrow-in-down-square-half" :title="__('No downloads available yet')">
+        <AgButton :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</AgButton>
       </AgEmptyState>
 
       <template v-else-if="data">
         <div v-if="data.length > 4" role="search">
-          <AgInput v-model="search" type="search" icon="search" size="sm" :placeholder="__('Search downloads', 'wc-account-genius')" :aria-label="__('Search downloads', 'wc-account-genius')" />
+          <AgInput v-model="search" type="search" icon="search" size="sm" :placeholder="__('Search downloads')" :aria-label="__('Search downloads')" />
         </div>
 
-        <AgEmptyState v-if="groups.length === 0" icon="search" :title="__('No downloads match your search', 'wc-account-genius')" />
+        <AgEmptyState v-if="groups.length === 0" icon="search" :title="__('No downloads match your search')" />
 
         <AgCard v-for="group in groups" :key="group.key" :title="group.name" data-ag-component="download-group">
           <template v-if="group.url" #actions>
-            <AgButton :href="group.url" variant="ghost" size="sm" icon-end="arrow-up-right">{{ __('Product page', 'wc-account-genius') }}</AgButton>
+            <AgButton :href="group.url" variant="ghost" size="sm" icon-end="arrow-up-right">{{ __('Product page') }}</AgButton>
           </template>
           <ul class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
             <li v-for="file in group.files" :key="file.id + file.order_id" class="ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:py-3 ag:first:pt-0 ag:last:pb-0">
@@ -69,12 +69,12 @@ const unavailable = (download: Download) => download.remaining === 0 || (downloa
               <div class="ag:min-w-0 ag:flex-1">
                 <p class="ag:truncate ag:text-sm ag:font-medium ag:text-text">{{ file.name }}</p>
                 <p class="ag:mt-0.5 ag:flex ag:flex-wrap ag:items-center ag:gap-x-3 ag:gap-y-1 ag:text-xs ag:text-muted">
-                  <span>{{ file.remaining === null ? __('Unlimited downloads', 'wc-account-genius') : sprintf(_n('%d download left', '%d downloads left', file.remaining, 'wc-account-genius'), file.remaining) }}</span>
-                  <span>{{ file.expires ? sprintf(__('Expires on %s', 'wc-account-genius'), file.expires.formatted) : __('Never expires', 'wc-account-genius') }}</span>
+                  <span>{{ file.remaining === null ? __('Unlimited downloads') : sprintf(_n('%d download left', '%d downloads left', file.remaining), file.remaining) }}</span>
+                  <span>{{ file.expires ? sprintf(__('Expires on %s'), file.expires.formatted) : __('Never expires') }}</span>
                 </p>
               </div>
-              <AgBadge v-if="unavailable(file)" tone="danger">{{ __('Unavailable', 'wc-account-genius') }}</AgBadge>
-              <AgButton v-else :href="file.url" size="sm" icon="arrow-in-down-square-half">{{ __('Download', 'wc-account-genius') }}</AgButton>
+              <AgBadge v-if="unavailable(file)" tone="danger">{{ __('Unavailable') }}</AgBadge>
+              <AgButton v-else :href="file.url" size="sm" icon="arrow-in-down-square-half">{{ __('Download') }}</AgButton>
             </li>
           </ul>
         </AgCard>

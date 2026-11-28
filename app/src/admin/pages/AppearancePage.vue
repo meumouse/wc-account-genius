@@ -41,23 +41,23 @@ const historyOpen = ref(false);
 const fileInput = ref<HTMLInputElement | null>(null);
 
 const tabs = computed(() => [
-  { value: 'presets', label: __('Presets', 'wc-account-genius') },
-  { value: 'tokens', label: __('Styles', 'wc-account-genius') },
-  { value: 'components', label: __('Components', 'wc-account-genius') },
-  { value: 'layout', label: __('Layout', 'wc-account-genius') },
+  { value: 'presets', label: __('Presets') },
+  { value: 'tokens', label: __('Styles') },
+  { value: 'components', label: __('Components') },
+  { value: 'layout', label: __('Layout') },
 ]);
 
 const views = computed<{ value: PreviewView; label: string }[]>(() => [
-  { value: 'dashboard', label: __('Dashboard', 'wc-account-genius') },
-  { value: 'orders', label: __('Orders', 'wc-account-genius') },
-  { value: 'order', label: __('Order details', 'wc-account-genius') },
-  { value: 'downloads', label: __('Downloads', 'wc-account-genius') },
-  { value: 'addresses', label: __('Addresses', 'wc-account-genius') },
-  { value: 'address', label: __('Address form', 'wc-account-genius') },
-  { value: 'account', label: __('Account details', 'wc-account-genius') },
-  { value: 'payment-methods', label: __('Payment methods', 'wc-account-genius') },
-  { value: 'login', label: __('Login and registration', 'wc-account-genius') },
-  { value: 'lost-password', label: __('Lost password', 'wc-account-genius') },
+  { value: 'dashboard', label: __('Dashboard') },
+  { value: 'orders', label: __('Orders') },
+  { value: 'order', label: __('Order details') },
+  { value: 'downloads', label: __('Downloads') },
+  { value: 'addresses', label: __('Addresses') },
+  { value: 'address', label: __('Address form') },
+  { value: 'account', label: __('Account details') },
+  { value: 'payment-methods', label: __('Payment methods') },
+  { value: 'login', label: __('Login and registration') },
+  { value: 'lost-password', label: __('Lost password') },
 ]);
 
 const css = computed(() => (store.payload && store.values ? compileCss(store.payload, store.values, store.payload.preview.selector) : ''));
@@ -68,10 +68,10 @@ const theme = computed<'light' | 'dark' | null>(() => (previewTheme.value === 'l
 const highlight = computed(() => (tab.value === 'components' ? (store.payload?.components.find((item) => item.id === component.value)?.targets ?? []) : []));
 
 const menu = computed(() => [
-  { id: 'export', label: __('Export appearance', 'wc-account-genius'), icon: 'arrow-in-down-square-half' },
-  { id: 'import', label: __('Import appearance', 'wc-account-genius'), icon: 'arrow-out-up-square-half' },
-  { id: 'history', label: __('Saved versions', 'wc-account-genius'), icon: 'history' },
-  { id: 'reset', label: __('Reset to defaults', 'wc-account-genius'), icon: 'refresh-cw', danger: true },
+  { id: 'export', label: __('Export appearance'), icon: 'arrow-in-down-square-half' },
+  { id: 'import', label: __('Import appearance'), icon: 'arrow-out-up-square-half' },
+  { id: 'history', label: __('Saved versions'), icon: 'history' },
+  { id: 'reset', label: __('Reset to defaults'), icon: 'refresh-cw', danger: true },
 ]);
 
 /** Click-to-edit: the innermost clicked element with style options opens its component. */
@@ -79,7 +79,7 @@ function onSelect(names: string[]): void {
   const match = names.map((name) => store.payload?.components.find((item) => item.targets.includes(name))).find(Boolean);
 
   if (!match) {
-    toasts.info(__('This element has no style options of its own. Use Styles to change colors, fonts and corners.', 'wc-account-genius'));
+    toasts.info(__('This element has no style options of its own. Use Styles to change colors, fonts and corners.'));
 
     return;
   }
@@ -91,7 +91,7 @@ function onSelect(names: string[]): void {
 async function save(): Promise<void> {
   try {
     await store.save();
-    toasts.success(__('Appearance saved.', 'wc-account-genius'));
+    toasts.success(__('Appearance saved.'));
   } catch (error) {
     toasts.error(error instanceof Error ? error.message : String(error));
   }
@@ -120,12 +120,12 @@ async function importFile(event: Event): Promise<void> {
 
   try {
     if (store.importValues(JSON.parse(await file.text()))) {
-      toasts.success(__('Appearance imported. Review it in the preview and save.', 'wc-account-genius'));
+      toasts.success(__('Appearance imported. Review it in the preview and save.'));
     } else {
-      toasts.error(__('This file has no Account Genius appearance.', 'wc-account-genius'));
+      toasts.error(__('This file has no Account Genius appearance.'));
     }
   } catch {
-    toasts.error(__('The file is not valid JSON.', 'wc-account-genius'));
+    toasts.error(__('The file is not valid JSON.'));
   }
 }
 
@@ -138,7 +138,7 @@ function onMenu(id: string): void {
     historyOpen.value = true;
   } else if (id === 'reset') {
     store.resetToDefaults();
-    toasts.info(__('Back to the defaults. Save to keep it, or undo.', 'wc-account-genius'));
+    toasts.info(__('Back to the defaults. Save to keep it, or undo.'));
   }
 }
 
@@ -183,7 +183,7 @@ onBeforeUnmount(() => {
   window.removeEventListener('beforeunload', onBeforeUnload);
 });
 
-onBeforeRouteLeave(() => !store.dirty || window.confirm(__('You have unsaved appearance changes. Leave without saving?', 'wc-account-genius')));
+onBeforeRouteLeave(() => !store.dirty || window.confirm(__('You have unsaved appearance changes. Leave without saving?')));
 
 // Leaving inspect mode once a component is picked keeps the preview usable.
 watch(component, () => (inspect.value = false));
@@ -191,7 +191,7 @@ watch(component, () => (inspect.value = false));
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-4" data-ag-page="appearance">
-    <AgNotice v-if="store.error" tone="error" :title="__('Could not load the appearance', 'wc-account-genius')">{{ store.error }}</AgNotice>
+    <AgNotice v-if="store.error" tone="error" :title="__('Could not load the appearance')">{{ store.error }}</AgNotice>
 
     <div v-else-if="!store.payload || !store.values" class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[24rem_1fr]">
       <AgSkeleton height="36rem" rounded="card" />
@@ -202,31 +202,31 @@ watch(component, () => (inspect.value = false));
       <!-- Toolbar -->
       <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:rounded-card ag:border ag:border-border ag:bg-surface ag:px-3 ag:py-2">
         <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
-          <div class="ag:w-48"><AgSelect v-model="view" :options="views" size="sm" :aria-label="__('Screen shown in the preview', 'wc-account-genius')" /></div>
-          <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Device', 'wc-account-genius')">
-            <AgTooltip v-for="option in [{ value: 'desktop', icon: 'desktop', label: __('Desktop', 'wc-account-genius') }, { value: 'tablet', icon: 'tablet', label: __('Tablet', 'wc-account-genius') }, { value: 'phone', icon: 'mobile', label: __('Phone', 'wc-account-genius') }] as const" :key="option.value" :text="option.label" placement="bottom">
+          <div class="ag:w-48"><AgSelect v-model="view" :options="views" size="sm" :aria-label="__('Screen shown in the preview')" /></div>
+          <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Device')">
+            <AgTooltip v-for="option in [{ value: 'desktop', icon: 'desktop', label: __('Desktop') }, { value: 'tablet', icon: 'tablet', label: __('Tablet') }, { value: 'phone', icon: 'mobile', label: __('Phone') }] as const" :key="option.value" :text="option.label" placement="bottom">
               <AgIconButton :icon="option.icon" :label="option.label" size="sm" :variant="device === option.value ? 'secondary' : 'ghost'" :aria-pressed="device === option.value" @click="device = option.value" />
             </AgTooltip>
           </div>
-          <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Preview colors', 'wc-account-genius')">
-            <AgTooltip v-for="option in [{ value: 'layout', icon: 'palette', label: __('Colors of the layout setting', 'wc-account-genius') }, { value: 'light', icon: 'sun', label: __('Light colors', 'wc-account-genius') }, { value: 'dark', icon: 'moon', label: __('Dark colors', 'wc-account-genius') }] as const" :key="option.value" :text="option.label" placement="bottom">
+          <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Preview colors')">
+            <AgTooltip v-for="option in [{ value: 'layout', icon: 'palette', label: __('Colors of the layout setting') }, { value: 'light', icon: 'sun', label: __('Light colors') }, { value: 'dark', icon: 'moon', label: __('Dark colors') }] as const" :key="option.value" :text="option.label" placement="bottom">
               <AgIconButton :icon="option.icon" :label="option.label" size="sm" :variant="previewTheme === option.value ? 'secondary' : 'ghost'" :aria-pressed="previewTheme === option.value" @click="previewTheme = option.value" />
             </AgTooltip>
           </div>
-          <AgButton size="sm" :variant="inspect ? 'primary' : 'outline'" icon="cursor-click" :aria-pressed="inspect" @click="inspect = !inspect">{{ __('Select in preview', 'wc-account-genius') }}</AgButton>
+          <AgButton size="sm" :variant="inspect ? 'primary' : 'outline'" icon="cursor-click" :aria-pressed="inspect" @click="inspect = !inspect">{{ __('Select in preview') }}</AgButton>
         </div>
 
         <div class="ag:flex ag:items-center ag:gap-1">
-          <AgIconButton icon="undo" size="sm" :label="__('Undo', 'wc-account-genius')" :disabled="!store.canUndo" @click="store.undo()" />
-          <AgIconButton icon="redo" size="sm" :label="__('Redo', 'wc-account-genius')" :disabled="!store.canRedo" @click="store.redo()" />
-          <AgDropdown :items="menu" :label="__('More actions', 'wc-account-genius')" @select="onMenu" />
-          <AgButton size="sm" :disabled="!store.dirty" :loading="store.saving" @click="save">{{ store.dirty ? __('Save', 'wc-account-genius') : __('Saved', 'wc-account-genius') }}</AgButton>
+          <AgIconButton icon="undo" size="sm" :label="__('Undo')" :disabled="!store.canUndo" @click="store.undo()" />
+          <AgIconButton icon="redo" size="sm" :label="__('Redo')" :disabled="!store.canRedo" @click="store.redo()" />
+          <AgDropdown :items="menu" :label="__('More actions')" @select="onMenu" />
+          <AgButton size="sm" :disabled="!store.dirty" :loading="store.saving" @click="save">{{ store.dirty ? __('Save') : __('Saved') }}</AgButton>
         </div>
       </div>
 
       <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-22rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]">
         <!-- Controls -->
-        <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4" :aria-label="__('Appearance settings', 'wc-account-genius')">
+        <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4" :aria-label="__('Appearance settings')">
           <AgTabs v-model="tab" :tabs="tabs" variant="pills" stretch>
             <template #default="{ active }">
               <PresetsPanel v-if="active === 'presets'" />

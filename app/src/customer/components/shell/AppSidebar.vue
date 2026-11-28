@@ -69,14 +69,14 @@ const card = computed(() => ({
   >
     <div :class="['ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-3 ag:lg:h-[4.75rem]', compact ? 'ag:justify-center ag:px-2' : 'ag:px-6']">
       <StoreBrand :compact="compact" />
-      <AgIconButton v-if="inDrawer" icon="x" :label="__('Close', 'wc-account-genius')" size="sm" class="ag:ml-auto" @click="$emit('close')" />
+      <AgIconButton v-if="inDrawer" icon="x" :label="__('Close')" size="sm" class="ag:ml-auto" @click="$emit('close')" />
     </div>
 
     <div :class="['ag:min-h-0 ag:flex-1 ag:overflow-y-auto ag:overscroll-contain ag:pb-6 ag:pt-6', compact ? 'ag:px-2' : 'ag:px-4']">
       <p v-if="ungrouped && !compact" aria-hidden="true" class="ag:px-3 ag:pb-3 ag:text-xs ag:uppercase ag:tracking-wider ag:text-(--ag-nav-group-text)" data-ag-component="nav-group">
-        {{ __('Menu', 'wc-account-genius') }}
+        {{ __('Menu') }}
       </p>
-      <AgNavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :label="__('Account', 'wc-account-genius')" />
+      <AgNavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :label="__('Account')" />
     </div>
 
     <div v-if="card.title && !compact" class="ag:m-4 ag:mt-0 ag:rounded-(--ag-card-radius) ag:bg-(--ag-sidebar-card-bg) ag:p-4 ag:text-sm" data-ag-component="sidebar-card">

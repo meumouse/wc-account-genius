@@ -66,7 +66,7 @@ const list = computed<ListItem[]>(() =>
     tone: item.tone,
     meta: item.date.relative,
     highlight: !item.read,
-    action: item.url ? { label: __('View', 'wc-account-genius'), href: item.url } : undefined,
+    action: item.url ? { label: __('View'), href: item.url } : undefined,
   })),
 );
 
@@ -82,12 +82,12 @@ function onListClick(event: MouseEvent): void {
 </script>
 
 <template>
-  <AgPopover v-model:open="open" :label="__('Notifications', 'wc-account-genius')" width="24rem" data-ag-component="notifications">
+  <AgPopover v-model:open="open" :label="__('Notifications')" width="24rem" data-ag-component="notifications">
     <template #trigger="{ toggle: base, attrs }">
       <button
         type="button"
         v-bind="attrs"
-        :aria-label="unread ? sprintf(_n('Notifications: %d unread', 'Notifications: %d unread', unread, 'wc-account-genius'), unread) : __('Notifications', 'wc-account-genius')"
+        :aria-label="unread ? sprintf(_n('Notifications: %d unread', 'Notifications: %d unread', unread), unread) : __('Notifications')"
         :class="[iconButtonClasses('outline', 'md', true), 'ag:relative ag:max-sm:size-10']"
         @click="toggle(base)"
       >
@@ -97,12 +97,12 @@ function onListClick(event: MouseEvent): void {
     </template>
 
     <div class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:border-b ag:border-(--ag-dropdown-border) ag:px-4 ag:py-3">
-      <p class="ag:text-sm ag:font-semibold ag:text-text">{{ __('Notifications', 'wc-account-genius') }}</p>
-      <AgButton v-if="unread" variant="ghost" size="sm" @click="markRead()">{{ __('Mark all as read', 'wc-account-genius') }}</AgButton>
+      <p class="ag:text-sm ag:font-semibold ag:text-text">{{ __('Notifications') }}</p>
+      <AgButton v-if="unread" variant="ghost" size="sm" @click="markRead()">{{ __('Mark all as read') }}</AgButton>
     </div>
     <div class="ag:max-h-[min(26rem,60dvh)] ag:overflow-y-auto ag:px-4 ag:py-3" @click="onListClick">
       <div v-if="loading && !items.length" class="ag:flex ag:justify-center ag:py-6"><AgSpinner :size="20" /></div>
-      <p v-else-if="!items.length" class="ag:py-6 ag:text-center ag:text-sm ag:text-muted">{{ __('No notifications yet.', 'wc-account-genius') }}</p>
+      <p v-else-if="!items.length" class="ag:py-6 ag:text-center ag:text-sm ag:text-muted">{{ __('No notifications yet.') }}</p>
       <AgList v-else :items="list" />
     </div>
   </AgPopover>

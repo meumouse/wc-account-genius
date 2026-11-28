@@ -16,17 +16,17 @@ export interface AdminScreen {
 
 /** Sections of the Settings screen, in tab order. */
 export const screens: AdminScreen[] = [
-  { name: 'general', path: '/', icon: 'cog', label: () => __('General', 'wc-account-genius'), component: () => import('../pages/GeneralPage.vue') },
-  { name: 'navigation', path: '/navigation', icon: 'menu', label: () => __('Navigation', 'wc-account-genius'), component: () => import('../pages/NavigationPage.vue') },
-  { name: 'dashboard', path: '/dashboard', icon: 'grid', label: () => __('Dashboard', 'wc-account-genius'), component: () => import('../pages/DashboardPage.vue') },
-  { name: 'appearance', path: '/appearance', icon: 'palette', label: () => __('Appearance', 'wc-account-genius'), component: () => import('../pages/AppearancePage.vue'), wide: true },
-  { name: 'icons', path: '/icons', icon: 'image', label: () => __('Icons', 'wc-account-genius'), component: () => import('../pages/IconsPage.vue') },
+  { name: 'general', path: '/', icon: 'cog', label: () => __('General'), component: () => import('../pages/GeneralPage.vue') },
+  { name: 'navigation', path: '/navigation', icon: 'menu', label: () => __('Navigation'), component: () => import('../pages/NavigationPage.vue') },
+  { name: 'dashboard', path: '/dashboard', icon: 'grid', label: () => __('Dashboard'), component: () => import('../pages/DashboardPage.vue') },
+  { name: 'appearance', path: '/appearance', icon: 'palette', label: () => __('Appearance'), component: () => import('../pages/AppearancePage.vue'), wide: true },
+  { name: 'icons', path: '/icons', icon: 'image', label: () => __('Icons'), component: () => import('../pages/IconsPage.vue') },
 ];
 
 /** The Tools and License menu screens: one view each, no tabs. */
 export const pageScreens: Record<Exclude<AdminPage, 'settings'>, AdminScreen> = {
-  tools: { name: 'tools', path: '/', icon: 'refresh-cw', label: () => __('Tools', 'wc-account-genius'), description: () => __('Export, import or reset the settings and review the system status.', 'wc-account-genius'), component: () => import('../pages/ToolsPage.vue') },
-  license: { name: 'license', path: '/', icon: 'key', label: () => __('License', 'wc-account-genius'), description: () => __('Updates and version downloads for Account Genius, delivered by MeuMouse.', 'wc-account-genius'), component: () => import('../pages/LicensePage.vue') },
+  tools: { name: 'tools', path: '/', icon: 'refresh-cw', label: () => __('Tools'), description: () => __('Export, import or reset the settings and review the system status.'), component: () => import('../pages/ToolsPage.vue') },
+  license: { name: 'license', path: '/', icon: 'key', label: () => __('License'), description: () => __('Updates and version downloads for Account Genius, delivered by MeuMouse.'), component: () => import('../pages/LicensePage.vue') },
 };
 
 /** Screens of the current menu page. */

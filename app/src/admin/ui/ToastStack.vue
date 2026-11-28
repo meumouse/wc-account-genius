@@ -57,11 +57,11 @@ const icons: Record<NoticeTone, string> = {
       >
         <header :class="['ag:flex ag:items-center ag:gap-2 ag:px-4 ag:py-2 ag:font-bold', headers[toast.tone]]">
           <AgIcon :icon="icons[toast.tone]" :size="20" />
-          <span class="ag:mr-auto ag:min-w-0 ag:truncate ag:text-sm">{{ toast.title || __('Account Genius', 'wc-account-genius') }}</span>
+          <span class="ag:mr-auto ag:min-w-0 ag:truncate ag:text-sm">{{ toast.title || __('Account Genius') }}</span>
           <button
             type="button"
             class="ag:flex ag:size-6 ag:shrink-0 ag:items-center ag:justify-center ag:rounded ag:opacity-60 ag:transition-opacity ag:hover:opacity-90 ag:focus-visible:opacity-100 ag:focus-visible:outline-2 ag:focus-visible:outline-current"
-            :aria-label="__('Close', 'wc-account-genius')"
+            :aria-label="__('Close')"
             @click="dismiss(toast.id)"
           >
             <AgIcon icon="x" :size="18" />

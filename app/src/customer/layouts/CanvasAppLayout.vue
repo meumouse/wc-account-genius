@@ -67,7 +67,7 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
   <div class="ag:flex ag:min-h-dvh ag:bg-background" data-ag-layout="canvas-app">
     <aside
       v-if="large"
-      :aria-label="__('Account navigation', 'wc-account-genius')"
+      :aria-label="__('Account navigation')"
       class="ag:relative ag:z-40 ag:shrink-0 ag:transition-[width] ag:duration-(--ag-duration)"
       :style="{ width: collapsed ? 'var(--ag-sidebar-collapsed-width)' : 'var(--ag-sidebar-width)' }"
     >
@@ -91,7 +91,7 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
       </footer>
     </div>
 
-    <AgDrawer v-if="!large" v-model:open="drawerOpen" :title="__('Account navigation', 'wc-account-genius')" hide-header width="min(18rem, 86vw)">
+    <AgDrawer v-if="!large" v-model:open="drawerOpen" :title="__('Account navigation')" hide-header width="min(18rem, 86vw)">
       <template #default="{ close }">
         <AppSidebar in-drawer @close="close" />
       </template>

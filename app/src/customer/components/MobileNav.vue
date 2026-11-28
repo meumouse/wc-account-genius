@@ -47,20 +47,20 @@ watch(() => route.fullPath, () => (open.value = false));
 
 <template>
   <div :class="barOnly ? 'ag:contents' : 'ag:@3xl:hidden'" data-ag-component="mobile-nav">
-    <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account', 'wc-account-genius')" />
+    <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account')" />
 
     <template v-else-if="style !== 'none'">
       <div v-if="style === 'drawer'" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-3 ag:py-2">
         <span class="ag:flex ag:min-w-0 ag:items-center ag:gap-2 ag:text-sm ag:font-medium ag:text-text">
           <AgIcon v-if="active?.icon" :icon="active.icon" :size="20" />
-          <span class="ag:truncate">{{ active?.label ?? __('My account', 'wc-account-genius') }}</span>
+          <span class="ag:truncate">{{ active?.label ?? __('My account') }}</span>
         </span>
-        <AgIconButton icon="menu" :label="__('Open the account menu', 'wc-account-genius')" @click="open = true" />
+        <AgIconButton icon="menu" :label="__('Open the account menu')" @click="open = true" />
       </div>
 
       <!-- Bottom bar: fixed, in the portal of the mount point so tokens and the reset apply. -->
       <Teleport v-else defer to="[data-ag-portal]">
-      <nav :aria-label="__('Account', 'wc-account-genius')" class="ag:fixed ag:inset-x-0 ag:bottom-0 ag:z-[9990] ag:border-t ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:pb-[env(safe-area-inset-bottom)]">
+      <nav :aria-label="__('Account')" class="ag:fixed ag:inset-x-0 ag:bottom-0 ag:z-[9990] ag:border-t ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:pb-[env(safe-area-inset-bottom)]">
         <ul class="ag:grid ag:grid-cols-5">
           <li v-for="item in barItems" :key="item.id">
             <component
@@ -76,7 +76,7 @@ watch(() => route.fullPath, () => (open.value = false));
           <li>
             <button type="button" class="ag:flex ag:w-full ag:flex-col ag:items-center ag:gap-0.5 ag:px-1 ag:py-2 ag:text-[11px] ag:text-(--ag-nav-item-text)" @click="open = true">
               <AgIcon icon="menu" :size="22" />
-              {{ __('More', 'wc-account-genius') }}
+              {{ __('More') }}
             </button>
           </li>
         </ul>
@@ -85,13 +85,13 @@ watch(() => route.fullPath, () => (open.value = false));
     </template>
 
     <!-- Drawer (in the portal of the mount point, outside the container-query wrapper). -->
-    <AgDrawer v-model:open="open" :title="__('Account menu', 'wc-account-genius')" hide-header>
+    <AgDrawer v-model:open="open" :title="__('Account menu')" hide-header>
       <div class="ag:flex ag:flex-col ag:gap-4 ag:p-4">
         <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
           <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
-          <AgIconButton icon="x" :label="__('Close', 'wc-account-genius')" @click="open = false" />
+          <AgIconButton icon="x" :label="__('Close')" @click="open = false" />
         </div>
-        <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account', 'wc-account-genius')" />
+        <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
       </div>
     </AgDrawer>
   </div>

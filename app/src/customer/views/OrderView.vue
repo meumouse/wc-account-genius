@@ -31,15 +31,15 @@ const { data: order, loading, error, reload } = useResource(() => customerApi.or
 const stopped = computed(() => {
   const state = order.value?.tracker?.state ?? '';
 
-  return ['cancelled', 'refunded', 'failed'].includes(state) ? sprintf(__('This order is %s.', 'wc-account-genius'), order.value?.status.label.toLowerCase() ?? '') : '';
+  return ['cancelled', 'refunded', 'failed'].includes(state) ? sprintf(__('This order is %s.'), order.value?.status.label.toLowerCase() ?? '') : '';
 });
 </script>
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="order">
     <AgPageHeader
-      :title="order ? sprintf(__('Order #%s', 'wc-account-genius'), order.number) : __('Order', 'wc-account-genius')"
-      :description="order ? sprintf(__('Placed on %s', 'wc-account-genius'), order.date?.formatted ?? '') : ''"
+      :title="order ? sprintf(__('Order #%s'), order.number) : __('Order')"
+      :description="order ? sprintf(__('Placed on %s'), order.date?.formatted ?? '') : ''"
       back
       @back="router.push(session.endpointPath('orders'))"
     >
@@ -68,7 +68,7 @@ const stopped = computed(() => {
         </div>
 
         <div class="ag:grid ag:gap-6 ag:@4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <AgCard :title="__('Items', 'wc-account-genius')">
+          <AgCard :title="__('Items')">
             <AgOrderItems :items="order.items" />
             <div class="ag:mt-6 ag:border-t ag:border-border ag:pt-4">
               <AgOrderTotals :totals="order.totals" />
@@ -76,33 +76,33 @@ const stopped = computed(() => {
           </AgCard>
 
           <div class="ag:flex ag:flex-col ag:gap-6">
-            <AgCard v-if="order.tracking.length" :title="__('Shipment tracking', 'wc-account-genius')">
+            <AgCard v-if="order.tracking.length" :title="__('Shipment tracking')">
               <ul class="ag:flex ag:flex-col ag:gap-3">
                 <li v-for="item in order.tracking" :key="item.number" class="ag:flex ag:flex-col ag:gap-2">
                   <p class="ag:flex ag:items-center ag:justify-between ag:gap-2 ag:text-sm">
-                    <span class="ag:font-medium ag:text-text">{{ item.carrier || __('Carrier', 'wc-account-genius') }}</span>
-                    <span v-if="item.date" class="ag:text-xs ag:text-muted">{{ sprintf(__('Shipped on %s', 'wc-account-genius'), item.date.formatted) }}</span>
+                    <span class="ag:font-medium ag:text-text">{{ item.carrier || __('Carrier') }}</span>
+                    <span v-if="item.date" class="ag:text-xs ag:text-muted">{{ sprintf(__('Shipped on %s'), item.date.formatted) }}</span>
                   </p>
                   <AgCopyField :value="item.number" />
-                  <AgButton v-if="item.url" :href="item.url" target="_blank" variant="outline" size="sm" icon-end="arrow-up-right">{{ __('Track shipment', 'wc-account-genius') }}</AgButton>
+                  <AgButton v-if="item.url" :href="item.url" target="_blank" variant="outline" size="sm" icon-end="arrow-up-right">{{ __('Track shipment') }}</AgButton>
                 </li>
               </ul>
             </AgCard>
-            <AgAddressCard :title="__('Billing address', 'wc-account-genius')" :lines="[...order.billing_address, order.billing_phone, order.billing_email].filter(Boolean)" />
-            <AgAddressCard v-if="order.shipping_address.length" :title="__('Shipping address', 'wc-account-genius')" :lines="order.shipping_address" />
-            <AgCard v-if="order.customer_note" :title="__('Note', 'wc-account-genius')">
+            <AgAddressCard :title="__('Billing address')" :lines="[...order.billing_address, order.billing_phone, order.billing_email].filter(Boolean)" />
+            <AgAddressCard v-if="order.shipping_address.length" :title="__('Shipping address')" :lines="order.shipping_address" />
+            <AgCard v-if="order.customer_note" :title="__('Note')">
               <p class="ag:whitespace-pre-line ag:text-sm ag:text-muted">{{ order.customer_note }}</p>
             </AgCard>
           </div>
         </div>
 
-        <AgCard v-if="order.downloads.length" :title="__('Downloads', 'wc-account-genius')">
+        <AgCard v-if="order.downloads.length" :title="__('Downloads')">
           <div class="ag:divide-y ag:divide-border">
             <AgDownloadItem v-for="download in order.downloads" :key="download.id + download.order_id" :download="download" />
           </div>
         </AgCard>
 
-        <AgCard v-if="order.notes.length" :title="__('Order updates', 'wc-account-genius')">
+        <AgCard v-if="order.notes.length" :title="__('Order updates')">
           <AgTimeline :items="order.notes.map((note, index) => ({ id: note.id, title: note.date.formatted, text: note.content, highlight: index === 0 }))" />
         </AgCard>
       </template>

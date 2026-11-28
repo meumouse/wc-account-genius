@@ -32,6 +32,6 @@ const tone = computed(() => tones[props.tone]);
       <p v-if="title" class="ag:font-medium">{{ title }}</p>
       <div :class="title ? 'ag:mt-1 ag:text-muted' : ''"><slot /></div>
     </div>
-    <AgIconButton v-if="dismissible" icon="x" :label="__('Dismiss', 'wc-account-genius')" size="sm" class="ag:-m-1" @click="$emit('dismiss')" />
+    <AgIconButton v-if="dismissible" icon="x" :label="__('Dismiss')" size="sm" class="ag:-m-1" @click="$emit('dismiss')" />
   </div>
 </template>

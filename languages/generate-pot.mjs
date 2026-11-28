@@ -7,8 +7,10 @@
  *   __, _e, esc_html__, esc_html_e, esc_attr__, esc_attr_e  (single string)
  *   _x, esc_html_x, esc_attr_x                               (string + context)
  *   _n                                                      (singular + plural)
- * Only calls with the literal 'wc-account-genius' text domain are extracted, and string arguments
- * must be quoted literals — which is also what translate.wordpress.org requires.
+ * PHP calls are extracted only with the literal 'wc-account-genius' text domain. The app calls go
+ * through app/src/shared/i18n, which binds the domain, so there the domain argument is left out
+ * (`__('Save')`) and optional. String arguments must be quoted literals, as translate.wordpress.org
+ * requires.
  * "translators:" comments right before a call are kept as extracted comments.
  */
 
@@ -20,8 +22,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'languages', 'wc-account-genius.pot');
 
 const sources = [
-	{ dir: 'admin/src', ext: ['.php'] },
-	{ dir: 'app/src', ext: ['.vue', '.ts'] },
+	{ dir: 'admin/src', ext: ['.php'], domainOptional: false },
+	{ dir: 'app/src', ext: ['.vue', '.ts'], domainOptional: true },
 ];
 const files = ['wc-account-genius.php', 'uninstall.php'];
 
@@ -29,11 +31,21 @@ const STRING = String.raw`('(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*")`;
 const SEP = String.raw`\s*,\s*`;
 const DOMAIN = String.raw`(?:'wc-account-genius'|"wc-account-genius")`;
 
-const patterns = [
-	{ kind: 'single', re: new RegExp(String.raw`\b(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*${STRING}${SEP}${DOMAIN}\s*\)`, 'g') },
-	{ kind: 'context', re: new RegExp(String.raw`\b(?:_x|esc_html_x|esc_attr_x)\(\s*${STRING}${SEP}${STRING}${SEP}${DOMAIN}\s*\)`, 'g') },
-	{ kind: 'plural', re: new RegExp(String.raw`\b_n\(\s*${STRING}${SEP}${STRING}${SEP}(?:\(\s*[a-z]+\s*\)\s*)?[^,()]+(?:\([^()]*\))?${SEP}${DOMAIN}\s*\)`, 'g') },
-];
+/**
+ * Gettext call patterns.
+ *
+ * @param {boolean} domainOptional Whether the text domain argument may be left out (app sources).
+ * @returns {{ kind: string, re: RegExp }[]} Patterns.
+ */
+function buildPatterns(domainOptional) {
+	const domain = domainOptional ? String.raw`(?:${SEP}${DOMAIN})?` : `${SEP}${DOMAIN}`;
+
+	return [
+		{ kind: 'single', re: new RegExp(String.raw`\b(?:__|_e|esc_html__|esc_html_e|esc_attr__|esc_attr_e)\(\s*${STRING}${domain}\s*\)`, 'g') },
+		{ kind: 'context', re: new RegExp(String.raw`\b(?:_x|esc_html_x|esc_attr_x)\(\s*${STRING}${SEP}${STRING}${domain}\s*\)`, 'g') },
+		{ kind: 'plural', re: new RegExp(String.raw`\b_n\(\s*${STRING}${SEP}${STRING}${SEP}(?:\(\s*[a-z]+\s*\)\s*)?[^,()]+(?:\([^()]*\))?${domain}\s*\)`, 'g') },
+	];
+}
 
 function walk(dir, ext, out) {
 	if (!fs.existsSync(dir)) {
@@ -82,9 +94,12 @@ function translatorsComment(text, index) {
 }
 
 const entries = new Map();
-const allFiles = [...sources.flatMap(({ dir, ext }) => walk(path.join(root, dir), ext, [])), ...files.map((file) => path.join(root, file)).filter(fs.existsSync)];
+const allFiles = [
+	...sources.flatMap(({ dir, ext, domainOptional }) => walk(path.join(root, dir), ext, []).map((file) => ({ file, patterns: buildPatterns(domainOptional) }))),
+	...files.map((file) => path.join(root, file)).filter(fs.existsSync).map((file) => ({ file, patterns: buildPatterns(false) })),
+];
 
-for (const file of allFiles) {
+for (const { file, patterns } of allFiles) {
 	const text = fs.readFileSync(file, 'utf8');
 	const rel = path.relative(root, file).replace(/\\/g, '/');
 

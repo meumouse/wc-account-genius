@@ -22,7 +22,7 @@ defineProps<{ items: Order['items'] }>();
             <dd>{{ meta.value }}</dd>
           </div>
         </dl>
-        <p class="ag:mt-1 ag:text-xs ag:text-muted">{{ __('Quantity', 'wc-account-genius') }}: {{ item.quantity }}</p>
+        <p class="ag:mt-1 ag:text-xs ag:text-muted">{{ __('Quantity') }}: {{ item.quantity }}</p>
       </div>
       <p class="ag:text-sm ag:font-medium ag:text-text">{{ item.total.formatted }}</p>
     </li>

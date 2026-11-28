@@ -30,14 +30,14 @@ const action = 'ag:absolute ag:flex ag:size-8 ag:items-center ag:justify-center 
         <AgSpinner :size="22" />
       </span>
       <span v-if="session.user.has_avatar" class="ag:absolute ag:-left-1 ag:bottom-0 ag:*:size-8 ag:*:rounded-full ag:*:bg-(--ag-card-bg) ag:*:text-danger ag:*:shadow-md">
-        <AgIconButton icon="trash" size="sm" variant="outline" :label="__('Remove picture', 'wc-account-genius')" :disabled="avatar.busy.value" @click="avatar.remove" />
+        <AgIconButton icon="trash" size="sm" variant="outline" :label="__('Remove picture')" :disabled="avatar.busy.value" @click="avatar.remove" />
       </span>
       <AgFileUpload
         variant="bare"
         :accept="avatar.accept"
         :max-bytes="avatar.maxBytes.value"
         :disabled="avatar.busy.value"
-        :label="__('Change picture', 'wc-account-genius')"
+        :label="__('Change picture')"
         :class="[action, 'ag:-right-1 ag:bottom-0 ag:bg-primary ag:text-primary-contrast']"
         @select="avatar.change"
         @error="toasts.error($event)"

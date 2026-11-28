@@ -30,7 +30,7 @@ const crumbs = computed<BreadcrumbItem[]>(() => {
   <header class="ag:flex ag:flex-col ag:gap-2" data-ag-component="page-header">
     <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-x-4 ag:gap-y-2">
       <div class="ag:flex ag:min-w-0 ag:items-center ag:gap-2">
-        <AgIconButton v-if="back" icon="chevron-left" :label="__('Back', 'wc-account-genius')" size="sm" @click="$emit('back')" />
+        <AgIconButton v-if="back" icon="chevron-left" :label="__('Back')" size="sm" @click="$emit('back')" />
         <div class="ag:min-w-0">
           <h1 class="ag:truncate ag:text-xl ag:leading-tight ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight) ag:@2xl:text-2xl">{{ title }}</h1>
           <p v-if="description" class="ag:mt-1 ag:text-sm ag:text-muted">{{ description }}</p>

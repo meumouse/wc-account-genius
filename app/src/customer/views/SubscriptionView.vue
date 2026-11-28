@@ -29,11 +29,11 @@ const { data: subscription, loading, error, reload } = useResource(() => custome
 const details = computed(() =>
   subscription.value
     ? [
-        { label: __('Recurring total', 'wc-account-genius'), value: subscription.value.recurring },
-        { label: __('Start date', 'wc-account-genius'), value: subscription.value.start?.formatted ?? null },
-        { label: __('Next payment', 'wc-account-genius'), value: subscription.value.next_payment?.formatted ?? null },
-        { label: __('End date', 'wc-account-genius'), value: subscription.value.end?.formatted ?? null },
-        { label: __('Payment method', 'wc-account-genius'), value: subscription.value.payment_method || null },
+        { label: __('Recurring total'), value: subscription.value.recurring },
+        { label: __('Start date'), value: subscription.value.start?.formatted ?? null },
+        { label: __('Next payment'), value: subscription.value.next_payment?.formatted ?? null },
+        { label: __('End date'), value: subscription.value.end?.formatted ?? null },
+        { label: __('Payment method'), value: subscription.value.payment_method || null },
       ].filter((item) => item.value !== null)
     : [],
 );
@@ -44,7 +44,7 @@ const tone = (id: string) => (id === 'cancel' ? 'danger' : ['reactivate', 'subsc
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="subscription">
     <AgPageHeader
-      :title="subscription ? sprintf(__('Subscription #%s', 'wc-account-genius'), subscription.number) : __('Subscription', 'wc-account-genius')"
+      :title="subscription ? sprintf(__('Subscription #%s'), subscription.number) : __('Subscription')"
       back
       @back="router.push(session.endpointPath('subscriptions'))"
     >
@@ -61,10 +61,10 @@ const tone = (id: string) => (id === 'cancel' ? 'danger' : ['reactivate', 'subsc
 
         <div class="ag:grid ag:gap-6 ag:@5xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <div class="ag:flex ag:flex-col ag:gap-6">
-            <AgCard :title="__('Details', 'wc-account-genius')">
+            <AgCard :title="__('Details')">
               <AgDescriptionList :items="details" :columns="2" />
             </AgCard>
-            <AgCard :title="__('Items', 'wc-account-genius')">
+            <AgCard :title="__('Items')">
               <AgOrderItems :items="subscription.items" />
               <div class="ag:mt-6 ag:border-t ag:border-border ag:pt-4">
                 <AgOrderTotals :totals="subscription.totals" />
@@ -73,13 +73,13 @@ const tone = (id: string) => (id === 'cancel' ? 'danger' : ['reactivate', 'subsc
           </div>
 
           <div class="ag:flex ag:flex-col ag:gap-6">
-            <AgAddressCard v-if="subscription.billing_address.length" :title="__('Billing address', 'wc-account-genius')" :lines="subscription.billing_address" />
-            <AgAddressCard v-if="subscription.shipping_address.length" :title="__('Shipping address', 'wc-account-genius')" :lines="subscription.shipping_address" />
+            <AgAddressCard v-if="subscription.billing_address.length" :title="__('Billing address')" :lines="subscription.billing_address" />
+            <AgAddressCard v-if="subscription.shipping_address.length" :title="__('Shipping address')" :lines="subscription.shipping_address" />
           </div>
         </div>
 
         <section v-if="subscription.related_orders.length" class="ag:flex ag:flex-col ag:gap-3">
-          <h2 class="ag:text-base ag:font-semibold ag:text-(--ag-heading-color)">{{ __('Related orders', 'wc-account-genius') }}</h2>
+          <h2 class="ag:text-base ag:font-semibold ag:text-(--ag-heading-color)">{{ __('Related orders') }}</h2>
           <AgOrderCard v-for="order in subscription.related_orders" :key="order.id" :order="order" :to="session.endpointPath('view-order', order.id)" />
         </section>
       </template>

@@ -59,8 +59,8 @@ onBeforeUnmount(() => {
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="server">
     <AgPageHeader v-if="item" :title="item.label" />
-    <AgEmptyState v-if="missing" icon="search" :title="__('Page not found', 'wc-account-genius')" :description="__('This page does not exist in your account.', 'wc-account-genius')">
-      <AgButton to="/" size="sm">{{ __('Back to dashboard', 'wc-account-genius') }}</AgButton>
+    <AgEmptyState v-if="missing" icon="search" :title="__('Page not found')" :description="__('This page does not exist in your account.')">
+      <AgButton to="/" size="sm">{{ __('Back to dashboard') }}</AgButton>
     </AgEmptyState>
     <AgCard v-else>
       <div ref="slot" />

@@ -16,10 +16,10 @@ defineProps<{ download: Download }>();
       <p class="ag:truncate ag:font-medium ag:text-text">{{ download.product.name }}</p>
       <p class="ag:truncate ag:text-sm ag:text-muted">{{ download.name }}</p>
       <p class="ag:mt-0.5 ag:text-xs ag:text-muted">
-        {{ download.remaining === null ? __('Unlimited downloads', 'wc-account-genius') : sprintf(__('%d downloads left', 'wc-account-genius'), download.remaining) }}
-        · {{ download.expires ? sprintf(__('Expires on %s', 'wc-account-genius'), download.expires.formatted) : __('Never expires', 'wc-account-genius') }}
+        {{ download.remaining === null ? __('Unlimited downloads') : sprintf(__('%d downloads left'), download.remaining) }}
+        · {{ download.expires ? sprintf(__('Expires on %s'), download.expires.formatted) : __('Never expires') }}
       </p>
     </div>
-    <AgButton :href="download.url" size="sm" icon="arrow-in-down-square-half">{{ __('Download', 'wc-account-genius') }}</AgButton>
+    <AgButton :href="download.url" size="sm" icon="arrow-in-down-square-half">{{ __('Download') }}</AgButton>
   </div>
 </template>

@@ -72,7 +72,7 @@ export function createApiClient(config: ApiConfig) {
         body: body === undefined ? undefined : JSON.stringify(body),
       });
     } catch {
-      throw new ApiError(__('Could not reach the server. Check your connection and try again.', 'wc-account-genius'), 'network_error', 0);
+      throw new ApiError(__('Could not reach the server. Check your connection and try again.'), 'network_error', 0);
     }
 
     if (response.status === 204) {
@@ -83,7 +83,7 @@ export function createApiClient(config: ApiConfig) {
 
     if (!response.ok) {
       throw new ApiError(
-        data?.message ?? __('The request failed.', 'wc-account-genius'),
+        data?.message ?? __('The request failed.'),
         data?.code ?? 'unknown_error',
         response.status,
         data?.data?.fields ?? {},
