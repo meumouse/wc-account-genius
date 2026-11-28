@@ -62,6 +62,18 @@ export interface Order extends OrderSummary {
   tracking: { carrier: string; number: string; url: string; date: DateValue | null }[];
   /** Invoices and other documents (Account_Genius/Orders/Documents). */
   documents: { label: string; url: string }[];
+  /** Invoices from plugins, e.g. fiscal notes from an ERP (Account_Genius/Orders/Invoices). */
+  invoices: OrderInvoice[];
+}
+
+/** An invoice of an order: number, date, a reference to copy (access key) and its files. */
+export interface OrderInvoice {
+  id: string;
+  title: string;
+  description: string;
+  date: DateValue | null;
+  reference: { label: string; value: string } | null;
+  documents: { label: string; url: string }[];
 }
 
 /** Steps of an order and its state: active, completed, cancelled, refunded or failed. */

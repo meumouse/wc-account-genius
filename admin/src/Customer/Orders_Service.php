@@ -2,6 +2,9 @@
 
 namespace MeuMouse\Account_Genius\Customer;
 
+use DateTimeInterface;
+use DateTimeZone;
+use WC_DateTime;
 use WC_Order;
 use WC_Order_Item_Product;
 use WP_Error;
@@ -263,6 +266,7 @@ class Orders_Service {
 			'tracker'          => $this->tracker( $order ),
 			'tracking'         => $this->tracking( $order ),
 			'documents'        => $this->documents( $order ),
+			'invoices'         => $this->invoices( $order ),
 		) );
 	}
 
@@ -372,6 +376,116 @@ class Orders_Service {
 		 * @param WC_Order $order Order.
 		 */
 		return array_values( (array) apply_filters( 'Account_Genius/Orders/Documents', array(), $order ) );
+	}
+	/**
+	 * Invoices of an order that plugins offer (fiscal notes from an ERP, PDF invoices), each shown
+	 * as a card with its number, date, reference to copy (an access key) and files.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WC_Order $order Order.
+	 * @return array<int, array{id: string, title: string, description: string, date: array|null, reference: array|null, documents: array[]}>
+	 */
+	public function invoices( WC_Order $order ): array {
+		/**
+		 * Filter the invoices of an order. Each invoice:
+		 *
+		 * - `id` (string, unique in the order) and `title` ("NF-e 1234"), required;
+		 * - `description` (one line, e.g. "Series 1"), optional;
+		 * - `date` (WC_DateTime, DateTimeInterface, Unix timestamp or a UTC date string), optional;
+		 * - `reference` (`array( 'label' => 'Access key', 'value' => … )`, shown with a copy button), optional;
+		 * - `documents` (`array( array( 'label' => 'PDF', 'url' => … ) )`), the files to open.
+		 *
+		 * Invoices without an id or a title are dropped.
+		 *
+		 * @since 3.0.0
+		 * @param array[]  $invoices Invoices.
+		 * @param WC_Order $order Order.
+		 */
+		$invoices = (array) apply_filters( 'Account_Genius/Orders/Invoices', array(), $order );
+
+		return array_values( array_filter( array_map( array( $this, 'invoice_shape' ), $invoices ) ) );
+	}
+
+	/**
+	 * One invoice from the filter, sanitized, or null when it lacks an id or a title.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param mixed $invoice Invoice from Account_Genius/Orders/Invoices.
+	 * @return array|null
+	 */
+	private function invoice_shape( $invoice ): ?array {
+		if ( ! is_array( $invoice ) ) {
+			return null;
+		}
+
+		$id    = sanitize_text_field( (string) ( $invoice['id'] ?? '' ) );
+		$title = sanitize_text_field( (string) ( $invoice['title'] ?? '' ) );
+
+		if ( '' === $id || '' === $title ) {
+			return null;
+		}
+
+		$reference = null;
+
+		if ( is_array( $invoice['reference'] ?? null ) && '' !== (string) ( $invoice['reference']['value'] ?? '' ) ) {
+			$reference = array(
+				'label' => sanitize_text_field( (string) ( $invoice['reference']['label'] ?? '' ) ),
+				'value' => sanitize_text_field( (string) $invoice['reference']['value'] ),
+			);
+		}
+
+		$documents = array();
+
+		foreach ( (array) ( $invoice['documents'] ?? array() ) as $document ) {
+			$url = is_array( $document ) ? esc_url_raw( (string) ( $document['url'] ?? '' ) ) : '';
+
+			if ( '' !== $url ) {
+				$documents[] = array(
+					'label' => sanitize_text_field( (string) ( $document['label'] ?? '' ) ),
+					'url'   => $url,
+				);
+			}
+		}
+
+		return array(
+			'id'          => $id,
+			'title'       => $title,
+			'description' => sanitize_text_field( (string) ( $invoice['description'] ?? '' ) ),
+			'date'        => Formatter::date( $this->invoice_date( $invoice['date'] ?? null ) ),
+			'reference'   => $reference,
+			'documents'   => $documents,
+		);
+	}
+
+	/**
+	 * An invoice date as a WooCommerce date, or null.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param mixed $date WC_DateTime, DateTimeInterface, Unix timestamp or UTC date string.
+	 * @return WC_DateTime|null
+	 */
+	private function invoice_date( $date ): ?WC_DateTime {
+		if ( $date instanceof WC_DateTime ) {
+			return $date;
+		}
+
+		if ( $date instanceof DateTimeInterface ) {
+			$date = $date->getTimestamp();
+		} elseif ( is_string( $date ) && '' !== $date && ! is_numeric( $date ) ) {
+			$date = strtotime( $date . ( preg_match( '/(Z|[+-]\d{2}:?\d{2}|UTC)$/i', $date ) ? '' : ' UTC' ) );
+		}
+
+		if ( ! is_numeric( $date ) || (int) $date <= 0 ) {
+			return null;
+		}
+
+		$value = new WC_DateTime( '@' . (int) $date, new DateTimeZone( 'UTC' ) );
+		$value->setTimezone( new DateTimeZone( wc_timezone_string() ) );
+
+		return $value;
 	}
 
 	/**

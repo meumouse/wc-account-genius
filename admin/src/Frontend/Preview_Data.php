@@ -375,6 +375,7 @@ class Preview_Data {
 				array( 'carrier' => 'Correios', 'number' => 'AB123456789BR', 'url' => '#', 'date' => Formatter::date( $date ) ),
 			) : array(),
 			'documents'        => array(),
+			'invoices'         => array(),
 		);
 	}
 

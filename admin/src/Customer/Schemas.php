@@ -138,6 +138,20 @@ class Schemas {
 			'billing_phone'    => array( 'type' => 'string' ),
 			'notes'            => array( 'type' => 'array' ),
 			'downloads'        => array( 'type' => 'array', 'items' => array( 'type' => 'object', 'properties' => self::download() ) ),
+			'invoices'         => array(
+				'type'  => 'array',
+				'items' => array(
+					'type'       => 'object',
+					'properties' => array(
+						'id'          => array( 'type' => 'string' ),
+						'title'       => array( 'type' => 'string' ),
+						'description' => array( 'type' => 'string' ),
+						'date'        => array( 'type' => array( 'object', 'null' ) ),
+						'reference'   => array( 'type' => array( 'object', 'null' ) ),
+						'documents'   => array( 'type' => 'array' ),
+					),
+				),
+			),
 		) );
 	}
 

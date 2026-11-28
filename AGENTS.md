@@ -213,7 +213,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **Purchases**: the order list (`OrdersView`) keeps its filters in the URL query (`tab`, `q`, `period`,
   `order`), shows `AgOrderRow` rows, `AgOrderCard` cards or an `AgTable` (`orders_layout`) and pages
   with `AgLoadMore` or `AgPagination` (`list_pagination`). The order view adds `AgOrderTracker`, tracking
-  numbers (`AgCopyField`) and documents. Downloads are grouped by product; saved cards show a card face
+  numbers (`AgCopyField`), invoices (`AgInvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
+  hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
 - **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
   completeness ring), personal information and password in `AgModal` dialogs, addresses, signed-in

@@ -7,6 +7,7 @@ import AgCard from '@/shared/ui/AgCard.vue';
 import AgAddressCard from '@/shared/ui/AgAddressCard.vue';
 import AgCopyField from '@/shared/ui/AgCopyField.vue';
 import AgDownloadItem from '@/shared/ui/AgDownloadItem.vue';
+import AgInvoiceItem from '@/shared/ui/AgInvoiceItem.vue';
 import AgOrderItems from '@/shared/ui/AgOrderItems.vue';
 import AgOrderTotals from '@/shared/ui/AgOrderTotals.vue';
 import AgOrderTracker from '@/shared/ui/AgOrderTracker.vue';
@@ -19,8 +20,9 @@ import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 
 /**
- * One order: its progress, the actions WooCommerce offers (pay, cancel, order again, invoices from
- * plugins), items and totals, addresses, shipment tracking, downloads and the updates the store sent.
+ * One order: its progress, the actions WooCommerce offers (pay, cancel, order again, documents from
+ * plugins), items and totals, invoices, addresses, shipment tracking, downloads and the updates the
+ * store sent.
  */
 const props = defineProps<{ id: number }>();
 
@@ -67,7 +69,7 @@ const stopped = computed(() => {
           <AgButton v-for="document in order.documents" :key="document.url" :href="document.url" variant="outline" size="sm" icon="file-detail">{{ document.label }}</AgButton>
         </div>
 
-        <div class="ag:grid ag:gap-6 ag:@4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div class="ag:grid ag:grid-cols-1 ag:gap-6 ag:@4xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
           <AgCard :title="__('Items')">
             <AgOrderItems :items="order.items" />
             <div class="ag:mt-6 ag:border-t ag:border-border ag:pt-4">
@@ -76,6 +78,16 @@ const stopped = computed(() => {
           </AgCard>
 
           <div class="ag:flex ag:flex-col ag:gap-6">
+            <AgCard v-if="order.invoices?.length" :title="order.invoices.length > 1 ? __('Invoices') : __('Invoice')" data-ag-widget="order-invoices">
+              <div class="ag:flex ag:flex-col ag:gap-5 ag:divide-y ag:divide-border">
+                <AgInvoiceItem
+                  v-for="(invoice, index) in order.invoices"
+                  :key="invoice.id"
+                  :invoice="invoice"
+                  :class="index < order.invoices.length - 1 ? 'ag:pb-5' : ''"
+                />
+              </div>
+            </AgCard>
             <AgCard v-if="order.tracking.length" :title="__('Shipment tracking')">
               <ul class="ag:flex ag:flex-col ag:gap-3">
                 <li v-for="item in order.tracking" :key="item.number" class="ag:flex ag:flex-col ag:gap-2">

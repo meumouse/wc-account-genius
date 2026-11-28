@@ -104,7 +104,8 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Customer/Dashboard` | `$data`, `$user_id` | Data of GET /customer/dashboard (add the data your widget reads). |
 | `Account_Genius/Orders/Tracker` | `$tracker`, `$order` | Steps at the top of an order (add shipped, delivered…). |
 | `Account_Genius/Orders/Tracking` | `$tracking`, `$order` | Tracking numbers of an order: carrier, number, url, date. |
-| `Account_Genius/Orders/Documents` | `$documents`, `$order` | Invoices and other documents of an order: label, url. |
+| `Account_Genius/Orders/Documents` | `$documents`, `$order` | Other documents of an order (receipts, certificates), shown as buttons: label, url. |
+| `Account_Genius/Orders/Invoices` | `$invoices`, `$order` | Invoices of an order, shown in an "Invoice" card: `id` and `title` (required), `description`, `date` (WC_DateTime, DateTimeInterface, timestamp or UTC string), `reference` (`label`, `value`: copyable, e.g. an NF-e access key) and `documents` (label, url). Bling ERP fills it with the authorized NF-e and NFS-e. |
 | `Account_Genius/Tabs/Localize` | `$tab` | A tab before it reaches customers (translations). |
 | `Account_Genius/Tabs/Content` | `$html`, `$tab` | Rendered HTML of a content tab. |
 | `Account_Genius/Appearance/Tokens` | `$tokens` | Global design tokens. |

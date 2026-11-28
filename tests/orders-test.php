@@ -93,9 +93,32 @@ $account_genius_created['completed']->save();
 
 $account_genius_docs = fn( $documents ) => array_merge( $documents, array( array( 'label' => 'Invoice', 'url' => 'https://example.test/invoice.pdf' ) ) );
 
+$account_genius_invoices = fn( $invoices ) => array_merge( $invoices, array(
+	array(
+		'id'          => 'erp-7',
+		'title'       => 'NF-e 1234',
+		'description' => 'Series 1',
+		'date'        => '2026-06-17 19:31:00',
+		'reference'   => array( 'label' => 'Access key', 'value' => '41260612345678000190550010000012341000012345' ),
+		'documents'   => array( array( 'label' => 'PDF', 'url' => 'https://example.test/danfe.pdf' ), array( 'label' => 'Bad', 'url' => 'javascript:alert(1)' ) ),
+	),
+	array( 'id' => 'no-title' ),
+	'not an invoice',
+) );
+
 add_filter( 'Account_Genius/Orders/Documents', $account_genius_docs );
+add_filter( 'Account_Genius/Orders/Invoices', $account_genius_invoices );
 $account_genius_detail = account_genius_rest( 'GET', '/customer/orders/' . $account_genius_created['completed']->get_id(), array(), $account_genius_buyer )->get_data();
 remove_filter( 'Account_Genius/Orders/Documents', $account_genius_docs );
+remove_filter( 'Account_Genius/Orders/Invoices', $account_genius_invoices );
+
+$account_genius_invoice = $account_genius_detail['invoices'][0] ?? array();
+
+account_genius_check_same( 1, count( $account_genius_detail['invoices'] ?? array() ), 'invoices without an id or a title are dropped' );
+account_genius_check_same( 'NF-e 1234', $account_genius_invoice['title'] ?? null, 'plugins add order invoices' );
+account_genius_check_same( '41260612345678000190550010000012341000012345', $account_genius_invoice['reference']['value'] ?? null, 'the invoice reference comes with its value' );
+account_genius_check_same( '2026-06-17T19:31:00+00:00', isset( $account_genius_invoice['date']['iso'] ) ? gmdate( DATE_ATOM, strtotime( $account_genius_invoice['date']['iso'] ) ) : null, 'invoice dates in UTC are read as UTC' );
+account_genius_check_same( array( 'https://example.test/danfe.pdf' ), array_column( $account_genius_invoice['documents'] ?? array(), 'url' ), 'invoice documents keep only safe URLs' );
 
 account_genius_check_same( 'AB123BR', $account_genius_detail['tracking'][0]['number'] ?? null, 'WooCommerce Shipment Tracking numbers are read' );
 account_genius_check_same( 'Correios', $account_genius_detail['tracking'][0]['carrier'] ?? null, 'the carrier comes with the number' );
