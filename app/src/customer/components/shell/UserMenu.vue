@@ -3,7 +3,7 @@ import { computed } from 'vue';
 import AgAvatar from '@/shared/ui/AgAvatar.vue';
 import AgDropdown, { type DropdownItem } from '@/shared/ui/AgDropdown.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
-import { __ } from '@/shared/i18n';
+import { __, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
 import { useSession } from '../../stores/session';
 
@@ -32,7 +32,7 @@ const menu = computed<DropdownItem[]>(() => {
         type="button"
         v-bind="attrs"
         class="ag:flex ag:min-h-11 ag:items-center ag:gap-2 ag:rounded-full ag:p-1 ag:text-sm ag:text-text ag:transition-colors ag:hover:bg-surface-muted ag:focus-visible:outline-2 ag:focus-visible:outline-primary ag:sm:pr-2"
-        :aria-label="__('Account menu', 'wc-account-genius')"
+        :aria-label="sprintf(__('%s, account menu', 'wc-account-genius'), session.user.first_name || session.user.display_name)"
         @click="toggle"
       >
         <AgAvatar :src="session.user.avatar" :name="session.user.display_name" :size="36" />

@@ -4,8 +4,8 @@ import { compactNumber, labelStep, niceMax, ticks, useElementWidth, type ChartPo
 
 /**
  * Bar chart (spending per month…) drawn in SVG at the width it gets. Bars and grid read the chart
- * tokens; the values are announced through a visually hidden table and shown in a tooltip on hover or
- * keyboard focus.
+ * tokens; the values reach assistive technology through a visually hidden table (the drawing is one
+ * image) and show in a tooltip on hover.
  */
 const props = withDefaults(
   defineProps<{
@@ -73,13 +73,9 @@ const tooltip = computed(() => (active.value === null ? null : bars.value[active
           rx="4"
           :fill="color"
           :opacity="active === null || active === bar.index ? 1 : 0.45"
-          class="ag:transition-opacity ag:duration-(--ag-duration) ag:focus:outline-none"
-          tabindex="0"
-          :aria-label="`${bar.label}: ${bar.formatted ?? bar.value}`"
+          class="ag:transition-opacity ag:duration-(--ag-duration)"
           @mouseenter="active = bar.index"
           @mouseleave="active = null"
-          @focus="active = bar.index"
-          @blur="active = null"
         />
         <text v-if="bar.index % step === 0" :x="bar.center" :y="height - 6" text-anchor="middle" class="ag:fill-(--ag-chart-axis) ag:text-[11px]">{{ bar.label }}</text>
       </g>

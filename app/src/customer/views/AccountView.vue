@@ -218,7 +218,7 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
         <div class="ag:grid ag:gap-6 ag:@4xl:grid-cols-2">
           <AgCard :title="__('Personal information', 'wc-account-genius')">
             <template #actions>
-              <AgButton variant="outline" size="sm" icon="edit" @click="openEditor">{{ __('Edit', 'wc-account-genius') }}</AgButton>
+              <AgButton variant="outline" size="sm" icon="edit" data-ag-action="edit-details" @click="openEditor">{{ __('Edit', 'wc-account-genius') }}</AgButton>
             </template>
             <AgDescriptionList
               :columns="2"

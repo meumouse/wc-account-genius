@@ -74,8 +74,8 @@ class Token_Schema {
 	 */
 	public function tokens(): array {
 		$tokens = array(
-			$this->color( 'color.primary', __( 'Primary', 'wc-account-genius' ), '#008aff', '#3ba2ff' ),
-			$this->color( 'color.primary-hover', __( 'Primary (hover)', 'wc-account-genius' ), '#0070d1', '#66b6ff' ),
+			$this->color( 'color.primary', __( 'Primary', 'wc-account-genius' ), '#006ad4', '#3ba2ff' ),
+			$this->color( 'color.primary-hover', __( 'Primary (hover)', 'wc-account-genius' ), '#0057b0', '#66b6ff' ),
 			$this->color( 'color.primary-contrast', __( 'Text on primary', 'wc-account-genius' ), '#ffffff', '#0b1220' ),
 			$this->color( 'color.secondary', __( 'Secondary', 'wc-account-genius' ), '#1f2937', '#e5e7eb' ),
 			$this->color( 'color.secondary-hover', __( 'Secondary (hover)', 'wc-account-genius' ), '#111827', '#f9fafb' ),
@@ -84,7 +84,7 @@ class Token_Schema {
 			$this->color( 'color.surface', __( 'Surface', 'wc-account-genius' ), '#ffffff', '#111a2e' ),
 			$this->color( 'color.surface-muted', __( 'Muted surface', 'wc-account-genius' ), '#f3f4f6', '#1a2540' ),
 			$this->color( 'color.text', __( 'Text', 'wc-account-genius' ), '#1f2937', '#e5e7eb' ),
-			$this->color( 'color.muted', __( 'Muted text', 'wc-account-genius' ), '#6b7280', '#9ca3af' ),
+			$this->color( 'color.muted', __( 'Muted text', 'wc-account-genius' ), '#646b78', '#9ca3af' ),
 			$this->color( 'color.border', __( 'Borders', 'wc-account-genius' ), '#e5e7eb', '#24304a' ),
 			$this->color( 'color.success', __( 'Success', 'wc-account-genius' ), '#16a34a', '#4ade80' ),
 			$this->color( 'color.warning', __( 'Warning', 'wc-account-genius' ), '#d97706', '#fbbf24' ),

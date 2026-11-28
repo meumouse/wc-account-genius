@@ -13,6 +13,7 @@
 		"build:app": "npm run build -w app",
 		"dev": "npm run dev -w app",
 		"test:app": "npm run test -w app",
+		"test:e2e": "npm run test:e2e -w app",
 		"lint:php": "node scripts/lint-php.mjs",
 		"lint:phpcs": "composer --working-dir=admin run phpcs",
 		"test": "node scripts/test.mjs",

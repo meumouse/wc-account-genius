@@ -106,7 +106,6 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onShortcut));
     v-else
     type="button"
     class="ag:flex ag:h-10 ag:w-full ag:max-w-sm ag:items-center ag:gap-2 ag:rounded-control ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:px-3 ag:text-sm ag:text-muted ag:transition-colors ag:hover:border-primary ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
-    :aria-label="__('Search', 'wc-account-genius')"
     aria-keyshortcuts="Control+K Meta+K"
     data-ag-component="search-trigger"
     @click="open = true"

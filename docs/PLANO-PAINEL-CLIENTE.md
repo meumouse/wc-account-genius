@@ -465,9 +465,11 @@ status chega ao sino sem recarregar a página após a próxima navegação.
 | PC7 | `a4db208` | Notificações (sino), busca Ctrl K, carrinho, comunicado, "compre de novo", abas do tipo "seções" (texto, cards, FAQ, chamada, links) |
 | PC8 | — | Varredura responsiva no Chrome com viewport emulada (Canvas em 320, 768, 1024, 1280 e 1440 px; Clássico em 375 e 1366 px, sem rolagem lateral), auditoria de acessibilidade básica, orçamento de bundle no teste (`app/build/bundle-budget.test.ts`, 105 KB de 150 KB), documentação |
 
+**Testes automatizados (depois da PC8):** componentes (Vitest + Vue Test Utils: menu, gráficos, rastreador, paleta de busca, navegação) e E2E com Playwright no site de desenvolvimento (`npm run test:e2e`): dashboard do Canvas, sidebar, menu do usuário, tema escuro, busca, notificações, filtros de pedidos, detalhe, edição do perfil, Clássico em cards, faixa, gaveta no celular, telas sem rolagem lateral e acessibilidade com axe (Canvas e Clássico). A checagem de acessibilidade levou a escurecer o azul e o cinza padrão (contraste AA).
+
 **Pendente (não dá para fazer só com este ambiente):**
 - Matriz de temas: só o Twenty Twenty-Five está instalado no site de desenvolvimento; Storefront, Astra, Kadence, Blocksy, Woodmart, Flatsome, Hello e Divi precisam ser testados.
 - Dispositivos reais (Safari iOS, Samsung Internet) e leitores de tela; a varredura foi feita no Chrome com viewport emulada.
-- Regressão visual automatizada dos presets e testes E2E (Playwright) continuam no plano da Fase 8 do PLANO-V3.
+- Regressão visual automatizada dos presets (comparação de capturas) continua no plano da Fase 8 do PLANO-V3.
 - Tradução das strings das abas de seções pelo WPML/Polylang (os blocos ainda não passam pelo `Account_Genius/Tabs/Localize` campo a campo).
 

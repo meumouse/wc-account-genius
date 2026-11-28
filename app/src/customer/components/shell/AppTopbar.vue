@@ -48,6 +48,7 @@ const schemeLabel = computed(
       variant="outline"
       :label="__('Show or hide the navigation', 'wc-account-genius')"
       :aria-expanded="navigationOpen"
+      data-ag-action="toggle-navigation"
       @click="$emit('toggle-navigation')"
     />
     <span class="ag:contents ag:lg:hidden ag:max-[359px]:hidden"><StoreBrand class="ag:max-w-[40vw]" /></span>
@@ -70,7 +71,7 @@ const schemeLabel = computed(
         <AgIconButton :href="session.boot.urls.cart" icon="cart" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount, 'wc-account-genius'), cartCount) : __('Cart', 'wc-account-genius')" />
         <span v-if="cartCount" aria-hidden="true" class="ag:pointer-events-none ag:absolute ag:-right-0.5 ag:-top-0.5 ag:flex ag:h-4.5 ag:min-w-4.5 ag:items-center ag:justify-center ag:rounded-full ag:bg-primary ag:px-1 ag:text-[10px] ag:font-semibold ag:text-primary-contrast">{{ cartCount > 99 ? '99+' : cartCount }}</span>
       </span>
-      <AgIconButton v-if="session.layout.topbar_theme_toggle" :icon="schemeIcon" :label="schemeLabel" @click="cycle" />
+      <AgIconButton v-if="session.layout.topbar_theme_toggle" :icon="schemeIcon" :label="schemeLabel" data-ag-action="color-scheme" @click="cycle" />
       <NotificationBell v-if="general.notifications !== false" />
       <UserMenu />
     </div>

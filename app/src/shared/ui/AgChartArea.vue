@@ -97,11 +97,6 @@ const tooltip = computed(() => (active.value === null ? null : points.value[acti
           :fill="active === point.index ? color : 'var(--ag-card-bg)'"
           :stroke="color"
           stroke-width="2"
-          tabindex="0"
-          class="ag:focus:outline-none"
-          :aria-label="`${point.label}: ${point.formatted ?? point.value}`"
-          @focus="active = point.index"
-          @blur="active = null"
         />
         <rect :x="point.x - (plotWidth / Math.max(1, data.length - 1)) / 2" :y="TOP" :width="plotWidth / Math.max(1, data.length - 1)" :height="plotHeight" fill="transparent" @mouseenter="active = point.index" @mouseleave="active = null" />
         <text v-if="point.index % step === 0" :x="point.x" :y="height - 6" text-anchor="middle" class="ag:fill-(--ag-chart-axis) ag:text-[11px]">{{ point.label }}</text>

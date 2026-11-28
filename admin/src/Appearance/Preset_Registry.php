@@ -28,7 +28,7 @@ class Preset_Registry {
 			'default'   => array(
 				'label'       => __( 'Genius', 'wc-account-genius' ),
 				'description' => __( 'Clean and bright, with a blue accent. The default look.', 'wc-account-genius' ),
-				'swatches'    => array( '#008aff', '#f5f7fa', '#ffffff', '#1f2937' ),
+				'swatches'    => array( '#006ad4', '#f5f7fa', '#ffffff', '#1f2937' ),
 				'values'      => array(),
 			),
 			'modern'    => array(

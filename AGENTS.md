@@ -252,7 +252,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **Admin extensions**: `window.accountGeniusAdminApi` (`registerFieldComponent`, `request`) and
   the `window.accountGeniusAdminAddons` queue.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
-  customizer selects elements through them.
+  customizer selects elements through them. Controls the end-to-end tests press carry
+  `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may
+  be translated).
 - i18n: `__()` / `_n()` / `sprintf()` from `shared/i18n`, always with the literal `'wc-account-genius'`
   domain.
 
@@ -335,7 +337,8 @@ would deactivate the plugin on every 2.x site that updates.
 | `npm run typecheck` | `vue-tsc --noEmit` on the Vue apps. |
 | `npm run dev` | Rebuilds `app/dist` on change (no dev server: WordPress serves the built files). |
 | `npm run test` | PHP harnesses (`tests/run.php`) inside the dev site through WP-CLI (`ACCOUNT_GENIUS_WP_CLI` in `.env`); `-- --only=settings,rest` filters files. Plugin options are backed up and restored around the run. |
-| `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). |
+| `npm run test:app` | Vitest unit tests (`app/src/**/*.test.ts`, `app/build/**/*.test.ts`). Component tests run in happy-dom (`// @vitest-environment happy-dom` at the top) with `@vue/test-utils`; the bundle budget test reads the last `app/dist`. |
+| `npm run test:e2e` | Playwright end-to-end tests (`app/e2e/*.e2e.ts`, phones: `*.phone.e2e.ts`) on the development site with the installed Chrome. The global setup runs `app/e2e/support/fixtures.php` through WP-CLI (`ACCOUNT_GENIUS_WP_CLI`): it backs up the plugin options, creates a customer with orders and a login cookie (no password is typed), and the teardown restores everything. Includes an axe-core accessibility check (no serious or critical violations). Build the app first. |
 | `npm run lint:php` | `php -l` on every source file with a PHP 8.1 binary (`PHP81_BIN` in `.env`). |
 | `npm run lint:phpcs` | PHPCS (WPCS + PHPCompatibilityWP 8.1); needs `composer install` in `admin/` (the build leaves `--no-dev` vendors). |
 | `npm run pot` / `npm run i18n:compile` | Regenerate `languages/wc-account-genius.pot` / compile the pt_BR and es_ES `.po` into `.mo`, `.l10n.php` and the JSON of both script handles (part of `npm run build`). `npm run translate:ai` fills missing strings with OpenAI (`OPENAI_API_KEY`); `npm run translate:file` applies the hand translations in `languages/manual/<locale>.json` (the shipped pt_BR and es_ES come from there; add new strings to those files). |
