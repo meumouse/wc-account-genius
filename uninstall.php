@@ -77,6 +77,10 @@ function account_genius_uninstall_site(): void {
 	foreach ( $icons as $icon_id ) {
 		wp_delete_post( (int) $icon_id, true );
 	}
+
+	// Google accounts linked to customers (module google_login): every user's.
+	delete_metadata( 'user', 0, 'account_genius_google_sub', '', true );
+	delete_metadata( 'user', 0, 'account_genius_google', '', true );
 }
 
 if ( is_multisite() ) {

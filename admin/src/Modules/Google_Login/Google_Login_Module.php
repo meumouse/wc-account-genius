@@ -181,6 +181,13 @@ class Google_Login_Module extends Abstract_Module {
 				'description' => __( 'Fill in the first and last name of accounts created with Google.', 'wc-account-genius' ),
 				'default'     => true,
 			),
+			array(
+				'key'         => 'import_avatar',
+				'type'        => 'toggle',
+				'label'       => __( 'Use the Google profile picture', 'wc-account-genius' ),
+				'description' => __( 'Download the picture of accounts created with Google as their profile picture (with the Profile picture module on). The store makes one more request to Google when the account is created.', 'wc-account-genius' ),
+				'default'     => false,
+			),
 		);
 	}
 
@@ -198,7 +205,8 @@ class Google_Login_Module extends Abstract_Module {
 	}
 
 	/**
-	 * Messages of the callback redirects, personal data tools.
+	 * Messages of the callback redirects, the linked account in the account details (and the
+	 * preview), personal data tools.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -208,6 +216,32 @@ class Google_Login_Module extends Abstract_Module {
 		$service = fn() => account_genius()?->container()->get( 'google_login' );
 
 		add_filter( 'Account_Genius/Customer/Url_Notices', fn( $notices ) => array_merge( (array) $notices, $service()?->notices() ?? array() ) );
+
+		// New accounts may take the Google picture (import_avatar).
+		add_action( 'Account_Genius/Google_Login/Signed_In', function( $user, $identity, $created ) use ( $service ) {
+			if ( $created ) {
+				$service()?->import_picture( (int) $user->ID, (string) ( $identity['picture'] ?? '' ) );
+			}
+		}, 10, 3 );
+
+		// The account details say which Google account is linked (null: none).
+		add_filter( 'Account_Genius/Account/Details', function( $details, $user_id ) use ( $service ) {
+			return array_merge( (array) $details, array( 'google' => $service()?->linked( (int) $user_id ) ) );
+		}, 10, 2 );
+
+		// The appearance preview answers /customer/account with the same shape.
+		add_filter( 'Account_Genius/Preview/Data', function( $data ) {
+			$data = (array) $data;
+
+			if ( isset( $data['routes']['customer/account'] ) && is_array( $data['routes']['customer/account'] ) ) {
+				$data['routes']['customer/account']['google'] = array(
+					'email'     => (string) ( $data['routes']['customer/account']['email'] ?? '' ),
+					'linked_at' => $data['routes']['customer/account']['registered'] ?? null,
+				);
+			}
+
+			return $data;
+		} );
 
 		add_filter( 'wp_privacy_personal_data_exporters', function( $exporters ) use ( $service ) {
 			$exporters['account-genius-google'] = array(

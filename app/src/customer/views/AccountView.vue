@@ -17,6 +17,7 @@ import AgSessionItem from '@/shared/ui/AgSessionItem.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import ProfileSummary from '../components/shell/ProfileSummary.vue';
 import ViewState from '../components/ViewState.vue';
+import GoogleAccountCard from '../components/GoogleAccountCard.vue';
 import WhatsappNumberCard from '../components/WhatsappNumberCard.vue';
 import { customerApi } from '../api';
 import { useAvatar } from '../composables/useAvatar';
@@ -26,7 +27,7 @@ import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';
 import { useFormattedPhone } from '@/shared/phone';
 import { useSession } from '../stores/session';
-import type { AccountDetails, AccountSession, WhatsappLoginConfig, WhatsappState } from '../types';
+import type { AccountDetails, AccountSession, GoogleAccount, GoogleLoginConfig, WhatsappLoginConfig, WhatsappState } from '../types';
 
 /**
  * Profile: who the customer is (avatar, name, completeness), personal information and password in
@@ -61,6 +62,19 @@ function whatsappConfirmed(state: WhatsappState): void {
   // The dashboard stops asking to confirm it.
   if (whatsapp.value) {
     whatsapp.value.account = state;
+  }
+}
+
+/** Google account (module google_login), while its credentials are set and this account may use it. */
+const google = computed(() => {
+  const config = session.boot.modules.google_login as unknown as GoogleLoginConfig | undefined;
+
+  return config?.ready && config.allowed !== false ? config : null;
+});
+
+function googleChanged(account: GoogleAccount | null): void {
+  if (details.value) {
+    details.value = { ...details.value, google: account };
   }
 }
 
@@ -280,6 +294,8 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
           </AgCard>
 
           <WhatsappNumberCard v-if="whatsapp && details.whatsapp" :state="details.whatsapp" :config="whatsapp" @update="whatsappConfirmed" />
+
+          <GoogleAccountCard v-if="google && details.google !== undefined" :account="details.google" @update="googleChanged" />
 
           <AgCard :title="__('Addresses')">
             <div v-if="addresses.loading.value" class="ag:grid ag:gap-3"><AgSkeleton v-for="n in 2" :key="n" height="4rem" /></div>

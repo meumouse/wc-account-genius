@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Modules\Google_Login;
 
 use MeuMouse\Account_Genius\Auth\Auth_Service;
 use MeuMouse\Account_Genius\Core\Logger;
+use MeuMouse\Account_Genius\Customer\Formatter;
 use MeuMouse\Account_Genius\Customer\Notices;
 use MeuMouse\Account_Genius\Frontend\Assets;
 use MeuMouse\Account_Genius\Security\Rate_Limiter;
@@ -535,12 +536,63 @@ class Google_Login_Service {
 	}
 
 	/**
+	 * Make the picture of the Google account the customer's profile picture (`import_avatar`, with
+	 * the avatar module on). Only Google's image hosts are fetched.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int    $user_id Customer.
+	 * @param string $url `picture` claim.
+	 * @return bool Whether the picture was saved.
+	 */
+	public function import_picture( int $user_id, string $url ): bool {
+		$plugin = account_genius();
+		$parts  = wp_parse_url( $url );
+		$host   = strtolower( (string) ( $parts['host'] ?? '' ) );
+
+		if (
+			! (bool) $this->settings->get( Google_Login_Module::ID, 'import_avatar', false )
+			|| ! $plugin
+			|| ! $plugin->container()->get( 'modules' )->is_active( 'avatar' )
+			|| 'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) )
+			|| ! str_ends_with( '.' . $host, '.googleusercontent.com' )
+		) {
+			return false;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+
+		// Google serves the picture at the size after "=s"; 256 px covers the panel's largest avatar.
+		$tmp = download_url( (string) preg_replace( '/=s\d+(-c)?$/', '=s256-c', $url ), 10 );
+
+		if ( is_wp_error( $tmp ) ) {
+			$this->logger->warning( 'Google sign in: the profile picture could not be downloaded.', array( 'error' => $tmp->get_error_message() ) );
+
+			return false;
+		}
+
+		$saved = $plugin->container()->get( 'avatar' )->upload( $user_id, array(
+			'name'     => 'google-' . $user_id . '.jpg',
+			'type'     => 'image/jpeg',
+			'tmp_name' => $tmp,
+			'error'    => UPLOAD_ERR_OK,
+			'size'     => (int) filesize( $tmp ),
+		), true );
+
+		if ( file_exists( $tmp ) ) {
+			wp_delete_file( $tmp );
+		}
+
+		return ! is_wp_error( $saved );
+	}
+
+	/**
 	 * The Google account linked to a customer.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param int $user_id Customer.
-	 * @return array{email: string, linked_at: string}|null
+	 * @return array{email: string, linked_at: array{iso: string, formatted: string}|null}|null
 	 */
 	public function linked( int $user_id ): ?array {
 		if ( '' === (string) get_user_meta( $user_id, self::SUB_META, true ) ) {
@@ -551,7 +603,7 @@ class Google_Login_Service {
 
 		return array(
 			'email'     => (string) ( $data['email'] ?? '' ),
-			'linked_at' => gmdate( DATE_ATOM, (int) ( $data['linked_at'] ?? time() ) ),
+			'linked_at' => empty( $data['linked_at'] ) ? null : Formatter::date( wc_string_to_datetime( '@' . (int) $data['linked_at'] ) ),
 		);
 	}
 
@@ -673,7 +725,7 @@ class Google_Login_Service {
 					'data'        => array(
 						array( 'name' => __( 'Google account ID', 'wc-account-genius' ), 'value' => (string) get_user_meta( $user->ID, self::SUB_META, true ) ),
 						array( 'name' => __( 'Google account email', 'wc-account-genius' ), 'value' => $linked['email'] ),
-						array( 'name' => __( 'Google account linked on', 'wc-account-genius' ), 'value' => $linked['linked_at'] ),
+						array( 'name' => __( 'Google account linked on', 'wc-account-genius' ), 'value' => (string) ( $linked['linked_at']['formatted'] ?? '' ) ),
 					),
 				),
 			),

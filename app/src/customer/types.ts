@@ -38,6 +38,8 @@ export interface AccountDetails {
   phone?: string;
   /** WhatsApp number and whether the customer confirmed it (module whatsapp_login). */
   whatsapp?: WhatsappState;
+  /** Module google_login: the linked Google account, null when none. */
+  google?: GoogleAccount | null;
   registered?: DateValue | null;
   password_changed?: boolean;
 }
@@ -248,7 +250,7 @@ export interface GoogleLoginConfig {
 /** The Google account linked to a customer. */
 export interface GoogleAccount {
   email: string;
-  linked_at: string;
+  linked_at: DateValue | null;
 }
 
 /** A customer's WhatsApp number and whether they confirmed it with a code. */

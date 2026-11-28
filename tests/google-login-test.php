@@ -293,6 +293,47 @@ try {
 	account_genius_check_same( 'google_expired', account_genius_google_notice( account_genius_google_flow( array( 'sub' => '1000009' ), array( 'intent' => 'link', 'user_id' => $account_genius_other ) ) ), 'the link needs the same customer signed in' );
 	unset( $_COOKIE[ LOGGED_IN_COOKIE ] );
 
+	// The account details and the preview say which Google account is linked.
+	$account_genius_details = account_genius_rest( 'GET', '/customer/account', array(), $account_genius_other )->get_data();
+
+	account_genius_check_same( 'ag-google-other@example.test', $account_genius_details['google']['email'] ?? null, 'the account details carry the linked Google account' );
+	account_genius_check( ! empty( $account_genius_details['google']['linked_at']['formatted'] ), 'with the date it was linked' );
+	account_genius_check( array_key_exists( 'google', account_genius_rest( 'GET', '/customer/account', array(), $account_genius_customer )->get_data() ), 'accounts without one say so (null)' );
+	account_genius_check( isset( $account_genius_container->get( 'preview.data' )->get()['routes']['customer/account']['google']['email'] ), 'the preview shows a linked Google account' );
+
+	// The Google picture of new accounts (import_avatar), from Google's image hosts only.
+	$account_genius_png     = base64_decode( 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- a 1x1 PNG.
+	$account_genius_picture = function( $preempt, $args, $url ) use ( $account_genius_png ) {
+		if ( ! str_starts_with( (string) $url, 'https://lh3.googleusercontent.com/' ) ) {
+			return $preempt;
+		}
+
+		if ( ! empty( $args['filename'] ) ) {
+			file_put_contents( $args['filename'], $account_genius_png ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- download_url() streams to this file.
+		}
+
+		return array( 'headers' => array( 'content-type' => 'image/png' ), 'body' => '', 'response' => array( 'code' => 200, 'message' => 'OK' ), 'cookies' => array(), 'filename' => $args['filename'] ?? null );
+	};
+
+	add_filter( 'pre_http_request', $account_genius_picture, 10, 3 );
+
+	$account_genius_avatar_on = $account_genius_container->get( 'modules' )->set_enabled( 'avatar', true );
+
+	account_genius_check( ! $account_genius_google->import_picture( $account_genius_other, 'https://lh3.googleusercontent.com/a/photo=s96-c' ), 'the picture is not imported while the setting is off' );
+
+	$account_genius_settings->save( Google_Login_Module::ID, array( 'import_avatar' => true ) );
+
+	account_genius_check( ! $account_genius_google->import_picture( $account_genius_other, 'https://evil.example/photo.png' ), 'other hosts are never fetched' );
+
+	if ( true === $account_genius_avatar_on ) {
+		account_genius_check( $account_genius_google->import_picture( $account_genius_other, 'https://lh3.googleusercontent.com/a/photo=s96-c' ), 'a Google picture becomes the profile picture' );
+		account_genius_check( (int) get_user_meta( $account_genius_other, 'profile_pic', true ) > 0, 'saved as the avatar attachment' );
+		$account_genius_container->get( 'avatar' )->delete( $account_genius_other );
+	}
+
+	remove_filter( 'pre_http_request', $account_genius_picture, 10 );
+	$account_genius_settings->save( Google_Login_Module::ID, array( 'import_avatar' => false ) );
+
 	// Personal data and unlinking.
 	$account_genius_exported = $account_genius_google->export_personal_data( 'ag-google-other@example.test' );
 	account_genius_check_same( array(), $account_genius_exported['data'], 'the exporter looks the account up by its own email' );

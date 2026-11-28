@@ -87,15 +87,17 @@ class Avatar_Service {
 	/**
 	 * Store an uploaded picture for the user and replace the previous one. Customers have no
 	 * `upload_files` capability, so the file goes through wp_handle_upload() with an image-only
-	 * MIME list and a size limit instead of the media REST routes.
+	 * MIME list and a size limit instead of the media REST routes. A file the server downloaded itself
+	 * (the picture of a Google account) goes through wp_handle_sideload() with the same checks.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param int   $user_id User id.
-	 * @param array $file Uploaded file ($_FILES entry).
+	 * @param array $file Uploaded file ($_FILES entry), or a downloaded one in the same shape.
+	 * @param bool  $sideload Whether the file was downloaded by the server rather than uploaded.
 	 * @return array|WP_Error `{ url }`, or 422 when the file is refused.
 	 */
-	public function upload( int $user_id, array $file ): array|WP_Error {
+	public function upload( int $user_id, array $file, bool $sideload = false ): array|WP_Error {
 		$mimes = array(
 			'jpg|jpeg|jpe' => 'image/jpeg',
 			'png'          => 'image/png',
@@ -121,7 +123,9 @@ class Avatar_Service {
 		require_once ABSPATH . 'wp-admin/includes/file.php';
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 
-		$upload = wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => $mimes ) );
+		$upload = $sideload
+			? wp_handle_sideload( $file, array( 'test_form' => false, 'mimes' => $mimes ) )
+			: wp_handle_upload( $file, array( 'test_form' => false, 'mimes' => $mimes ) );
 
 		if ( isset( $upload['error'] ) ) {
 			return new WP_Error( 'account_genius_invalid_file', (string) $upload['error'], array( 'status' => 422 ) );
