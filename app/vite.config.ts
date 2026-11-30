@@ -25,9 +25,11 @@ export default defineConfig({
     sourcemap: false,
     rollupOptions: {
       // Entries of one build: they share the chunks of src/shared (components, API client, i18n).
+      // The "Check for updates" link of the plugins list (Admin\Plugin_Row) is a tiny entry without Vue.
       input: {
         admin: resolve(root, 'src/admin/main.ts'),
         customer: resolve(root, 'src/customer/main.ts'),
+        'plugin-row': resolve(root, 'src/plugin-row/main.ts'),
         // The card vault's "Fill with a saved card" on the WooCommerce checkout (module card_vault).
         checkout: resolve(root, 'src/checkout/main.ts'),
       },

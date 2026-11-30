@@ -63,6 +63,17 @@ class Boot_Payload {
 			$icon_refs[] = $shortcut['icon'] ?? array();
 		}
 
+		// Marks of the sign-in providers (brand logos of social login plugins).
+		$providers = $this->container->get( 'auth.providers' );
+		$icon_refs = array_merge( $icon_refs, $providers->icon_refs() );
+
+		// Icons of the order statuses (badges of the order list and view).
+		$statuses = $logged_in ? $this->container->get( 'customer.statuses' ) : null;
+
+		foreach ( $statuses ? $statuses->all() : array() as $status ) {
+			$icon_refs[] = $status['icon'];
+		}
+
 		/**
 		 * Filter the icons sent with the panel (runtime icons are never bundled: brand logos, icons a
 		 * module shows). Each is an icon reference, e.g. `array( 'source' => 'boxicons', 'name' =>
@@ -75,26 +86,32 @@ class Boot_Payload {
 		$icon_refs = (array) apply_filters( 'Account_Genius/Customer/Icon_Refs', $icon_refs, $modules );
 
 		$preview = Preview::is_active();
+		$layout  = $this->container->get( 'appearance' )->layout();
 
 		$payload = array(
-			'user'       => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
-			'navigation' => $navigation,
-			'endpoints'  => $this->endpoints(),
-			'modules'    => (object) $modules,
-			'layout'     => $this->container->get( 'appearance' )->layout(),
-			'icons'      => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
+			'user'         => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
+			'navigation'   => $navigation,
+			'endpoints'    => $this->endpoints(),
+			'modules'      => (object) $modules,
+			'layout'       => $layout,
+			'icons'        => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
 			// The preview may switch to the guest screens.
-			'auth'       => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
-			'reset'      => $logged_in ? null : $this->reset_link(),
-			'notices'    => $preview ? array() : array_merge( Notices::from_url(), Notices::take_all() ),
-			'store'      => array(
+			'auth'         => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
+			'reset'        => $logged_in ? null : $this->reset_link(),
+			'notices'      => $preview ? array() : array_merge( Notices::from_url(), Notices::take_all() ),
+			'store'        => array(
 				'name'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 				'logo'       => $this->logo(),
 				'auth_image' => $this->auth_image(),
 				'country'    => Phone::store_country(),
 			),
-			'cart'       => $this->cart(),
-			'urls'       => array(
+			'cart'         => $this->cart(),
+			'ui'           => $this->ui( $logged_in ? $user->ID : 0, $layout, $preview ),
+			// Tabs of the order list (statuses grouped by Customer\Order_Statuses).
+			'order_groups' => $statuses ? $statuses->groups() : array(),
+			// Ways to sign in other than the password (Auth\Providers), for the sign-in screens.
+			'auth_providers' => $logged_in && ! $preview ? array() : $providers->for_panel(),
+			'urls'         => array(
 				'home'    => home_url( '/' ),
 				'shop'    => function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/' ),
 				'cart'    => function_exists( 'wc_get_cart_url' ) ? (string) wc_get_cart_url() : '',
@@ -113,6 +130,61 @@ class Boot_Payload {
 	}
 
 	/**
+	 * Manifests of the views drawn from the boot payload (the rest come with their REST answer): the
+	 * shell and, for customers, the dashboard, orders, downloads and addresses; the sign-in screen for
+	 * visitors (and in the preview, which may switch to it). Also the screens and dashboard widgets
+	 * add-ons describe in PHP: `screens` (id and endpoint, for the router) and `widgets` (id and default
+	 * size; their nodes come with GET /customer/dashboard).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int   $user_id Customer, 0 for visitors.
+	 * @param array $layout Layout options.
+	 * @param bool  $preview Appearance preview.
+	 * @return array{version: int, views: object, screens: array[], widgets: object}
+	 */
+	private function ui( int $user_id, array $layout, bool $preview ): array {
+		$views   = $this->container->get( 'ui.views' );
+		$context = array( 'user_id' => $user_id, 'preview' => $preview );
+		$list    = array( 'shell' => $context );
+
+		if ( $user_id > 0 ) {
+			$list['dashboard'] = $context + array( 'widgets' => array_values( (array) ( $layout['dashboard_widgets'] ?? array() ) ) );
+			$list['orders']    = $context;
+			$list['downloads'] = $context;
+			$list['addresses'] = $context;
+		}
+
+		if ( 0 === $user_id || $preview ) {
+			$list['login'] = $context;
+		}
+
+		$payloads = array();
+
+		foreach ( $list as $view => $view_context ) {
+			$payloads[ $view ] = $views->payload( $view, $view_context );
+		}
+
+		$screens = array();
+		$user    = $user_id > 0 ? get_userdata( $user_id ) : false;
+
+		if ( $user ) {
+			foreach ( $this->container->get( 'ui.screens' )->all() as $screen ) {
+				if ( $this->container->get( 'ui.screens' )->visible( $screen, $user ) ) {
+					$screens[] = array( 'id' => $screen['id'], 'endpoint' => $screen['endpoint'] );
+				}
+			}
+		}
+
+		return array(
+			'version' => 1,
+			'views'   => (object) array_filter( $payloads ),
+			'screens' => $screens,
+			'widgets' => (object) ( $user_id > 0 ? $this->container->get( 'ui.widgets' )->sizes() : array() ),
+		);
+	}
+
+	/**
 	 * The current user.
 	 *
 	 * @since 3.0.0
@@ -120,7 +192,7 @@ class Boot_Payload {
 	 * @param WP_User $user User.
 	 * @return array
 	 */
-	private function user( WP_User $user ): array {
+	public function user( WP_User $user ): array {
 		$modules = $this->container->get( 'modules' );
 		$avatar  = $modules->is_active( Avatar_Module::ID ) ? $this->container->get( 'avatar' )->url( $user->ID, 192 ) : '';
 

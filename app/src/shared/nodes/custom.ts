@@ -15,3 +15,27 @@ export const customNodeComponents = reactive<Record<string, Component>>({});
 export function registerNodeComponent(name: string, component: Component): void {
   customNodeComponents[name] = markRaw(component);
 }
+
+/** Components gateways register to add a payment method inside the panel, keyed by gateway id. */
+export const paymentAddComponents = reactive<Record<string, Component>>({});
+
+/**
+ * Register the component that adds a payment method of a gateway in a dialog (`mode: component` of
+ * `Account_Genius/Payment_Methods/Add`). It gets `gateway` and emits `added` (the list reloads) or
+ * `cancel`.
+ */
+export function registerPaymentAddComponent(gateway: string, component: Component): void {
+  paymentAddComponents[gateway] = markRaw(component);
+}
+
+/** Components add-ons register for view sections, keyed `view:id`. */
+export const customSectionComponents = reactive<Record<string, Component>>({});
+
+/**
+ * Register the component of a view section: a section a plugin added on the server
+ * (`View_Manifest::add_section()`), or a native one it replaces. It receives `data` (what the view
+ * loaded) and the section's props.
+ */
+export function registerSectionComponent(view: string, id: string, component: Component): void {
+  customSectionComponents[`${view}:${id}`] = markRaw(component);
+}

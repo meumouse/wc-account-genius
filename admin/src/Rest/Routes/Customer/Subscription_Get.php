@@ -55,6 +55,14 @@ class Subscription_Get extends Abstract_Route {
 	 * @return array|WP_Error
 	 */
 	public function handle( WP_REST_Request $request ) {
-		return $this->container->get( 'customer.subscriptions' )->get( get_current_user_id(), (int) $request['id'] );
+		$detail = $this->container->get( 'customer.subscriptions' )->get( get_current_user_id(), (int) $request['id'] );
+
+		if ( is_wp_error( $detail ) ) {
+			return $detail;
+		}
+
+		$detail['ui'] = $this->container->get( 'ui.views' )->payload( 'subscription', array( 'user_id' => get_current_user_id(), 'subscription' => wcs_get_subscription( (int) $request['id'] ) ) );
+
+		return $detail;
 	}
 }

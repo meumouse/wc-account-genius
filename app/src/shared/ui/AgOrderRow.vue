@@ -2,7 +2,7 @@
 import AgBadge from './AgBadge.vue';
 import AgButton from './AgButton.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
-import type { OrderSummary } from '@/shared/commerce';
+import { statusIcon, type OrderSummary } from '@/shared/commerce';
 import { __, _n, sprintf } from '@/shared/i18n';
 
 /**
@@ -27,7 +27,7 @@ defineProps<{ order: OrderSummary; to: string }>();
         <time :datetime="order.date?.iso">{{ order.date?.formatted }}</time>
       </p>
       <div class="ag:order-2 ag:justify-self-end ag:@xl:order-none ag:@xl:justify-self-center">
-        <AgBadge :tone="order.status.tone">{{ order.status.label }}</AgBadge>
+        <AgBadge :tone="order.status.tone" :icon="statusIcon(order.status)">{{ order.status.label }}</AgBadge>
       </div>
       <p class="ag:order-4 ag:justify-self-end ag:text-sm ag:text-text ag:@xl:order-none ag:@xl:justify-self-center">
         <strong class="ag:font-semibold">{{ order.total.formatted }}</strong>
@@ -37,6 +37,10 @@ defineProps<{ order: OrderSummary; to: string }>();
         <AgButton v-for="action in order.actions.filter((item) => item.id === 'pay')" :key="action.id" :href="action.url" size="sm">{{ action.label }}</AgButton>
         <AgButton :to="to" size="sm" variant="outline">{{ __('View') }}</AgButton>
       </div>
+    </div>
+    <!-- Extra details plugins add to the row (orders.row.meta). -->
+    <div v-if="$slots.meta" class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:border-t ag:border-(--ag-order-row-border) ag:px-4 ag:py-2 ag:text-sm ag:@xl:px-6">
+      <slot name="meta" />
     </div>
   </article>
 </template>

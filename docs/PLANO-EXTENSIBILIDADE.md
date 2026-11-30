@@ -369,24 +369,62 @@ larguras de referência); um plugin de teste só em PHP esconde os downloads do 
 rastreio para cima dos itens, renomeia o card "Itens", adiciona uma coluna à tabela de pedidos, um
 card na conta e um botão no cabeçalho do pedido — e tudo aparece também na prévia do editor de
 aparência.
+**Status (30/11/2026): implementada.** `Ui\Views` + `Ui\View_Manifest` no PHP; no Vue,
+`components/ViewSections.vue` (um slot por seção nativa + slot `layout` com as áreas) e `ItemNodes`
+(nós por item de lista). Todas as views da tabela 2.3 refatoradas. Diferenças em relação ao plano: as
+regiões viraram inserções no próprio manifesto (um só canal, `ui` da resposta ou `boot.ui.views`, em
+vez de um `ui.regions` separado); login e shell aceitam só nós (o login ganha seções nativas na EX4,
+com os provedores); no editor de aparência, a ordem dos widgets do dashboard segue o layout em edição e
+as adições dos plugins vêm depois. `Component_Defaults` vale para os nós (não para os componentes
+nativos das views, cujo visual é do editor de aparência). Testes: `tests/views-test.php` (inclui a
+comparação com `views/sections.json`), `ViewSections.test.ts`.
 
 ### EX3 — Telas, widgets, formulários e ilhas
 `Screen_Registry` + `ScreenView` + `GET /customer/screens/{id}`; `Widget_Registry` integrado ao
 layout; nó `form` com erros 422; `account_genius_render_ui()` no `ServerView`; `Section_Types`.
 **Aceite:** o add-on de exemplo `examples/account-genius-loyalty` é reescrito **só em PHP** (tela,
 widget, formulário de resgate) com o mesmo resultado visual da versão JS.
+**Status (30/11/2026): implementada.** `Ui\Screens`, `Ui\Widgets`, `Ui\Section_Types`, `Ui\Html`,
+rota `GET /customer/screens/{id}`, nó `form` (`AgNodeForm`), `account_genius_render_ui()` e ilhas no
+`ServerView`. O exemplo de fidelidade agora é só PHP: tela com resgate, widget, selo nos pedidos,
+coluna na tabela e card no pedido. Diferenças: o card de pontos usa `metric` (o componente com cor
+própria da versão JS exigia CSS do add-on); as ilhas ficam dentro de `.ag-raw` (conteúdo de terceiros),
+então o reset do painel não se aplica a elas — os componentes usam utilitários `!important` e ficam
+corretos, mas o tema pode influenciar detalhes. Testes: `tests/screens-test.php`, `AgNodeForm.test.ts`.
+Não verificado no navegador: o exemplo não foi instalado no site de desenvolvimento.
 
 ### EX4 — Provedores de login
 `Provider_Registry`; Google e WhatsApp migrados; cartão genérico de contas conectadas; ordenação no
 Features; adaptadores escolhidos na decisão 5.2; `Login_Challenge`.
 **Aceite:** e2e de Google e WhatsApp sem mudança; um provedor de exemplo `redirect` aparece no login,
 no cadastro e em "Contas conectadas" sem tocar no core.
+**Status (30/11/2026): implementada.** `Auth\Providers` com Google (rota `start`) e WhatsApp
+(`type: component`) registrados como provedores; botões ordenados no login (`ProviderButton`; o Google
+mantém o `GoogleButton`); cartão "Contas conectadas" (`ConnectedAccountsCard`, seção `connections` da
+conta, `DELETE /customer/connections/{id}`); `Account_Genius/Auth/Login_Challenge` dentro do
+`authenticate` (prioridade 99). Diferenças: o Google continua com o próprio cartão de conta
+(`GoogleAccountCard`, que mostra foto e data do vínculo), e a ordenação dos provedores é por código
+(`order`), não por uma tela no Features. **Adaptadores de plugins de terceiros (Nextend, Super
+Socializer, WooCommerce Social Login, miniOrange) não foram escritos**: nenhum deles está instalado no
+site de desenvolvimento, e a regra 7 do AGENTS.md proíbe escrever contra APIs não conferidas — o
+registro está pronto para eles (decisão 5.2). Testes: `tests/providers-test.php`,
+`ProviderButton.test.ts`; e2e do login e do Google passaram.
 
 ### EX5 — Status de pedido
 `Status_Registry`, grupos no boot payload, tracker com etapas de status personalizados, tela de
 mapeamento no admin, `Action_Meta` com ações `request`.
 **Aceite:** com um status "wc-shipped" registrado por outro plugin, a aba "Em andamento" o conta, o
 tracker mostra a etapa "Enviado" e o lojista muda grupo e tom sem código.
+**Status (30/11/2026): implementada.** O registro é `Customer\Order_Statuses` (serviço
+`customer.statuses`). A tela do admin é o módulo **Order statuses** no Features (ligado por padrão;
+um grupo de campos por status: aba, cor, ícone e, para status de plugins, "etapa do progresso",
+posição, nome e "encerra o progresso") — sem Vue novo, pelo `SchemaForm`. Os badges de status
+ganharam o ícone escolhido. A data de cada etapa é o momento em que o pedido entrou no status
+(guardado na hora da mudança: pedidos antigos ficam sem data). Ações do pedido via API vêm por
+`Account_Genius/Orders/Actions` (ação nova) e `Action_Meta` (ícone, variante, confirmação, request).
+Testes: `tests/order-statuses-test.php` (inclui o critério de aceite com "wc-shipped"). O site de
+desenvolvimento já tem um status de plugin, "Pedido enviado" (`shipped-order`), que agora aparece em
+"Em andamento" e no Features. O diálogo de configuração do Features não foi verificado no navegador.
 
 ### EX6 — Métodos de pagamento
 `Method_Type_Registry`, bandeiras em tokens (fim do hexadecimal), modos de adicionar, ações por
@@ -394,6 +432,15 @@ método; Subscriptions migrado para o registro; conferência real com Stripe/Mer
 (pendência do spike 03).
 **Aceite:** um token de tipo próprio (ex.: Pix automático) aparece com rótulo e marca corretos; as
 cores das bandeiras são editáveis no editor visual.
+**Status (30/11/2026): implementada.** `Payments\Method_Types` (tipos de token, bandeiras, formas de
+adicionar), `AgPaymentMethodCard` sem hexadecimal (as cores viraram o componente "Payment cards" do editor
+de aparência), menu "Adicionar" por gateway e `registerPaymentAddComponent()`. As ações por método usam a
+região `payment_methods.method.actions` da EX2. Diferenças: o módulo Subscriptions continua no filtro
+`Account_Genius/Payment_Methods/Method` (são dados, não apresentação: migrar não traria ganho); a
+conferência com Stripe, Mercado Pago e Pagar.me (pendência do spike 03) segue pendente — nenhum desses
+gateways está instalado no site de desenvolvimento. **Atenção:** o branch `feature/card-vault` (outra
+sessão) traz `shared/cards/brands.ts` e `AgCreditCard`; ao integrar, as bandeiras dele e as de
+`Method_Types::brands()` devem ser unificadas. Testes: `tests/payment-types-test.php`.
 
 ### EX7 — Documentação, exemplos e tipos
 `docs/extending.md` (seção "Building UI from PHP", referência do catálogo de nós e de cada registro),

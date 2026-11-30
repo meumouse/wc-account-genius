@@ -64,6 +64,12 @@ class Dashboard_Get extends Abstract_Route {
 	 * @return array
 	 */
 	public function handle( WP_REST_Request $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- no parameters.
-		return $this->container->get( 'customer.dashboard' )->get( get_current_user_id() );
+		$data   = $this->container->get( 'customer.dashboard' )->get( get_current_user_id() );
+		$layout = $this->container->get( 'appearance' )->layout();
+
+		// Nodes of the enabled widgets described in PHP (Ui\Widgets).
+		$data['widgets'] = (object) $this->container->get( 'ui.widgets' )->payloads( get_current_user_id(), (array) ( $layout['dashboard_widgets'] ?? array() ) );
+
+		return $data;
 	}
 }

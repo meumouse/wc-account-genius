@@ -1,24 +1,28 @@
 import { computed, ref } from 'vue';
 import { customerApi, uploadAvatar } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
+import { downscaleImage } from '@/shared/image';
 import { __ } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 
-/** Profile picture of the customer (Avatar module): upload, removal and the busy state they share. */
+/**
+ * Profile picture of the customer (Avatar module): upload, removal and the busy state they share. Any
+ * file size is accepted: the browser shrinks large photos before sending them and the server stores
+ * a 512 px AVIF (or WebP).
+ */
 export function useAvatar() {
   const session = useSession();
   const toasts = useToasts();
   const busy = ref(false);
 
   const enabled = computed(() => session.isModuleActive('avatar'));
-  const maxBytes = computed(() => Number(session.settings('avatar').max_file_size ?? 2048) * 1024);
-  const accept = 'image/jpeg,image/png,image/gif,image/webp';
+  const accept = 'image/jpeg,image/png,image/gif,image/webp,image/avif';
 
   async function change(file: File): Promise<void> {
     busy.value = true;
 
     try {
-      const { url } = await uploadAvatar(file);
+      const { url } = await uploadAvatar(await downscaleImage(file));
 
       session.setUser({ avatar: url, has_avatar: true });
       toasts.success(__('Profile picture updated.'));
@@ -43,5 +47,5 @@ export function useAvatar() {
     }
   }
 
-  return { enabled, maxBytes, accept, busy, change, remove };
+  return { enabled, accept, busy, change, remove };
 }

@@ -127,18 +127,18 @@ $account_genius_export = account_genius_rest( 'GET', '/admin/tools/export', arra
 account_genius_check_same( 'account-genius', $account_genius_export['plugin'] ?? null, 'exports carry the format marker' );
 account_genius_check( isset( $account_genius_export['settings']['general'], $account_genius_export['tabs'], $account_genius_export['appearance'] ), 'exports carry settings, tabs and appearance' );
 
-$account_genius_export['settings']['general']['render_mode'] = 'canvas';
+$account_genius_export['settings']['general']['render_mode'] = 'classic';
 $account_genius_export['appearance']['tokens']['color.primary'] = 'not-a-color';
 
 $account_genius_report = account_genius_rest( 'POST', '/admin/tools/import', $account_genius_export, $account_genius_admin )->get_data();
 
 account_genius_check( in_array( 'settings.general', $account_genius_report['imported'] ?? array(), true ), 'valid sections are imported' );
 account_genius_check( isset( $account_genius_report['errors']['appearance'] ), 'invalid sections are reported and skipped' );
-account_genius_check_same( 'canvas', account_genius()->container()->get( 'settings' )->get( 'general', 'render_mode' ), 'imported settings apply' );
+account_genius_check_same( 'classic', account_genius()->container()->get( 'settings' )->get( 'general', 'render_mode' ), 'imported settings apply' );
 account_genius_check_same( 400, account_genius_rest( 'POST', '/admin/tools/import', array( 'plugin' => 'other' ), $account_genius_admin )->get_status(), 'foreign files are refused' );
 
 account_genius_check_same( 204, account_genius_rest( 'POST', '/admin/tools/reset', array( 'scope' => 'settings' ), $account_genius_admin )->get_status(), 'settings reset' );
-account_genius_check_same( 'classic', account_genius()->container()->get( 'settings' )->get( 'general', 'render_mode' ), 'reset restores the default settings' );
+account_genius_check_same( 'canvas', account_genius()->container()->get( 'settings' )->get( 'general', 'render_mode' ), 'reset restores the default settings' );
 account_genius_check_same( 400, account_genius_rest( 'POST', '/admin/tools/reset', array( 'scope' => 'everything' ), $account_genius_admin )->get_status(), 'unknown reset scopes are refused' );
 
 $account_genius_status = account_genius_rest( 'GET', '/admin/tools/status', array(), $account_genius_admin )->get_data();

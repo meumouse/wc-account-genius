@@ -34,6 +34,20 @@ class Schemas {
 	}
 
 	/**
+	 * View manifest added to the answers of the panel views (`Ui\Views::payload()`).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public static function ui(): array {
+		return array(
+			'type'        => array( 'object', 'null' ),
+			'description' => 'Sections of the view after the changes of plugins (Ui\Views): sections, columns, icons.',
+		);
+	}
+
+	/**
 	 * Money value.
 	 *
 	 * @since 3.0.0
@@ -114,6 +128,7 @@ class Schemas {
 		$lines = array( 'type' => 'array', 'items' => array( 'type' => 'string' ) );
 
 		return array_merge( self::order_summary(), array(
+			'ui'               => self::ui(),
 			'items'            => array(
 				'type'  => 'array',
 				'items' => array(
@@ -234,6 +249,7 @@ class Schemas {
 	 */
 	public static function account(): array {
 		return array(
+			'ui'               => self::ui(),
 			'first_name'       => array( 'type' => 'string' ),
 			'last_name'        => array( 'type' => 'string' ),
 			'display_name'     => array( 'type' => 'string' ),
@@ -252,6 +268,7 @@ class Schemas {
 	 */
 	public static function payment_methods(): array {
 		return array(
+			'ui'      => self::ui(),
 			'methods' => array(
 				'type'  => 'array',
 				'items' => array(
@@ -299,6 +316,7 @@ class Schemas {
 		$summary['actions']['items']['properties']['confirm'] = array( 'type' => 'string', 'description' => 'Asked before following the link ("" for none).' );
 
 		return array_merge( $summary, array(
+			'ui'                   => self::ui(),
 			'name'         => array( 'type' => 'string', 'description' => 'First product, "and N more" when there are others.' ),
 			'current'      => array( 'type' => 'boolean', 'description' => 'Still runs (active, pending, on hold, pending cancellation).' ),
 			'recurring'    => array( 'type' => 'string' ),

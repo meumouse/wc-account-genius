@@ -1,6 +1,7 @@
 import type { IconData, IconRef } from '@/shared/icons/types';
 import type { DateValue, Money, OrderSummary, PaymentMethod } from '@/shared/commerce';
 import type { ToastPosition, ToastStyle } from '@/shared/composables/useToasts';
+import type { UiPayload, ViewManifest } from '@/shared/nodes/types';
 
 export * from '@/shared/commerce';
 
@@ -30,6 +31,9 @@ export interface Address {
 }
 
 export interface AccountDetails {
+  ui?: ViewManifest | null;
+  /** Providers of plugins the customer can link (`Auth\Providers`). */
+  connections?: AccountConnection[];
   first_name: string;
   last_name: string;
   display_name: string;
@@ -47,7 +51,10 @@ export interface AccountDetails {
 /** A block of a "sections" tab. */
 export interface SectionBlock {
   id: string;
-  type: 'text' | 'cards' | 'faq' | 'cta' | 'links';
+  /** A core block, or one an add-on offers (drawn from `ui`). */
+  type: 'text' | 'cards' | 'faq' | 'cta' | 'links' | (string & {});
+  /** Add-on blocks: their nodes. */
+  ui?: UiPayload;
   title: string;
   /** Text blocks: rendered HTML. */
   html?: string;
@@ -105,8 +112,11 @@ export interface AccountSession {
 
 export interface PaymentMethods {
   methods: PaymentMethod[];
+  ui?: ViewManifest | null;
   can_add: boolean;
   add_url: string;
+  /** Ways to add a method, one per gateway (Payments\Method_Types::add_options()). */
+  add_options?: { gateway: string; label: string; mode: 'server' | 'redirect' | 'component'; url: string }[];
   /** After a change: what else changed (e.g. the subscriptions now renew with another card). */
   notices?: { tone: 'success' | 'info' | 'error'; message: string }[];
 }
@@ -129,6 +139,8 @@ export interface AttentionItem {
 }
 
 export interface DashboardData {
+  /** Nodes of the dashboard widgets described in PHP, by id. */
+  widgets?: Record<string, UiPayload>;
   stats: {
     orders: number;
     total_spent: Money;
@@ -252,6 +264,36 @@ export interface GoogleLoginConfig {
 /** The Google account linked to a customer. */
 export interface GoogleAccount {
   email: string;
+/** A way to sign in other than the password (PHP `Auth\Providers`). */
+export interface AuthProvider {
+  id: string;
+  label: string;
+  /** Label per screen (`register`). */
+  labels?: Partial<Record<'login' | 'register', string>>;
+  /** An icon reference (brand logo), or a mark the panel bundles. */
+  mark: IconRef | 'google' | 'whatsapp' | '';
+  /** `component`: drawn by the panel itself (WhatsApp's code form). */
+  type: 'redirect' | 'component';
+  position: 'above' | 'below';
+  contexts: ('login' | 'register')[];
+  /** REST URL the panel POSTs `context` to; the answer has the `url` to open. */
+  start?: string;
+  /** Or the URL to open per screen. */
+  urls?: Partial<Record<'login' | 'register', string>>;
+}
+
+/** A provider the customer can link (the "Connected accounts" card). */
+export interface AccountConnection {
+  id: string;
+  label: string;
+  mark: IconRef | 'google' | 'whatsapp' | '';
+  linked: boolean;
+  /** What is linked (an e-mail, a name). */
+  detail: string;
+  link_url: string;
+  can_unlink: boolean;
+}
+
   linked_at: DateValue | null;
 }
 
@@ -300,4 +342,17 @@ export interface BootPayload {
   store: { name: string; logo: string; auth_image?: string; country?: string };
   cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
+  /** Tabs of the order list after "All" (Customer\Order_Statuses::groups()); core tabs have no label. */
+  order_groups?: { id: string; label: string; statuses: string[] }[];
+    version: number;
+    views: Partial<Record<string, ViewManifest>>;
+  /** Ways to sign in other than the password, in order (sign-in screens only). */
+  auth_providers?: AuthProvider[];
+  /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
+  ui?: {
+    /** Screens add-ons describe in PHP (Ui\Screens): routed to ScreenView. */
+    screens?: { id: string; endpoint: string }[];
+    /** Dashboard widgets described in PHP (Ui\Widgets): id => default size; nodes come with the dashboard data. */
+    widgets?: Record<string, string>;
+  };
 }

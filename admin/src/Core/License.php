@@ -418,7 +418,7 @@ class License {
 	 * @version 3.0.0
 	 * @return string
 	 */
-	private static function update_url(): string {
+	public static function update_url(): string {
 		// Not wp_nonce_url(): it HTML-escapes the separators, and this URL travels in JSON.
 		$url = add_query_arg(
 			array(

@@ -125,16 +125,19 @@ class General_Module extends Abstract_Module {
 	public function settings(): array {
 		return array(
 			array(
-				'key'         => 'render_mode',
-				'type'        => 'select',
-				'section'     => 'display',
-				'label'       => __( 'Render mode', 'wc-account-genius' ),
-				'description' => __( 'Classic keeps your theme header and footer. Canvas shows the panel on its own screen.', 'wc-account-genius' ),
-				'visibility'  => 'public',
-				'default'     => Render_Mode::CLASSIC,
-				'options'     => array(
-					Render_Mode::CLASSIC => __( 'Classic (inside the theme)', 'wc-account-genius' ),
+				'key'           => 'render_mode',
+				'type'          => 'select',
+				'section'       => 'display',
+				'label'         => __( 'Render mode', 'wc-account-genius' ),
+				'description'   => __( 'Canvas shows the panel on its own screen. Classic keeps your theme header and footer.', 'wc-account-genius' ),
+				'visibility'    => 'public',
+				'default'       => Render_Mode::CANVAS,
+				'options'       => array(
 					Render_Mode::CANVAS  => __( 'Canvas (without theme header and footer)', 'wc-account-genius' ),
+					Render_Mode::CLASSIC => __( 'Classic (inside the theme)', 'wc-account-genius' ),
+				),
+				'option_badges' => array(
+					Render_Mode::CANVAS => __( 'Recommended', 'wc-account-genius' ),
 				),
 			),
 			array(

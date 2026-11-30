@@ -89,11 +89,47 @@ class Orders_List extends Abstract_Route {
 				'order'  => (string) $request['order'],
 			)
 		);
-		$response = new WP_REST_Response( $page['items'] );
+		$response = new WP_REST_Response( $this->with_ui( $page['items'] ) );
 
 		$response->header( 'X-WP-Total', (string) $page['total'] );
 		$response->header( 'X-WP-TotalPages', (string) max( 1, $page['pages'] ) );
 
 		return $response;
+	}
+
+	/**
+	 * Add the cells of the columns plugins added to the orders table and the nodes of the
+	 * `orders.row.meta` region to each order (`ui.cells`, `ui.meta`), when a plugin uses them.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $items Orders.
+	 * @return array
+	 */
+	private function with_ui( array $items ): array {
+		if ( ! has_filter( 'Account_Genius/Ui/View/orders' ) && ! has_filter( 'Account_Genius/Ui/Region/orders.row.meta' ) ) {
+			return $items;
+		}
+
+		$views    = $this->container->get( 'ui.views' );
+		$context  = array( 'user_id' => get_current_user_id() );
+		$manifest = $views->manifest( 'orders', $context );
+
+		foreach ( $items as $index => $item ) {
+			$order = wc_get_order( (int) $item['id'] );
+
+			if ( ! $order ) {
+				continue;
+			}
+
+			$cells = $manifest ? $views->cells( $manifest, $order ) : array();
+			$meta  = $views->item_region( 'orders.row.meta', $context + array( 'order' => $order ) );
+
+			if ( array() !== $cells || null !== $meta ) {
+				$items[ $index ]['ui'] = array_filter( array( 'cells' => array() === $cells ? null : (object) $cells, 'meta' => $meta ) );
+			}
+		}
+
+		return $items;
 	}
 }

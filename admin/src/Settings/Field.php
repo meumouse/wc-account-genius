@@ -66,6 +66,8 @@ class Field {
 			'options'          => array(),
 			// Callable returning the options, resolved when needed (e.g. data another plugin loads on init).
 			'options_callback' => null,
+			// Short tag shown next to an option (value => text), e.g. "Recommended".
+			'option_badges'    => array(),
 			'fields'           => array(),
 			'section'          => 'general',
 			'depends_on'       => array(),
@@ -109,7 +111,8 @@ class Field {
 			$field['fields'] = array_map( fn( $child ) => self::normalize( (array) $child ), array_values( (array) $field['fields'] ) );
 		}
 
-		$field['options'] = (array) $field['options'];
+		$field['options']       = (array) $field['options'];
+		$field['option_badges'] = array_filter( array_map( 'strval', (array) $field['option_badges'] ), 'strlen' );
 
 		if ( ! is_callable( $field['options_callback'] ) ) {
 			$field['options_callback'] = null;
@@ -151,8 +154,9 @@ class Field {
 	 */
 	public static function for_client( array $field ): array {
 		$options = self::options( $field );
+		$badges  = (array) ( $field['option_badges'] ?? array() );
 
-		unset( $field['sanitize'], $field['validate'], $field['options_callback'], $field['value_callback'] );
+		unset( $field['sanitize'], $field['validate'], $field['options_callback'], $field['value_callback'], $field['option_badges'] );
 
 		if ( ! empty( $field['fields'] ) ) {
 			$field['fields'] = array_map( array( self::class, 'for_client' ), $field['fields'] );
@@ -160,7 +164,7 @@ class Field {
 
 		// A list keeps option order in JSON; an object keyed by value would not.
 		$field['options'] = array_map(
-			fn( $value, $label ) => array( 'value' => (string) $value, 'label' => (string) $label ),
+			fn( $value, $label ) => array( 'value' => (string) $value, 'label' => (string) $label ) + ( isset( $badges[ $value ] ) ? array( 'badge' => (string) $badges[ $value ] ) : array() ),
 			array_keys( $options ),
 			array_values( $options )
 		);

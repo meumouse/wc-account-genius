@@ -6,6 +6,7 @@ import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
+import AgNodeRenderer from '@/shared/nodes/AgNodeRenderer.vue';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { registerIconData } from '@/shared/icons/registry';
@@ -105,6 +106,9 @@ const icon = (value: unknown) => (Array.isArray(value) || !value ? null : (value
               </li>
             </ul>
           </AgCard>
+
+          <!-- A block an add-on offers (Account_Genius/Tabs/Section_Types), built as nodes on the server. -->
+          <AgNodeRenderer v-else-if="block.ui" :payload="block.ui" />
         </section>
       </template>
     </ViewState>

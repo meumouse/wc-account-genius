@@ -477,7 +477,9 @@ class Tab_Repository {
 			$block = (array) $block;
 			$type  = (string) ( $block['type'] ?? '' );
 
-			if ( ! isset( self::BLOCKS[ $type ] ) ) {
+			$addon = ! isset( self::BLOCKS[ $type ] ) && account_genius() && account_genius()->container()->get( 'ui.section_types' )->has( $type );
+
+			if ( ! isset( self::BLOCKS[ $type ] ) && ! $addon ) {
 				continue;
 			}
 
@@ -487,7 +489,10 @@ class Tab_Repository {
 				'title' => $text( $block['title'] ?? '' ),
 			);
 
-			if ( 'text' === $type ) {
+			if ( $addon ) {
+				// A block an add-on offers (Ui\Section_Types): values checked against its fields.
+				$item['values'] = account_genius()->container()->get( 'ui.section_types' )->sanitize( $type, $block['values'] ?? array() );
+			} elseif ( 'text' === $type ) {
 				$item['content'] = self::sanitize_content( (string) ( $block['content'] ?? '' ) );
 			} elseif ( 'cta' === $type ) {
 				$item['text']  = mb_substr( sanitize_textarea_field( (string) ( $block['text'] ?? '' ) ), 0, 500 );

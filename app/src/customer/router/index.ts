@@ -41,6 +41,17 @@ export function createCustomerRouter(baseUrl: string, boot: BootPayload, preview
       );
     }
 
+    // Screens add-ons describe in PHP (Ui\Screens): one generic view, the nodes come from the API.
+    for (const screen of boot.ui?.screens ?? []) {
+      routes.push({
+        path: `/${slug(screen.endpoint)}/:value?/`,
+        name: `screen-${screen.id}`,
+        component: () => import('../views/ScreenView.vue'),
+        props: (route) => ({ id: screen.id, value: String(route.params.value ?? '') }),
+        meta: { nav: screen.endpoint },
+      });
+    }
+
     for (const item of boot.navigation) {
       if (item.renderer === 'vue' && !item.endpoint && item.path) {
         routes.push({ path: `/${item.path}/`, name: `tab-${item.id}`, component: () => import('../views/ContentView.vue'), props: { id: item.id }, meta: { nav: item.id } });

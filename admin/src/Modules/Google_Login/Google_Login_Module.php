@@ -224,6 +224,19 @@ class Google_Login_Module extends Abstract_Module {
 			}
 		}, 10, 3 );
 
+		// "Continue with Google" among the sign-in providers (Auth\Providers), where the setting puts it.
+		add_action( 'Account_Genius/Auth/Providers', function ( $providers ) use ( $service ) {
+			$providers->register( 'google', array(
+				'label'    => __( 'Continue with Google', 'wc-account-genius' ),
+				'labels'   => array( 'register' => __( 'Sign up with Google', 'wc-account-genius' ) ),
+				'mark'     => 'google',
+				'start'    => ACCOUNT_GENIUS_REST_NAMESPACE . '/auth/google/start',
+				'position' => 'bottom' === account_genius()?->container()->get( 'settings' )->get( self::ID, 'button_position', 'top' ) ? 'below' : 'above',
+				'order'    => 10,
+				'ready'    => fn() => (bool) $service()?->is_ready(),
+			) );
+		} );
+
 		// The account details say which Google account is linked (null: none).
 		add_filter( 'Account_Genius/Account/Details', function( $details, $user_id ) use ( $service ) {
 			return array_merge( (array) $details, array( 'google' => $service()?->linked( (int) $user_id ) ) );

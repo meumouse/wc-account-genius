@@ -40,6 +40,8 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `registerNavItem({ id, label, path?, url?, icon?, position?, group?, parent?, badge?, count?, highlight? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. `group` defaults to the group of the item it lands after; `count` names a counter source. |
 | `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
 | `registerNodeComponent(name, component)` | The component of a node name declared in `Account_Genius/Ui/Catalog` (see "Building panel UI from PHP"): it gets the node's props in camelCase, its child nodes in the default slot and, with a click action, an `onClick` listener. |
+| `registerSectionComponent(view, id, component)` | The component of a view section added with `View_Manifest::add_section()`, or of a native section it replaces (see "Changing the panel views from PHP"): it gets `data` (what the view loaded) and the section's props. |
+| `registerPaymentAddComponent(gateway, component)` | The component that adds a payment method of a gateway inside the panel (`mode: component` of `Account_Genius/Payment_Methods/Add`): it gets `gateway` and emits `added` (the list reloads) or `cancel`. |
 | `request(method, path, body?)` | JSON request to `account-genius/v1` (nonce included); throws `ApiError` with `fields` for 422 answers. |
 | `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
 | `toasts` | `success()`, `error()`, `info()`, `warning()` (message, `{ title?, timeout? }`). Position, style and default duration follow the appearance layout; errors stay until dismissed. |
@@ -140,6 +142,170 @@ add_filter( 'Account_Genius/Ui/Catalog', function ( array $components ) {
 Prop types: `string`, `text` (keeps line breaks), `int`, `number`, `bool`, `scalar`, `enum`
 (`values`), `icon`, `url` (`protocols`), `html`, `nodes`, `numbers`, `items` (`fields`) and `link`.
 
+**Defaults**: `Account_Genius/Ui/Component_Defaults` gives every node of a component props it doesn't
+set (`array( 'button' => array( 'size' => 'sm' ) )`). Colors and spacing stay in the appearance settings.
+
+## Changing the panel views from PHP
+
+Each view of the panel is a list of **sections** (Vue blocks with a stable id) placed in **areas**.
+The `Account_Genius/Ui/View/{view}` filter receives them as a `MeuMouse\Account_Genius\Ui\View_Manifest`
+and the context (`user_id`, the view's object, `preview` in the appearance editor, where objects are
+absent):
+
+```php
+use MeuMouse\Account_Genius\Ui\Ui;
+use MeuMouse\Account_Genius\Ui\View_Manifest;
+
+add_filter( 'Account_Genius/Ui/View/order', function ( View_Manifest $view, array $context ) {
+	$view->hide( 'downloads' )
+		->move( 'tracking', 'main', array( 'before' => 'items' ) )
+		->set_props( 'items', array( 'title' => __( 'Products', 'my-plugin' ) ) )
+		->insert( Ui::notice( array( 'tone' => 'info', 'text' => __( 'Ships tomorrow.', 'my-plugin' ) ) ), array( 'after' => 'tracker' ) )
+		->wrap( 'note', Ui::card( array( 'title' => __( 'Your note', 'my-plugin' ) ) ) );
+	return $view;
+}, 10, 2 );
+```
+
+| Method | Does |
+|--------|------|
+| `hide( $id )`, `show( $id )` | Hide or show a section. |
+| `move( $id, $area, $position )` | Move a section to an area; `$position`: `before`/`after` a section, or `at` (`start`, `end`). |
+| `set_props( $id, $props )` | Change public props of a native section (`title`); props of a node section. |
+| `insert( $node, $position, $id )` | Add a node: `before`/`after` a section (its area) or `area` + `at`; `size` on the dashboard (full, two_thirds, half, third), `wide` on the account cards. |
+| `wrap( $id, $node )` | Draw a section inside a container node (card, section, stack, notice). |
+| `replace( $id, $node )` | Put a node in place of a section. |
+| `add_section( $id, $position, $props )` | A section drawn by a Vue component you register with `registerSectionComponent( view, id, component )` (it gets `data`, what the view loaded, and the props). Registering a component with a native id replaces that section. |
+| `add_column( $key, $label, $cell, $args )`, `hide_column()`, `set_column_label()` | Orders table: `$cell( WC_Order $order )` returns the node of each row; `before`/`after` another column. |
+
+Section ids may carry the view prefix (`order.items`); unknown ids are ignored, so a plugin written for
+another version never breaks a view.
+
+| View | Areas | Sections (public props: `title` unless noted) |
+|------|-------|-----------------------------------------------|
+| `order` | header, top, main, sidebar, bottom | `status` (header), `tracker`, `actions` (top, no props), `items` (main), `invoices`, `tracking`, `billing_address`, `shipping_address`, `note` (sidebar), `downloads`, `updates`, `subscriptions` (bottom) |
+| `orders` | top, main | `tabs`, `filters`, `list` (no props); columns `number`, `date`, `status`, `total`, `actions` |
+| `account` | top, cards, bottom | `profile` (top), `personal`, `whatsapp`, `google`, `addresses`, `security`, `privacy` (cards) |
+| `subscription` | header, top, main, sidebar, bottom | `status`, `notices`, `actions`, `details`, `items`, `billing_address`, `shipping_address`, `downloads`, `updates`, `related_orders` |
+| `dashboard` | before, widgets, after | the enabled widgets (`welcome`, `stats`, `recent_orders`…), with `title` on card widgets |
+| `payment_methods` | header, main | `add` (header), `list` |
+| `downloads`, `addresses` | main | `list` |
+| `login` | before_form, register_fields, after_form, footer | nodes only |
+| `shell` | announcements | nodes only (every page, under the store announcement) |
+
+**Regions** are fixed spots that take nodes without touching the manifest:
+`Account_Genius/Ui/Region/{region}` returns nodes (`$nodes`, `$context`).
+
+| Region | Where |
+|--------|-------|
+| `shell.announcements` | Top of every page. |
+| `auth.login.before_form`, `auth.login.after_form`, `auth.register.after_fields`, `auth.footer` | Sign-in and registration screens. |
+| `dashboard.before`, `dashboard.after` | Around the dashboard widgets. |
+| `orders.before_list` | Above the order list. |
+| `orders.row.meta` | Each order row (context `order`). |
+| `order.header.actions`, `order.main.before_items`, `order.main.after_items`, `order.sidebar`, `order.after` | Order view (context `order`). |
+| `downloads.before`, `downloads.item.actions` | Downloads (per file: context `download`). |
+| `addresses.after` | Addresses. |
+| `payment_methods.before`, `payment_methods.method.actions`, `payment_methods.after` | Saved methods (per method: context `token`). |
+| `account.cards`, `account.security`, `account.after` | Account details. |
+| `subscription.sidebar`, `subscription.after` | Subscription view (context `subscription`). |
+
+Add-on screens register their own views with `Account_Genius/Ui/Views/Register`
+(`$views->register( 'my-view', array( 'areas' => …, 'sections' => …, 'regions' => … ) )`).
+
+## Screens, widgets and forms from PHP
+
+A complete add-on written only in PHP is in
+[`examples/account-genius-loyalty`](../examples/account-genius-loyalty/README.md).
+
+**Screens** (`MeuMouse\Account_Genius\Ui\Screens`): a whole panel page from a callback.
+
+```php
+add_action( 'Account_Genius/Ui/Screens', function ( Screens $screens ) {
+	$screens->register( 'loyalty', array(
+		'label'       => __( 'Loyalty points', 'my-plugin' ),
+		'icon'        => 'gift',
+		'description' => __( 'One point for each unit spent.', 'my-plugin' ),
+		'render'      => fn( WP_User $user, array $query ) => array( Ui::metric( … ) ),
+	) );
+} );
+```
+
+The core adds the My Account endpoint (`endpoint`, default the id; rewrite rules flushed once), the
+menu item and a navigation tab the merchant edits like the module ones, the Vue renderer and
+`GET /customer/screens/{id}` (`?value=` is the endpoint value: `/loyalty/42/`). `title` (default the
+label) and `visible` (`fn( WP_User $user ): bool`) are optional. `$query['preview']` is true in the
+appearance editor: return sample data. Each screen is the view `screen-{id}` (its nodes are the
+sections `content-1`, `content-2`…, plus the region `screen.{id}.after`), so other plugins change it
+too. Without the panel, WooCommerce shows the nodes as plain HTML.
+
+**Dashboard widgets** (`Ui\Widgets`): `add_action( 'Account_Genius/Ui/Widgets', fn( Widgets $widgets ) =>
+$widgets->register( 'loyalty', array( 'label' => …, 'size' => 'third', 'render' => fn( int $user_id, array
+$context ) => array( … ) ) ) )`. The widget joins the options of the Dashboard screen; its nodes come
+with `GET /customer/dashboard` (`widgets.{id}`), so it never slows the first screen.
+
+**Forms**: `Ui::form( $fields, $submit_label, $props )->action( Ui::request( 'POST', 'my-plugin/v1/x',
+array( 'then' => 'reload' ) ) )`. Fields: `key`, `type` (text, email, number, tel, url, password,
+date, textarea, select, checkbox, toggle, hidden), `label`, `hint`, `placeholder`, `required`, `value`,
+`checked`, `options` (`value`, `label`). The values go in the request body (merged with the action's
+`body`); a 422 answer with `data.fields` (field => message) shows each message under its field.
+
+**Islands**: `echo account_genius_render_ui( $nodes );` in markup a plugin prints itself (its own
+endpoint content, a shortcode). Inside the panel the element becomes the panel's components; elsewhere
+it shows plain HTML of the nodes.
+
+**Blocks for "sections" tabs**: `Account_Genius/Tabs/Section_Types` adds blocks the merchant picks in
+the tab editor, next to text, cards, FAQ, call to action and links:
+
+```php
+add_filter( 'Account_Genius/Tabs/Section_Types', function ( array $types ) {
+	$types['coupon'] = array(
+		'label'  => __( 'Coupon', 'my-plugin' ),
+		'fields' => array( array( 'key' => 'code', 'type' => 'text', 'label' => __( 'Code', 'my-plugin' ) ) ),
+		'render' => fn( array $values, WP_User $user ) => array( Ui::copy_field( $values['code'] ) ),
+	);
+	return $types;
+} );
+```
+
+`fields` are settings field definitions (drawn like module settings, values sanitized by type); the
+values stay on the server and the panel gets the nodes of `render`.
+
+## Sign-in providers (social login)
+
+Other ways to sign in (a social login plugin, an SSO) register on `Account_Genius/Auth/Providers`
+(`MeuMouse\Account_Genius\Auth\Providers`). Google and WhatsApp are providers too:
+
+```php
+add_action( 'Account_Genius/Auth/Providers', function ( Providers $providers ) {
+	$providers->register( 'facebook', array(
+		'label'   => __( 'Continue with Facebook', 'my-plugin' ),
+		'labels'  => array( 'register' => __( 'Sign up with Facebook', 'my-plugin' ), 'account' => 'Facebook' ),
+		'mark'    => array( 'source' => 'boxicons', 'name' => 'facebook', 'pack' => 'brands' ),
+		'url'     => fn( string $context ) => my_plugin_login_url( $context ), // login or register
+		'ready'   => fn() => my_plugin_is_configured(),
+		'account' => array(
+			'linked' => fn( int $user_id ) => my_plugin_linked_email( $user_id ), // '' when not linked
+			'link'   => fn( int $user_id ) => my_plugin_login_url( 'link' ),
+			'unlink' => fn( int $user_id ) => my_plugin_unlink( $user_id ),     // true or WP_Error
+		),
+	) );
+} );
+```
+
+| Argument | Use |
+|----------|-----|
+| `label`, `labels` | Button text; `labels.register` on the registration screen, `labels.account` in "Connected accounts". |
+| `mark` | Icon reference (brand logos: Boxicons `brands` pack), a Boxicons name, or `google` / `whatsapp`. |
+| `url` or `start` | `url( $context )` is the page the button opens; `start` is a REST route (relative to the REST root) the panel POSTs `context` to, answering `url` (keep state server-side, like Google's PKCE flow). |
+| `position`, `order`, `contexts` | `above` (default) or `below` the form; order among the providers; `login` and/or `register`. |
+| `type` | `component` for providers the panel draws itself (WhatsApp's code form). |
+| `ready` | Hide the button while the provider can't work. |
+| `account` | A row of the "Connected accounts" card of the account details: what is linked, a link URL, unlinking (`DELETE /customer/connections/{id}`). |
+
+**Second step**: `Account_Genius/Auth/Login_Challenge` (`$error`, `$user`) runs once the password
+matched, inside the panel's sign-in: return a `WP_Error` to refuse it (a second factor, a confirmation);
+nodes in its `challenge` data show under the message.
+
 ## JavaScript API — admin panel
 
 Same pattern with `window.accountGeniusAdminAddons`, enqueued on `Account_Genius/Admin/Enqueue_Scripts`.
@@ -194,7 +360,11 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Navigation/Count_Sources` | `$sources` | Counters a tab can show: `key => array( 'label', 'callback' => fn( int $user_id ): int )`. |
 | `Account_Genius/Navigation/Conditions` | `$conditions` | Visibility rules a tab can require: `key => array( 'label', 'callback' => fn( WP_User $user ): bool )`. |
 | `Account_Genius/Customer/Endpoint_Keys` | `$keys` | Endpoints whose slug the panel needs. |
-| `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status. |
+| `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status (applied after `Account_Genius/Orders/Statuses`). |
+| `Account_Genius/Orders/Statuses` | `$statuses` | How each order status shows in the panel, WooCommerce's and those of plugins (key without "wc-" => `label`, `tone`, `icon`, `group`: tab of the order list, `step`: null or `array( 'after' => 'processing', 'label' => 'Shipped' )` to make it a step of the order progress, `stopped`: ends the progress). The merchant sets the same in Features → Order statuses; this filter runs after. When an order enters a status the time is kept (`_account_genius_status_dates`) and becomes the date of its step. |
+| `Account_Genius/Orders/Status_Groups` | `$groups` | Tabs of the order list after "All": id => label (`open`, `completed`, `closed` have an empty label: the panel translates them). Statuses join a tab through their `group`. |
+| `Account_Genius/Orders/Actions` | `$actions`, `$order` | Actions of an order in the panel, after WooCommerce's (`woocommerce_my_account_my_orders_actions`): `id`, `label` and `url`, or `request` (`method`, `path` under the REST root, `body`) for an action that calls a route without leaving the page (e.g. "Confirm receipt"). |
+| `Account_Genius/Orders/Action_Meta` | `$meta`, `$id`, `$order` | How an order action looks and works: `icon`, `variant` (primary, secondary, outline, ghost, danger), `confirm` (question asked first) and `request` (turns a link action into an API one). Actions with a request reach the panel as a button node and reload the order afterwards. |
 | `Account_Genius/Customer/Dashboard` | `$data`, `$user_id` | Data of GET /customer/dashboard (add the data your widget reads). |
 | `Account_Genius/Orders/Tracker` | `$tracker`, `$order` | Steps at the top of an order (add shipped, delivered…). |
 | `Account_Genius/Orders/Tracking` | `$tracking`, `$order` | Tracking numbers of an order: carrier, number, url, date. |
@@ -205,6 +375,9 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Payment_Methods/Can_Delete` | `$allowed`, `$token`, `$user_id` | Refuse deleting a saved payment method: return a `WP_Error` (with a status). |
 | `Account_Genius/Card_Vault/Brands` | `$brands` | Card brands of the card vault (`id => label`; ids follow `app/src/shared/cards/brands.ts`). |
 | `Account_Genius/Card_Vault/Checkout_Adapters` | `$adapters` | How the checkout finds a gateway's card fields: `gateway_id => array( 'number' => '#my-number', 'holder' => …, 'expiry' => … or 'month' and 'year' => …, 'cvv' => …, 'expiry_format' => 'MM/YY' \| 'MM / YY' \| 'MM/YYYY' )`, CSS selectors inside the gateway's fields box. Missing keys fall back to the generic detection (`autocomplete="cc-*"`, common names). |
+| `Account_Genius/Payment_Methods/Types` | `$types` | How saved methods of each token type show (`WC_Payment_Token::get_type()` => `label`, `icon`, `card`: card face with brand and last digits, `details`: `fn( WC_Payment_Token $token ): string[]` lines under the name). CC and eCheck are built in; gateways add theirs (PayPal agreements, automatic Pix). |
+| `Account_Genius/Payment_Methods/Brands` | `$brands` | Card brands with their own colors: slug of the token's `card_type` => `label`, `from`, `to`. They become properties of the "Payment cards" component of the appearance editor (`--ag-payment-card-<brand>-from` / `-to`), so the merchant can change them. |
+| `Account_Genius/Payment_Methods/Add` | `$options` | Ways to add a method, one per gateway: `gateway`, `label`, `mode` (`server`: the "add payment method" page, where the gateway's scripts load; `redirect`: `url`; `component`: the component registered with `registerPaymentAddComponent()`, opened in a dialog) and `url`. Several options turn the "Add payment method" button into a menu. |
 | `Account_Genius/Notifications/Customer_Note` | `$notification`, `$order` | Notification of a note the store sent; `$order` may be another order type (a subscription). |
 | `Account_Genius/Search/Results` | `$results`, `$term`, `$user_id` | Groups of the panel search (add yours). |
 | `Account_Genius/Subscriptions/Detail` | `$detail`, `$subscription` | Detail of GET /customer/subscriptions/{id}. |
@@ -219,6 +392,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Appearance/Presets` | `$presets` | Ready-made looks. |
 | `Account_Genius/Preview/Data` | `$data` | Sample answers of the appearance preview, keyed by route path. |
 | `Account_Genius/Security/Client_IP` | `$ip` | Client IP for rate limits (behind proxies). |
+| `Account_Genius/Avatar/Image_Options` | `$options`, `$user_id` | How an uploaded profile picture is processed: `size` (side of the stored square, default 512), `mime` (`image/avif`, `image/webp`; `''` keeps the uploaded format), `quality` (1–100: 64 for AVIF, 80 for WebP) and `sizes` (smaller squares generated with it, default `96`, `192`). |
 | `Account_Genius/Account/Details` | `$details`, `$user_id` | Account details GET /customer/account answers (add yours). |
 | `Account_Genius/Account/Save_Errors` | `$errors`, `$input`, `$user_id` | Refuse account details: field => message. `$input['phone']` is the number normalized (`+` and digits), absent when not sent. |
 | `Account_Genius/Auth/Register_Args` | `$args` | Extra fields POST /auth/register accepts (REST argument schema). |
@@ -227,10 +401,15 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Whatsapp_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with a WhatsApp code (default: not accounts with `manage_options`). |
 | `Account_Genius/Whatsapp_Login/Phone_Meta_Keys` | `$keys` | User meta keys an account is found by from its WhatsApp number (`user_phone`, then Joinotify's `Joinotify/Otp_Login/Phone_Meta_Keys`). |
 | `Account_Genius/Whatsapp_Login/Resend_After` | `$seconds` | Wait between two codes to the same number (default 60). |
+| `Account_Genius/Ui/View/{view}` | `$manifest`, `$context` | Sections of a panel view (`View_Manifest`): hide, move, rename, wrap, replace, insert nodes, add table columns. See "Changing the panel views from PHP". |
+| `Account_Genius/Ui/Region/{region}` | `$nodes`, `$context` | Nodes added at a fixed spot of a view (list in "Changing the panel views from PHP"). |
+| `Account_Genius/Ui/Component_Defaults` | `$defaults` | Props every node of a component gets unless it sets them: component => props. |
+| `Account_Genius/Tabs/Section_Types` | `$types` | Blocks add-ons offer to "sections" tabs: type => `label`, `fields` (settings field definitions), `render` (`fn( array $values, WP_User $user ): array` of nodes). |
 | `Account_Genius/Ui/Catalog` | `$components` | Components nodes built in PHP may use: name => `props` (name => spec), `children`, `action` (true or the action types). Declare the components you register with `registerNodeComponent()` here. |
 | `Account_Genius/Customer/Url_Notices` | `$notices` | Notices a redirect may show through `?ag_notice=<code>` (`Customer\Notices::url()`): code => `array( 'tone' => 'success'\|'info'\|'warning'\|'error', 'message' => … )`. For flows that end outside a WooCommerce session, such as a REST route the browser is sent to. |
 | `Account_Genius/Google_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with Google or link a Google account (default: not accounts with `manage_options`). |
 | `Account_Genius/Google_Login/Endpoints` | `$endpoints` | Google's OAuth endpoints (`authorize`, `token`), e.g. for tests. |
+| `Account_Genius/Auth/Login_Challenge` | `$error`, `$user` | Ask for a second step once the password matched in the panel's sign-in: return a `WP_Error` (its `challenge` data: nodes shown under the message). |
 | `Account_Genius/Google_Login/Redirect_Uri` | `$uri` | Redirect URI sent to Google (default: the `/auth/google/callback` route); it must match the one registered in Google Cloud. |
 
 ### Actions
@@ -271,3 +450,8 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Google_Login/Signed_In` | `$user`, `$identity`, `$created` | A customer signed in with Google (after `wp_login`); `$identity` holds the checked claims (`sub`, `email`, `email_verified`, `given_name`, `family_name`, `picture`, `hd`), `$created` whether the account was created by this sign in. |
 | `Account_Genius/Google_Login/Linked` | `$user_id`, `$identity` | A Google account was linked to a customer (first sign in, verified e-mail match or the account details). |
 | `Account_Genius/Google_Login/Unlinked` | `$user_id` | A customer removed their Google account (account details or data erasure). |
+| `Account_Genius/Ui/Views/Register` | `$views` | Register panel views PHP can change (`Ui\Views::register()`). |
+| `Account_Genius/Ui/View_Built` | `$manifest`, `$context` | A view manifest is ready (after the region and view filters). |
+| `Account_Genius/Ui/Screens` | `$screens` | Register panel screens described in PHP (`Ui\Screens::register()`). |
+| `Account_Genius/Ui/Widgets` | `$widgets` | Register dashboard widgets described in PHP (`Ui\Widgets::register()`). |
+| `Account_Genius/Auth/Providers` | `$providers` | Register ways to sign in other than the password (`Auth\Providers::register()`, see "Sign-in providers"). |

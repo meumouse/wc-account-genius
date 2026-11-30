@@ -8,6 +8,7 @@ use MeuMouse\Account_Genius\Account\Tab_Endpoints;
 use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
 use MeuMouse\Account_Genius\Admin\Menu;
+use MeuMouse\Account_Genius\Admin\Plugin_Row;
 use MeuMouse\Account_Genius\Appearance\Appearance_Service;
 use MeuMouse\Account_Genius\Appearance\Component_Schema;
 use MeuMouse\Account_Genius\Appearance\Css_Compiler;
@@ -17,10 +18,12 @@ use MeuMouse\Account_Genius\Appearance\Preset_Registry;
 use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
 use MeuMouse\Account_Genius\Appearance\Token_Schema;
 use MeuMouse\Account_Genius\Auth\Auth_Service;
+use MeuMouse\Account_Genius\Auth\Providers as Auth_Providers;
 use MeuMouse\Account_Genius\Customer\Account_Service;
 use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Dashboard_Service;
 use MeuMouse\Account_Genius\Customer\Downloads_Service;
+use MeuMouse\Account_Genius\Customer\Order_Statuses;
 use MeuMouse\Account_Genius\Customer\Orders_Service;
 use MeuMouse\Account_Genius\Customer\Payment_Methods_Service;
 use MeuMouse\Account_Genius\Customer\Notifications_Service;
@@ -43,6 +46,7 @@ use MeuMouse\Account_Genius\Icons\Svg_Sanitizer;
 use MeuMouse\Account_Genius\Migration\Legacy_Icon_Map;
 use MeuMouse\Account_Genius\Migration\V2_Migrator;
 use MeuMouse\Account_Genius\Modules\Module_Registry;
+use MeuMouse\Account_Genius\Payments\Method_Types as Payment_Method_Types;
 use MeuMouse\Account_Genius\Rest\Route_Registry;
 use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
 use MeuMouse\Account_Genius\Settings\Schema_Registry;
@@ -50,7 +54,11 @@ use MeuMouse\Account_Genius\Tools\Tools_Service;
 use MeuMouse\Account_Genius\Ui\Catalog as Ui_Catalog;
 use MeuMouse\Account_Genius\Ui\Sanitizer as Ui_Sanitizer;
 
+use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
 defined( 'ABSPATH' ) || exit;
+use MeuMouse\Account_Genius\Ui\Screens as Ui_Screens;
+use MeuMouse\Account_Genius\Ui\Section_Types as Ui_Section_Types;
+use MeuMouse\Account_Genius\Ui\Widgets as Ui_Widgets;
 
 /**
  * Plugin kernel: defines constants, builds the service container and wires the core services.
@@ -197,22 +205,29 @@ final class Plugin {
 		$c->set( 'navigation.counts', fn() => new Navigation_Counts() );
 		$c->set( 'customer.orders', fn() => new Orders_Service() );
 		$c->set( 'customer.downloads', fn() => new Downloads_Service() );
+		$c->set( 'customer.statuses', fn( Container $c ) => new Order_Statuses( $c->get( 'settings' ) ) );
 		$c->set( 'customer.addresses', fn() => new Address_Service() );
 		$c->set( 'customer.account', fn() => new Account_Service() );
 		$c->set( 'customer.security', fn() => new Security_Service() );
 		$c->set( 'customer.notifications', fn( Container $c ) => new Notifications_Service( $c->get( 'settings' ) ) );
 		$c->set( 'customer.payment_methods', fn() => new Payment_Methods_Service() );
 		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
+		$c->set( 'payments.types', fn() => new Payment_Method_Types() );
 		$c->set( 'auth', fn() => new Auth_Service() );
 		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
+		$c->set( 'auth.providers', fn() => new Auth_Providers() );
 		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
 		$c->set( 'icons.custom', fn() => new Custom_Icon_Repository( new Svg_Sanitizer() ) );
 		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );
 		$c->set( 'ui.catalog', fn() => new Ui_Catalog() );
 		$c->set( 'ui.sanitizer', fn( Container $c ) => new Ui_Sanitizer( $c->get( 'ui.catalog' ), $c->get( 'logger' ) ) );
-		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
+		$c->set( 'ui.views', fn( Container $c ) => new Ui_Views( $c->get( 'ui.sanitizer' ), $c->get( 'icons.resolver' ), $c->get( 'logger' ) ) );
 		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
 		$c->set( 'appearance.components', fn() => new Component_Schema() );
+		$c->set( 'ui.screens', fn() => new Ui_Screens() );
+		$c->set( 'ui.widgets', fn() => new Ui_Widgets() );
+		$c->set( 'ui.section_types', fn() => new Ui_Section_Types() );
+		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
 		$c->set( 'appearance.presets', fn() => new Preset_Registry() );
 		$c->set( 'appearance.history', fn( Container $c ) => new Appearance_History( $c->get( 'appearance.repository' ) ) );
 		$c->set( 'appearance', fn( Container $c ) => new Appearance_Service(
@@ -269,11 +284,18 @@ final class Plugin {
 		$c->get( 'customer.notifications' )->register_hooks();
 		Phone::register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
+		$c->get( 'customer.statuses' )->register_hooks();
+		$c->get( 'payments.types' )->register_hooks();
+		$c->get( 'customer.statuses' )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 
 		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
 
 		// Every saved appearance becomes a version the editor can restore.
+		// Screens and dashboard widgets add-ons describe in PHP (Ui\Screens, Ui\Widgets).
+		$c->get( 'ui.screens' )->register_hooks();
+		$c->get( 'ui.widgets' )->register_hooks();
+
 		add_action( 'Account_Genius/Appearance/Saved', fn( $appearance ) => $c->get( 'appearance.history' )->record( (array) $appearance ) );
 
 		// The Boxicons catalog may change with an update: resolved icons are cached from it.
@@ -296,6 +318,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Menu() )->register_hooks();
 			( new Admin_Assets( $c->get( 'vite' ) ) )->register_hooks();
+			( new Plugin_Row( $c->get( 'license' ), $c->get( 'vite' ) ) )->register_hooks();
 		}
 	}
 

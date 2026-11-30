@@ -59,6 +59,22 @@ class Downloads_List extends Abstract_Route {
 	 * @return array
 	 */
 	public function handle( WP_REST_Request $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- no parameters.
-		return $this->container->get( 'customer.downloads' )->list( get_current_user_id() );
+		$downloads = $this->container->get( 'customer.downloads' )->list( get_current_user_id() );
+
+		if ( ! has_filter( 'Account_Genius/Ui/Region/downloads.item.actions' ) ) {
+			return $downloads;
+		}
+
+		$views = $this->container->get( 'ui.views' );
+
+		foreach ( $downloads as $index => $download ) {
+			$actions = $views->item_region( 'downloads.item.actions', array( 'user_id' => get_current_user_id(), 'download' => $download ) );
+
+			if ( null !== $actions ) {
+				$downloads[ $index ]['ui'] = array( 'actions' => $actions );
+			}
+		}
+
+		return $downloads;
 	}
 }

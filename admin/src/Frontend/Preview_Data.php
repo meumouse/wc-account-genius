@@ -125,6 +125,30 @@ class Preview_Data {
 			$routes[ 'customer/addresses/' . $type ] = $this->address_form( $type );
 		}
 
+		// What plugins change in the views (Ui\Views), built without real objects: `preview` is true.
+		$views   = account_genius()->container()->get( 'ui.views' );
+		$context = array( 'user_id' => get_current_user_id(), 'preview' => true );
+
+		foreach ( $orders as $order ) {
+			$routes[ 'customer/orders/' . $order['id'] ]['ui'] = $views->payload( 'order', $context );
+		}
+
+		$routes['customer/account']['ui']         = $views->payload( 'account', $context );
+		$routes['customer/payment-methods']['ui'] = $views->payload( 'payment_methods', $context );
+
+		// Linkable sign-in providers (Auth\Providers) and the ways to add a method (Payments\Method_Types).
+		$routes['customer/account']['connections']         = account_genius()->container()->get( 'auth.providers' )->for_account( 0 );
+		$routes['customer/payment-methods']['add_options'] = account_genius()->container()->get( 'payments.types' )->add_options( '#' );
+
+		// Dashboard widgets described in PHP: every registered one, so the editor shows them once enabled.
+		$widgets                                 = account_genius()->container()->get( 'ui.widgets' );
+		$routes['customer/dashboard']['widgets'] = (object) $widgets->payloads( get_current_user_id(), array_keys( $widgets->all() ), true );
+
+		// Screens described in PHP, with their sample nodes.
+		foreach ( account_genius()->container()->get( 'ui.screens' )->all() as $id => $screen ) {
+			$routes[ 'customer/screens/' . $id ] = account_genius()->container()->get( 'ui.screens' )->payload( $screen, wp_get_current_user(), array( 'preview' => true ) );
+		}
+
 		$data = array(
 			'user'   => array(
 				'id'           => 0,
@@ -334,7 +358,8 @@ class Preview_Data {
 			'status'           => array(
 				'key'   => $status,
 				'label' => wc_get_order_status_name( $status ),
-				'tone'  => Formatter::STATUS_TONES[ $status ] ?? 'neutral',
+				'tone'  => account_genius()->container()->get( 'customer.statuses' )->get( $status )['tone'] ?? Formatter::STATUS_TONES[ $status ] ?? 'neutral',
+				'icon'  => account_genius()->container()->get( 'customer.statuses' )->get( $status )['icon'] ?? array(),
 			),
 			'total'            => Formatter::money( $total ),
 			'item_count'       => $count,

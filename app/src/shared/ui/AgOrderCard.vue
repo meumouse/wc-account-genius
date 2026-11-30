@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import AgBadge from './AgBadge.vue';
 import AgButton from './AgButton.vue';
-import type { OrderSummary } from '@/shared/commerce';
+import { statusIcon, type OrderSummary } from '@/shared/commerce';
 import { __, _n, sprintf } from '@/shared/i18n';
 
 defineProps<{ order: OrderSummary; to: string }>();
@@ -15,7 +15,7 @@ defineProps<{ order: OrderSummary; to: string }>();
     <div class="ag:min-w-0 ag:flex-1">
       <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
         <span class="ag:font-semibold ag:text-text">{{ sprintf(__('Order #%s'), order.number) }}</span>
-        <AgBadge :tone="order.status.tone">{{ order.status.label }}</AgBadge>
+        <AgBadge :tone="order.status.tone" :icon="statusIcon(order.status)">{{ order.status.label }}</AgBadge>
         <slot name="tags" />
       </p>
       <p class="ag:mt-1 ag:text-sm ag:text-muted">

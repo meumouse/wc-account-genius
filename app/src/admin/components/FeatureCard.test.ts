@@ -8,11 +8,11 @@ import { useAppStore } from '../stores/app';
 import type { Bootstrap, FieldDefinition, ModuleInfo } from '../types';
 
 const field: FieldDefinition = {
-  key: 'max_file_size',
+  key: 'welcome_text',
   type: 'text',
-  label: 'Maximum file size (KB)',
+  label: 'Welcome text',
   description: '',
-  default: '2048',
+  default: 'Hello',
   visibility: 'public',
   required: false,
   pattern: '',
@@ -54,7 +54,7 @@ async function render(module: ModuleInfo) {
   store.bootstrap = {
     modules: [module],
     schema: { avatar: { sections: [{ id: 'general', label: 'General', description: '' }], fields: [field] } },
-    settings: { avatar: { module: 'avatar', values: { max_file_size: '2048' } } },
+    settings: { avatar: { module: 'avatar', values: { welcome_text: 'Hello' } } },
   } as unknown as Bootstrap;
 
   const wrapper = mount(FeatureCard, { props: { module }, attachTo: document.body });
@@ -86,7 +86,7 @@ describe('FeatureCard', () => {
     configure()!.click();
     await nextTick();
 
-    expect(dialog()?.textContent).toContain('Maximum file size (KB)');
+    expect(dialog()?.textContent).toContain('Welcome text');
   });
 
   it('hides the settings of a feature that is off', async () => {
@@ -103,7 +103,7 @@ describe('FeatureCard', () => {
 
     const input = dialog()!.querySelector('input')!;
 
-    input.value = '4096';
+    input.value = 'Welcome back';
     input.dispatchEvent(new Event('input'));
     await nextTick();
     dialog()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

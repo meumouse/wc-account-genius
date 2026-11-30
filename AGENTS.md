@@ -72,6 +72,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
   src/Admin/               Menu (top-level menu: Settings, Tools, License), Assets, Views/App_View (mount point)
+                           Plugin_Row ("Check for updates" link in the plugins list)
   src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Preview,
                            Preview_Data, Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
@@ -79,6 +80,7 @@ tests/                     PHP harnesses run inside the dev site (run.php + *-te
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
+  src/plugin-row/          Plugins list entry (no Vue): update-check.ts, in-place "Check for updates"
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
   src/checkout/            Checkout entry of the card vault: "Fill with a saved card" (fill.ts)
@@ -116,6 +118,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   is not registered and the license screen says licensing is unavailable. SDK `^1.4`: activation
   failures carry the SDK's diagnosis (`ApiException::user_message()`: blocked HTTP, site clock, CA
   certificates, timeout) to the license screen.
+  The plugin row meta carries "Check for updates" (`Admin\Plugin_Row`, same format as Parcelas
+  Customizadas Pro): without JavaScript it is a nonced admin-post handler that redirects back with
+  `?account-genius-update-check=<result>` and a notice; with JavaScript the `plugin-row` entry posts to
+  `/admin/updates/check` and shows its `outcome` below the row as core's update row (an installable
+  update keeps core's `update-link`, so updates.js updates in place). Both read
+  `License::check_updates()` and `Plugin_Row::outcome()`.
 - **Appearance**: `Appearance\Token_Schema` (global tokens) and `Component_Schema` (per-component
   properties, `--ag-<component>-<property>`, defaulting to `{global.token}` references) are the source
   of truth; `Css_Compiler` emits every variable on `#ag-customer` (light, `[data-ag-theme=dark]`,
@@ -246,8 +254,34 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   numbers (`AgCopyField`), invoices (`AgInvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
+- **Saved payment methods** (`Payments\Method_Types`, service `payments.types`): token types
+  (`describe()` adds `kind`, `type_label`, `icon`, `details` to each method), card brand colors as the
+  "Payment cards" appearance component (`AgPaymentMethodCard` paints the face with
+  `--ag-payment-card-<brand>-from/-to` and falls back to the primary colors: no hex in the component)
+  and the ways to add a method (`add_options`: `server` page, `redirect`, or a gateway component in a
+  dialog through `registerPaymentAddComponent`). Filters `Account_Genius/Payment_Methods/Types`,
+  `Brands`, `Add`.
+- **Sign-in providers** (`Auth\Providers`, service `auth.providers`, action `Account_Genius/Auth/Providers`):
+  Google (module, `start` route) and WhatsApp (`type` component) register there like social login
+  plugins. `boot.auth_providers` orders the buttons of `LoginView` (above or below the form; Google keeps
+  `GoogleButton`, others use `components/auth/ProviderButton.vue`); providers with `account` fill the
+  `connections` of GET /customer/account (`ConnectedAccountsCard`, section `connections` of the account
+  view; DELETE /customer/connections/{id}). `Auth_Service::login()` runs
+  `Account_Genius/Auth/Login_Challenge` through an `authenticate` filter at priority 99, so a refused
+  second step never sets the cookie; its `challenge` nodes show under the error.
+- **Order statuses** (`Customer\Order_Statuses`, service `customer.statuses`): every status of
+  `wc_get_order_statuses()` (plugins' included) gets a tone, icon, list tab (`group`), optional progress
+  step (`step.after`, `step.label`, dates from `_account_genius_status_dates`) and `stopped`. Defaults,
+  then the merchant's choices (module `order_statuses` on the Features screen: one object field per
+  status, keys through `Order_Statuses::field_key()` since settings keys can't hold "-"), then
+  `Account_Genius/Orders/Statuses`. `Formatter::status()` adds `icon`; `Orders_Service::tracker()`
+  inserts the steps; `boot.order_groups` drives the tabs of `OrdersView`. Order actions take
+  `icon`/`variant`/`confirm` and API requests (`Account_Genius/Orders/Actions`, `Action_Meta`), sent as
+  a button node.
 - **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
-  completeness ring), personal information (with the account phone) and password in `AgModal`
+  completeness ring; pictures of any size: the browser shrinks them to 1024 px with `shared/image.ts`
+  and `Avatar_Service` stores a 512 px square in the `output_format` setting, AVIF by default, WebP
+  when chosen or when the server can't write AVIF; filter `Account_Genius/Avatar/Image_Options`), personal information (with the account phone) and password in `AgModal`
   dialogs, addresses, signed-in devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
@@ -376,6 +410,26 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   it stays out of the first screen. Actions use the `nodeContextKey` the customer app provides
   (`client.requestUrl()`: same-origin REST URLs only). A new catalog component means: the PHP
   `Catalog` entry, the `registry.ts` entry and the `CATALOG` list of `AgNodeRenderer.test.ts`.
+- **View manifests**: `Ui\Views` lists, per view, its areas, native sections, regions and table
+  columns; `payload( view, context )` runs `Account_Genius/Ui/Region/{region}` and
+  `Account_Genius/Ui/View/{view}` (a `Ui\View_Manifest`: hide, move, set_props, insert, wrap, replace,
+  add_section, add_column) and goes to the panel as `ui` of the view's REST answer (order, account,
+  payment methods, subscription) or in `boot.ui.views` (shell, login, dashboard, orders, downloads,
+  addresses). Each Vue view renders through `components/ViewSections.vue`: one slot per native section
+  (receiving `props`, e.g. a renamed title through `sectionTitle()`) plus a `layout` slot placing the
+  areas, so a moved section renders in its new area. A new native section means: the PHP definition
+  in `Views::defaults()`, the slot in the view and `views/sections.json` (tests/views-test.php
+  compares them). Regions drawn per list item (`orders.row.meta`, `downloads.item.actions`,
+  `payment_methods.method.actions`) come as `ui` on each item and render through `ItemNodes`.
+- **Screens, widgets, forms from PHP**: `Ui\Screens` (endpoint, menu item, module-like tab, Vue
+  endpoint, `GET /customer/screens/{id}`, plain HTML fallback; routed to `views/ScreenView.vue` from
+  `boot.ui.screens`; each screen is the view `screen-{id}`), `Ui\Widgets` (Dashboard screen option,
+  nodes in `widgets` of GET /customer/dashboard, default sizes in `boot.ui.widgets`), the `form` node
+  (`shared/nodes/AgNodeForm.vue`; requests of buttons and forms share `shared/nodes/request.ts`),
+  islands (`account_genius_render_ui()`, mounted by `ServerView`; plain HTML by `Ui\Html`) and
+  `Ui\Section_Types` (`Account_Genius/Tabs/Section_Types`: blocks for "sections" tabs, edited through
+  `SchemaForm` in `SectionsEditor`, drawn from `ui` in `ContentView`). The example add-on
+  (`examples/account-genius-loyalty`) uses all of it without JavaScript.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may
@@ -434,9 +488,10 @@ would deactivate the plugin on every 2.x site that updates.
 
 - The panel always replaces My Account; the filter `Account_Genius/Frontend/Panel_Enabled` (false) brings the
   WooCommerce templates back.
-- `general.render_mode`: `classic` (default, the panel replaces the `woocommerce_my_account`
-  shortcode output inside the theme) or `canvas` (own document through `template_include`, with
-  `wp_head()` / `wp_footer()` but no theme header or footer). Filter: `Account_Genius/Frontend/Render_Mode`.
+- `general.render_mode`: `canvas` (default, listed first with a "Recommended" badge: own document through
+  `template_include`, with `wp_head()` / `wp_footer()` but no theme header or footer) or `classic` (the
+  panel replaces the `woocommerce_my_account` shortcode output inside the theme). Settings fields can tag
+  options with `option_badges` (value => text), sent to the admin as `options[].badge`. Filter: `Account_Genius/Frontend/Render_Mode`.
 - **Shells** (`customer/layouts`, picked in `App.vue`): Canvas uses `CanvasAppLayout` (layout option
   `canvas_shell: app`, the default: `shell/AppSidebar` expanded, as a rail that widens on hover, or in a
   drawer below 1024px; sticky `shell/AppTopbar` with the store link, the light/dark switch

@@ -7,6 +7,7 @@ use MeuMouse\Account_Genius\Core\Dependencies;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
 use MeuMouse\Account_Genius\Modules\Card_Vault\Card_Vault_Module;
 use MeuMouse\Account_Genius\Modules\Google_Login\Google_Login_Module;
+use MeuMouse\Account_Genius\Modules\Order_Statuses\Order_Statuses_Module;
 use MeuMouse\Account_Genius\Modules\Subscriptions\Subscriptions_Module;
 use MeuMouse\Account_Genius\Modules\Whatsapp_Login\Whatsapp_Login_Module;
 use MeuMouse\Account_Genius\Modules\Dashboard\Dashboard_Module;
@@ -203,6 +204,7 @@ class Module_Registry {
 			Whatsapp_Login_Module::class,
 			Google_Login_Module::class,
 			Card_Vault_Module::class,
+			Order_Statuses_Module::class,
 		);
 	}
 

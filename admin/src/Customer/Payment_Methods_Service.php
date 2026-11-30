@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Customer;
 
+use MeuMouse\Account_Genius\Payments\Method_Types;
 use WC_Payment_Token;
 use WC_Payment_Tokens;
 use WP_Error;
@@ -24,29 +25,47 @@ class Payment_Methods_Service {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param int $user_id User id.
-	 * @return array{methods: array[], can_add: bool, add_url: string}
+	 * @return array{methods: array[], can_add: bool, add_url: string, add_options: array[], ui: array|null}
 	 */
 	public function list( int $user_id ): array {
 		$methods = array();
 
+		$views = function_exists( 'account_genius' ) && account_genius() ? account_genius()->container()->get( 'ui.views' ) : null;
+
 		foreach ( WC_Payment_Tokens::get_customer_tokens( $user_id ) as $token ) {
-			$methods[] = $this->shape( $token );
-		}
+			$method  = $this->shape( $token );
+			$actions = $views ? $views->item_region( 'payment_methods.method.actions', array( 'user_id' => $user_id, 'token' => $token ) ) : null;
 
-		$can_add = false;
-
-		foreach ( WC()->payment_gateways()->get_available_payment_gateways() as $gateway ) {
-			if ( $gateway->supports( 'add_payment_method' ) || $gateway->supports( 'tokenization' ) ) {
-				$can_add = true;
-				break;
+			if ( null !== $actions ) {
+				$method['ui'] = array( 'actions' => $actions );
 			}
+
+			$methods[] = $method;
 		}
+
+		// Ways to add a method, one per gateway (Payments\Method_Types): a page or a component.
+		$add_url = (string) wc_get_endpoint_url( 'add-payment-method', '', wc_get_page_permalink( 'myaccount' ) );
+		$options = $this->types() ? $this->types()->add_options( $add_url ) : array();
+		$can_add = array() !== $options;
 
 		return array(
-			'methods' => $methods,
-			'can_add' => $can_add,
-			'add_url' => $can_add ? (string) wc_get_endpoint_url( 'add-payment-method', '', wc_get_page_permalink( 'myaccount' ) ) : '',
+			'methods'     => $methods,
+			'can_add'     => $can_add,
+			'add_url'     => $can_add ? $add_url : '',
+			'add_options' => $options,
+			'ui'          => $views ? $views->payload( 'payment_methods', array( 'user_id' => $user_id ) ) : null,
 		);
+	}
+
+	/**
+	 * The payment method registry (null outside the plugin's container).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return Method_Types|null
+	 */
+	private function types(): ?Method_Types {
+		return function_exists( 'account_genius' ) && account_genius() ? account_genius()->container()->get( 'payments.types' ) : null;
 	}
 
 	/**
@@ -158,6 +177,11 @@ class Payment_Methods_Service {
 			'expires'    => $expires,
 			'is_default' => $token->is_default(),
 		);
+
+		// How the token type shows (card face or icon, details lines): Payments\Method_Types.
+		if ( $this->types() ) {
+			$method = array_merge( $method, $this->types()->describe( $token ) );
+		}
 
 		/**
 		 * Filter a saved payment method in the panel. The Subscriptions module adds `subscriptions`

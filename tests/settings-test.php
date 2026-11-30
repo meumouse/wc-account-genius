@@ -55,12 +55,12 @@ $account_genius_settings = account_genius()->container()->get( 'settings' );
 
 $account_genius_settings->reset( 'general' );
 
-account_genius_check_same( 'classic', $account_genius_settings->get( 'general', 'render_mode' ), 'render mode defaults to classic' );
+account_genius_check_same( 'canvas', $account_genius_settings->get( 'general', 'render_mode' ), 'render mode defaults to canvas' );
 account_genius_check_same( 'fallback', $account_genius_settings->get( 'general', 'missing_key', 'fallback' ), 'unknown keys return the fallback' );
 
-$account_genius_saved = $account_genius_settings->save( 'general', array( 'render_mode' => 'canvas' ) );
+$account_genius_saved = $account_genius_settings->save( 'general', array( 'render_mode' => 'classic' ) );
 account_genius_check( is_array( $account_genius_saved ), 'a valid partial update saves', $account_genius_saved );
-account_genius_check_same( 'canvas', $account_genius_settings->get( 'general', 'render_mode' ), 'the saved value is read back' );
+account_genius_check_same( 'classic', $account_genius_settings->get( 'general', 'render_mode' ), 'the saved value is read back' );
 account_genius_check_same( true, $account_genius_settings->get( 'general', 'search' ), 'keys not sent keep their value' );
 
 $account_genius_error = $account_genius_settings->save( 'general', array( 'render_mode' => 'fullscreen' ) );
@@ -74,8 +74,17 @@ account_genius_check( array_key_exists( 'render_mode', $account_genius_settings-
 account_genius_check( ! array_key_exists( 'delete_data_on_uninstall', $account_genius_settings->public_values( 'general' ) ), 'private fields stay out of the customer payload' );
 
 $account_genius_settings->reset( 'general' );
-account_genius_check_same( 'classic', $account_genius_settings->get( 'general', 'render_mode' ), 'reset restores the defaults' );
-account_genius_check_same( 'classic', account_genius()->container()->get( 'frontend.mode' )->current(), 'the render mode reads the settings' );
+account_genius_check_same( 'canvas', $account_genius_settings->get( 'general', 'render_mode' ), 'reset restores the defaults' );
+account_genius_check_same( 'canvas', account_genius()->container()->get( 'frontend.mode' )->current(), 'the render mode reads the settings' );
+
+$account_genius_badged = \MeuMouse\Account_Genius\Settings\Field::for_client( \MeuMouse\Account_Genius\Settings\Field::normalize( array(
+	'key'           => 'badged',
+	'type'          => 'select',
+	'options'       => array( 'a' => 'A', 'b' => 'B' ),
+	'option_badges' => array( 'a' => 'Recommended' ),
+) ) );
+account_genius_check_same( array( array( 'value' => 'a', 'label' => 'A', 'badge' => 'Recommended' ), array( 'value' => 'b', 'label' => 'B' ) ), $account_genius_badged['options'], 'option badges reach the admin client on their option' );
+account_genius_check( ! array_key_exists( 'option_badges', $account_genius_badged ), 'option_badges is folded into the options' );
 
 // Fields kept in another plugin's option (WooCommerce's account settings on the General screen).
 $account_genius_wc_option   = 'woocommerce_enable_myaccount_registration';

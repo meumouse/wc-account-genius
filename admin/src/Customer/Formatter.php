@@ -71,15 +71,16 @@ class Formatter {
 	}
 
 	/**
-	 * Order status: key, translated label and badge tone.
+	 * Order status: key, translated label, badge tone and icon, as `Order_Statuses` presents it.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param WC_Order $order Order.
-	 * @return array{key: string, label: string, tone: string}
+	 * @return array{key: string, label: string, tone: string, icon: array}
 	 */
 	public static function status( WC_Order $order ): array {
-		$key = $order->get_status();
+		$key    = $order->get_status();
+		$status = account_genius() ? account_genius()->container()->get( 'customer.statuses' )->get( $key ) : null;
 
 		/**
 		 * Filter the badge tone of an order status (neutral, success, info, warning, danger).
@@ -89,12 +90,13 @@ class Formatter {
 		 * @param string   $key Status without the "wc-" prefix.
 		 * @param WC_Order $order Order.
 		 */
-		$tone = (string) apply_filters( 'Account_Genius/Customer/Status_Tone', self::STATUS_TONES[ $key ] ?? 'neutral', $key, $order );
+		$tone = (string) apply_filters( 'Account_Genius/Customer/Status_Tone', $status['tone'] ?? self::STATUS_TONES[ $key ] ?? 'neutral', $key, $order );
 
 		return array(
 			'key'   => $key,
 			'label' => wc_get_order_status_name( $key ),
 			'tone'  => $tone,
+			'icon'  => $status['icon'] ?? array(),
 		);
 	}
 

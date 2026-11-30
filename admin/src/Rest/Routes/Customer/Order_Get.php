@@ -55,6 +55,15 @@ class Order_Get extends Abstract_Route {
 	 * @return array|WP_Error
 	 */
 	public function handle( WP_REST_Request $request ) {
-		return $this->container->get( 'customer.orders' )->get( get_current_user_id(), (int) $request['id'] );
+		$detail = $this->container->get( 'customer.orders' )->get( get_current_user_id(), (int) $request['id'] );
+
+		if ( is_wp_error( $detail ) ) {
+			return $detail;
+		}
+
+		// Sections of the view after the plugins' changes (Ui\Views).
+		$detail['ui'] = $this->container->get( 'ui.views' )->payload( 'order', array( 'user_id' => get_current_user_id(), 'order' => wc_get_order( (int) $request['id'] ) ) );
+
+		return $detail;
 	}
 }

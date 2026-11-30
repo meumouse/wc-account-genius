@@ -1,3 +1,6 @@
+import type { IconRef } from '@/shared/icons/types';
+import type { ItemUi, UiPayload, ViewManifest } from '@/shared/nodes/types';
+import type { ButtonVariant } from '@/shared/ui/button';
 import type { BadgeTone } from '@/shared/ui/AgBadge.vue';
 
 /**
@@ -18,12 +21,24 @@ export interface OrderStatus {
   key: string;
   label: string;
   tone: BadgeTone;
+  /** Icon of the status (Features → Order statuses); empty when none. */
+  icon?: IconRef | [];
+}
+
+/** Icon of an order status for AgBadge, or undefined. */
+export function statusIcon(status: OrderStatus): IconRef | undefined {
+  return status.icon && !Array.isArray(status.icon) ? status.icon : undefined;
 }
 
 export interface OrderAction {
   id: string;
   label: string;
   url: string;
+  /** Set by plugins (`Account_Genius/Orders/Action_Meta`). */
+  icon?: string;
+  variant?: ButtonVariant;
+  /** An action through the API: a button node with its request (reloads the order). */
+  node?: UiPayload;
 }
 
 export interface OrderSummary {
@@ -34,10 +49,14 @@ export interface OrderSummary {
   total: Money;
   item_count: number;
   actions: OrderAction[];
+  /** Cells of columns plugins added to the orders table and nodes of `orders.row.meta`. */
+  ui?: ItemUi;
 }
 
 export interface Download {
   id: string;
+  /** Nodes of `downloads.item.actions`. */
+  ui?: ItemUi;
   product: { id: number; name: string; url: string };
   name: string;
   url: string;
@@ -57,7 +76,9 @@ export interface OrderItem {
   meta: { label: string; value: string }[];
 }
 
-export interface Order extends OrderSummary {
+export interface Order extends Omit<OrderSummary, 'ui'> {
+  /** Sections of the view after the plugins' changes. */
+  ui?: ViewManifest | null;
   items: OrderItem[];
   totals: { key: string; label: string; value: string }[];
   payment_method: string;
@@ -103,6 +124,8 @@ export interface AddressOverview {
 
 export interface PaymentMethod {
   id: number;
+  /** Nodes of `payment_methods.method.actions`. */
+  ui?: ItemUi;
   type: string;
   gateway: string;
   label: string;
@@ -110,6 +133,13 @@ export interface PaymentMethod {
   last4: string;
   expires: string;
   is_default: boolean;
+  /** Drawn as a card face (brand and last digits) or with the icon of its type (Payments\Method_Types). */
+  kind?: 'card' | 'other';
+  /** Name of the token type ("Bank account", "PayPal"). */
+  type_label?: string;
+  icon?: IconRef | [];
+  /** Lines describing the method (the PayPal e-mail, the bank). */
+  details?: string[];
   /** Subscriptions module: subscriptions that renew with this method. */
   subscriptions?: number;
   /** Subscriptions module: subscriptions that renew with the customer's other methods of the gateway. */
@@ -164,6 +194,7 @@ export interface SubscriptionOrder extends OrderSummary {
 }
 
 export interface Subscription extends SubscriptionSummary {
+  ui?: ViewManifest | null;
   /** Start, last order, next payment, end, trial end: the ones that are set. */
   dates: { key: string; label: string; date: DateValue }[];
   /** The auto-renew toggle, when the store offers it for this subscription. */

@@ -183,7 +183,8 @@ class Sanitizer {
 
 		++$this->count;
 
-		$props = $this->props( is_array( $node['props'] ?? null ) ? $node['props'] : array(), $spec['props'], $depth );
+		$given = is_array( $node['props'] ?? null ) ? $node['props'] : array();
+		$props = $this->props( array_merge( $this->catalog->defaults_for( $name ), $given ), $spec['props'], $depth );
 
 		if ( null === $props ) {
 			$this->dropped( 'missing a required prop', array( 'component' => $name ) );

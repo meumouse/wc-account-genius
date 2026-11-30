@@ -69,7 +69,7 @@ class Render_Mode {
 	 * @return string One of the class constants.
 	 */
 	public function current(): string {
-		$mode = (string) $this->settings->get( General_Module::ID, 'render_mode', self::CLASSIC );
+		$mode = (string) $this->settings->get( General_Module::ID, 'render_mode', self::CANVAS );
 
 		/**
 		 * Filter the customer panel render mode.
@@ -79,7 +79,7 @@ class Render_Mode {
 		 */
 		$mode = (string) apply_filters( 'Account_Genius/Frontend/Render_Mode', $mode );
 
-		return in_array( $mode, array( self::CANVAS, self::CLASSIC ), true ) ? $mode : self::CLASSIC;
+		return in_array( $mode, array( self::CANVAS, self::CLASSIC ), true ) ? $mode : self::CANVAS;
 	}
 
 	/**

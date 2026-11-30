@@ -10,7 +10,8 @@ use WP_REST_Request;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * POST /customer/avatar — upload a profile picture (multipart `file`: JPG, PNG, GIF or WebP).
+ * POST /customer/avatar — upload a profile picture (multipart `file`: JPG, PNG, GIF, WebP or AVIF),
+ * stored as a 512 px AVIF or WebP square.
  *
  * @since 3.0.0
  * @version 3.0.0

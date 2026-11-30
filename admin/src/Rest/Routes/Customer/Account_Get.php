@@ -54,6 +54,12 @@ class Account_Get extends Abstract_Route {
 	 * @return array
 	 */
 	public function handle( WP_REST_Request $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- no parameters.
-		return $this->container->get( 'customer.account' )->get( get_current_user_id() );
+		$details       = $this->container->get( 'customer.account' )->get( get_current_user_id() );
+		$details['ui'] = $this->container->get( 'ui.views' )->payload( 'account', array( 'user_id' => get_current_user_id() ) );
+
+		// Sign-in providers the customer can link (Auth\Providers): the "Connected accounts" card.
+		$details['connections'] = $this->container->get( 'auth.providers' )->for_account( get_current_user_id() );
+
+		return $details;
 	}
 }

@@ -7,15 +7,22 @@ import AgInput from '@/shared/ui/AgInput.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgTextarea from '@/shared/ui/AgTextarea.vue';
 import IconField from '../schema/fields/IconField.vue';
+import SchemaForm from '../schema/SchemaForm.vue';
+import { useAppStore } from '../stores/app';
 import { __ } from '@/shared/i18n';
 import type { IconRef } from '@/shared/icons/types';
-import type { SectionBlockDraft } from '../types';
+import type { SectionBlockDraft, SectionType } from '../types';
 
 /**
  * Blocks of a "sections" tab: text, cards, FAQ, call to action and links, in order. Each block has a
- * title; list blocks (cards, FAQ, links) hold their own items.
+ * title; list blocks (cards, FAQ, links) hold their own items. Add-ons offer more blocks
+ * (`Account_Genius/Tabs/Section_Types`), whose fields render like module settings.
  */
 const blocks = defineModel<SectionBlockDraft[]>({ required: true });
+
+const app = useAppStore();
+const addonTypes = computed<SectionType[]>(() => app.bootstrap?.section_types ?? []);
+const addonType = (type: string) => addonTypes.value.find((item) => item.type === type);
 
 const types = computed(() => [
   { value: 'text', label: __('Text') },
@@ -23,6 +30,7 @@ const types = computed(() => [
   { value: 'faq', label: __('Questions and answers') },
   { value: 'cta', label: __('Call to action') },
   { value: 'links', label: __('Links') },
+  ...addonTypes.value.map((item) => ({ value: item.type, label: item.label })),
 ]);
 
 const typeLabel = (type: string) => types.value.find((item) => item.value === type)?.label ?? type;
@@ -40,6 +48,12 @@ function blank(type: SectionBlockDraft['type']): SectionBlockDraft {
 
   if (type === 'cta') {
     return { id, type, title: '', text: '', label: '', url: '' };
+  }
+
+  const addon = addonType(type);
+
+  if (addon) {
+    return { id, type, title: '', values: Object.fromEntries(addon.fields.map((field) => [field.key, field.default])) };
   }
 
   return { id, type, title: '', items: [blankItem(type)] };
@@ -109,6 +123,8 @@ function remove(index: number): void {
           </AgFormField>
         </div>
       </div>
+
+      <SchemaForm v-if="addonType(block.type)" v-model="block.values!" :schema="{ sections: [], fields: addonType(block.type)!.fields }" :sections="false" />
 
       <div v-if="block.type === 'cards' || block.type === 'faq' || block.type === 'links'" class="ag:flex ag:flex-col ag:gap-3">
         <div v-for="(item, itemIndex) in block.items" :key="itemIndex" class="ag:grid ag:gap-3 ag:rounded-md ag:border ag:border-slate-200 ag:bg-white ag:p-3">

@@ -4,6 +4,7 @@ namespace MeuMouse\Account_Genius\Customer;
 
 use DateTimeInterface;
 use DateTimeZone;
+use MeuMouse\Account_Genius\Ui\Ui;
 use WC_DateTime;
 use WC_Order;
 use WC_Order_Item_Product;
@@ -282,8 +283,9 @@ class Orders_Service {
 	}
 
 	/**
-	 * Steps of the order (placed, paid, processing, completed) with the current one, or the final
-	 * state of an order that stopped (cancelled, refunded, failed).
+	 * Steps of the order (placed, paid, processing, completed, plus the statuses of plugins that are
+	 * steps, such as "Shipped": `Order_Statuses`) with the current one, or the final state of an order
+	 * that stopped (cancelled, refunded, failed, or a status set to end the progress).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -291,30 +293,66 @@ class Orders_Service {
 	 * @return array{state: string, steps: array[]}
 	 */
 	public function tracker( WC_Order $order ): array {
-		$status  = $order->get_status();
-		$paid    = null !== $order->get_date_paid() || $order->has_status( (array) wc_get_is_paid_statuses() );
-		$stopped = in_array( $status, array( 'cancelled', 'refunded', 'failed' ), true );
-		$reached = array(
+		$statuses = account_genius() ? account_genius()->container()->get( 'customer.statuses' ) : null;
+		$status   = $order->get_status();
+		$info     = $statuses ? $statuses->get( $status ) : null;
+		$paid     = null !== $order->get_date_paid() || $order->has_status( (array) wc_get_is_paid_statuses() );
+		$stopped  = null !== $info ? (bool) $info['stopped'] : in_array( $status, array( 'cancelled', 'refunded', 'failed' ), true );
+		$custom   = $statuses ? $statuses->custom_steps() : array();
+
+		$core = array(
+			'placed'     => array( 'label' => __( 'Order placed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_created() ) ),
+			'paid'       => array( 'label' => __( 'Payment confirmed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_paid() ) ),
+			'processing' => array( 'label' => __( 'Being prepared', 'wc-account-genius' ), 'date' => null ),
+			'completed'  => array( 'label' => __( 'Completed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_completed() ) ),
+		);
+
+		// The core steps in order, each followed by the statuses of plugins placed after it.
+		$steps = array();
+
+		foreach ( $core as $key => $step ) {
+			$steps[] = array( 'key' => $key, 'label' => $step['label'], 'date' => $step['date'], 'custom' => false );
+
+			if ( 'completed' === $key ) {
+				break;
+			}
+
+			foreach ( (array) ( $custom[ $key ] ?? array() ) as $extra ) {
+				$time    = $statuses->date( $order, $extra['key'] );
+				$steps[] = array(
+					'key'    => $extra['key'],
+					'label'  => $extra['label'],
+					'date'   => null === $time ? null : Formatter::date( ( new WC_DateTime() )->setTimestamp( $time ) ),
+					'custom' => true,
+				);
+			}
+		}
+
+		$keys      = array_column( $steps, 'key' );
+		$current   = array_search( $status, $keys, true );
+		$completed = $order->has_status( 'completed' );
+		$reached   = array(
 			'placed'     => true,
 			'paid'       => $paid,
 			'processing' => $order->has_status( array( 'processing', 'completed' ) ),
-			'completed'  => $order->has_status( 'completed' ),
-		);
-
-		$steps = array(
-			array( 'key' => 'placed', 'label' => __( 'Order placed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_created() ) ),
-			array( 'key' => 'paid', 'label' => __( 'Payment confirmed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_paid() ) ),
-			array( 'key' => 'processing', 'label' => __( 'Being prepared', 'wc-account-genius' ), 'date' => null ),
-			array( 'key' => 'completed', 'label' => __( 'Completed', 'wc-account-genius' ), 'date' => Formatter::date( $order->get_date_completed() ) ),
+			'completed'  => $completed,
 		);
 
 		foreach ( $steps as $index => $step ) {
-			$steps[ $index ]['done'] = (bool) ( $reached[ $step['key'] ] ?? false );
+			// A step is done when the order reached it, or reached a later one.
+			$done = $step['custom'] ? $completed : (bool) ( $reached[ $step['key'] ] ?? false );
+
+			if ( false !== $current && $index <= $current ) {
+				$done = true;
+			}
+
+			unset( $steps[ $index ]['custom'] );
+			$steps[ $index ]['done'] = $done;
 		}
 
 		$tracker = array(
-			'state' => $stopped ? $status : ( $reached['completed'] ? 'completed' : 'active' ),
-			'steps' => $steps,
+			'state' => $stopped ? $status : ( $completed ? 'completed' : 'active' ),
+			'steps' => array_values( $steps ),
 		);
 
 		/**
@@ -517,12 +555,12 @@ class Orders_Service {
 
 	/**
 	 * Actions WooCommerce offers for the order in My Account (filterable by plugins), plus "order
-	 * again" for completed orders.
+	 * again" for completed orders, with what plugins add (icon, variant, actions through the API).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param WC_Order $order Order.
-	 * @return array<int, array{id: string, label: string, url: string}>
+	 * @return array<int, array{id: string, label: string, url: string, icon?: string, variant?: string, node?: array}>
 	 */
 	private function actions( WC_Order $order ): array {
 		$actions = array();
@@ -547,7 +585,70 @@ class Orders_Service {
 			);
 		}
 
-		return $actions;
+		/**
+		 * Filter the actions of an order in the panel (after WooCommerce's, which plugins extend
+		 * through `woocommerce_my_account_my_orders_actions`). An action here may call a REST route
+		 * instead of opening a URL: `id`, `label` and `request` (`method`, `path`, `body`, `confirm`).
+		 *
+		 * @since 3.0.0
+		 * @param array    $actions Actions: `id`, `label`, `url` or `request`.
+		 * @param WC_Order $order Order.
+		 */
+		$actions = (array) apply_filters( 'Account_Genius/Orders/Actions', $actions, $order );
+		$clean   = array();
+
+		foreach ( $actions as $action ) {
+			$action = (array) $action;
+			$id     = sanitize_key( (string) ( $action['id'] ?? '' ) );
+
+			if ( '' === $id ) {
+				continue;
+			}
+
+			/**
+			 * Filter how an order action looks and works in the panel: `icon` (Boxicons name),
+			 * `variant` (primary, secondary, outline, ghost, danger), `confirm` (question asked
+			 * first) and `request` (`method`, `path` under the REST root, `body`): the button then
+			 * calls that route without leaving the page and reloads the order.
+			 *
+			 * @since 3.0.0
+			 * @param array    $meta Meta.
+			 * @param string   $id Action id (pay, cancel, order-again, or a plugin's).
+			 * @param WC_Order $order Order.
+			 */
+			$meta  = array_merge( array_intersect_key( $action, array_flip( array( 'icon', 'variant', 'confirm', 'request' ) ) ), (array) apply_filters( 'Account_Genius/Orders/Action_Meta', array(), $id, $order ) );
+			$entry = array(
+				'id'    => $id,
+				'label' => (string) ( $action['label'] ?? $id ),
+				'url'   => (string) ( $action['url'] ?? '' ),
+			);
+
+			if ( is_string( $meta['icon'] ?? null ) && '' !== $meta['icon'] ) {
+				$entry['icon'] = $meta['icon'];
+			}
+
+			if ( in_array( $meta['variant'] ?? '', array( 'primary', 'secondary', 'outline', 'ghost', 'danger' ), true ) ) {
+				$entry['variant'] = $meta['variant'];
+			}
+
+			// Actions through the API become a node, validated like any other (same-site routes only).
+			if ( is_array( $meta['request'] ?? null ) && ! empty( $meta['request']['path'] ) ) {
+				$button        = Ui::button( $entry['label'], array_filter( array( 'size' => 'sm', 'variant' => $entry['variant'] ?? 'outline', 'icon' => $entry['icon'] ?? null ) ) );
+				$entry['node'] = Ui::payload( array(
+					$button->action( Ui::request( (string) ( $meta['request']['method'] ?? 'POST' ), (string) $meta['request']['path'], array_filter( array(
+						'body'    => is_array( $meta['request']['body'] ?? null ) ? $meta['request']['body'] : null,
+						'confirm' => $meta['confirm'] ?? null,
+						'then'    => 'reload',
+					) ) ) ),
+				) );
+			} elseif ( '' === $entry['url'] ) {
+				continue;
+			}
+
+			$clean[] = $entry;
+		}
+
+		return $clean;
 	}
 
 	/**

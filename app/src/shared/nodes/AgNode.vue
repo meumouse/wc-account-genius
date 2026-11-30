@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, inject, ref } from 'vue';
-import { nodeContextKey, nodeHostKey } from './context';
+import AgNodeForm from './AgNodeForm.vue';
+import { nodeContextKey } from './context';
 import { camelProps, nodeEntry } from './registry';
-import type { NodeLink, UiNode, UiPayload } from './types';
+import { useNodeRequest } from './request';
+import type { NodeLink, UiNode } from './types';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
@@ -11,20 +13,21 @@ import AgModal from '@/shared/ui/AgModal.vue';
 /**
  * One node of a tree the server described (`Ui\Node`): the panel component of its catalog name, with
  * its props, child nodes, slot nodes and action. Layout and text nodes (`stack`, `grid`, `heading`,
- * `text`, `image`, `html`) are drawn here. Unknown names render nothing.
+ * `text`, `image`, `html`) are drawn here, forms by `AgNodeForm`. Unknown names render nothing. The
+ * default slot goes after the child nodes (a view section a plugin wrapped in this node).
  */
 const props = defineProps<{ node: UiNode }>();
 
 const context = inject(nodeContextKey, null);
-const host = inject(nodeHostKey, null);
 const toasts = useToasts();
+const request = useNodeRequest();
 
 const raw = computed<Record<string, unknown>>(() => (props.node.props && !Array.isArray(props.node.props) ? props.node.props : {}));
 const entry = computed(() => nodeEntry(props.node.component));
 const action = computed(() => props.node.action);
 const children = computed(() => props.node.children ?? []);
 
-const busy = ref(false);
+const busy = request.busy;
 const confirming = ref(false);
 const modalOpen = ref(false);
 
@@ -108,10 +111,6 @@ const layoutClasses = computed(() => {
 
 const level = computed(() => ([2, 3, 4].includes(Number(raw.value.level)) ? Number(raw.value.level) : 3));
 
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
 async function run(): Promise<void> {
   const current = action.value;
 
@@ -141,37 +140,13 @@ async function run(): Promise<void> {
 async function send(): Promise<void> {
   const current = action.value;
 
-  if (current?.type !== 'request' || busy.value || !context) {
+  if (current?.type !== 'request') {
     return;
   }
 
-  busy.value = true;
-
-  try {
-    const result = await context.request(current.method, current.url, current.body);
-    const message = current.success || (isRecord(result) && typeof result.message === 'string' ? result.message : '');
-
+  // The confirmation closes once the request went through; on errors it stays open to try again.
+  if ((await request.send(current)) === null) {
     confirming.value = false;
-
-    if (message) {
-      toasts.success(message);
-    }
-
-    if (current.then === 'reload') {
-      host?.reload();
-    } else if (current.then === 'replace' && (Array.isArray(result) || (isRecord(result) && Array.isArray(result.nodes)))) {
-      host?.replace(result as UiPayload | UiNode[]);
-    } else if (current.then === 'redirect' && isRecord(result) && typeof result.redirect === 'string') {
-      const target = new URL(result.redirect, window.location.href);
-
-      if (target.protocol === 'https:' || target.protocol === 'http:') {
-        window.location.assign(target.href);
-      }
-    }
-  } catch (error) {
-    toasts.error(error instanceof Error ? error.message : __('The request failed.'));
-  } finally {
-    busy.value = false;
   }
 }
 </script>
@@ -179,6 +154,7 @@ async function send(): Promise<void> {
 <template>
   <div v-if="node.component === 'stack' || node.component === 'grid'" :class="layoutClasses" :data-ag-node="node.component">
     <AgNode v-for="(child, index) in children" :key="child.key ?? index" :node="child" />
+    <slot />
   </div>
   <component
     :is="`h${level}`"
@@ -206,11 +182,12 @@ async function send(): Promise<void> {
     :class="['ag:block ag:h-auto ag:max-w-full', raw.rounded ? 'ag:rounded-(--ag-card-radius)' : '']"
     data-ag-node="image"
   />
+  <AgNodeForm v-else-if="node.component === 'form'" :node="node" data-ag-node="form" />
   <!-- Markup filtered by wp_kses_post() on the server, shown with the theme's styles. -->
   <div v-else-if="node.component === 'html'" class="ag-raw" data-ag-node="html" v-html="str('html')" />
   <component :is="entry.component" v-else-if="entry" v-bind="componentProps" :data-ag-node="node.component">
     <!-- No whitespace around the text: a button's label sits right next to its icons. -->
-    <template v-if="text || children.length" #default><template v-if="text">{{ text }}</template><AgNode v-for="(child, index) in children" :key="child.key ?? index" :node="child" /></template>
+    <template v-if="text || children.length || $slots.default" #default><template v-if="text">{{ text }}</template><AgNode v-for="(child, index) in children" :key="child.key ?? index" :node="child" /><slot /></template>
     <template v-for="slot in slotNodes" :key="slot.name" #[slot.name]>
       <AgNode v-for="(child, index) in slot.nodes" :key="child.key ?? index" :node="child" />
     </template>
