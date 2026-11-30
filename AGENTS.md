@@ -218,8 +218,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **Customer panel** (`src/customer`): the boot payload (`window.accountGeniusCustomer.boot`, built by
   `FrontendBoot_Payload`) carries the user, the navigation, the layout, icons and notices, so the
   first screen renders without a request. Notices (the boot payload's WooCommerce notices and every
-  `useToasts()` call) show as toasts: `ui/AgToastStack` reads the `toast` component tokens
-  (`--ag-toast-*`) and the layout options `toast_position`, `toast_style` (`header` / `minimal`) and
+  `useToasts()` call) show as toasts: `ui/AgToastStack` (the settings screens' toast too) reads the
+  `toast` component tokens (`--ag-toast-*`) and the layout options `toast_position`, `toast_style` (`header` / `minimal`) and
   `toast_duration` (errors stay until dismissed); the preview shows sample toasts while the toast
   component or a toast option is being edited. Each navigation item has a renderer: `vue` (a view in
   `router/index.ts`), `server` (HTML rendered by PHP into `#ag-server-content.ag-raw`, moved into the
@@ -391,8 +391,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →
   `ui/SettingsActionBar`. Tools, License and the appearance editor render their own cards without
-  the panel. Toasts are `ui/ToastStack` (colored header, close button, countdown bar), fed by the
-  shared `useToasts()`. No shadows on sections, panels or cards, and none on hover (only toasts and
+  the panel. Toasts are the customer panel's `AgToastStack` (colored header, close button, countdown
+  bar; the same toast on both panels), fed by the shared `useToasts()` and colored by `Admin_Theme`. No shadows on sections, panels or cards, and none on hover (only toasts and
   the active tab keep one).
   Screens group content in `ui/SectionCard` (`plain` inside the panel, carded for tools) and settings
   in `ui/FieldRow` (title and description left, control right; the field renderer uses it). The

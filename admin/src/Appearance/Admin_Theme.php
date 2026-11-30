@@ -76,6 +76,14 @@ class Admin_Theme {
 		'table.header-text'     => '#64748b',
 		'modal.overlay'         => 'rgb(16 32 51 / 0.45)',
 		'heading.color'         => '#102033',
+		'toast.text'            => '#475569',
+		'toast.radius'          => '0.5rem',
+		'toast.width'           => '350px',
+		'toast.shadow'          => '0 0.275rem 1.25rem rgb(11 15 25 / 0.05), 0 0.25rem 0.5625rem rgb(11 15 25 / 0.03)',
+		'toast.success'         => '#16a34a',
+		'toast.error'           => '#dc2626',
+		'toast.info'            => '#0284c7',
+		'toast.warning'         => '#d97706',
 	);
 
 	/**

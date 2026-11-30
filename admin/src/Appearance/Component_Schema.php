@@ -193,6 +193,7 @@ class Component_Schema {
 					$this->prop( 'bg', 'color', __( 'Background', 'wc-account-genius' ), '{color.surface}' ),
 					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '{color.text}' ),
 					$this->prop( 'header-text', 'color', __( 'Colored header text', 'wc-account-genius' ), '#ffffff' ),
+					$this->prop( 'warning-header-text', 'color', __( 'Warning header text', 'wc-account-genius' ), '#212529' ),
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
 					$this->prop( 'shadow', 'shadow', __( 'Shadow', 'wc-account-genius' ), 'lg' ),
 					$this->prop( 'width', 'length', __( 'Width', 'wc-account-genius' ), '22rem' ),
