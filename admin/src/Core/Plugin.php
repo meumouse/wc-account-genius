@@ -46,6 +46,7 @@ use MeuMouse\Account_Genius\Icons\Svg_Sanitizer;
 use MeuMouse\Account_Genius\Migration\Legacy_Icon_Map;
 use MeuMouse\Account_Genius\Migration\V2_Migrator;
 use MeuMouse\Account_Genius\Modules\Module_Registry;
+use MeuMouse\Account_Genius\Payments\Method_Types as Payment_Method_Types;
 use MeuMouse\Account_Genius\Rest\Route_Registry;
 use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
 use MeuMouse\Account_Genius\Settings\Schema_Registry;
@@ -211,6 +212,7 @@ final class Plugin {
 		$c->set( 'customer.notifications', fn( Container $c ) => new Notifications_Service( $c->get( 'settings' ) ) );
 		$c->set( 'customer.payment_methods', fn() => new Payment_Methods_Service() );
 		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
+		$c->set( 'payments.types', fn() => new Payment_Method_Types() );
 		$c->set( 'auth', fn() => new Auth_Service() );
 		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
 		$c->set( 'auth.providers', fn() => new Auth_Providers() );
@@ -282,6 +284,8 @@ final class Plugin {
 		$c->get( 'customer.notifications' )->register_hooks();
 		Phone::register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
+		$c->get( 'customer.statuses' )->register_hooks();
+		$c->get( 'payments.types' )->register_hooks();
 		$c->get( 'customer.statuses' )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 

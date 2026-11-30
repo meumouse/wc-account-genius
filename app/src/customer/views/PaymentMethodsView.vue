@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { computed, ref } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
+import AgDropdown, { type DropdownItem } from '@/shared/ui/AgDropdown.vue';
+import AgModal from '@/shared/ui/AgModal.vue';
 import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
@@ -14,6 +16,7 @@ import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, _n, sprintf } from '@/shared/i18n';
+import { paymentAddComponents } from '@/shared/nodes/custom';
 import type { PaymentMethod, PaymentMethods } from '../types';
 
 /**
@@ -27,6 +30,31 @@ const moving = ref<PaymentMethod | null>(null);
 const busy = ref(0);
 
 const { data, loading, error, reload } = useResource(() => customerApi.paymentMethods());
+
+type AddOption = NonNullable<PaymentMethods['add_options']>[number];
+
+/**
+ * Ways to add a method, one per gateway: the "add payment method" page (its scripts load there),
+ * another page, or a component the gateway registers (registerPaymentAddComponent), in a dialog.
+ */
+const addOptions = computed<AddOption[]>(() => data.value?.add_options ?? (data.value?.can_add ? [{ gateway: '', label: '', mode: 'server', url: data.value.add_url }] : []));
+const addItems = computed<DropdownItem[]>(() => addOptions.value.map((option) => ({ id: option.gateway, label: option.label, href: option.mode === 'component' ? undefined : option.url })));
+const adding = ref<AddOption | null>(null);
+const addComponent = computed(() => (adding.value ? paymentAddComponents[adding.value.gateway] : undefined));
+
+function chooseAdd(gateway: string): void {
+  const option = addOptions.value.find((entry) => entry.gateway === gateway);
+
+  if (option?.mode === 'component') {
+    adding.value = option;
+  }
+}
+
+/** The gateway's component saved a method. */
+function added(): void {
+  adding.value = null;
+  void reload();
+}
 
 /** Toasts for what else a change did (the API's notices), or the success message. */
 function announce(result: PaymentMethods, message: string): void {
@@ -108,7 +136,15 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
       </template>
 
       <template #add>
-        <AgButton v-if="data?.can_add" :href="data.add_url" icon="plus" size="sm">{{ __('Add payment method') }}</AgButton>
+        <template v-if="addOptions.length === 1">
+          <AgButton v-if="addOptions[0].mode === 'component'" icon="plus" size="sm" @click="adding = addOptions[0]">{{ __('Add payment method') }}</AgButton>
+          <AgButton v-else :href="addOptions[0].url" icon="plus" size="sm">{{ __('Add payment method') }}</AgButton>
+        </template>
+        <AgDropdown v-else-if="addOptions.length > 1" :items="addItems" :label="__('Add payment method')" align="right" sheet @select="chooseAdd">
+          <template #trigger="{ toggle, attrs }">
+            <AgButton v-bind="attrs" icon="plus" size="sm" @click="toggle">{{ __('Add payment method') }}</AgButton>
+          </template>
+        </AgDropdown>
       </template>
 
       <template #list>
@@ -142,6 +178,11 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
         </div>
       </template>
     </ViewSections>
+
+    <!-- A gateway that adds methods without leaving the panel (registerPaymentAddComponent). -->
+    <AgModal :open="adding !== null && Boolean(addComponent)" :title="adding?.label || __('Add payment method')" @update:open="!$event && (adding = null)">
+      <component :is="addComponent" v-if="addComponent && adding" :gateway="adding.gateway" @added="added" @cancel="adding = null" />
+    </AgModal>
 
     <AgConfirmDialog
       :open="removing !== null"

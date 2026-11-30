@@ -432,6 +432,15 @@ método; Subscriptions migrado para o registro; conferência real com Stripe/Mer
 (pendência do spike 03).
 **Aceite:** um token de tipo próprio (ex.: Pix automático) aparece com rótulo e marca corretos; as
 cores das bandeiras são editáveis no editor visual.
+**Status (30/11/2026): implementada.** `Payments\Method_Types` (tipos de token, bandeiras, formas de
+adicionar), `AgPaymentMethodCard` sem hexadecimal (as cores viraram o componente "Payment cards" do editor
+de aparência), menu "Adicionar" por gateway e `registerPaymentAddComponent()`. As ações por método usam a
+região `payment_methods.method.actions` da EX2. Diferenças: o módulo Subscriptions continua no filtro
+`Account_Genius/Payment_Methods/Method` (são dados, não apresentação: migrar não traria ganho); a
+conferência com Stripe, Mercado Pago e Pagar.me (pendência do spike 03) segue pendente — nenhum desses
+gateways está instalado no site de desenvolvimento. **Atenção:** o branch `feature/card-vault` (outra
+sessão) traz `shared/cards/brands.ts` e `AgCreditCard`; ao integrar, as bandeiras dele e as de
+`Method_Types::brands()` devem ser unificadas. Testes: `tests/payment-types-test.php`.
 
 ### EX7 — Documentação, exemplos e tipos
 `docs/extending.md` (seção "Building UI from PHP", referência do catálogo de nós e de cada registro),

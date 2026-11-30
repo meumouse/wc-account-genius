@@ -252,6 +252,13 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   numbers (`AgCopyField`), invoices (`AgInvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
+- **Saved payment methods** (`Payments\Method_Types`, service `payments.types`): token types
+  (`describe()` adds `kind`, `type_label`, `icon`, `details` to each method), card brand colors as the
+  "Payment cards" appearance component (`AgPaymentMethodCard` paints the face with
+  `--ag-payment-card-<brand>-from/-to` and falls back to the primary colors: no hex in the component)
+  and the ways to add a method (`add_options`: `server` page, `redirect`, or a gateway component in a
+  dialog through `registerPaymentAddComponent`). Filters `Account_Genius/Payment_Methods/Types`,
+  `Brands`, `Add`.
 - **Sign-in providers** (`Auth\Providers`, service `auth.providers`, action `Account_Genius/Auth/Providers`):
   Google (module, `start` route) and WhatsApp (`type` component) register there like social login
   plugins. `boot.auth_providers` orders the buttons of `LoginView` (above or below the form; Google keeps

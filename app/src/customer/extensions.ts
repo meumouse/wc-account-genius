@@ -13,7 +13,7 @@ import { registerIconComponent } from '@/shared/icons/registry';
 import type { IconRef } from '@/shared/icons/types';
 import { __, _n, sprintf } from '@/shared/i18n';
 import { nodeContextKey } from '@/shared/nodes/context';
-import { registerNodeComponent, registerSectionComponent } from '@/shared/nodes/custom';
+import { registerNodeComponent, registerPaymentAddComponent, registerSectionComponent } from '@/shared/nodes/custom';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
@@ -75,6 +75,8 @@ export interface CustomerExtensionApi {
    * loaded) and the section's props.
    */
   registerSectionComponent: typeof registerSectionComponent;
+  /** Component that adds a payment method of a gateway in a dialog (`mode: component` of Account_Genius/Payment_Methods/Add). */
+  registerPaymentAddComponent: typeof registerPaymentAddComponent;
   /** JSON request to a route of the account-genius/v1 namespace (nonce included). */
   request: typeof client.request;
   /** Load data with loading and error state: `const { data, loading, error, reload } = useResource(loader)`. */
@@ -156,6 +158,7 @@ export function setupCustomerExtensions(app: App, router: Router, vue: typeof Vu
     registerIconComponent,
     registerNodeComponent,
     registerSectionComponent,
+    registerPaymentAddComponent,
     request: client.request,
     useResource,
     toasts: useToasts(),

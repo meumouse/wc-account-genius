@@ -133,6 +133,13 @@ export interface PaymentMethod {
   last4: string;
   expires: string;
   is_default: boolean;
+  /** Drawn as a card face (brand and last digits) or with the icon of its type (Payments\Method_Types). */
+  kind?: 'card' | 'other';
+  /** Name of the token type ("Bank account", "PayPal"). */
+  type_label?: string;
+  icon?: IconRef | [];
+  /** Lines describing the method (the PayPal e-mail, the bank). */
+  details?: string[];
   /** Subscriptions module: subscriptions that renew with this method. */
   subscriptions?: number;
   /** Subscriptions module: subscriptions that renew with the customer's other methods of the gateway. */

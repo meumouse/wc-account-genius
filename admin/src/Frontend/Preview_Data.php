@@ -136,6 +136,10 @@ class Preview_Data {
 		$routes['customer/account']['ui']         = $views->payload( 'account', $context );
 		$routes['customer/payment-methods']['ui'] = $views->payload( 'payment_methods', $context );
 
+		// Linkable sign-in providers (Auth\Providers) and the ways to add a method (Payments\Method_Types).
+		$routes['customer/account']['connections']         = account_genius()->container()->get( 'auth.providers' )->for_account( 0 );
+		$routes['customer/payment-methods']['add_options'] = account_genius()->container()->get( 'payments.types' )->add_options( '#' );
+
 		// Dashboard widgets described in PHP: every registered one, so the editor shows them once enabled.
 		$widgets                                 = account_genius()->container()->get( 'ui.widgets' );
 		$routes['customer/dashboard']['widgets'] = (object) $widgets->payloads( get_current_user_id(), array_keys( $widgets->all() ), true );
@@ -354,7 +358,8 @@ class Preview_Data {
 			'status'           => array(
 				'key'   => $status,
 				'label' => wc_get_order_status_name( $status ),
-				'tone'  => Formatter::STATUS_TONES[ $status ] ?? 'neutral',
+				'tone'  => account_genius()->container()->get( 'customer.statuses' )->get( $status )['tone'] ?? Formatter::STATUS_TONES[ $status ] ?? 'neutral',
+				'icon'  => account_genius()->container()->get( 'customer.statuses' )->get( $status )['icon'] ?? array(),
 			),
 			'total'            => Formatter::money( $total ),
 			'item_count'       => $count,

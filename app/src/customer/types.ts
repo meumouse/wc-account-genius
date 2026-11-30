@@ -115,6 +115,8 @@ export interface PaymentMethods {
   ui?: ViewManifest | null;
   can_add: boolean;
   add_url: string;
+  /** Ways to add a method, one per gateway (Payments\Method_Types::add_options()). */
+  add_options?: { gateway: string; label: string; mode: 'server' | 'redirect' | 'component'; url: string }[];
   /** After a change: what else changed (e.g. the subscriptions now renew with another card). */
   notices?: { tone: 'success' | 'info' | 'error'; message: string }[];
 }
