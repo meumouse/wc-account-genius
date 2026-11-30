@@ -27,6 +27,25 @@ const session = useSession();
 const route = useRoute();
 const plain = useAuthPlain();
 const auth = computed(() => session.boot.auth);
+
+/**
+ * WooCommerce's registration privacy text in pieces: [privacy_policy] and [terms] become links to their
+ * pages (plain words when the page is not set, as WooCommerce prints them).
+ */
+const privacyParts = computed(() => {
+  const placeholders: Record<string, { text: string; url: string }> = {
+    '[privacy_policy]': { text: __('privacy policy'), url: auth.value?.privacy_url ?? '' },
+    '[terms]': { text: __('terms and conditions'), url: auth.value?.terms_url ?? '' },
+  };
+
+  return (auth.value?.privacy_text ?? '')
+    .split(/(\[privacy_policy\]|\[terms\])/)
+    .filter(Boolean)
+    .map((part) => placeholders[part] ?? { text: part, url: '' });
+});
+
+/** A text without the placeholder still links to the privacy policy page after it. */
+const privacyTrailingLink = computed(() => Boolean(auth.value?.privacy_url) && !(auth.value?.privacy_text ?? '').includes('[privacy_policy]'));
 /** Registration has its own address (`?action=register`), so it can be linked to. */
 const mode = computed<'login' | 'register'>(() => (auth.value?.registration_enabled && route.query.action === 'register' ? 'register' : 'login'));
 const buttonSize = computed(() => (plain.value ? 'lg' : 'md'));
@@ -278,9 +297,14 @@ async function finishSignUp(): Promise<void> {
       </AgFormField>
       <p v-else class="ag:text-sm ag:text-muted">{{ __('A link to set a new password will be sent to your email address.') }}</p>
       <AgCheckbox v-if="whatsappModule?.consent" v-model="register.consent" :label="whatsappModule.consent" data-ag-action="whatsapp-consent" />
-      <p v-if="auth?.privacy_text" class="ag:text-xs ag:text-muted">
-        {{ auth.privacy_text }}
-        <AgLink v-if="auth.privacy_url" :href="auth.privacy_url" target="_blank">{{ __('Privacy policy') }}</AgLink>
+      <p v-if="privacyParts.length" class="ag:text-xs ag:text-muted" data-ag-component="privacy-text">
+        <template v-for="(part, index) in privacyParts" :key="index">
+          <AgLink v-if="part.url" :href="part.url" target="_blank">{{ part.text }}</AgLink>
+          <template v-else>{{ part.text }}</template>
+        </template>
+        <template v-if="privacyTrailingLink">
+          {{ ' ' }}<AgLink :href="auth?.privacy_url" target="_blank">{{ __('Privacy policy') }}</AgLink>
+        </template>
       </p>
       <AgButton type="submit" block :size="buttonSize" :loading="busy || signupBusy" data-ag-action="register">{{ __('Register') }}</AgButton>
     </form>

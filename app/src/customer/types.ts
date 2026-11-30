@@ -289,8 +289,10 @@ export interface BootPayload {
     registration_enabled: boolean;
     generate_username: boolean;
     generate_password: boolean;
+    /** WooCommerce's registration privacy text, with its [privacy_policy] and [terms] placeholders. */
     privacy_text: string;
     privacy_url: string;
+    terms_url?: string;
   } | null;
   reset: { login: string; key: string; valid: boolean } | null;
   notices: { tone: 'success' | 'info' | 'error'; message: string }[];

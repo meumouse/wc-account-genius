@@ -29,6 +29,8 @@ class Auth_Service {
 
 	/**
 	 * What the login and registration screens need: WooCommerce registration settings and links.
+	 * `privacy_text` keeps WooCommerce's [privacy_policy] and [terms] placeholders: the panel turns them
+	 * into links to `privacy_url` and `terms_url` (plain words when the page is not set, as WooCommerce).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -40,8 +42,21 @@ class Auth_Service {
 			'generate_username'    => 'yes' === get_option( 'woocommerce_registration_generate_username' ),
 			'generate_password'    => 'yes' === get_option( 'woocommerce_registration_generate_password' ),
 			'privacy_text'         => function_exists( 'wc_get_privacy_policy_text' ) ? Formatter::text( (string) wc_get_privacy_policy_text( 'registration' ) ) : '',
-			'privacy_url'          => (string) get_privacy_policy_url(),
+			'privacy_url'          => $this->page_url( function_exists( 'wc_privacy_policy_page_id' ) ? (int) wc_privacy_policy_page_id() : 0 ),
+			'terms_url'            => $this->page_url( function_exists( 'wc_terms_and_conditions_page_id' ) ? (int) wc_terms_and_conditions_page_id() : 0 ),
 		);
+	}
+
+	/**
+	 * Link of a policy page, only once it is published (a draft would answer 404 to guests).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int $page_id Page id (0: none).
+	 * @return string
+	 */
+	private function page_url( int $page_id ): string {
+		return $page_id > 0 && 'publish' === get_post_status( $page_id ) ? (string) get_permalink( $page_id ) : '';
 	}
 
 	/**

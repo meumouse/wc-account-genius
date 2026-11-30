@@ -1427,5 +1427,7 @@
 	"Image": "Imagen",
 	"Fills the side panel next to the form on large screens. Without an image the panel shows your store name over a pattern.": "Rellena el panel lateral junto al formulario en pantallas grandes. Sin imagen, el panel muestra el nombre de la tienda sobre un patrón.",
 	"Over the image or the pattern. Empty: the store name (no text over an image).": "Sobre la imagen o el patrón. Vacío: el nombre de la tienda (ningún texto sobre una imagen).",
-	"Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.": "Elige qué bloques muestra el panel inicial y su ancho; arrástralos (o usa las flechas) para cambiar el orden. Los anchos se aplican en pantallas grandes; los móviles muestran un bloque por fila."
+	"Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.": "Elige qué bloques muestra el panel inicial y su ancho; arrástralos (o usa las flechas) para cambiar el orden. Los anchos se aplican en pantallas grandes; los móviles muestran un bloque por fila.",
+	"privacy policy": "política de privacidad",
+	"terms and conditions": "términos y condiciones"
 }
