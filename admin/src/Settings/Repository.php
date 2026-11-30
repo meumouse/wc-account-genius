@@ -140,6 +140,11 @@ class Repository {
 
 			if ( $new[ $key ] !== $old[ $key ] ) {
 				$changed[] = $key;
+
+				// Only changed values reach the other plugin's option: an untouched one keeps its own default.
+				if ( '' !== $fields[ $key ]['option'] ) {
+					update_option( $fields[ $key ]['option'], self::to_option( $fields[ $key ], $new[ $key ] ) );
+				}
 			}
 		}
 
@@ -244,8 +249,9 @@ class Repository {
 	}
 
 	/**
-	 * Export every setting of the registered modules. Secrets and computed `copy` values stay out:
-	 * an export file is shared and moved between sites.
+	 * Export every setting of the registered modules. Secrets and computed `copy` values stay out
+	 * (an export file is shared and moved between sites), and so do the values another plugin keeps in
+	 * its own options (`option` fields: WooCommerce's account settings).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -257,7 +263,11 @@ class Repository {
 		foreach ( $this->schema->modules() as $module ) {
 			$settings[ $module ] = array_filter(
 				$this->values( $module ),
-				fn( $key ) => ! in_array( $this->schema->field( $module, (string) $key )['type'] ?? '', Field::PROTECTED_TYPES, true ),
+				function ( $key ) use ( $module ) {
+					$field = $this->schema->field( $module, (string) $key );
+
+					return ! in_array( $field['type'] ?? '', Field::PROTECTED_TYPES, true ) && '' === ( $field['option'] ?? '' );
+				},
 				ARRAY_FILTER_USE_KEY
 			);
 		}
@@ -290,7 +300,7 @@ class Repository {
 
 	/**
 	 * Current values of a module with defaults applied (to the keys of objects too). Unknown stored
-	 * keys are ignored.
+	 * keys are ignored; `option` fields read their WordPress option.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -310,9 +320,44 @@ class Repository {
 			if ( 'copy' === $field['type'] ) {
 				$values[ $key ] = is_callable( $field['value_callback'] ) ? (string) call_user_func( $field['value_callback'], $field ) : (string) $field['default'];
 			}
+
+			if ( '' !== $field['option'] ) {
+				$values[ $key ] = self::from_option( $field, get_option( $field['option'], null ) );
+			}
 		}
 
 		return $values;
+	}
+
+	/**
+	 * Value of an `option` field from its WordPress option (null: the option is not saved yet, so the
+	 * field default applies).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $field Normalized field.
+	 * @param mixed $raw Option value.
+	 * @return mixed
+	 */
+	private static function from_option( array $field, mixed $raw ): mixed {
+		if ( null === $raw || false === $raw ) {
+			return $field['default'];
+		}
+
+		return Field_Types::sanitize( $field, 'toggle' === $field['type'] ? ( 'yes' === $raw || true === $raw || '1' === $raw ) : $raw );
+	}
+
+	/**
+	 * Value of an `option` field as its WordPress option stores it ("yes" / "no" for toggles).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $field Normalized field.
+	 * @param mixed $value Sanitized value.
+	 * @return mixed
+	 */
+	private static function to_option( array $field, mixed $value ): mixed {
+		return 'toggle' === $field['type'] ? ( $value ? 'yes' : 'no' ) : $value;
 	}
 
 	/**
@@ -342,7 +387,8 @@ class Repository {
 	}
 
 	/**
-	 * Values as stored: without the computed `copy` fields.
+	 * Values as stored: without the computed `copy` fields and the `option` fields (kept in their own
+	 * WordPress option).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -352,7 +398,7 @@ class Repository {
 	 */
 	private function storable( string $module, array $values ): array {
 		foreach ( $this->schema->fields( $module ) as $key => $field ) {
-			if ( 'copy' === $field['type'] ) {
+			if ( 'copy' === $field['type'] || '' !== $field['option'] ) {
 				unset( $values[ $key ] );
 			}
 		}

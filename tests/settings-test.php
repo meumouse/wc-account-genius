@@ -76,3 +76,26 @@ account_genius_check( ! array_key_exists( 'delete_data_on_uninstall', $account_g
 $account_genius_settings->reset( 'general' );
 account_genius_check_same( 'classic', $account_genius_settings->get( 'general', 'render_mode' ), 'reset restores the defaults' );
 account_genius_check_same( 'classic', account_genius()->container()->get( 'frontend.mode' )->current(), 'the render mode reads the settings' );
+
+// Fields kept in another plugin's option (WooCommerce's account settings on the General screen).
+$account_genius_wc_option   = 'woocommerce_enable_myaccount_registration';
+$account_genius_wc_previous = get_option( $account_genius_wc_option, null );
+
+update_option( $account_genius_wc_option, 'no' );
+account_genius_check_same( false, $account_genius_settings->get( 'general', 'wc_myaccount_registration' ), 'option fields read the WooCommerce option ("no" → false)' );
+
+$account_genius_settings->save( 'general', array( 'wc_myaccount_registration' => true ) );
+account_genius_check_same( 'yes', get_option( $account_genius_wc_option ), 'saving an option field writes "yes" to the WooCommerce option' );
+account_genius_check( ! array_key_exists( 'wc_myaccount_registration', (array) ( get_option( 'account_genius_settings', array() )['general'] ?? array() ) ), 'option fields are not copied into account_genius_settings' );
+account_genius_check( ! array_key_exists( 'wc_myaccount_registration', $account_genius_settings->export()['general'] ?? array() ), 'option fields stay out of exports' );
+
+$account_genius_settings->save( 'general', array( 'render_mode' => 'canvas' ) );
+account_genius_check_same( 'yes', get_option( $account_genius_wc_option ), 'saving other keys leaves the WooCommerce option alone' );
+
+if ( null === $account_genius_wc_previous ) {
+	delete_option( $account_genius_wc_option );
+} else {
+	update_option( $account_genius_wc_option, $account_genius_wc_previous );
+}
+
+$account_genius_settings->reset( 'general' );

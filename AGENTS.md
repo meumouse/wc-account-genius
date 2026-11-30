@@ -101,7 +101,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **Settings** are declared as field definitions (`Settings\Field`: type, default, visibility, section,
   depends_on, options…) and stored in `account_genius_settings` (`[module => [key => value]]`).
   `visibility: public` values reach the customer panel; the rest stay in the admin. Validation errors
-  are `422 account_genius_validation_failed` with `data.fields`.
+  are `422 account_genius_validation_failed` with `data.fields`. A field with `option` reads and writes
+  that WordPress option instead (toggles as `yes`/`no`; only changed values are written; never exported):
+  the General screen edits WooCommerce's Accounts & Privacy settings this way (`wc_*` keys).
 - **REST routes** are one class per method + path extending `Rest\Abstract_Route`, with a `scope`:
   `admin` (capability), `customer` (logged-in user, no-store, rate limits), `auth` (anyone, no-store,
   rate limits) or `public`. Routes declare `args()` (request schema), `schema()` (response schema for
@@ -247,7 +249,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   dialogs, addresses, signed-in devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
-  the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`).
+  the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`). Its layout options
+  (`auth_layout`, `auth_image`, `auth_title`, `auth_text`) are edited in the appearance editor and in
+  the "Sign-in screen" card of the General screen (`components/SignInScreenCard.vue`, layout save).
 - **Sign in with WhatsApp** (module `whatsapp_login`, requires Joinotify): `components/auth/WhatsappLogin.vue`
   (`AgPhoneInput` → POST /auth/whatsapp/request, `AgOtpInput` → /auth/whatsapp/verify) on the sign-in
   screen, first or second (`default_method`). `Modules\Whatsapp_Login\Whatsapp_Login_Service` is the

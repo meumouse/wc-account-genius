@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Core settings of the customer panel: how it renders, what it offers and what happens to the data
- * on uninstall (shown on the Tools screen, not in the settings form).
+ * on uninstall (shown on the Tools screen, not in the settings form). Also edits WooCommerce's own
+ * "Accounts & Privacy" settings (`option` fields: the values stay in the WooCommerce options).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -90,17 +91,25 @@ class General_Module extends Abstract_Module {
 	 */
 	public function sections(): array {
 		return array(
-			'display'  => array(
+			'display'              => array(
 				'label'       => __( 'Display', 'wc-account-genius' ),
 				'description' => __( 'Where and how the customer panel appears.', 'wc-account-genius' ),
 			),
-			'features' => array(
+			'features'             => array(
 				'label'       => __( 'Panel features', 'wc-account-genius' ),
 				'description' => '',
 			),
-			'account'  => array(
+			'account'              => array(
 				'label'       => __( 'Account security and privacy', 'wc-account-genius' ),
 				'description' => __( 'What customers can do from their profile.', 'wc-account-genius' ),
+			),
+			'woocommerce_accounts' => array(
+				'label'       => __( 'Accounts and checkout', 'wc-account-genius' ),
+				'description' => __( 'WooCommerce settings (WooCommerce → Settings → Accounts & Privacy), edited here too.', 'wc-account-genius' ),
+			),
+			'woocommerce_privacy'  => array(
+				'label'       => __( 'Personal data', 'wc-account-genius' ),
+				'description' => __( 'WooCommerce settings for erasure requests and privacy policy texts. Data retention stays in WooCommerce → Settings → Accounts & Privacy.', 'wc-account-genius' ),
 			),
 		);
 	}
@@ -183,6 +192,7 @@ class General_Module extends Abstract_Module {
 				'visibility'  => 'public',
 				'default'     => false,
 			),
+			...$this->woocommerce_settings(),
 			array(
 				'key'         => 'delete_data_on_uninstall',
 				'type'        => 'toggle',
@@ -192,5 +202,135 @@ class General_Module extends Abstract_Module {
 				'default'     => false,
 			),
 		);
+	}
+
+	/**
+	 * WooCommerce's account settings (WooCommerce → Settings → Accounts & Privacy). Each field reads and
+	 * writes the WooCommerce option itself, so both screens always agree. Account creation after
+	 * checkout needs a block theme (WooCommerce hides it otherwise).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	private function woocommerce_settings(): array {
+		$settings = array(
+			array(
+				'key'         => 'wc_guest_checkout',
+				'option'      => 'woocommerce_enable_guest_checkout',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Guest checkout', 'wc-account-genius' ),
+				'description' => __( 'Let customers place orders without an account.', 'wc-account-genius' ),
+				'default'     => true,
+			),
+			array(
+				'key'         => 'wc_checkout_login',
+				'option'      => 'woocommerce_enable_checkout_login_reminder',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Sign in during checkout', 'wc-account-genius' ),
+				'description' => __( 'Show a reminder on the checkout so returning customers can sign in.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_delayed_account',
+				'option'      => 'woocommerce_enable_delayed_account_creation',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Create an account after checkout', 'wc-account-genius' ),
+				'description' => __( 'Offer guests an account on the order confirmation page. Needs guest checkout and the Checkout block.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_checkout_signup',
+				'option'      => 'woocommerce_enable_signup_and_login_from_checkout',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Create an account during checkout', 'wc-account-genius' ),
+				'description' => __( 'Let customers create an account while they place the order.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_myaccount_registration',
+				'option'      => 'woocommerce_enable_myaccount_registration',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Create an account on the My Account page', 'wc-account-genius' ),
+				'description' => __( 'Shows the registration form next to the sign-in form of the customer panel.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_generate_password',
+				'option'      => 'woocommerce_registration_generate_password',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Send a password setup link', 'wc-account-genius' ),
+				'description' => __( 'New customers get an e-mail to choose their password instead of typing one on the form.', 'wc-account-genius' ),
+				'default'     => true,
+			),
+			array(
+				'key'         => 'wc_generate_username',
+				'option'      => 'woocommerce_registration_generate_username',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Generate the username', 'wc-account-genius' ),
+				'description' => __( 'Create the username from the e-mail address instead of asking for one.', 'wc-account-genius' ),
+				'default'     => true,
+			),
+			array(
+				'key'         => 'wc_erasure_orders',
+				'option'      => 'woocommerce_erasure_request_removes_order_data',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_privacy',
+				'label'       => __( 'Remove personal data from orders on request', 'wc-account-genius' ),
+				'description' => __( 'When an erasure request is completed, orders lose the customer\'s personal data.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_erasure_downloads',
+				'option'      => 'woocommerce_erasure_request_removes_download_data',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_privacy',
+				'label'       => __( 'Remove access to downloads on request', 'wc-account-genius' ),
+				'description' => __( 'When an erasure request is completed, the customer\'s download permissions and logs are removed.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_bulk_remove_data',
+				'option'      => 'woocommerce_allow_bulk_remove_personal_data',
+				'type'        => 'toggle',
+				'section'     => 'woocommerce_privacy',
+				'label'       => __( 'Allow removing personal data from orders in bulk', 'wc-account-genius' ),
+				'description' => __( 'Adds a bulk action to the WooCommerce orders list.', 'wc-account-genius' ),
+				'default'     => false,
+			),
+			array(
+				'key'         => 'wc_registration_privacy_text',
+				'option'      => 'woocommerce_registration_privacy_policy_text',
+				'type'        => 'textarea',
+				'section'     => 'woocommerce_privacy',
+				'label'       => __( 'Registration privacy policy', 'wc-account-genius' ),
+				'description' => __( 'Shown on the registration forms. [privacy_policy] becomes a link to the privacy policy page.', 'wc-account-genius' ),
+				/* translators: %s: [privacy_policy] placeholder, replaced by a link to the privacy policy page. */
+				'default'     => sprintf( __( 'Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s.', 'wc-account-genius' ), '[privacy_policy]' ),
+			),
+			array(
+				'key'         => 'wc_checkout_privacy_text',
+				'option'      => 'woocommerce_checkout_privacy_policy_text',
+				'type'        => 'textarea',
+				'section'     => 'woocommerce_privacy',
+				'label'       => __( 'Checkout privacy policy', 'wc-account-genius' ),
+				'description' => __( 'Shown on the checkout. [privacy_policy] becomes a link to the privacy policy page.', 'wc-account-genius' ),
+				/* translators: %s: [privacy_policy] placeholder, replaced by a link to the privacy policy page. */
+				'default'     => sprintf( __( 'Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our %s.', 'wc-account-genius' ), '[privacy_policy]' ),
+			),
+		);
+
+		if ( ! wp_is_block_theme() ) {
+			$settings = array_values( array_filter( $settings, fn( $field ) => 'wc_delayed_account' !== $field['key'] ) );
+		}
+
+		return $settings;
 	}
 }

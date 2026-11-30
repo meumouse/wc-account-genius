@@ -2,6 +2,7 @@
 import { computed } from 'vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import ModuleSettingsCard from '../components/ModuleSettingsCard.vue';
+import SignInScreenCard from '../components/SignInScreenCard.vue';
 import { __ } from '@/shared/i18n';
 import { useAppStore } from '../stores/app';
 
@@ -16,7 +17,10 @@ const migration = computed(() => store.bootstrap?.migration ?? null);
     </AgNotice>
 
     <!-- Optional modules (profile picture, sign in with WhatsApp or Google, subscriptions…) live on the
-         Features screen, one card and settings dialog each. -->
+         Features screen, one card and settings dialog each. The WooCommerce account settings are
+         `option` fields of the General module: they read and write the WooCommerce options. -->
     <ModuleSettingsCard module="general" :exclude-sections="['tools']" :title="__('Customer panel')" :description="__('How the customer panel looks and what it offers.')" />
+
+    <SignInScreenCard />
   </div>
 </template>

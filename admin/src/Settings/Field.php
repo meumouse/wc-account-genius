@@ -79,6 +79,9 @@ class Field {
 			'validate'         => null,
 			// `copy` fields: callable returning the value shown (computed when read, never stored).
 			'value_callback'   => null,
+			// WordPress option that holds the value instead of `account_genius_settings` (settings another
+			// plugin owns, such as WooCommerce's). Toggles are stored as "yes" / "no", like WooCommerce does.
+			'option'           => '',
 		), $definition );
 
 		if ( ! is_string( $field['key'] ) || ! preg_match( '/^[a-z][a-z0-9_]{0,63}$/', $field['key'] ) ) {
@@ -96,6 +99,10 @@ class Field {
 
 		if ( ! is_callable( $field['value_callback'] ) ) {
 			$field['value_callback'] = null;
+		}
+
+		if ( ! is_string( $field['option'] ) || ! preg_match( '/^[a-z][a-z0-9_]{0,190}$/', $field['option'] ) || in_array( $field['type'], self::PROTECTED_TYPES, true ) ) {
+			$field['option'] = '';
 		}
 
 		if ( in_array( $field['type'], array( 'repeater', 'object' ), true ) ) {

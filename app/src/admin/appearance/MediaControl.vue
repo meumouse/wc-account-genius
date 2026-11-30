@@ -3,8 +3,13 @@ import { onMounted, ref, watch } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import { __ } from '@/shared/i18n';
 
-/** An image from the media library, stored as its attachment id (0: none). */
+/**
+ * An image from the media library, stored as its attachment id (0: none). The media modal also
+ * uploads new images. `large` shows a photo-sized preview (the sign-in image) instead of a logo slot.
+ */
 const model = defineModel<number>({ default: 0 });
+
+withDefaults(defineProps<{ large?: boolean }>(), { large: false });
 
 interface MediaAttachment {
   id: number;
@@ -24,22 +29,34 @@ interface WpMedia {
 }
 
 const url = ref('');
+/** Attachment the preview shows, so a value set from outside (discarding a draft) refreshes it. */
+let shown = 0;
 const media = () => (window as unknown as { wp?: { media?: WpMedia } }).wp?.media;
 const imageUrl = (attachment: MediaAttachment) => attachment.sizes?.medium?.url ?? attachment.sizes?.thumbnail?.url ?? attachment.url ?? '';
 
 async function refresh(): Promise<void> {
   const wpMedia = media();
+  const id = model.value;
 
-  if (!model.value || !wpMedia) {
+  if (id === shown && (url.value || !id)) {
+    return;
+  }
+
+  shown = id;
+
+  if (!id || !wpMedia) {
     url.value = '';
 
     return;
   }
 
-  const attachment = wpMedia.attachment(model.value);
+  const attachment = wpMedia.attachment(id);
 
   await attachment.fetch().catch(() => null);
-  url.value = imageUrl(attachment.toJSON());
+
+  if (shown === id) {
+    url.value = imageUrl(attachment.toJSON());
+  }
 }
 
 function choose(): void {
@@ -54,27 +71,37 @@ function choose(): void {
   frame.on('select', () => {
     const attachment = frame.state().get('selection').first().toJSON();
 
-    model.value = attachment.id;
+    shown = attachment.id;
     url.value = imageUrl(attachment);
+    model.value = attachment.id;
   });
   frame.open();
 }
 
 onMounted(refresh);
-watch(model, (value) => {
-  if (!value) {
-    url.value = '';
-  }
-});
+watch(model, refresh);
 </script>
 
 <template>
-  <div class="ag:flex ag:items-center ag:gap-3">
-    <div class="ag:flex ag:h-12 ag:w-20 ag:shrink-0 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
+  <div :class="['ag:flex ag:gap-3', large ? 'ag:flex-col ag:items-start' : 'ag:items-center']">
+    <div
+      v-if="large"
+      :class="[
+        'ag:relative ag:flex ag:aspect-[4/3] ag:w-full ag:max-w-xs ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-lg ag:bg-shell-50 ag:text-slate-500',
+        url ? 'ag:border ag:border-slate-200' : 'ag:border ag:border-dashed ag:border-slate-300',
+      ]"
+    >
+      <img v-if="url" :src="url" alt="" class="ag:absolute ag:inset-0 ag:size-full ag:object-cover" />
+      <span v-else class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:px-4 ag:text-center ag:text-sm">
+        <span class="ag:font-semibold">{{ __('No image') }}</span>
+        <span class="ag:text-xs">{{ __('Upload a JPG, PNG or WebP photo, at least 1200px tall.') }}</span>
+      </span>
+    </div>
+    <div v-else class="ag:flex ag:h-12 ag:w-20 ag:shrink-0 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
       <img v-if="url" :src="url" alt="" class="ag:max-h-full ag:max-w-full ag:object-contain" />
     </div>
     <div class="ag:flex ag:flex-wrap ag:gap-2">
-      <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : __('Choose') }}</AgButton>
+      <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : large ? __('Choose or upload') : __('Choose') }}</AgButton>
       <AgButton v-if="model" size="sm" variant="ghost" @click="model = 0">{{ __('Remove') }}</AgButton>
     </div>
   </div>
