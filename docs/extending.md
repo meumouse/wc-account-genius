@@ -39,16 +39,88 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `registerWidget(id, component)` | A dashboard widget; add the id to the layout options (`Account_Genius/Appearance/Layout`, `dashboard_widgets`) so the merchant can turn it on. |
 | `registerNavItem({ id, label, path?, url?, icon?, position?, group?, parent?, badge?, count?, highlight? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. `group` defaults to the group of the item it lands after; `count` names a counter source. |
 | `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
+| `registerNodeComponent(name, component)` | The component of a node name declared in `Account_Genius/Ui/Catalog` (see "Building panel UI from PHP"): it gets the node's props in camelCase, its child nodes in the default slot and, with a click action, an `onClick` listener. |
 | `request(method, path, body?)` | JSON request to `account-genius/v1` (nonce included); throws `ApiError` with `fields` for 422 answers. |
 | `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
 | `toasts` | `success()`, `error()`, `info()`, `warning()` (message, `{ title?, timeout? }`). Position, style and default duration follow the appearance layout; errors stay until dismissed. |
 | `i18n` | `__`, `_n`, `sprintf` (wp.i18n). |
-| `ui` | Panel components: `AgBadge`, `AgButton`, `AgCard`, `AgDescriptionList`, `AgEmptyState`, `AgIcon`, `AgNotice`, `AgPageHeader`, `AgSkeleton`, `AgStatTile`, `ViewState`. |
+| `ui` | Panel components: `AgBadge`, `AgButton`, `AgCard`, `AgDescriptionList`, `AgEmptyState`, `AgIcon`, `AgNodeRenderer` (loads on demand), `AgNotice`, `AgPageHeader`, `AgSkeleton`, `AgStatTile`, `ViewState`. |
 
 Styling: `ag:*` utility classes exist only when the panel itself uses them. Use the `ui` components
 and the CSS variables (`var(--ag-color-primary)`, `var(--ag-card-radius)`…), which follow the
 appearance. Your own variables come from `Account_Genius/Appearance/Components` (see below). Give
 your root elements `data-ag-component="<target>"` so click-to-edit finds them.
+
+## Building panel UI from PHP
+
+The panel stays a Vue app, but PHP can describe what it shows: a tree of **nodes** (a catalog name,
+snake_case props, child nodes and an action) that the panel draws with its own components, so the
+result follows the appearance settings like any core screen. Build nodes with
+`MeuMouse\Account_Genius\Ui\Ui` and send them through `Ui::payload()`, which validates them and adds
+the SVG data of their icons:
+
+```php
+use MeuMouse\Account_Genius\Ui\Ui;
+
+// In a customer route (Account_Genius/Rest/Routes) or your own REST route:
+return Ui::payload( array(
+	Ui::card( array( 'title' => __( 'Your points', 'my-plugin' ) ), array(
+		Ui::metric( array( 'label' => __( 'Balance', 'my-plugin' ), 'value' => 1250, 'icon' => 'gift' ) ),
+		Ui::button( __( 'Redeem', 'my-plugin' ), array( 'icon' => 'check' ) )->action( Ui::request( 'POST', 'my-plugin/v1/redeem', array(
+			'confirm' => __( 'Redeem 1,000 points?', 'my-plugin' ),
+			'then'    => 'reload',
+		) ) ),
+	) ),
+) );
+```
+
+```js
+// In a view registered with registerRoute(): draw the payload, fetch again on "reload".
+var resource = ag.useResource( function () { return ag.request( 'GET', 'customer/points' ); } );
+return function () {
+	return ag.vue.h( ag.ui.AgNodeRenderer, { payload: resource.data.value, onReload: resource.reload } );
+};
+```
+
+**Components** (`Ui\Catalog`; the factory has one method each): `stack` and `grid` (layout, container
+queries), `card`, `section`, `heading`, `text`, `notice`, `badge`, `button`, `link`, `icon`,
+`description_list`, `list`, `metric`, `stat_tile`, `progress`, `timeline`, `copy_field`,
+`empty_state`, `divider`, `image` and `html` (markup allowed in posts, shown in `.ag-raw`). Props
+follow the panel components (`AgButton`'s `icon_end`, `AgMetricCard`'s `trend_label`); `card` and
+`section` take nodes in `actions` (and `footer`). Icons are Boxicons names (`gift`) or icon references.
+`Ui::component( 'my-plugin/x', $props )` uses a component an add-on registered (below).
+
+**Actions** (`->action()` on `button`, `link`; `metric` takes `open` and `navigate` only):
+
+| Factory | Does |
+|---------|------|
+| `Ui::open( $url, $new_tab )` | Opens a URL (http, https, mailto, tel). |
+| `Ui::navigate( $endpoint, $value )` | Goes to a panel screen by its My Account endpoint (`view-order`, 42), following the merchant's slugs. |
+| `Ui::request( $method, $path, $options )` | Calls a REST route of this site (path relative to the REST root, any namespace; nonce included). Options: `body`, `confirm` (a title, or `title`, `message`, `confirm_label`, `danger`), `then` (`none`, `reload`: the host fetches again; `replace`: the route answers a new payload; `redirect`: the route answers `redirect`), `success` (toast; otherwise the answer's `message`). Errors show the route's message. |
+| `Ui::modal( $title, $nodes, $options )` | Opens a dialog with more nodes (`description`, `size`: sm, md, lg); a bottom sheet on phones. |
+| `Ui::copy( $value, $message )` | Copies a value and confirms with a toast. |
+
+**Validation** (`Ui\Sanitizer`): unknown components and props are dropped, as are nodes missing a
+required prop; text is sent as text (never HTML); URLs are escaped; requests can't leave the site's
+REST root; trees stop at 12 levels and 500 nodes. With `WP_DEBUG`, every drop is logged (WooCommerce →
+Status → Logs, source `account-genius`).
+
+**Your own components**: declare them with their props on `Account_Genius/Ui/Catalog` and register
+the Vue component with `registerNodeComponent()`:
+
+```php
+add_filter( 'Account_Genius/Ui/Catalog', function ( array $components ) {
+	$components['my-plugin/points'] = array(
+		'props'    => array( 'balance' => array( 'type' => 'int', 'required' => true ) ),
+		'children' => false,
+		'action'   => array( 'navigate' ),
+	);
+	return $components;
+} );
+```
+
+Prop types: `string`, `text` (keeps line breaks), `int`, `number`, `bool`, `scalar`, `enum`
+(`values`), `icon`, `url` (`protocols`), `html`, `nodes`, `numbers`, `items` (`fields`) and `link`.
 
 ## JavaScript API — admin panel
 
@@ -135,6 +207,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Whatsapp_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with a WhatsApp code (default: not accounts with `manage_options`). |
 | `Account_Genius/Whatsapp_Login/Phone_Meta_Keys` | `$keys` | User meta keys an account is found by from its WhatsApp number (`user_phone`, then Joinotify's `Joinotify/Otp_Login/Phone_Meta_Keys`). |
 | `Account_Genius/Whatsapp_Login/Resend_After` | `$seconds` | Wait between two codes to the same number (default 60). |
+| `Account_Genius/Ui/Catalog` | `$components` | Components nodes built in PHP may use: name => `props` (name => spec), `children`, `action` (true or the action types). Declare the components you register with `registerNodeComponent()` here. |
 | `Account_Genius/Customer/Url_Notices` | `$notices` | Notices a redirect may show through `?ag_notice=<code>` (`Customer\Notices::url()`): code => `array( 'tone' => 'success'\|'info'\|'warning'\|'error', 'message' => … )`. For flows that end outside a WooCommerce session, such as a REST route the browser is sent to. |
 | `Account_Genius/Google_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with Google or link a Google account (default: not accounts with `manage_options`). |
 | `Account_Genius/Google_Login/Endpoints` | `$endpoints` | Google's OAuth endpoints (`authorize`, `token`), e.g. for tests. |

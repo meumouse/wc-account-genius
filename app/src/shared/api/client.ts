@@ -47,6 +47,8 @@ export interface Page<T> {
  * @param config REST root of the namespace and nonce.
  */
 export function createApiClient(config: ApiConfig) {
+  const base = config.restUrl.replace(/\/?$/, '/');
+
   async function send<T>(method: Method, path: string, body?: unknown): Promise<{ data: T; response: Response }> {
     const local = config.transport ? await config.transport(method, path, body) : undefined;
 
@@ -56,8 +58,10 @@ export function createApiClient(config: ApiConfig) {
       return { data: local.data as T, response: new Response(null, { status: 200, headers }) };
     }
 
-    const url = config.restUrl.replace(/\/?$/, '/') + path.replace(/^\//, '');
+    return fetchJson<T>(method, base + path.replace(/^\//, ''), body);
+  }
 
+  async function fetchJson<T>(method: Method, url: string, body?: unknown): Promise<{ data: T; response: Response }> {
     let response: Response;
 
     try {
@@ -98,6 +102,25 @@ export function createApiClient(config: ApiConfig) {
     /** Send a JSON request to a route relative to the namespace, e.g. "customer/orders". */
     async request<T>(method: Method, path: string, body?: unknown): Promise<T> {
       return (await send<T>(method, path, body)).data;
+    },
+
+    /**
+     * Send a JSON request to a full URL of the same site's REST API (another namespace, e.g. an
+     * add-on route a node action names). URLs inside the namespace go through `request()` (preview
+     * transport included); other origins are refused, so the nonce never leaves the site.
+     */
+    async requestUrl<T>(method: Method, url: string, body?: unknown): Promise<T> {
+      if (url.startsWith(base)) {
+        return (await send<T>(method, url.slice(base.length), body)).data;
+      }
+
+      const target = new URL(url, window.location.href);
+
+      if (target.origin !== new URL(base, window.location.href).origin) {
+        throw new ApiError(__('The request failed.'), 'invalid_url', 0);
+      }
+
+      return (await fetchJson<T>(method, target.href, body)).data;
     },
 
     /** GET a paginated list route. */

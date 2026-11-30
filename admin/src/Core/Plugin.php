@@ -47,6 +47,8 @@ use MeuMouse\Account_Genius\Rest\Route_Registry;
 use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
 use MeuMouse\Account_Genius\Settings\Schema_Registry;
 use MeuMouse\Account_Genius\Tools\Tools_Service;
+use MeuMouse\Account_Genius\Ui\Catalog as Ui_Catalog;
+use MeuMouse\Account_Genius\Ui\Sanitizer as Ui_Sanitizer;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -206,6 +208,8 @@ final class Plugin {
 		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
 		$c->set( 'icons.custom', fn() => new Custom_Icon_Repository( new Svg_Sanitizer() ) );
 		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );
+		$c->set( 'ui.catalog', fn() => new Ui_Catalog() );
+		$c->set( 'ui.sanitizer', fn( Container $c ) => new Ui_Sanitizer( $c->get( 'ui.catalog' ), $c->get( 'logger' ) ) );
 		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
 		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
 		$c->set( 'appearance.components', fn() => new Component_Schema() );

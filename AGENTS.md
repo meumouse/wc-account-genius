@@ -32,8 +32,10 @@ the Vue frontend, REST routes as the only contract between them.
    using it. Boxicons 3 names differ from Boxicons 2 (`bx-log-out` has no direct equivalent).
 8. **Everything in the repository is written in English** (identifiers, comments, docblocks, commit
    messages, source strings). Users get pt_BR and es_ES through the i18n pipeline. The roadmaps in
-   `docs/PLANO-V3.md` and `docs/PLANO-PAINEL-CLIENTE.md` (dashboard-style customer panel, phases
-   PC1–PC8) are the only Portuguese documents, written for the product owner.
+   `docs/PLANO-V3.md`, `docs/PLANO-PAINEL-CLIENTE.md` (dashboard-style customer panel, phases
+   PC1–PC8) and `docs/PLANO-EXTENSIBILIDADE.md` (inserting and modifying Vue panel components
+   through PHP hooks on the API, plus integration registries; phases EX1–EX7) are the only
+   Portuguese documents, written for the product owner.
 9. **No authorship or tool attribution** in commits, PRs, docblocks or changelogs.
 10. **Don't commit, push, publish or run destructive commands** without an explicit request.
 11. **`legacy/v2/` is read-only reference** for the migration (phase 1). It is never loaded or shipped.
@@ -62,6 +64,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Appearance/          Token/Component/Layout_Schema, Css_Compiler, Repository, Appearance_Service,
                            Preset_Registry, History (saved versions)
   src/Icons/               Icon_Ref, Icon_Catalog, Svg_Sanitizer, Custom_Icon_Repository, Icon_Resolver
+  src/Ui/                  Ui (factory), Node, Action, Catalog, Sanitizer: panel UI described in PHP
   src/Customer/            Orders, Downloads, Address, Account, Payment_Methods, Dashboard services
   src/Integrations/        Block (account-genius/panel), Theme_Compatibility, Cache, Multilingual
   src/Auth/                Auth_Service (login, register, lost/reset password, logout)
@@ -77,7 +80,8 @@ app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm works
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
-  src/shared/              ui/ (components), icons/, api/, i18n/, composables/, commerce.ts
+  src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/,
+                           composables/, commerce.ts
   src/styles/              tailwind.css (shared), admin.css, customer.css
 scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs, release-info.mjs, bridge-v2.mjs
 brand/                     Logo (SVG, white variant, 1080px PNG) for the admin and the MDS product page
@@ -332,6 +336,15 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   The appearance editor (`wide` screen) lays out its own panels and save button.
 - **Admin extensions**: `window.accountGeniusAdminApi` (`registerFieldComponent`, `request`) and
   the `window.accountGeniusAdminAddons` queue.
+- **Nodes (panel UI described in PHP, docs/PLANO-EXTENSIBILIDADE.md)**: `Ui\Ui` builds `Ui\Node` trees
+  (catalog name, snake_case props, children, `Ui\Action`: link, navigate, request, modal, copy);
+  `Ui::payload()` validates them with `Ui\Sanitizer` against `Ui\Catalog` (filter
+  `Account_Genius/Ui/Catalog`) and adds icon data. `shared/nodes/AgNodeRenderer.vue` draws them with
+  the `Ag*` components (`registry.ts` maps names; `stack`, `grid`, `heading`, `text`, `image` and
+  `html` are drawn by `AgNode`); it is loaded on demand (`ui.AgNodeRenderer` in `extensions.ts`), so
+  it stays out of the first screen. Actions use the `nodeContextKey` the customer app provides
+  (`client.requestUrl()`: same-origin REST URLs only). A new catalog component means: the PHP
+  `Catalog` entry, the `registry.ts` entry and the `CATALOG` list of `AgNodeRenderer.test.ts`.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may

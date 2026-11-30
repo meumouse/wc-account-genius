@@ -1,7 +1,7 @@
 import type * as VueModule from 'vue';
 import type { App, Component } from 'vue';
 import type { Router } from 'vue-router';
-import { reactive } from 'vue';
+import { defineAsyncComponent, reactive } from 'vue';
 import { client } from './api';
 import ViewState from './components/ViewState.vue';
 import type { useSession } from './stores/session';
@@ -12,6 +12,8 @@ import AgIcon from '@/shared/icons/AgIcon.vue';
 import { registerIconComponent } from '@/shared/icons/registry';
 import type { IconRef } from '@/shared/icons/types';
 import { __, _n, sprintf } from '@/shared/i18n';
+import { nodeContextKey } from '@/shared/nodes/context';
+import { registerNodeComponent } from '@/shared/nodes/custom';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
@@ -62,15 +64,26 @@ export interface CustomerExtensionApi {
   /** Navigation item; pair it with registerRoute for a panel view. */
   registerNavItem: (item: ExtensionNavItem) => void;
   registerIconComponent: typeof registerIconComponent;
+  /**
+   * Component for a node name the server declares in `Account_Genius/Ui/Catalog` (`Ui::component()`):
+   * it gets the node's props in camelCase and its child nodes in the default slot.
+   */
+  registerNodeComponent: typeof registerNodeComponent;
   /** JSON request to a route of the account-genius/v1 namespace (nonce included). */
   request: typeof client.request;
   /** Load data with loading and error state: `const { data, loading, error, reload } = useResource(loader)`. */
   useResource: typeof useResource;
   toasts: ReturnType<typeof useToasts>;
   i18n: { __: typeof __; _n: typeof _n; sprintf: typeof sprintf };
-  /** Components of the panel, so add-on views look native and follow the appearance. */
+  /**
+   * Components of the panel, so add-on views look native and follow the appearance. `AgNodeRenderer`
+   * draws the nodes a route built with `Ui` (PHP): `h(ui.AgNodeRenderer, { payload, onReload })`.
+   */
   ui: Record<string, Component>;
 }
+
+/** Nodes render on demand: the renderer and the components it maps stay out of the first screen. */
+const AgNodeRenderer = defineAsyncComponent(() => import('@/shared/nodes/AgNodeRenderer.vue'));
 
 type AddonCallback = (api: CustomerExtensionApi) => void;
 
@@ -135,12 +148,19 @@ export function setupCustomerExtensions(app: App, router: Router, vue: typeof Vu
       session.boot.navigation.splice(position, 0, entry);
     },
     registerIconComponent,
+    registerNodeComponent,
     request: client.request,
     useResource,
     toasts: useToasts(),
     i18n: { __, _n, sprintf },
-    ui: { AgBadge, AgButton, AgCard, AgDescriptionList, AgEmptyState, AgIcon, AgNotice, AgPageHeader, AgSkeleton, AgStatTile, ViewState },
+    ui: { AgBadge, AgButton, AgCard, AgDescriptionList, AgEmptyState, AgIcon, AgNodeRenderer, AgNotice, AgPageHeader, AgSkeleton, AgStatTile, ViewState },
   };
+
+  // Nodes reach REST routes of this site and panel screens by endpoint (Ui\Action).
+  app.provide(nodeContextKey, {
+    request: (method, url, body) => client.requestUrl(method, url, body),
+    endpointPath: (endpoint, value = '') => session.endpointPath(endpoint, value),
+  });
 
   window.accountGenius = api;
 
