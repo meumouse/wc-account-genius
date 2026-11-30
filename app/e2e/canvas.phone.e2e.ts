@@ -45,7 +45,7 @@ test.describe('Canvas dashboard on a phone', () => {
     await openPanel(page, 'edit-account/');
     await page.locator('[data-ag-action="edit-details"]').click();
 
-    const sheet = page.locator('[data-ag-component="modal"] [role="dialog"]');
+    const sheet = page.locator('[data-ag-component="modal"] > [role="dialog"]');
     const viewport = page.viewportSize();
 
     // Measured once the slide-in animation is over.

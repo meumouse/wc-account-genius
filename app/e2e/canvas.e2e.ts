@@ -153,7 +153,7 @@ test.describe('Canvas dashboard', () => {
 
     await page.locator('[data-ag-action="edit-details"]').click();
 
-    const dialog = page.locator('[role="dialog"]');
+    const dialog = page.locator('[data-ag-component="modal"] > [role="dialog"]');
 
     await expect(dialog).toBeVisible();
     await dialog.locator('input[autocomplete="given-name"]').fill('Anabel');
