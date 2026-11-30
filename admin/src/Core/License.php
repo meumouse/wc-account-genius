@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
 class License {
 
 	/**
-	 * MDS product slug. Also the prefix of the SDK options, transients and hooks (`mds_account_genius_*`).
+	 * MDS product slug. Also the prefix of the SDK options, transients and hooks (`mds_wc_account_genius_*`).
 	 *
 	 * @since 3.0.0
 	 * @var string
@@ -84,10 +84,10 @@ class License {
 	public function register_hooks(): void {
 		// The SDK notice (Dashboard, Plugins and Updates screens) links to the panel's License screen,
 		// uses the Account Genius wording and follows the Account Genius capability.
-		add_filter( 'mds_account_genius_capability', array( $this, 'filter_capability' ), 10, 2 );
-		add_filter( 'mds_account_genius_settings_url', array( $this, 'settings_url' ) );
-		add_filter( 'mds_account_genius_notice_message', array( $this, 'filter_notice_message' ) );
-		add_filter( 'mds_account_genius_notice_args', array( $this, 'filter_notice_args' ) );
+		add_filter( 'mds_wc_account_genius_capability', array( $this, 'filter_capability' ), 10, 2 );
+		add_filter( 'mds_wc_account_genius_settings_url', array( $this, 'settings_url' ) );
+		add_filter( 'mds_wc_account_genius_notice_message', array( $this, 'filter_notice_message' ) );
+		add_filter( 'mds_wc_account_genius_notice_args', array( $this, 'filter_notice_args' ) );
 
 		if ( did_action( 'mds_sdk_loaded' ) ) {
 			$this->register_product();
@@ -214,7 +214,7 @@ class License {
 		if ( $integration ) {
 			$integration->shutdown();
 		} else {
-			wp_clear_scheduled_hook( 'mds_account_genius_heartbeat' );
+			wp_clear_scheduled_hook( 'mds_wc_account_genius_heartbeat' );
 		}
 	}
 

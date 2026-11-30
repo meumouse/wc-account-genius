@@ -121,8 +121,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `admin` (capability), `customer` (logged-in user, no-store, rate limits), `auth` (anyone, no-store,
   rate limits) or `public`. Routes declare `args()` (request schema), `schema()` (response schema for
   non-admin scopes) and `rate_limits()`. Errors are `WP_Error( 'account_genius_<code>', …, [ status ] )`.
-- **License (MDS)** gates updates and version downloads only. Product slug `account-genius` (SDK hooks
-  and options `mds_account_genius_*`). The public product keys are bundled in `Core\License` or set in
+- **License (MDS)** gates updates and version downloads only. Product slug `wc-account-genius` (SDK hooks
+  and options `mds_wc_account_genius_*`). The public product keys are bundled in `Core\License` or set in
   wp-config.php (`ACCOUNT_GENIUS_MDS_API_KEY`, `ACCOUNT_GENIUS_MDS_PUBLIC_KEY`); without them the SDK
   is not registered and the license screen says licensing is unavailable. SDK `^1.4`: activation
   failures carry the SDK's diagnosis (`ApiException::user_message()`: blocked HTTP, site clock, CA

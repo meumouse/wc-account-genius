@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 $account_genius_license = account_genius()->container()->get( 'license' );
 $account_genius_summary = $account_genius_license->summary();
 
-account_genius_check_same( 'account-genius', License::PRODUCT_SLUG, 'the MDS product slug is stable' );
+account_genius_check_same( 'wc-account-genius', License::PRODUCT_SLUG, 'the MDS product slug is stable' );
 account_genius_check_same( $account_genius_license->is_configured(), $account_genius_summary['configured'], 'the summary says whether the product keys are configured' );
 account_genius_check_same( '', License::mask( '' ), 'an empty key masks to an empty string' );
 account_genius_check_same( '••••••••5678', License::mask( 'ABCD-1234-5678' ), 'keys keep their last four characters' );

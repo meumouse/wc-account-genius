@@ -287,11 +287,11 @@ O schema dos tokens fica em PHP (`Appearance\Token_Schema` + `Component_Schema`)
 ## 9. Distribuição via MDS
 
 - `admin/composer.json` com `meumouse/mds-php-sdk ^1.4` (a 1.4 explica ao admin por que uma ativação falhou). **Sem Strauss:** o loader do SDK já escolhe a versão mais nova entre os plugins que o embutem (validado no spike 5, `docs/spikes/05-mds-coexistence.md`).
-- `Core\License` registra no `mds_sdk_loaded` (`product_slug: 'account-genius'`, `mode: full`, `api_base_url: https://cloud.meumouse.com`) e desativa a UI nativa do SDK (`admin_menu`, painéis). A tela de licença é Vue e usa as rotas `/admin/license/*`, que chamam `license()->activate()`, `rollback()->list_versions()` etc. com checagem de capability (o SDK não checa no rollback).
-- Header `Update URI: https://cloud.meumouse.com/account-genius`, `shutdown()` no hook de desativação e canal `beta` para a fase de testes.
+- `Core\License` registra no `mds_sdk_loaded` (`product_slug: 'wc-account-genius'`, `mode: full`, `api_base_url: https://cloud.meumouse.com`) e desativa a UI nativa do SDK (`admin_menu`, painéis). A tela de licença é Vue e usa as rotas `/admin/license/*`, que chamam `license()->activate()`, `rollback()->list_versions()` etc. com checagem de capability (o SDK não checa no rollback).
+- Header `Update URI: https://cloud.meumouse.com/wc-account-genius`, `shutdown()` no hook de desativação e canal `beta` para a fase de testes.
 - **Removido:** `dist/versions/*` (o MDS hospeda as versões e o rollback). `updater/plugin-update-checker.json` e `dist/wc-account-genius.zip` ficam na `main` só para a release ponte (9.1) e saem na 3.1.
 - **Publicação:** uma tag `vX.Y.Z` dispara `.github/workflows/release.yml`: confere a tag com a versão, gera o zip, cria a GitHub Release (corpo = changelog do readme.txt) e chama `POST /v2/github/sync` no MDS. Passo a passo, secrets e configuração do produto em `docs/distribution.md`.
-- **Pendente (produto no MDS):** criar o produto `account-genius`, colar a API key pública e a chave pública ed25519 em `Core\License`, criar a chave `github:sync` e os secrets `MDS_API_URL`/`MDS_API_KEY` no GitHub.
+- **Pendente (produto no MDS):** criar o produto `wc-account-genius`, colar a API key pública e a chave pública ed25519 em `Core\License`, criar a chave `github:sync` e os secrets `MDS_API_URL`/`MDS_API_KEY` no GitHub.
 
 ### 9.1 Caminho de atualização v2 → v3 (crítico)
 
@@ -311,7 +311,7 @@ Sites na v2 só enxergam o `plugin-update-checker.json`. Plano:
 | `account_genius_get_tabs_options` (serializado duas vezes) | `account_genius_tabs` (lista estruturada: id, label, endpoint, ícone, tipo, prioridade, visibilidade, renderer) |
 | Ícones `bx bx-*` | referência `{source:'boxicons', name}` |
 | Avatar (user meta atual) | mantido; mesma chave lida pelo `Avatar_Service` |
-| `wc_account_genius_license_*`, `account_genius_license_response_object`, `account_genius_alternative_license*` | substituídas por `mds_account-genius_*`; removidas na 3.1 |
+| `wc_account_genius_license_*`, `account_genius_license_response_object`, `account_genius_alternative_license*` | substituídas por `mds_wc_account_genius_*`; removidas na 3.1 |
 
 O migrador é **idempotente** e **não apaga** as options da v2 até a 3.1, para permitir rollback para a 2.x via MDS. A versão do schema fica em `account_genius_db_version`.
 
@@ -463,7 +463,7 @@ Segue o molde do módulo `whatsapp_login`: um service é o único código que fa
 1. **PHP mínimo 8.1** (como o Headpress) ou manter 7.4? Recomendação: 8.1. Hoje o plugin exige 7.4, e o MDS impede o update em sites com PHP antigo.
 2. **A licença bloqueia recursos ou só updates?** Na v2, o painel de configurações exige licença válida; no Headpress, a licença bloqueia só updates e downloads. Recomendação: seguir o Headpress (só updates). Isso precisa de decisão comercial.
 3. **TypeScript** no `/app`: recomendado, para manter o padrão do Headpress e tipar o contrato da API.
-4. **Slug no MDS:** `account-genius` ou `wc-account-genius`? O arquivo principal continua `wc-account-genius/wc-account-genius.php` de qualquer forma.
+4. ~~**Slug no MDS:**~~ — decidido: `wc-account-genius` (o mesmo da pasta e do arquivo principal; opções e hooks do SDK com o prefixo `mds_wc_account_genius_*`).
 5. **Telas de login/cadastro em Vue** fazem parte da 3.0 ou ficam com o template do WC até a 3.1?
 6. **Fontes:** permitir Google Fonts no customizer (impacto em LGPD/performance) ou só herdar do tema e usar fontes do sistema?
 

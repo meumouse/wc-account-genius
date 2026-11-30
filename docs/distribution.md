@@ -10,7 +10,7 @@ Create the product in the MDS dashboard:
 
 | Field | Value |
 |-------|-------|
-| Slug | `account-genius` (`Core\License::PRODUCT_SLUG`; also the prefix of the SDK options and hooks) |
+| Slug | `wc-account-genius` (`Core\License::PRODUCT_SLUG`; also the prefix of the SDK options and hooks) |
 | Type | plugin |
 | Requires WordPress | 6.8 |
 | Requires PHP | 8.1 |
