@@ -318,10 +318,10 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   channel, sender and AUTHENTICATION template; its own login form may stay off); Account Genius finds
   the account by number (strict match, one account only, no `manage_options` accounts by default),
   rate limits and signs in. `boot.modules.whatsapp_login.ready` is false while Joinotify can't deliver.
-  Registration asks for the number too (`register_phone`: required, optional, hidden) through the
-  `Account_Genius/Auth/Register_*` hooks of `Auth_Service::register()`: unique, saved as `user_phone`
-  and `joinotify_user_phone` before `user_register` (Joinotify's workflows and Cloud Sync read it), and
-  Joinotify's marketing consent checkbox shows when Cloud Sync asks for it. The WhatsApp number is the
+  The phone the registration asks for (General setting `register_phone`, see Phone numbers) is the
+  WhatsApp number: through the `Account_Genius/Auth/Register_*` hooks the module makes it unique,
+  confirms it and saves `joinotify_user_phone` before `user_register` (Joinotify's workflows and Cloud
+  Sync read it), and Joinotify's marketing consent checkbox shows when Cloud Sync asks for it. The WhatsApp number is the
   account phone (`Customer\Phone`), edited in the profile too: one account per number, Joinotify's copy
   follows it (`Account_Genius/Account/Phone_Changed`).
   Numbers are confirmed with a Joinotify code (`verify_register` on registration, the
@@ -414,7 +414,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   variables to the mount points. Numbers travel and are stored in E.164 (`+5511987654321`) and are shown
   with `useFormattedPhone()` (`shared/phone.ts`). The account phone is `Customer\Phone`: user meta
   `user_phone`, never `billing_phone` (the address's), part of the WordPress personal data export and
-  erasure.
+  erasure. The registration form asks for it without any plugin (`Auth\Registration_Phone`, General
+  setting `register_phone`: required, optional, hidden by default; `boot.auth.register_phone`): only
+  international numbers (`+` and 8 to 15 digits), saved before `user_register` (hooks at priority 5);
+  any phone type unless Sign in with WhatsApp is on (then mobile, labelled WhatsApp). The 3.0.0 choice
+  of that module moves to General on upgrade (`Registration_Phone::migrate()`).
 - **Account menu** (layout option `user_menu`: navigation item ids in order, "Log out" always last;
   edited in `components/AccountMenuCard.vue` on the Navigation screen) feeds the avatar menu of the
   Canvas top bar (`shell/UserMenu`) and the **site menu widget**: `Site_Menu\Account_Menu` renders it

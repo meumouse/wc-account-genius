@@ -1759,5 +1759,10 @@
 	"The license key of version 2 could not be activated: the licensing server did not answer.": "No se pudo activar la clave de licencia de la versión 2: el servidor de licencias no respondió.",
 	"Account Genius tries again automatically.": "Account Genius lo intentará de nuevo automáticamente.",
 	"Activating the license key of version 2…": "Activando la clave de licencia de la versión 2…",
-	"There is no version 2 license key to activate.": "No hay ninguna clave de licencia de la versión 2 para activar."
+	"There is no version 2 license key to activate.": "No hay ninguna clave de licencia de la versión 2 para activar.",
+	"Phone on registration": "Teléfono en el registro",
+	"Ask for a phone number when a customer creates an account. Customers choose their country and the number is saved in international format (+5511987654321) as the account phone, which they can edit in their profile. With Sign in with WhatsApp on, this is the WhatsApp number.": "Pide un número de teléfono cuando el cliente crea su cuenta. El cliente elige su país y el número se guarda en formato internacional (+5511987654321) como el teléfono de la cuenta, que puede editar en su perfil. Con el inicio de sesión con WhatsApp activo, este es el número de WhatsApp.",
+	"Enter your phone number.": "Introduce tu número de teléfono.",
+	"Choose your country and type your number.": "Elige tu país y escribe tu número.",
+	"Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile. Whether the registration asks for the number is set in Settings → General (Phone on registration).": "Envía un código al WhatsApp antes de crear la cuenta, para que solo se guarden números del propio cliente. El cliente siempre puede confirmar su número después, en su perfil. Si el registro pide el número se define en Ajustes → General (Teléfono en el registro)."
 }

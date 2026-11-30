@@ -190,7 +190,7 @@ msgstr ""
 msgid "A group title starts a section of the menu: the tabs below it, up to the next group title, are listed under it."
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:325
+#: app/src/customer/views/auth/LoginView.vue:347
 msgid "A link to set a new password will be sent to your email address."
 msgstr ""
 
@@ -210,7 +210,7 @@ msgstr ""
 msgid "A number next to the label, such as the order count."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:167
+#: admin/src/Modules/General/General_Module.php:168
 msgid "A search box (Ctrl K) that finds pages, orders and downloads."
 msgstr ""
 
@@ -312,7 +312,7 @@ msgstr ""
 msgid "Account phone"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:103
+#: admin/src/Modules/General/General_Module.php:104
 msgid "Account security and privacy"
 msgstr ""
 
@@ -320,7 +320,7 @@ msgstr ""
 msgid "ACCOUNT_GENIUS_VAULT_KEY in wp-config.php is too short (it needs at least 32 characters), so the vault keeps using the key in the database. Replace its value with the one under \"Vault key\" in \"Configure\"."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:107
+#: admin/src/Modules/General/General_Module.php:108
 msgid "Accounts and checkout"
 msgstr ""
 
@@ -466,7 +466,7 @@ msgstr ""
 msgid "Addresses"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:308
+#: admin/src/Modules/General/General_Module.php:322
 msgid "Adds a bulk action to the WooCommerce orders list."
 msgstr ""
 
@@ -490,7 +490,7 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:307
+#: admin/src/Modules/General/General_Module.php:321
 msgid "Allow removing personal data from orders in bulk"
 msgstr ""
 
@@ -502,7 +502,7 @@ msgstr ""
 msgid "Allowed Google Workspace domains"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:359
+#: app/src/customer/views/auth/LoginView.vue:381
 msgid "Already have an account?"
 msgstr ""
 
@@ -518,7 +518,7 @@ msgstr ""
 msgid "Always last"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:927
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:936
 msgid "An account already uses this WhatsApp number. Sign in instead."
 msgstr ""
 
@@ -542,7 +542,7 @@ msgstr ""
 msgid "Announcement link"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:276
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:285
 msgid "Another account already uses this number."
 msgstr ""
 
@@ -618,8 +618,8 @@ msgstr ""
 msgid "Ask customers to review the products they bought once the order reaches a status (completed by default): a \"Reviews\" tab with the products to review and the reviews they wrote, a notice on the dashboard and a notification."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:150
-msgid "Ask for the WhatsApp number when a customer creates an account, so they can sign in with it and receive your Joinotify messages."
+#: admin/src/Modules/General/General_Module.php:272
+msgid "Ask for a phone number when a customer creates an account. Customers choose their country and the number is saved in international format (+5511987654321) as the account phone, which they can edit in their profile. With Sign in with WhatsApp on, this is the WhatsApp number."
 msgstr ""
 
 #: app/src/customer/views/AccountView.vue:392
@@ -944,7 +944,7 @@ msgstr ""
 msgid "Cancelled / failed text"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:136
+#: admin/src/Modules/General/General_Module.php:137
 msgid "Canvas (without theme header and footer)"
 msgstr ""
 
@@ -964,7 +964,7 @@ msgstr ""
 msgid "Canvas mode"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:132
+#: admin/src/Modules/General/General_Module.php:133
 msgid "Canvas shows the panel on its own screen. Classic keeps your theme header and footer."
 msgstr ""
 
@@ -1170,7 +1170,7 @@ msgstr ""
 msgid "Checkout gets faster when your address is saved."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:326
+#: admin/src/Modules/General/General_Module.php:340
 msgid "Checkout privacy policy"
 msgstr ""
 
@@ -1250,6 +1250,10 @@ msgstr ""
 msgid "Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row."
 msgstr ""
 
+#: app/src/customer/views/auth/LoginView.vue:79
+msgid "Choose your country and type your number."
+msgstr ""
+
 #: admin/src/Appearance/Component_Schema.php:352
 msgid "Chosen background"
 msgstr ""
@@ -1258,7 +1262,7 @@ msgstr ""
 msgid "Chosen text"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:137
+#: admin/src/Modules/General/General_Module.php:138
 msgid "Classic (inside the theme)"
 msgstr ""
 
@@ -1442,7 +1446,7 @@ msgstr ""
 msgid "Confirm that you understand."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:162
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:150
 msgid "Confirm the number on registration"
 msgstr ""
 
@@ -1458,7 +1462,7 @@ msgstr ""
 msgid "Confirm your WhatsApp number to receive updates about your orders."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:153
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:140
 msgid "Confirm your WhatsApp number with the code we sent to it."
 msgstr ""
 
@@ -1474,7 +1478,7 @@ msgstr ""
 msgid "Content"
 msgstr ""
 
-#: admin/src/Modules/Google_Login/Google_Login_Module.php:230 app/src/customer/views/auth/LoginView.vue:124
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:230 app/src/customer/views/auth/LoginView.vue:140
 msgid "Continue with Google"
 msgstr ""
 
@@ -1571,7 +1575,7 @@ msgstr ""
 msgid "Create a vault protected by a password only you know, and the checkout fills in your card for you."
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:296
+#: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:312
 msgid "Create account"
 msgstr ""
 
@@ -1579,19 +1583,19 @@ msgstr ""
 msgid "Create accounts"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:252 app/src/customer/views/auth/LoginView.vue:356
+#: app/src/customer/views/auth/LoginView.vue:268 app/src/customer/views/auth/LoginView.vue:378
 msgid "Create an account"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:244
+#: admin/src/Modules/General/General_Module.php:245
 msgid "Create an account after checkout"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:253
+#: admin/src/Modules/General/General_Module.php:254
 msgid "Create an account during checkout"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:262
+#: admin/src/Modules/General/General_Module.php:263
 msgid "Create an account on the My Account page"
 msgstr ""
 
@@ -1607,7 +1611,7 @@ msgstr ""
 msgid "Create my card vault"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:281
+#: admin/src/Modules/General/General_Module.php:295
 msgid "Create the username from the e-mail address instead of asking for one."
 msgstr ""
 
@@ -1619,11 +1623,11 @@ msgstr ""
 msgid "Create your card vault"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:194
+#: admin/src/Modules/General/General_Module.php:195
 msgid "Creates an erasure request in Tools → Erase Personal Data. Nothing is deleted until you complete it."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:185
+#: admin/src/Modules/General/General_Module.php:186
 msgid "Creates an export request in Tools → Export Personal Data after the customer confirms by e-mail."
 msgstr ""
 
@@ -1700,7 +1704,7 @@ msgstr ""
 msgid "Customers see the vault only after this is on."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:176
+#: admin/src/Modules/General/General_Module.php:177
 msgid "Customers see where their account is signed in and can sign out of the other devices."
 msgstr ""
 
@@ -1708,7 +1712,7 @@ msgstr ""
 msgid "Customers sign in or create their account with their Google account, and link it in their account details. Needs an OAuth client from Google Cloud (APIs & Services → Credentials)."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:76
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:77
 msgid "Customers sign in with a code sent to their WhatsApp by Joinotify, without a password. Codes use the sender and the AUTHENTICATION template set in Joinotify (Integrations → OTP Login)."
 msgstr ""
 
@@ -1829,7 +1833,7 @@ msgstr ""
 msgid "Delete cards and reset"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:203
+#: admin/src/Modules/General/General_Module.php:204
 msgid "Delete data on uninstall"
 msgstr ""
 
@@ -1897,7 +1901,7 @@ msgstr ""
 msgid "Dismiss"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:95
+#: admin/src/Modules/General/General_Module.php:96
 msgid "Display"
 msgstr ""
 
@@ -1917,7 +1921,7 @@ msgstr ""
 msgid "Dividers"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:156
+#: admin/src/Modules/General/General_Module.php:277
 msgid "Do not ask"
 msgstr ""
 
@@ -1925,7 +1929,7 @@ msgstr ""
 msgid "Domain"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:355
+#: app/src/customer/views/auth/LoginView.vue:377
 msgid "Don't have an account?"
 msgstr ""
 
@@ -2018,11 +2022,11 @@ msgstr ""
 msgid "Elementor"
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:313 app/src/customer/views/AccountView.vue:412 app/src/customer/views/auth/LoginView.vue:310
+#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:313 app/src/customer/views/AccountView.vue:412 app/src/customer/views/auth/LoginView.vue:326
 msgid "Email address"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:143
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:144
 msgid "Email and password"
 msgstr ""
 
@@ -2128,7 +2132,7 @@ msgstr ""
 msgid "Enter a valid email address."
 msgstr ""
 
-#: admin/src/Customer/Account_Service.php:120 app/src/customer/views/AccountView.vue:117
+#: admin/src/Auth/Registration_Phone.php:93 admin/src/Customer/Account_Service.php:120 app/src/customer/views/AccountView.vue:117 app/src/customer/views/auth/LoginView.vue:81
 msgid "Enter a valid phone number, with the country code."
 msgstr ""
 
@@ -2136,7 +2140,7 @@ msgstr ""
 msgid "Enter a valid URL, including https://."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:137 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:914 app/src/customer/components/WhatsappNumberCard.vue:55 app/src/customer/views/auth/LoginView.vue:176
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:923 app/src/customer/components/WhatsappNumberCard.vue:55 app/src/customer/views/auth/LoginView.vue:75
 msgid "Enter a valid WhatsApp number."
 msgstr ""
 
@@ -2185,7 +2189,11 @@ msgstr ""
 msgid "Enter your account password."
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:85
+#: admin/src/Auth/Registration_Phone.php:91 app/src/customer/views/auth/LoginView.vue:80
+msgid "Enter your phone number."
+msgstr ""
+
+#: app/src/customer/views/auth/LoginView.vue:101
 msgid "Enter your username or email and your password."
 msgstr ""
 
@@ -2193,7 +2201,7 @@ msgstr ""
 msgid "Enter your vault password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:129 app/src/customer/views/auth/LoginView.vue:173
+#: app/src/customer/views/auth/LoginView.vue:74
 msgid "Enter your WhatsApp number."
 msgstr ""
 
@@ -2353,7 +2361,7 @@ msgstr ""
 msgid "First name"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:137
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:138
 msgid "First sign in option"
 msgstr ""
 
@@ -2423,7 +2431,7 @@ msgstr ""
 msgid "From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details."
 msgstr ""
 
-#: admin/src/Appearance/Layout_Schema.php:233 admin/src/Modules/General/General_Module.php:147
+#: admin/src/Appearance/Layout_Schema.php:233 admin/src/Modules/General/General_Module.php:148
 msgid "Full width"
 msgstr ""
 
@@ -2431,11 +2439,11 @@ msgstr ""
 msgid "Fullscreen"
 msgstr ""
 
-#: admin/src/Appearance/Layout_Schema.php:79 admin/src/Modules/Abstract_Module.php:134 admin/src/Modules/General/General_Module.php:49 app/src/admin/router/index.ts:19
+#: admin/src/Appearance/Layout_Schema.php:79 admin/src/Modules/Abstract_Module.php:134 admin/src/Modules/General/General_Module.php:50 app/src/admin/router/index.ts:19
 msgid "General"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:280
+#: admin/src/Modules/General/General_Module.php:294
 msgid "Generate the username"
 msgstr ""
 
@@ -2539,7 +2547,7 @@ msgstr ""
 msgid "Group titles"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:226
+#: admin/src/Modules/General/General_Module.php:227
 msgid "Guest checkout"
 msgstr ""
 
@@ -2611,7 +2619,7 @@ msgstr ""
 msgid "How the customer panel looks and what it offers."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:60
+#: admin/src/Modules/General/General_Module.php:61
 msgid "How the customer panel replaces the My Account page."
 msgstr ""
 
@@ -2732,7 +2740,7 @@ msgstr ""
 msgid "In Classic mode the sign-in form sits in a card inside your theme. The layout and the image below apply in Canvas mode."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:148
+#: admin/src/Modules/General/General_Module.php:149
 msgid "In Classic mode, let the panel use the full width of the page instead of the theme content column."
 msgstr ""
 
@@ -2848,7 +2856,7 @@ msgstr ""
 msgid "Items"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:104
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:105
 msgid "Joinotify is active but cannot send codes yet. Connect your Joinotify account and choose the sender and the AUTHENTICATION template in Joinotify (Integrations → OTP Login)."
 msgstr ""
 
@@ -2928,19 +2936,19 @@ msgstr ""
 msgid "Left sidebar"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:254
+#: admin/src/Modules/General/General_Module.php:255
 msgid "Let customers create an account while they place the order."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:227
+#: admin/src/Modules/General/General_Module.php:228
 msgid "Let customers place orders without an account."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:184
+#: admin/src/Modules/General/General_Module.php:185
 msgid "Let customers request a copy of their data"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:193
+#: admin/src/Modules/General/General_Module.php:194
 msgid "Let customers request the deletion of their data"
 msgstr ""
 
@@ -3100,7 +3108,7 @@ msgstr ""
 msgid "Lock after (minutes)"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:252 app/src/customer/views/auth/LoginView.vue:284 app/src/customer/views/auth/LoginView.vue:360
+#: app/src/customer/views/auth/LoginView.vue:268 app/src/customer/views/auth/LoginView.vue:300 app/src/customer/views/auth/LoginView.vue:382
 msgid "Log in"
 msgstr ""
 
@@ -3124,7 +3132,7 @@ msgstr ""
 msgid "Lost password"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:282 app/src/customer/views/auth/LostPasswordView.vue:70
+#: app/src/customer/views/auth/LoginView.vue:298 app/src/customer/views/auth/LostPasswordView.vue:70
 msgid "Lost your password?"
 msgstr ""
 
@@ -3252,7 +3260,7 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:747
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:756
 msgid "More than one account uses this number. Please sign in with your email and password."
 msgstr ""
 
@@ -3376,7 +3384,7 @@ msgstr ""
 msgid "Never expires"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:272
+#: admin/src/Modules/General/General_Module.php:286
 msgid "New customers get an e-mail to choose their password instead of typing one on the form."
 msgstr ""
 
@@ -3630,7 +3638,7 @@ msgstr ""
 msgid "Notification"
 msgstr ""
 
-#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:95 app/src/customer/components/shell/NotificationBell.vue:105 app/src/shared/ui/AgToastStack.vue:101
+#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:158 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:95 app/src/customer/components/shell/NotificationBell.vue:105 app/src/shared/ui/AgToastStack.vue:101
 msgid "Notifications"
 msgstr ""
 
@@ -3640,7 +3648,7 @@ msgid_plural "Notifications: %d unread"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/src/Modules/General/General_Module.php:245
+#: admin/src/Modules/General/General_Module.php:246
 msgid "Offer guests an account on the order confirmation page. Needs guest checkout and the Checkout block."
 msgstr ""
 
@@ -3716,7 +3724,7 @@ msgstr ""
 msgid "Option B"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:155 app/src/admin/pages/IconsPage.vue:86
+#: admin/src/Modules/General/General_Module.php:276 app/src/admin/pages/IconsPage.vue:86
 msgid "Optional"
 msgstr ""
 
@@ -3728,7 +3736,7 @@ msgstr ""
 msgid "Optional short text next to the tab, such as “New”."
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:242 app/src/customer/views/auth/LoginView.vue:266 app/src/customer/views/auth/LoginView.vue:341
+#: app/src/admin/pages/ComponentCatalogPage.vue:242 app/src/customer/views/auth/LoginView.vue:282 app/src/customer/views/auth/LoginView.vue:363
 msgid "or"
 msgstr ""
 
@@ -3910,11 +3918,11 @@ msgstr ""
 msgid "Paid orders in the last 12 months"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:99
+#: admin/src/Modules/General/General_Module.php:100
 msgid "Panel features"
 msgstr ""
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:352 app/src/customer/views/auth/LoginView.vue:277 app/src/customer/views/auth/LoginView.vue:322
+#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:352 app/src/customer/views/auth/LoginView.vue:293 app/src/customer/views/auth/LoginView.vue:344
 msgid "Password"
 msgstr ""
 
@@ -4008,7 +4016,7 @@ msgstr ""
 msgid "Personal"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:111
+#: admin/src/Modules/General/General_Module.php:112
 msgid "Personal data"
 msgstr ""
 
@@ -4016,8 +4024,12 @@ msgstr ""
 msgid "Personal information"
 msgstr ""
 
-#: admin/src/Customer/Phone.php:120 app/src/admin/pages/AppearancePage.vue:208 app/src/customer/views/AccountView.vue:250 app/src/customer/views/AccountView.vue:314 app/src/customer/views/AccountView.vue:415
+#: admin/src/Customer/Phone.php:120 app/src/admin/pages/AppearancePage.vue:208 app/src/customer/views/AccountView.vue:250 app/src/customer/views/AccountView.vue:314 app/src/customer/views/AccountView.vue:415 app/src/customer/views/auth/LoginView.vue:78
 msgid "Phone"
+msgstr ""
+
+#: admin/src/Modules/General/General_Module.php:271
+msgid "Phone on registration"
 msgstr ""
 
 #: admin/src/Tools/Tools_Service.php:180
@@ -4064,7 +4076,7 @@ msgstr ""
 msgid "Please enter your current password."
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:348
+#: admin/src/Auth/Auth_Service.php:359
 msgid "Please enter your password."
 msgstr ""
 
@@ -4140,7 +4152,7 @@ msgstr ""
 msgid "privacy policy"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:334
+#: app/src/customer/views/auth/LoginView.vue:356
 msgid "Privacy policy"
 msgstr ""
 
@@ -4244,7 +4256,7 @@ msgstr ""
 msgid "Recent orders shown"
 msgstr ""
 
-#: admin/src/Modules/Avatar/Avatar_Module.php:103 admin/src/Modules/General/General_Module.php:140
+#: admin/src/Modules/Avatar/Avatar_Module.php:103 admin/src/Modules/General/General_Module.php:141
 msgid "Recommended"
 msgstr ""
 
@@ -4268,19 +4280,19 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:337
+#: app/src/customer/views/auth/LoginView.vue:359
 msgid "Register"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:73
+#: app/src/customer/views/auth/LoginView.vue:89
 msgid "Register to follow your orders and check out faster."
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:152 admin/src/Auth/Auth_Service.php:189
+#: admin/src/Auth/Auth_Service.php:163 admin/src/Auth/Auth_Service.php:200
 msgid "Registration is not available."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:316
+#: admin/src/Modules/General/General_Module.php:330
 msgid "Registration privacy policy"
 msgstr ""
 
@@ -4292,7 +4304,7 @@ msgstr ""
 msgid "Related subscriptions"
 msgstr ""
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:93 app/src/customer/views/auth/LoginView.vue:281
+#: app/src/customer/components/auth/WhatsappLogin.vue:93 app/src/customer/views/auth/LoginView.vue:297
 msgid "Remember me"
 msgstr ""
 
@@ -4300,11 +4312,11 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:298
+#: admin/src/Modules/General/General_Module.php:312
 msgid "Remove access to downloads on request"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:204
+#: admin/src/Modules/General/General_Module.php:205
 msgid "Remove every Account Genius setting, tab and uploaded icon when the plugin is deleted."
 msgstr ""
 
@@ -4312,7 +4324,7 @@ msgstr ""
 msgid "Remove item"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:289
+#: admin/src/Modules/General/General_Module.php:303
 msgid "Remove personal data from orders on request"
 msgstr ""
 
@@ -4344,7 +4356,7 @@ msgstr ""
 msgid "Rename card"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:131
+#: admin/src/Modules/General/General_Module.php:132
 msgid "Render mode"
 msgstr ""
 
@@ -4410,7 +4422,7 @@ msgstr ""
 msgid "Request the deletion of your data?"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:154
+#: admin/src/Modules/General/General_Module.php:275
 msgid "Required"
 msgstr ""
 
@@ -4608,7 +4620,7 @@ msgstr ""
 msgid "Scrolling tabs"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:166 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:109 app/src/shared/ui/AgCommandPalette.vue:124
+#: admin/src/Modules/General/General_Module.php:167 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:109 app/src/shared/ui/AgCommandPalette.vue:124
 msgid "Search"
 msgstr ""
 
@@ -4689,11 +4701,11 @@ msgstr ""
 msgid "Selected %s"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:163
-msgid "Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile."
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:151
+msgid "Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile. Whether the registration asks for the number is set in Settings → General (Phone on registration)."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:271
+#: admin/src/Modules/General/General_Module.php:285
 msgid "Send a password setup link"
 msgstr ""
 
@@ -4781,7 +4793,7 @@ msgstr ""
 msgid "Show a notice with the number of products to review at the top of the dashboard."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:236
+#: admin/src/Modules/General/General_Module.php:237
 msgid "Show a reminder on the checkout so returning customers can sign in."
 msgstr ""
 
@@ -4809,7 +4821,7 @@ msgstr ""
 msgid "Show password"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:175
+#: admin/src/Modules/General/General_Module.php:176
 msgid "Show signed-in devices"
 msgstr ""
 
@@ -4849,11 +4861,11 @@ msgstr ""
 msgid "Showing the latest %1$d of %2$d orders."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:327
+#: admin/src/Modules/General/General_Module.php:341
 msgid "Shown on the checkout. [privacy_policy] becomes a link to the privacy policy page."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:317
+#: admin/src/Modules/General/General_Module.php:331
 msgid "Shown on the registration forms. [privacy_policy] becomes a link to the privacy policy page."
 msgstr ""
 
@@ -4861,7 +4873,7 @@ msgstr ""
 msgid "Shown while the key is only in the database. Add it above \"That's all, stop editing!\"."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:263
+#: admin/src/Modules/General/General_Module.php:264
 msgid "Shows the registration form next to the sign-in form of the customer panel."
 msgstr ""
 
@@ -4901,7 +4913,7 @@ msgstr ""
 msgid "Sign in and accounts"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:235
+#: admin/src/Modules/General/General_Module.php:236
 msgid "Sign in during checkout"
 msgstr ""
 
@@ -4929,16 +4941,16 @@ msgstr ""
 msgid "Sign in with Google was canceled."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:65 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:196 app/src/customer/views/auth/LoginView.vue:286
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:66 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:184 app/src/customer/views/auth/LoginView.vue:302
 msgid "Sign in with WhatsApp"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:110
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:111
 msgid "Sign in with WhatsApp depends on the Joinotify plugin and an active Joinotify account: Joinotify sends the codes to your customers."
 msgstr ""
 
 #. translators: %d: number of digits of the code
-#: app/src/customer/views/auth/LoginView.vue:82
+#: app/src/customer/views/auth/LoginView.vue:98
 msgid "Sign in with your WhatsApp: we send you a %d-digit code."
 msgstr ""
 
@@ -4954,7 +4966,7 @@ msgstr ""
 msgid "Sign out of other devices?"
 msgstr ""
 
-#: admin/src/Modules/Google_Login/Google_Login_Module.php:231 app/src/customer/views/auth/LoginView.vue:124
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:231 app/src/customer/views/auth/LoginView.vue:140
 msgid "Sign up with Google"
 msgstr ""
 
@@ -4994,7 +5006,7 @@ msgstr ""
 msgid "Signed-in devices"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:903
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:912
 msgid "Signing in with WhatsApp is not available right now. Please sign in with your email and password."
 msgstr ""
 
@@ -5268,7 +5280,7 @@ msgstr ""
 msgid "Tabs that use it will show a placeholder icon."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:158
+#: admin/src/Modules/General/General_Module.php:159
 msgid "Tell customers when an order changes status or the store adds a note to it (the bell in the top bar)."
 msgstr ""
 
@@ -5585,7 +5597,7 @@ msgstr ""
 msgid "This account cannot sign in with Google. Please use your email and password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:762
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:771
 msgid "This account cannot sign in with WhatsApp. Please use your email and password."
 msgstr ""
 
@@ -5605,7 +5617,7 @@ msgstr ""
 msgid "This card has expired."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:631
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:640
 msgid "This code is wrong or has expired. Check the message or ask for a new code."
 msgstr ""
 
@@ -5649,7 +5661,7 @@ msgstr ""
 msgid "This page does not exist in your account."
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:344 app/src/customer/views/auth/LostPasswordView.vue:77
+#: admin/src/Auth/Auth_Service.php:355 app/src/customer/views/auth/LostPasswordView.vue:77
 msgid "This password reset link is invalid or has expired. Request a new one."
 msgstr ""
 
@@ -5717,7 +5729,7 @@ msgstr ""
 msgid "To review"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:319
+#: app/src/customer/views/auth/LoginView.vue:73
 msgid "To sign in with a code and receive updates about your orders."
 msgstr ""
 
@@ -5725,7 +5737,7 @@ msgstr ""
 msgid "Toasts"
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:76 admin/src/Auth/Auth_Service.php:310 admin/src/Modules/Google_Login/Google_Login_Service.php:692 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:940 admin/src/Rest/Middleware/Rate_Limit.php:42
+#: admin/src/Auth/Auth_Service.php:87 admin/src/Auth/Auth_Service.php:321 admin/src/Modules/Google_Login/Google_Login_Service.php:692 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:949 admin/src/Rest/Middleware/Rate_Limit.php:42
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr ""
 
@@ -6048,11 +6060,11 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:306
+#: app/src/customer/views/auth/LoginView.vue:322
 msgid "Username"
 msgstr ""
 
-#: admin/src/Auth/Auth_Service.php:86
+#: admin/src/Auth/Auth_Service.php:97
 msgid "Username is required."
 msgstr ""
 
@@ -6060,7 +6072,7 @@ msgstr ""
 msgid "Username or email"
 msgstr ""
 
-#: app/src/customer/views/auth/LoginView.vue:274
+#: app/src/customer/views/auth/LoginView.vue:290
 msgid "Username or email address"
 msgstr ""
 
@@ -6217,15 +6229,15 @@ msgstr ""
 msgid "We are preparing your order."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:748
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:757
 msgid "We could not find an account with this WhatsApp number. Check the number or sign in with your email and password."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:427 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:461
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:436 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:470
 msgid "We could not send the code to your WhatsApp right now. Please try again in a moment."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:397
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:406
 msgid "We could not send the code to your WhatsApp right now. Please try again or sign in with your email and password."
 msgstr ""
 
@@ -6241,7 +6253,7 @@ msgstr ""
 msgid "We e-mail you a link to confirm. After the store completes the request, your personal data is erased and cannot be recovered."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:588
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:597
 msgid "We just sent you a code. Please wait a moment before asking for another one."
 msgstr ""
 
@@ -6281,7 +6293,7 @@ msgstr ""
 msgid "Welcome!"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:104
+#: admin/src/Modules/General/General_Module.php:105
 msgid "What customers can do from their profile."
 msgstr ""
 
@@ -6297,7 +6309,7 @@ msgstr ""
 msgid "What guests see on My Account: sign in, registration and password recovery."
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:138
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:139
 msgid "What the sign in screen shows first. The other option stays one click away."
 msgstr ""
 
@@ -6305,27 +6317,23 @@ msgstr ""
 msgid "What to reset"
 msgstr ""
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:71 app/src/customer/components/WhatsappNumberCard.vue:82 app/src/customer/components/WhatsappNumberCard.vue:110 app/src/customer/views/auth/LoginView.vue:319
+#: app/src/customer/components/auth/WhatsappLogin.vue:71 app/src/customer/components/WhatsappNumberCard.vue:82 app/src/customer/components/WhatsappNumberCard.vue:110 app/src/customer/views/auth/LoginView.vue:72
 msgid "WhatsApp"
 msgstr ""
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:142
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:143
 msgid "WhatsApp code"
-msgstr ""
-
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:149
-msgid "WhatsApp on registration"
 msgstr ""
 
 #: admin/src/Modules/Card_Vault/Card_Vault_Module.php:250
 msgid "When a card is saved, the vault password changes, the vault is reset or locked after wrong passwords. The panel notifications always show these."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:290
+#: admin/src/Modules/General/General_Module.php:304
 msgid "When an erasure request is completed, orders lose the customer's personal data."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:299
+#: admin/src/Modules/General/General_Module.php:313
 msgid "When an erasure request is completed, the customer's download permissions and logs are removed."
 msgstr ""
 
@@ -6337,7 +6345,7 @@ msgstr ""
 msgid "When to ask"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:96
+#: admin/src/Modules/General/General_Module.php:97
 msgid "Where and how the customer panel appears."
 msgstr ""
 
@@ -6377,11 +6385,11 @@ msgstr ""
 msgid "WooCommerce"
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:108
+#: admin/src/Modules/General/General_Module.php:109
 msgid "WooCommerce settings (WooCommerce → Settings → Accounts & Privacy), edited here too."
 msgstr ""
 
-#: admin/src/Modules/General/General_Module.php:112
+#: admin/src/Modules/General/General_Module.php:113
 msgid "WooCommerce settings for erasure requests and privacy policy texts. Data retention stays in WooCommerce → Settings → Accounts & Privacy."
 msgstr ""
 
@@ -6667,12 +6675,12 @@ msgid "Your password has been reset successfully."
 msgstr ""
 
 #. translators: %s: [privacy_policy] placeholder, replaced by a link to the privacy policy page.
-#: admin/src/Modules/General/General_Module.php:329
+#: admin/src/Modules/General/General_Module.php:343
 msgid "Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our %s."
 msgstr ""
 
 #. translators: %s: [privacy_policy] placeholder, replaced by a link to the privacy policy page.
-#: admin/src/Modules/General/General_Module.php:319
+#: admin/src/Modules/General/General_Module.php:333
 msgid "Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s."
 msgstr ""
 
