@@ -9,16 +9,20 @@ import { useNavigation } from '../../composables/useNavigation';
 import { useSession } from '../../stores/session';
 
 /**
- * Tab bar of the Canvas dashboard on phones (app layout): the first four screens of the navigation
- * and "More", which opens the sheet with everything else. Entries with a submenu, external links and
- * "Log out" stay in the sheet: the merchant's menu order decides the tabs. Tapping the current tab
- * scrolls its screen back to the top. It hides while a field has
- * the keyboard. Height: 4rem, its 1px border and the home indicator (safe area); CanvasAppLayout
- * pads its column by as much.
+ * Tab bar of phones: the first four screens of the navigation and "More", which opens the sheet with
+ * everything else. Entries with a submenu, external links and "Log out" stay in the sheet: the
+ * merchant's menu order decides the tabs. Tapping the current tab scrolls its screen back to the top;
+ * the bar hides while a field has the keyboard.
+ *
+ * - Canvas dashboard: fixed to the bottom edge (4rem, its 1px border and the home indicator; the
+ *   layout pads its column by as much).
+ * - `floating` (Classic, simple Canvas): a rounded bar at the end of the panel that sticks to the
+ *   bottom of the screen while the panel scrolls (sticky, not fixed), so it rests above the theme's
+ *   footer instead of covering it.
  */
 const MAX_TABS = 4;
 
-defineProps<{ moreOpen: boolean }>();
+defineProps<{ moreOpen: boolean; floating?: boolean }>();
 
 defineEmits<{ more: [] }>();
 
@@ -53,18 +57,28 @@ const pillClass = 'ag:relative ag:flex ag:h-8 ag:w-14 ag:items-center ag:justify
 </script>
 
 <template>
-  <!-- Fixed: in the portal of the mount point, outside the container that would trap it. -->
-  <Teleport defer to="[data-ag-portal]">
+  <!-- Fixed: in the portal of the mount point, outside the container that would trap it. Floating:
+       in place, at the end of the panel. -->
+  <Teleport defer to="[data-ag-portal]" :disabled="floating">
     <nav
       :aria-label="__('Account')"
-      :class="[
-        'ag:fixed ag:inset-x-0 ag:bottom-0 ag:z-[9990] ag:border-t ag:border-(--ag-topbar-border) ag:bg-(--ag-nav-bg) ag:pb-[env(safe-area-inset-bottom)] ag:pl-[env(safe-area-inset-left)] ag:pr-[env(safe-area-inset-right)]',
-        'ag:transition-transform ag:duration-(--ag-duration)',
-        typing ? 'ag:pointer-events-none ag:translate-y-full' : '',
-      ]"
+      :class="
+        floating
+          ? [
+              'ag:sticky ag:bottom-[calc(0.5rem+env(safe-area-inset-bottom))] ag:z-[9990] ag:mt-4 ag:overflow-hidden ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:shadow-(--ag-dropdown-shadow)',
+              'ag:transition-opacity ag:duration-(--ag-duration)',
+              typing ? 'ag:invisible ag:opacity-0' : '',
+            ]
+          : [
+              'ag:fixed ag:inset-x-0 ag:bottom-0 ag:z-[9990] ag:border-t ag:border-(--ag-topbar-border) ag:bg-(--ag-nav-bg) ag:pb-[env(safe-area-inset-bottom)] ag:pl-[env(safe-area-inset-left)] ag:pr-[env(safe-area-inset-right)]',
+              'ag:transition-transform ag:duration-(--ag-duration)',
+              typing ? 'ag:pointer-events-none ag:translate-y-full' : '',
+            ]
+      "
       :aria-hidden="typing ? 'true' : undefined"
       :inert="typing || undefined"
       data-ag-component="tab-bar"
+      :data-ag-variant="floating ? 'floating' : undefined"
     >
       <ul class="ag:flex">
         <li v-for="item in tabs" :key="item.id" class="ag:min-w-0 ag:flex-1">

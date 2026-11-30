@@ -1,22 +1,33 @@
 <script setup lang="ts">
-import { computed } from 'vue';
-import { RouterView } from 'vue-router';
+import { computed, ref, watch } from 'vue';
+import { RouterView, useRoute } from 'vue-router';
 import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
 import AgUserCard from '@/shared/ui/AgUserCard.vue';
 import AnnouncementBanner from './AnnouncementBanner.vue';
 import MobileNav from './MobileNav.vue';
+import AppTabBar from './shell/AppTabBar.vue';
+import MoreSheet from './shell/MoreSheet.vue';
 import { __ } from '@/shared/i18n';
 import { useNavigation } from '../composables/useNavigation';
 import { usePageTrail } from '../composables/usePageTrail';
+import { FLOATING_TAB_BAR_HEIGHT, useBottomBarOffset, useTabBar } from '../composables/useTabBar';
 import { useSession } from '../stores/session';
 
 /**
  * Navigation + content, arranged by the layout options: sidebar on the left or right, or tabs on top.
+ * Phones with `mobile_nav: bottom_bar` get a floating tab bar at the end.
  */
 const session = useSession();
 const { tree, activeId } = useNavigation();
 
 usePageTrail();
+
+const route = useRoute();
+const { visible: tabBar } = useTabBar();
+const moreOpen = ref(false);
+const bottomBar = useBottomBarOffset(tabBar, FLOATING_TAB_BAR_HEIGHT);
+
+watch(() => route.fullPath, () => (moreOpen.value = false));
 
 const position = computed(() => session.layout.nav_position);
 const variant = computed(() => (session.layout.nav_style === 'divided' ? 'list' : session.layout.nav_style));
@@ -37,7 +48,8 @@ const grid = computed(() => {
 
 <template>
   <div
-    :class="['ag:grid ag:gap-6', grid, session.layout.mobile_nav === 'bottom_bar' ? 'ag:pb-20 ag:@3xl:pb-0' : '']"
+    :class="['ag:grid ag:gap-6', grid]"
+    :style="{ '--ag-bottom-bar': bottomBar }"
     data-ag-component="panel-shell"
   >
     <aside
@@ -71,5 +83,10 @@ const grid = computed(() => {
       <AnnouncementBanner />
       <RouterView />
     </main>
+
+    <template v-if="tabBar">
+      <AppTabBar floating :more-open="moreOpen" @more="moreOpen = true" />
+      <MoreSheet v-model:open="moreOpen" />
+    </template>
   </div>
 </template>

@@ -34,15 +34,8 @@ const layout = computed(() => {
 // Canvas owns the document: the phone's browser bar takes the panel's top color.
 useThemeColor(() => session.mode === 'canvas', layout);
 
-/** Bottom toasts clear the phone bottom bar (Classic, simple Canvas) or tab bar (Canvas dashboard). */
-const tabBar = useTabBar();
-const raised = computed(() => {
-  if (!session.user) {
-    return false;
-  }
-
-  return session.mode === 'canvas' && session.layout.canvas_shell !== 'simple' ? tabBar.enabled.value : session.layout.mobile_nav === 'bottom_bar';
-});
+/** Bottom toasts clear the phone tab bar. */
+const raised = useTabBar().enabled;
 
 watchEffect(() => setToastTimeout(Number(session.layout.toast_duration ?? 5000)));
 

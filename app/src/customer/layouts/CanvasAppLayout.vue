@@ -9,10 +9,9 @@ import AnnouncementBanner from '../components/AnnouncementBanner.vue';
 import AppTabBar from '../components/shell/AppTabBar.vue';
 import MoreSheet from '../components/shell/MoreSheet.vue';
 import { useMediaQuery } from '@/shared/composables/useMediaQuery';
-import { useTypingFocus } from '@/shared/composables/useTypingFocus';
 import { __ } from '@/shared/i18n';
 import { usePageTrail } from '../composables/usePageTrail';
-import { useTabBar } from '../composables/useTabBar';
+import { useBottomBarOffset, useTabBar } from '../composables/useTabBar';
 import { useViewTransitions } from '../composables/useViewTransitions';
 import { useSession } from '../stores/session';
 
@@ -47,12 +46,8 @@ const drawerOpen = ref(false);
 const moreOpen = ref(false);
 const { visible: tabBar } = useTabBar();
 
-/**
- * Height of the tab bar for what sticks to the bottom of the screen (AgActionBar): none while a field
- * has the keyboard, which hides the bar.
- */
-const typing = useTypingFocus();
-const bottomBar = computed(() => (tabBar.value && !typing.value ? 'calc(4rem + 1px + env(safe-area-inset-bottom))' : '0px'));
+// What sticks to the bottom of the screen (AgActionBar) clears the tab bar.
+const bottomBar = useBottomBarOffset(tabBar);
 
 // Phone app layout: screens cross-fade like an app's.
 useViewTransitions(tabBar);

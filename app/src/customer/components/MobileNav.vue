@@ -1,93 +1,97 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import { RouterLink, useRoute } from 'vue-router';
+import { computed, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgDrawer from '@/shared/ui/AgDrawer.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
 import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import MoreSheet from './shell/MoreSheet.vue';
+import NotificationBell from './shell/NotificationBell.vue';
+import SearchPalette from './shell/SearchPalette.vue';
+import { useMediaQuery } from '@/shared/composables/useMediaQuery';
 import { __ } from '@/shared/i18n';
 import { useNavigation } from '../composables/useNavigation';
+import { PHONE_QUERY, useTabBar } from '../composables/useTabBar';
 import { useSession } from '../stores/session';
 
 /**
- * Navigation on phones (Classic and the simple Canvas layout): a menu button with a drawer, a bottom
- * bar, or scrolling tabs. The Canvas dashboard has its own tab bar (shell/AppTabBar).
+ * Top of a narrow panel (Classic and the simple Canvas layout), in one compact card instead of a
+ * stack: on the left the menu button (the current screen; `mobile_nav: drawer`) or the customer, on
+ * the right the search and the notifications (`tools`, Classic cards). Below it, the scrolling tabs
+ * (`scroll`). The menu opens as a bottom sheet on phones and as a side drawer in a narrow theme column
+ * on a wider screen. With `bottom_bar` on a phone the shell's tab bar (shell/AppTabBar) navigates;
+ * wider, the menu button does.
  */
+const props = withDefaults(defineProps<{ tools?: boolean }>(), { tools: false });
 
 const session = useSession();
 const route = useRoute();
 const { tree, activeId, active } = useNavigation();
+const { visible: tabBar } = useTabBar();
+const phone = useMediaQuery(PHONE_QUERY);
 const open = ref(false);
 
-/**
- * The bottom bar is for phones (viewport); a narrow panel on a wide screen (a theme column) gets the
- * menu button instead.
- */
-const phoneQuery = window.matchMedia('(max-width: 767px)');
-const isPhone = ref(phoneQuery.matches);
-const onQuery = (event: MediaQueryListEvent) => (isPhone.value = event.matches);
-
-phoneQuery.addEventListener('change', onQuery);
-onBeforeUnmount(() => phoneQuery.removeEventListener('change', onQuery));
+const general = computed(() => session.settings('general') as { search?: boolean; notifications?: boolean });
+const search = computed(() => props.tools && general.value.search !== false);
+const notifications = computed(() => props.tools && general.value.notifications !== false);
+const user = computed(() => (session.layout.show_user_card ? session.user : null));
 
 const style = computed(() => {
-  return session.layout.mobile_nav === 'bottom_bar' && !isPhone.value ? 'drawer' : session.layout.mobile_nav;
+  const value = session.layout.mobile_nav;
+
+  if (value === 'bottom_bar') {
+    return tabBar.value ? 'bar' : 'drawer';
+  }
+
+  return value === 'scroll' ? 'scroll' : 'drawer';
 });
-/** The bottom bar shows four top-level items; the others live in the drawer behind "More". */
-const barItems = computed(() => tree.value.slice(0, 4));
+
+const header = computed(() => style.value === 'drawer' || Boolean(user.value) || search.value || notifications.value);
 
 watch(() => route.fullPath, () => (open.value = false));
 </script>
 
 <template>
-  <div class="ag:@3xl:hidden" data-ag-component="mobile-nav">
+  <div class="ag:flex ag:flex-col ag:gap-3 ag:@3xl:hidden" data-ag-component="mobile-nav">
+    <div v-if="header" class="ag:flex ag:min-h-14 ag:items-center ag:gap-2 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-2 ag:py-1.5">
+      <button
+        v-if="style === 'drawer'"
+        type="button"
+        class="ag:flex ag:min-h-11 ag:min-w-0 ag:flex-1 ag:items-center ag:gap-2 ag:rounded-(--ag-nav-item-radius) ag:px-2 ag:text-left ag:text-sm ag:font-medium ag:text-(--ag-nav-item-text) ag:transition-colors ag:active:bg-(--ag-nav-item-hover-bg) ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
+        :aria-expanded="open"
+        aria-haspopup="dialog"
+        data-ag-action="open-navigation"
+        @click="open = true"
+      >
+        <AgIcon :icon="active?.icon ?? 'menu'" :size="20" class="ag:shrink-0" />
+        <span class="ag:min-w-0 ag:truncate">
+          <span class="ag:sr-only">{{ __('Account menu') }}: </span>{{ active?.label ?? __('My account') }}
+        </span>
+        <AgIcon icon="chevron-down" :size="16" class="ag:ml-auto ag:shrink-0 ag:text-muted" />
+      </button>
+      <div v-else class="ag:min-w-0 ag:flex-1 ag:px-1">
+        <AgUserCard v-if="user" :name="user.display_name" :avatar="user.avatar" :size="36" />
+      </div>
+
+      <SearchPalette v-if="search" compact />
+      <NotificationBell v-if="notifications" />
+    </div>
+
     <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account')" />
 
-    <template v-else>
-      <div v-if="style === 'drawer'" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-3 ag:py-2">
-        <span class="ag:flex ag:min-w-0 ag:items-center ag:gap-2 ag:text-sm ag:font-medium ag:text-text">
-          <AgIcon v-if="active?.icon" :icon="active.icon" :size="20" />
-          <span class="ag:truncate">{{ active?.label ?? __('My account') }}</span>
-        </span>
-        <AgIconButton icon="menu" :label="__('Open the account menu')" @click="open = true" />
-      </div>
-
-      <!-- Bottom bar: fixed, in the portal of the mount point so tokens and the reset apply. -->
-      <Teleport v-else defer to="[data-ag-portal]">
-      <nav :aria-label="__('Account')" class="ag:fixed ag:inset-x-0 ag:bottom-0 ag:z-[9990] ag:border-t ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:pb-[env(safe-area-inset-bottom)]">
-        <ul class="ag:grid ag:grid-cols-5">
-          <li v-for="item in barItems" :key="item.id">
-            <component
-              :is="item.to ? RouterLink : 'a'"
-              v-bind="item.to ? { to: item.to } : { href: item.href }"
-              :class="['ag:flex ag:flex-col ag:items-center ag:gap-0.5 ag:px-1 ag:py-2 ag:text-[11px]', item.id === activeId ? 'ag:text-(--ag-nav-item-active-text)' : 'ag:text-(--ag-nav-item-text)']"
-              :aria-current="item.id === activeId ? 'page' : undefined"
-            >
-              <AgIcon :icon="item.icon ?? 'extension'" :size="22" />
-              <span class="ag:max-w-full ag:truncate">{{ item.label }}</span>
-            </component>
-          </li>
-          <li>
-            <button type="button" class="ag:flex ag:w-full ag:flex-col ag:items-center ag:gap-0.5 ag:px-1 ag:py-2 ag:text-[11px] ag:text-(--ag-nav-item-text)" @click="open = true">
-              <AgIcon icon="menu" :size="22" />
-              {{ __('More') }}
-            </button>
-          </li>
-        </ul>
-      </nav>
-      </Teleport>
-    </template>
-
-    <!-- Drawer (in the portal of the mount point, outside the container-query wrapper). -->
-    <AgDrawer v-model:open="open" :title="__('Account menu')" hide-header>
-      <div class="ag:flex ag:flex-col ag:gap-4 ag:p-4">
-        <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
-          <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
-          <AgIconButton icon="x" :label="__('Close')" @click="open = false" />
+    <!-- In the portal of the mount point, outside the container-query wrapper. -->
+    <template v-if="style === 'drawer'">
+      <MoreSheet v-if="phone" v-model:open="open" :title="__('Account menu')" />
+      <AgDrawer v-else v-model:open="open" :title="__('Account menu')" hide-header>
+        <div class="ag:flex ag:flex-col ag:gap-4 ag:p-4">
+          <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
+            <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
+            <AgIconButton icon="x" :label="__('Close')" @click="open = false" />
+          </div>
+          <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
         </div>
-        <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
-      </div>
-    </AgDrawer>
+      </AgDrawer>
+    </template>
   </div>
 </template>
