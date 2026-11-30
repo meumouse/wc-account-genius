@@ -8,6 +8,7 @@ import GuestLayout from './layouts/GuestLayout.vue';
 import AgToastStack from '@/shared/ui/AgToastStack.vue';
 import { setToastTimeout, useToasts } from '@/shared/composables/useToasts';
 import { useSession } from './stores/session';
+import { useTabBar } from './composables/useTabBar';
 import { useThemeColor } from './composables/useThemeColor';
 
 const session = useSession();
@@ -33,8 +34,15 @@ const layout = computed(() => {
 // Canvas owns the document: the phone's browser bar takes the panel's top color.
 useThemeColor(() => session.mode === 'canvas', layout);
 
-/** Bottom toasts clear the phone bottom bar while it shows. */
-const raised = computed(() => Boolean(session.user) && session.layout.mobile_nav === 'bottom_bar');
+/** Bottom toasts clear the phone bottom bar (Classic, simple Canvas) or tab bar (Canvas dashboard). */
+const tabBar = useTabBar();
+const raised = computed(() => {
+  if (!session.user) {
+    return false;
+  }
+
+  return session.mode === 'canvas' && session.layout.canvas_shell !== 'simple' ? tabBar.enabled.value : session.layout.mobile_nav === 'bottom_bar';
+});
 
 watchEffect(() => setToastTimeout(Number(session.layout.toast_duration ?? 5000)));
 

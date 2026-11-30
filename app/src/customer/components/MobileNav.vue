@@ -11,10 +11,9 @@ import { useNavigation } from '../composables/useNavigation';
 import { useSession } from '../stores/session';
 
 /**
- * Navigation on phones: a menu button with a drawer, a bottom bar, or scrolling tabs. `barOnly` (Canvas
- * dashboard, whose top bar already opens the navigation) renders the bottom bar alone.
+ * Navigation on phones (Classic and the simple Canvas layout): a menu button with a drawer, a bottom
+ * bar, or scrolling tabs. The Canvas dashboard has its own tab bar (shell/AppTabBar).
  */
-const props = withDefaults(defineProps<{ barOnly?: boolean }>(), { barOnly: false });
 
 const session = useSession();
 const route = useRoute();
@@ -33,10 +32,6 @@ phoneQuery.addEventListener('change', onQuery);
 onBeforeUnmount(() => phoneQuery.removeEventListener('change', onQuery));
 
 const style = computed(() => {
-  if (props.barOnly) {
-    return isPhone.value ? 'bottom_bar' : 'none';
-  }
-
   return session.layout.mobile_nav === 'bottom_bar' && !isPhone.value ? 'drawer' : session.layout.mobile_nav;
 });
 /** The bottom bar shows four top-level items; the others live in the drawer behind "More". */
@@ -46,10 +41,10 @@ watch(() => route.fullPath, () => (open.value = false));
 </script>
 
 <template>
-  <div :class="barOnly ? 'ag:contents' : 'ag:@3xl:hidden'" data-ag-component="mobile-nav">
+  <div class="ag:@3xl:hidden" data-ag-component="mobile-nav">
     <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account')" />
 
-    <template v-else-if="style !== 'none'">
+    <template v-else>
       <div v-if="style === 'drawer'" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:px-3 ag:py-2">
         <span class="ag:flex ag:min-w-0 ag:items-center ag:gap-2 ag:text-sm ag:font-medium ag:text-text">
           <AgIcon v-if="active?.icon" :icon="active.icon" :size="20" />

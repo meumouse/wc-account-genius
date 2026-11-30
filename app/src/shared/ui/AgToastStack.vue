@@ -26,7 +26,7 @@ const { toasts, dismiss } = useToasts();
 const top = 'ag:top-[calc(var(--wp-admin--admin-bar--height,0px)_+_1rem)]';
 
 const placement = computed(() => {
-  const bottom = props.raised ? 'ag:bottom-20 ag:md:bottom-4' : 'ag:bottom-4';
+  const bottom = props.raised ? 'ag:bottom-[calc(5.5rem+env(safe-area-inset-bottom))] ag:md:bottom-4' : 'ag:bottom-4';
 
   return {
     'top-right': `${top} ag:right-4`,

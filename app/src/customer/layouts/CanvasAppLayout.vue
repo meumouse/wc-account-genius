@@ -5,16 +5,19 @@ import AgDrawer from '@/shared/ui/AgDrawer.vue';
 import AppSidebar from '../components/shell/AppSidebar.vue';
 import AppTopbar from '../components/shell/AppTopbar.vue';
 import AnnouncementBanner from '../components/AnnouncementBanner.vue';
-import MobileNav from '../components/MobileNav.vue';
+import AppTabBar from '../components/shell/AppTabBar.vue';
+import MoreSheet from '../components/shell/MoreSheet.vue';
 import { useMediaQuery } from '@/shared/composables/useMediaQuery';
 import { __ } from '@/shared/i18n';
 import { usePageTrail } from '../composables/usePageTrail';
+import { useTabBar } from '../composables/useTabBar';
 import { useSession } from '../stores/session';
 
 /**
  * Canvas mode, dashboard layout: a sidebar (expanded, or a rail of icons that widens on hover) next to
  * a sticky top bar and the content. Below 1024px the sidebar becomes a drawer opened from the top bar;
- * between 1024px and 1280px it starts as a rail unless the customer chose otherwise.
+ * between 1024px and 1280px it starts as a rail unless the customer chose otherwise. On phones the
+ * app layout (`canvas_mobile_nav`) swaps the drawer for a tab bar and a "More" sheet.
  */
 const STORAGE_KEY = 'ag-sidebar-collapsed';
 
@@ -38,10 +41,18 @@ function storedCollapsed(): boolean | null {
 
 const collapsed = ref(storedCollapsed() ?? (session.layout.sidebar_default === 'collapsed' || !wide.value));
 const drawerOpen = ref(false);
+const moreOpen = ref(false);
+const { visible: tabBar } = useTabBar();
 
-const navigationOpen = computed(() => (large.value ? !collapsed.value : drawerOpen.value));
+const navigationOpen = computed(() => (large.value ? !collapsed.value : tabBar.value ? moreOpen.value : drawerOpen.value));
 
 function toggleNavigation(): void {
+  if (tabBar.value) {
+    moreOpen.value = !moreOpen.value;
+
+    return;
+  }
+
   if (!large.value) {
     drawerOpen.value = !drawerOpen.value;
 
@@ -57,10 +68,15 @@ function toggleNavigation(): void {
   }
 }
 
-watch(() => route.fullPath, () => (drawerOpen.value = false));
+watch(
+  () => route.fullPath,
+  () => {
+    drawerOpen.value = false;
+    moreOpen.value = false;
+  },
+);
 watch(large, (value) => value && (drawerOpen.value = false));
-
-const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
+watch(tabBar, (value) => (value ? (drawerOpen.value = false) : (moreOpen.value = false)));
 </script>
 
 <template>
@@ -77,10 +93,11 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
       </div>
     </aside>
 
-    <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col">
+    <!-- With the tab bar, the column clears it (and the home indicator) below the footer. -->
+    <div :class="['ag:flex ag:min-w-0 ag:flex-1 ag:flex-col', tabBar ? 'ag:pb-[calc(4rem+1px+env(safe-area-inset-bottom))]' : '']">
       <AppTopbar :navigation-open="navigationOpen" @toggle-navigation="toggleNavigation" />
 
-      <main :class="['ag:flex-1 ag:p-4 ag:md:p-6', bottomBar ? 'ag:pb-[calc(6rem+env(safe-area-inset-bottom))] ag:md:pb-6' : '']" data-ag-region="content">
+      <main class="ag:flex-1 ag:p-4 ag:md:p-6" data-ag-region="content">
         <div class="ag:@container ag:mx-auto ag:flex ag:w-full ag:flex-col ag:gap-6" :style="{ maxWidth: session.layout.container_width }">
           <AnnouncementBanner />
           <RouterView />
@@ -92,12 +109,15 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
       </footer>
     </div>
 
-    <AgDrawer v-if="!large" v-model:open="drawerOpen" :title="__('Account navigation')" hide-header width="min(18rem, 86vw)">
+    <AgDrawer v-if="!large && !tabBar" v-model:open="drawerOpen" :title="__('Account navigation')" hide-header width="min(18rem, 86vw)">
       <template #default="{ close }">
         <AppSidebar in-drawer @close="close" />
       </template>
     </AgDrawer>
 
-    <MobileNav v-if="bottomBar" bar-only />
+    <template v-if="tabBar">
+      <AppTabBar :more-open="moreOpen" @more="moreOpen = true" />
+      <MoreSheet v-model:open="moreOpen" />
+    </template>
   </div>
 </template>

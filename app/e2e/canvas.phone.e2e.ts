@@ -2,36 +2,71 @@ import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, openPanel } from './support/panel';
 import { setMode } from './support/wp';
 
-/** Canvas mode on a phone: the navigation lives in a drawer opened from the top bar. */
+/** Canvas mode on a phone, app layout (the default): a tab bar at the bottom and a "More" sheet. */
 test.describe('Canvas dashboard on a phone', () => {
   test.beforeAll(() => setMode('canvas'));
 
-  test('opens the navigation drawer, follows a link and closes it', async ({ page }) => {
+  test('switches screens from the tab bar', async ({ page }) => {
     await openPanel(page);
 
     await expect(page.locator('[data-ag-layout="canvas-app"] > aside')).toHaveCount(0);
 
-    await page.locator('[data-ag-action="toggle-navigation"]').click();
+    const bar = page.locator('[data-ag-component="tab-bar"]');
+    const orders = bar.locator('a[href$="/orders/"]');
 
-    const drawer = page.locator('[data-ag-component="drawer"] [role="dialog"]');
+    await expect(bar).toBeVisible();
+    expect(await bar.locator('[data-ag-tab]').count()).toBeLessThanOrEqual(4);
+    await expect(bar.locator('[data-ag-action="open-more"]')).toBeVisible();
 
-    await expect(drawer).toBeVisible();
-    await drawer.locator('a[href$="/orders/"]').first().click();
+    await orders.click();
 
-    await expect(drawer).toBeHidden();
     await expect(page.locator('[data-ag-view="orders"]')).toBeVisible();
+    await expect(orders).toHaveAttribute('aria-current', 'page');
+
+    // The content clears the bar: the end of the page is not hidden behind it (1px: the bar's border).
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+
+    const barTop = (await bar.boundingBox())?.y ?? 0;
+    const content = await page.locator('[data-ag-region="content"]').boundingBox();
+
+    expect(Math.round((content?.y ?? 0) + (content?.height ?? 0))).toBeLessThanOrEqual(Math.round(barTop) + 1);
   });
 
-  test('closes the drawer with Escape and gives the focus back', async ({ page }) => {
+  test('opens "More" as a bottom sheet, follows a link and closes it', async ({ page }) => {
+    await openPanel(page);
+    await page.locator('[data-ag-action="open-more"]').click();
+
+    const sheet = page.locator('[data-ag-component="more-sheet"]');
+
+    await expect(sheet).toBeVisible();
+    await sheet.locator('a[href$="/payment-methods/"]').first().click();
+
+    await expect(sheet).toBeHidden();
+    await expect(page.locator('[data-ag-view="payment-methods"]')).toBeVisible();
+  });
+
+  test('closes "More" with Escape and gives the focus back', async ({ page }) => {
     await openPanel(page);
 
-    const toggle = page.locator('[data-ag-action="toggle-navigation"]');
+    const more = page.locator('[data-ag-action="open-more"]');
 
-    await toggle.click();
-    await expect(page.locator('[data-ag-component="drawer"]')).toBeVisible();
+    await more.click();
+    await expect(page.locator('[data-ag-component="more-sheet"]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('[data-ag-component="drawer"]')).toHaveCount(0);
-    await expect(toggle).toBeFocused();
+    await expect(more).toBeFocused();
+  });
+
+  test('hides the tab bar while a field has the keyboard', async ({ page }) => {
+    await openPanel(page, 'edit-address/billing/');
+
+    const bar = page.locator('[data-ag-component="tab-bar"]');
+
+    await expect(bar).not.toHaveAttribute('aria-hidden', 'true');
+    await page.locator('[data-ag-view] input[type="text"]').first().focus();
+    await expect(bar).toHaveAttribute('aria-hidden', 'true');
+    await page.locator('[data-ag-view] input[type="text"]').first().blur();
+    await expect(bar).not.toHaveAttribute('aria-hidden', 'true');
   });
 
   for (const path of ['', 'orders/', 'edit-account/', 'downloads/', 'edit-address/', 'payment-methods/']) {
@@ -61,5 +96,39 @@ test.describe('Canvas dashboard on a phone', () => {
     // Measured once the slide-in animation is over.
     await expect.poll(async () => Math.round(((await sheet.boundingBox())?.y ?? 0) + ((await sheet.boundingBox())?.height ?? 0))).toBe(viewport?.height);
     expect(Math.round((await sheet.boundingBox())?.width ?? 0)).toBe(viewport?.width);
+  });
+});
+
+/** The "menu button" option: the navigation lives in a drawer opened from the top bar. */
+test.describe('Canvas dashboard on a phone, menu button', () => {
+  test.beforeAll(() => setMode('canvas', { canvas_mobile_nav: 'drawer' }));
+  test.afterAll(() => setMode('canvas'));
+
+  test('opens the navigation drawer, follows a link and closes it', async ({ page }) => {
+    await openPanel(page);
+
+    await expect(page.locator('[data-ag-component="tab-bar"]')).toHaveCount(0);
+
+    await page.locator('[data-ag-action="toggle-navigation"]').click();
+
+    const drawer = page.locator('[data-ag-component="drawer"] [role="dialog"]');
+
+    await expect(drawer).toBeVisible();
+    await drawer.locator('a[href$="/orders/"]').first().click();
+
+    await expect(drawer).toBeHidden();
+    await expect(page.locator('[data-ag-view="orders"]')).toBeVisible();
+  });
+
+  test('closes the drawer with Escape and gives the focus back', async ({ page }) => {
+    await openPanel(page);
+
+    const toggle = page.locator('[data-ag-action="toggle-navigation"]');
+
+    await toggle.click();
+    await expect(page.locator('[data-ag-component="drawer"]')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('[data-ag-component="drawer"]')).toHaveCount(0);
+    await expect(toggle).toBeFocused();
   });
 });

@@ -110,6 +110,10 @@ class Layout_Schema {
 				'app'    => __( 'Dashboard: sidebar and top bar', 'wc-account-genius' ),
 				'simple' => __( 'Simple: header and centered panel', 'wc-account-genius' ),
 			), 'canvas' ),
+			$this->select( 'canvas_mobile_nav', __( 'Navigation on phones (dashboard layout)', 'wc-account-genius' ), 'app', array(
+				'app'    => __( 'App: tab bar at the bottom', 'wc-account-genius' ),
+				'drawer' => __( 'Menu button in the top bar', 'wc-account-genius' ),
+			), 'canvas' ),
 			$this->option( 'canvas_logo', 'media', __( 'Canvas logo', 'wc-account-genius' ), 0, 'canvas' ),
 			$this->select( 'sidebar_default', __( 'Sidebar on large screens', 'wc-account-genius' ), 'expanded', array(
 				'expanded'  => __( 'Expanded', 'wc-account-genius' ),

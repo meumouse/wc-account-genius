@@ -54,6 +54,7 @@ const placement = computed(
       :style="side === 'bottom' ? undefined : { width }"
       @keydown="onKeydown"
     >
+      <span v-if="side === 'bottom'" aria-hidden="true" class="ag:mx-auto ag:mt-2 ag:block ag:h-1 ag:w-10 ag:shrink-0 ag:rounded-full ag:bg-border" />
       <header v-if="!hideHeader" class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:border-b ag:border-border ag:px-4 ag:py-3">
         <h2 :id="`${id}-title`" class="ag:text-base ag:text-text ag:font-(--ag-heading-weight)">{{ title }}</h2>
         <AgIconButton icon="x" :label="__('Close')" size="sm" @click="open = false" />

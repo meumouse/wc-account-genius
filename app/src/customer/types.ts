@@ -200,6 +200,8 @@ export interface Layout {
   show_breadcrumb: boolean;
   /** Canvas mode: "app" (sidebar + top bar) or "simple" (header + centered panel). */
   canvas_shell: 'app' | 'simple';
+  /** Canvas dashboard on phones: "app" (tab bar and a "More" sheet) or "drawer" (menu button). */
+  canvas_mobile_nav: 'app' | 'drawer';
   sidebar_default: 'expanded' | 'collapsed';
   sidebar_hover_expand: boolean;
   topbar_theme_toggle: boolean;
