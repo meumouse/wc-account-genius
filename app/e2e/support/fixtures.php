@@ -5,6 +5,7 @@
  *
  *   wp eval-file app/e2e/support/fixtures.php setup
  *   wp eval-file app/e2e/support/fixtures.php mode canvas|classic [base64 JSON layout]
+ *   wp eval-file app/e2e/support/fixtures.php vault on|off
  *   wp eval-file app/e2e/support/fixtures.php teardown
  *
  * `setup` backs up the plugin options (restored by `teardown`), creates a customer with orders,
@@ -78,6 +79,93 @@ function account_genius_e2e_mode( string $mode, array $layout = array() ): void 
 
 	update_option( 'account_genius_settings', $settings );
 	update_option( 'account_genius_appearance', array( 'schema_version' => 1, 'preset' => 'default', 'tokens' => array(), 'tokens_dark' => array(), 'components' => array(), 'layout' => $layout ) );
+}
+
+/**
+ * Turn the card vault test setup on or off: the module with its terms accepted, a card gateway with
+ * WooCommerce's standard card form (a must-use plugin that only the test customer sees) and a page
+ * with the classic checkout shortcode. `off` removes the gateway, the page and the customer's vault.
+ *
+ * @param bool $on Whether to set it up.
+ * @return array What the tests need: the checkout page and a product to put in the cart.
+ */
+function account_genius_e2e_vault( bool $on ): array {
+	$container = account_genius()->container();
+	$plugin    = trailingslashit( WPMU_PLUGIN_DIR ) . 'account-genius-e2e-gateway.php';
+	$user      = get_user_by( 'login', ACCOUNT_GENIUS_E2E_LOGIN );
+
+	foreach ( get_posts( array( 'post_type' => 'page', 'post_status' => 'any', 'title' => ACCOUNT_GENIUS_E2E_PREFIX . 'Checkout', 'fields' => 'ids', 'numberposts' => -1 ) ) as $page_id ) {
+		wp_delete_post( (int) $page_id, true );
+	}
+
+	if ( $user ) {
+		delete_user_meta( $user->ID, 'account_genius_card_vault' );
+	}
+
+	if ( ! $on ) {
+		if ( file_exists( $plugin ) ) {
+			wp_delete_file( $plugin );
+		}
+
+		$container->get( 'modules' )->set_enabled( 'card_vault', false );
+
+		return array( 'vault' => false );
+	}
+
+	$container->get( 'modules' )->set_enabled( 'card_vault', true );
+	$container->get( 'settings' )->save( 'card_vault', array( 'acknowledged' => true, 'notify_email' => false, 'checkout_classic' => true ) );
+
+	wp_mkdir_p( WPMU_PLUGIN_DIR );
+	file_put_contents( $plugin, <<<'PHP'
+<?php
+/**
+ * Account Genius end-to-end tests: a card gateway with WooCommerce's standard card form, offered only
+ * to the test customer. Written and removed by app/e2e/support/fixtures.php.
+ */
+add_filter( 'woocommerce_payment_gateways', function ( $gateways ) {
+	$user = wp_get_current_user();
+
+	if ( 'ag_e2e_customer' !== $user->user_login || ! class_exists( 'WC_Payment_Gateway_CC' ) ) {
+		return $gateways;
+	}
+
+	if ( ! class_exists( 'AG_E2E_Card_Gateway' ) ) {
+		class AG_E2E_Card_Gateway extends WC_Payment_Gateway_CC {
+			public function __construct() {
+				$this->id           = 'ag_e2e_card';
+				$this->method_title = 'AG E2E card';
+				$this->title        = 'AG E2E card';
+				$this->has_fields   = true;
+				$this->enabled      = 'yes';
+				$this->supports     = array( 'products' );
+			}
+
+			public function process_payment( $order_id ) {
+				return array( 'result' => 'failure' );
+			}
+		}
+	}
+
+	$gateways[] = 'AG_E2E_Card_Gateway';
+
+	return $gateways;
+} );
+PHP
+	); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- test fixture on the development site.
+
+	$page_id  = wp_insert_post( array(
+		'post_type'    => 'page',
+		'post_status'  => 'publish',
+		'post_title'   => ACCOUNT_GENIUS_E2E_PREFIX . 'Checkout',
+		'post_content' => '[woocommerce_checkout]',
+	) );
+	$products = wc_get_products( array( 'limit' => 1, 'status' => 'any', 'name' => ACCOUNT_GENIUS_E2E_PREFIX . 'Ceramic Mug' ) );
+
+	return array(
+		'vault'    => true,
+		'checkout' => (string) get_permalink( $page_id ),
+		'product'  => $products ? $products[0]->get_id() : 0,
+	);
 }
 
 $account_genius_command = (string) ( $args[0] ?? '' );
@@ -185,7 +273,10 @@ if ( 'setup' === $account_genius_command ) {
 	}
 
 	account_genius_e2e_out( array( 'google' => $account_genius_on ) );
+} elseif ( 'vault' === $account_genius_command ) {
+	account_genius_e2e_out( account_genius_e2e_vault( 'off' !== (string) ( $args[1] ?? 'on' ) ) );
 } elseif ( 'teardown' === $account_genius_command ) {
+	account_genius_e2e_vault( false );
 	account_genius_e2e_clean();
 
 	$account_genius_backup = get_option( ACCOUNT_GENIUS_E2E_BACKUP, false );
