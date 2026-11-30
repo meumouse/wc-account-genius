@@ -74,8 +74,8 @@ class Token_Schema {
 	 */
 	public function tokens(): array {
 		$tokens = array(
-			$this->color( 'color.primary', __( 'Primary', 'wc-account-genius' ), '#465fff', '#7592ff' ),
-			$this->color( 'color.primary-hover', __( 'Primary (hover)', 'wc-account-genius' ), '#3641f5', '#9cb9ff' ),
+			$this->color( 'color.primary', __( 'Primary', 'wc-account-genius' ), '#008aff', '#3ba2ff' ),
+			$this->color( 'color.primary-hover', __( 'Primary (hover)', 'wc-account-genius' ), '#0071d1', '#70bcff' ),
 			$this->color( 'color.primary-contrast', __( 'Text on primary', 'wc-account-genius' ), '#ffffff', '#0b1220' ),
 			$this->color( 'color.secondary', __( 'Secondary', 'wc-account-genius' ), '#1f2937', '#e5e7eb' ),
 			$this->color( 'color.secondary-hover', __( 'Secondary (hover)', 'wc-account-genius' ), '#111827', '#f9fafb' ),
