@@ -58,11 +58,12 @@ class Dependencies {
 	}
 
 	/**
-	 * Known integration keys with their detection and label.
+	 * Known integration keys with their detection and label. `plugin` (plugin file) and `wporg`
+	 * (WordPress.org slug) are optional: with both, the admin panel installs and activates the plugin.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return array<string, array{label: string, check: callable}>
+	 * @return array<string, array{label: string, check: callable, plugin?: string, wporg?: string}>
 	 */
 	private static function known(): array {
 		$known = array(
@@ -79,8 +80,10 @@ class Dependencies {
 				'check' => fn() => function_exists( 'wc_memberships' ),
 			),
 			'joinotify'                 => array(
-				'label' => 'Joinotify',
-				'check' => fn() => class_exists( '\MeuMouse\Joinotify\Otp_Login\Otp_Code' ),
+				'label'  => 'Joinotify',
+				'check'  => fn() => class_exists( '\MeuMouse\Joinotify\Otp_Login\Otp_Code' ),
+				'plugin' => 'joinotify/joinotify.php',
+				'wporg'  => 'joinotify',
 			),
 			'wpml'                      => array(
 				'label' => 'WPML',
@@ -96,7 +99,8 @@ class Dependencies {
 		 * Filter the integration keys modules may require.
 		 *
 		 * @since 3.0.0
-		 * @param array $known Keys with a `label` and a `check` callable.
+		 * @param array $known Keys with a `label`, a `check` callable and optionally the `plugin` file
+		 *                     and the WordPress.org slug (`wporg`).
 		 */
 		return (array) apply_filters( 'Account_Genius/Dependencies', $known );
 	}
@@ -125,5 +129,50 @@ class Dependencies {
 	 */
 	public static function label( string $key ): string {
 		return (string) ( self::known()[ $key ]['label'] ?? $key );
+	}
+
+	/**
+	 * Plugin file and WordPress.org slug of an integration key, when the panel can install it.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $key Integration key.
+	 * @return array{plugin: string, wporg: string}|null
+	 */
+	public static function installable( string $key ): ?array {
+		$known  = self::known()[ $key ] ?? array();
+		$plugin = (string) ( $known['plugin'] ?? '' );
+		$wporg  = (string) ( $known['wporg'] ?? '' );
+
+		if ( '' === $plugin || '' === $wporg ) {
+			return null;
+		}
+
+		return array(
+			'plugin' => $plugin,
+			'wporg'  => $wporg,
+		);
+	}
+
+	/**
+	 * State of an integration key for the admin panel: whether it is active and, for plugins from
+	 * WordPress.org, whether it is installed and where to find it.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $key Integration key.
+	 * @return array{key: string, label: string, active: bool, installable: bool, installed: bool, url: string}
+	 */
+	public static function state( string $key ): array {
+		$installable = self::installable( $key );
+
+		return array(
+			'key'         => $key,
+			'label'       => self::label( $key ),
+			'active'      => self::is_active( $key ),
+			'installable' => null !== $installable,
+			'installed'   => null !== $installable && file_exists( WP_PLUGIN_DIR . '/' . $installable['plugin'] ),
+			'url'         => null !== $installable ? 'https://wordpress.org/plugins/' . $installable['wporg'] . '/' : '',
+		);
 	}
 }

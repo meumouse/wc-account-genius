@@ -1367,5 +1367,16 @@
 	"Enter a URL slug.": "Informe o slug da URL.",
 	"Another tab already uses this URL slug.": "Outra aba já usa este slug da URL.",
 	"The URL slug \"%s\" is already used by another endpoint or tab.": "O slug da URL \"%s\" já é usado por outro endpoint ou aba.",
-	"Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.": "Salvo nas configurações do WooCommerce (Avançado → Endpoints da conta). Links para o endereço antigo deixam de funcionar."
+	"Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.": "Salvo nas configurações do WooCommerce (Avançado → Endpoints da conta). Links para o endereço antigo deixam de funcionar.",
+	"Joinotify is active but cannot send codes yet. Connect your Joinotify account and choose the sender and the AUTHENTICATION template in Joinotify (Integrations → OTP Login).": "O Joinotify está ativo, mas ainda não consegue enviar códigos. Conecte sua conta do Joinotify e escolha o remetente e o template de AUTENTICAÇÃO no Joinotify (Integrações → Login OTP).",
+	"Sign in with WhatsApp depends on the Joinotify plugin and an active Joinotify account: Joinotify sends the codes to your customers.": "O login com WhatsApp depende do plugin Joinotify e de uma conta ativa no Joinotify: é o Joinotify que envia os códigos para seus clientes.",
+	"This plugin cannot be installed from here.": "Este plugin não pode ser instalado por aqui.",
+	"You cannot activate plugins.": "Você não pode ativar plugins.",
+	"You cannot install plugins.": "Você não pode instalar plugins.",
+	"WordPress could not write to the plugins folder. Install the plugin from Plugins → Add New.": "O WordPress não conseguiu gravar na pasta de plugins. Instale o plugin em Plugins → Adicionar novo.",
+	"%s installed and activated.": "%s instalado e ativado.",
+	"%s activated.": "%s ativado.",
+	"Activate %s": "Ativar %s",
+	"Install %s": "Instalar %s",
+	"View on WordPress.org": "Ver no WordPress.org"
 }

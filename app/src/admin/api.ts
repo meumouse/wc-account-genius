@@ -14,6 +14,7 @@ export const adminApi = {
     client.request<ModuleSettings>('PUT', `admin/settings/${module}`, values),
 
   setModule: (id: string, enabled: boolean) => client.request<ModuleInfo>('PUT', `admin/modules/${id}`, { enabled }),
+  installPlugin: (key: string) => client.request<{ key: string; installed: boolean; activated: boolean }>('POST', 'admin/plugins/install', { key }),
 
   tabs: () => client.request<TabsPayload>('GET', 'admin/tabs'),
   saveTabs: (tabs: Tab[]) => client.request<TabsPayload>('PUT', 'admin/tabs', { tabs }),

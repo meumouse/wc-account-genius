@@ -47,6 +47,20 @@ export interface ModuleInfo {
   unavailable_reason: string;
   error: string | null;
   has_settings: boolean;
+  /** What the card says about the module's dependencies (Module_Interface::notice()). */
+  notice: { tone: 'info' | 'warning'; message: string } | null;
+  /** Plugins the module requires; `installable` ones can be installed from WordPress.org. */
+  requirements: ModuleRequirement[];
+}
+
+export interface ModuleRequirement {
+  key: string;
+  label: string;
+  active: boolean;
+  installable: boolean;
+  installed: boolean;
+  /** WordPress.org page of an installable plugin. */
+  url: string;
 }
 
 export interface LicenseNotice {
@@ -97,6 +111,8 @@ export interface Bootstrap {
     woocommerce_version: string | null;
     my_account_url: string;
     can_update_plugins: boolean;
+    can_install_plugins: boolean;
+    can_activate_plugins: boolean;
     locale: string;
   };
 }

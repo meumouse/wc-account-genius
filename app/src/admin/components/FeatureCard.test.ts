@@ -42,6 +42,8 @@ function moduleInfo(overrides: Partial<ModuleInfo> = {}): ModuleInfo {
     unavailable_reason: '',
     error: null,
     has_settings: true,
+    notice: null,
+    requirements: [],
     ...overrides,
   };
 }
@@ -109,6 +111,26 @@ describe('FeatureCard', () => {
 
     expect(dialog()).toBeNull();
     expect(wrapper.text()).toContain('Unsaved changes');
+  });
+
+  it('shows the notice of the module', async () => {
+    const wrapper = await render(moduleInfo({ notice: { tone: 'info', message: 'Needs Joinotify and an active Joinotify account.' } }));
+
+    expect(wrapper.find('[data-ag-component="admin-feature-notice"]').text()).toBe('Needs Joinotify and an active Joinotify account.');
+  });
+
+  it('offers to install a missing plugin from WordPress.org', async () => {
+    const joinotify = { key: 'joinotify', label: 'Joinotify', active: false, installable: true, installed: false, url: 'https://wordpress.org/plugins/joinotify/' };
+    const module = moduleInfo({ enabled: false, available: false, status: 'unavailable', unavailable_reason: 'Requires: Joinotify.', requirements: [joinotify] });
+    const wrapper = await render(module);
+
+    expect(wrapper.find('[data-ag-action="install-plugin"]').exists()).toBe(false);
+    expect(wrapper.find('a[href="https://wordpress.org/plugins/joinotify/"]').exists()).toBe(true);
+
+    useAppStore().bootstrap!.environment = { can_install_plugins: true, can_activate_plugins: true } as never;
+    await nextTick();
+
+    expect(wrapper.find('[data-ag-action="install-plugin"]').text()).toBe('Install Joinotify');
   });
 
   it('shows why an unavailable feature can not be turned on', async () => {

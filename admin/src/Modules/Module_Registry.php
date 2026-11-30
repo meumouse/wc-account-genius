@@ -3,6 +3,7 @@
 namespace MeuMouse\Account_Genius\Modules;
 
 use MeuMouse\Account_Genius\Core\Container;
+use MeuMouse\Account_Genius\Core\Dependencies;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
 use MeuMouse\Account_Genius\Modules\Google_Login\Google_Login_Module;
 use MeuMouse\Account_Genius\Modules\Subscriptions\Subscriptions_Module;
@@ -366,7 +367,8 @@ class Module_Registry {
 	 * @return array
 	 */
 	public function describe( Module_Interface $module ): array {
-		$id = $module->id();
+		$id     = $module->id();
+		$notice = $module->notice();
 
 		return array(
 			'id'                 => $id,
@@ -380,7 +382,29 @@ class Module_Registry {
 			'unavailable_reason' => $module->unavailable_reason(),
 			'error'              => $this->errors[ $id ] ?? null,
 			'has_settings'       => ! empty( $this->container->get( 'settings.schema' )->fields( $id ) ),
+			'notice'             => $notice ? $notice : null,
+			'requirements'       => $this->requirement_states( $module ),
 		);
+	}
+
+	/**
+	 * State of each plugin a module requires (alternatives included), for the admin panel.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param Module_Interface $module Module.
+	 * @return array
+	 */
+	private function requirement_states( Module_Interface $module ): array {
+		$keys = array();
+
+		foreach ( $module->requirements() as $requirement ) {
+			foreach ( (array) $requirement as $key ) {
+				$keys[ (string) $key ] = true;
+			}
+		}
+
+		return array_map( array( Dependencies::class, 'state' ), array_keys( $keys ) );
 	}
 
 	/**

@@ -40,6 +40,17 @@ abstract class Abstract_Module implements Module_Interface {
 	}
 
 	/**
+	 * No notice by default.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public function notice(): array {
+		return array();
+	}
+
+	/**
 	 * No requirements by default.
 	 *
 	 * @since 3.0.0

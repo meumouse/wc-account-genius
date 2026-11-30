@@ -66,6 +66,7 @@ class Route_Registry {
 			Routes\Admin\Settings_Module_Update::class,
 			Routes\Admin\Modules_List::class,
 			Routes\Admin\Modules_Update::class,
+			Routes\Admin\Plugins_Install::class,
 			Routes\Admin\License_Get::class,
 			Routes\Admin\License_Activate::class,
 			Routes\Admin\License_Deactivate::class,

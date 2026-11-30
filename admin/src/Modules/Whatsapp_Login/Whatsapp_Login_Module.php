@@ -88,6 +88,30 @@ class Whatsapp_Login_Module extends Abstract_Module {
 	}
 
 	/**
+	 * What the feature depends on: the Joinotify plugin and an active Joinotify account (it sends the
+	 * codes). A warning while Joinotify is active but can't deliver yet.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public function notice(): array {
+		$service = $this->is_available() ? account_genius()?->container()->get( 'whatsapp_login' ) : null;
+
+		if ( $service instanceof Whatsapp_Login_Service && ! $service->is_ready() ) {
+			return array(
+				'tone'    => 'warning',
+				'message' => __( 'Joinotify is active but cannot send codes yet. Connect your Joinotify account and choose the sender and the AUTHENTICATION template in Joinotify (Integrations → OTP Login).', 'wc-account-genius' ),
+			);
+		}
+
+		return array(
+			'tone'    => 'info',
+			'message' => __( 'Sign in with WhatsApp depends on the Joinotify plugin and an active Joinotify account: Joinotify sends the codes to your customers.', 'wc-account-genius' ),
+		);
+	}
+
+	/**
 	 * Requirements.
 	 *
 	 * @since 3.0.0

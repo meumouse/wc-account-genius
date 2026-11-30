@@ -1367,5 +1367,16 @@
 	"Enter a URL slug.": "Introduce el slug de la URL.",
 	"Another tab already uses this URL slug.": "Otra pestaña ya usa este slug de la URL.",
 	"The URL slug \"%s\" is already used by another endpoint or tab.": "El slug de la URL \"%s\" ya lo usa otro endpoint o pestaña.",
-	"Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.": "Se guarda en los ajustes de WooCommerce (Avanzado → Endpoints de la cuenta). Los enlaces a la dirección anterior dejan de funcionar."
+	"Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.": "Se guarda en los ajustes de WooCommerce (Avanzado → Endpoints de la cuenta). Los enlaces a la dirección anterior dejan de funcionar.",
+	"Joinotify is active but cannot send codes yet. Connect your Joinotify account and choose the sender and the AUTHENTICATION template in Joinotify (Integrations → OTP Login).": "Joinotify está activo, pero todavía no puede enviar códigos. Conecta tu cuenta de Joinotify y elige el remitente y la plantilla de AUTENTICACIÓN en Joinotify (Integraciones → Inicio de sesión OTP).",
+	"Sign in with WhatsApp depends on the Joinotify plugin and an active Joinotify account: Joinotify sends the codes to your customers.": "El inicio de sesión con WhatsApp depende del plugin Joinotify y de una cuenta activa en Joinotify: Joinotify envía los códigos a tus clientes.",
+	"This plugin cannot be installed from here.": "Este plugin no se puede instalar desde aquí.",
+	"You cannot activate plugins.": "No puedes activar plugins.",
+	"You cannot install plugins.": "No puedes instalar plugins.",
+	"WordPress could not write to the plugins folder. Install the plugin from Plugins → Add New.": "WordPress no pudo escribir en la carpeta de plugins. Instala el plugin desde Plugins → Añadir nuevo.",
+	"%s installed and activated.": "%s instalado y activado.",
+	"%s activated.": "%s activado.",
+	"Activate %s": "Activar %s",
+	"Install %s": "Instalar %s",
+	"View on WordPress.org": "Ver en WordPress.org"
 }

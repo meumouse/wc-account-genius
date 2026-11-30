@@ -49,6 +49,14 @@ interface Module_Interface {
 	public function icon(): string;
 
 	/**
+	 * Notice the admin panel shows on the module card (what it depends on, what is missing).
+	 *
+	 * @since 3.0.0
+	 * @return array{tone: string, message: string}|array{} Tone `info` or `warning`; empty for none.
+	 */
+	public function notice(): array;
+
+	/**
 	 * Integration keys (see Core\Dependencies). A nested array means "any of".
 	 *
 	 * @since 3.0.0

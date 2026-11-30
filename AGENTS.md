@@ -253,7 +253,10 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   sign in confirms too): `account_genius_whatsapp_verified` user meta, `whatsapp_state()`,
   `Account_Genius/Whatsapp_Login/Verified`. Confirming only marks the number: Joinotify's order
   messages are unchanged. Every code step uses `components/auth/WhatsappCodeForm.vue` and
-  `composables/useWhatsappCode.ts`.
+  `composables/useWhatsappCode.ts`. Its Features card says it needs Joinotify and an active Joinotify
+  account (`notice()`, a warning while Joinotify can't deliver) and installs and activates Joinotify
+  from WordPress.org (`Core\Plugin_Installer`, POST /admin/plugins/install, keys of `Core\Dependencies`
+  with `plugin` and `wporg`).
 - **Sign in with Google** (module `google_login`, no plugin needed): `components/auth/GoogleButton.vue` (with
   `shared/icons/GoogleMark`, Google's own colored G: the one brand mark outside the tokens) above or below the sign in
   and registration forms (`button_position`) → POST /auth/google/start → Google → GET

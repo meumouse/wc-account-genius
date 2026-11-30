@@ -8,8 +8,9 @@ shop managers; filter `Account_Genius/Capability`) and the REST nonce. Responses
 | GET | `/admin/bootstrap` | Modules, settings schemas and values, license summary, roles, uploaded icons, migration report, environment. Filter: `Account_Genius/Admin/Bootstrap`. |
 | GET | `/admin/settings/{module}` | `{ module, values, secrets }`. `secret` fields come back empty, `secrets.<key>` says whether one is saved; `copy` fields carry their computed value. |
 | PUT/PATCH | `/admin/settings/{module}` | Partial update; 422 with `data.fields`. An empty `secret` keeps the saved one and `null` removes it; `copy` values are ignored. Fires `Account_Genius/Settings/Saved`. |
-| GET | `/admin/modules` | Module descriptions (status, availability, settings). |
+| GET | `/admin/modules` | Module descriptions (status, availability, settings, `notice`, `requirements`: `{ key, label, active, installable, installed, url }[]`). |
 | PUT/PATCH | `/admin/modules/{id}` | `{ enabled }`. 409 for core modules, 424 when unavailable. |
+| POST | `/admin/plugins/install` | `{ key }`: install from WordPress.org (when missing) and activate a plugin a module requires (an integration key with `plugin` and `wporg`, e.g. `joinotify`). `{ key, installed, activated }`. 404 for other keys, 403 without `install_plugins` / `activate_plugins`. The plugin loads on the next request: read `/admin/bootstrap` again. |
 | GET | `/admin/tabs` | `{ tabs, endpoints, icons, count_sources, conditions }` (the last two: `{ value, label }[]` for the tab editor). WooCommerce tabs with a URL slug (all but the dashboard) carry `slug`, read from the WooCommerce settings. |
 | PUT | `/admin/tabs` | `{ tabs }` replaces the list (order included). Native tabs can be hidden, not removed (422). A native tab's `slug` is saved in the WooCommerce settings (`woocommerce_myaccount_*_endpoint`, Advanced → Account endpoints); an empty slug or one another endpoint or tab uses is refused (422, nothing saved). The rewrite rules are flushed on the next load. |
 | GET | `/admin/icons` | Uploaded icons with render data. |

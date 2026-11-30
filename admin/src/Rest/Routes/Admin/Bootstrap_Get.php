@@ -53,10 +53,12 @@ class Bootstrap_Get extends Abstract_Route {
 			'icons'       => $this->container->get( 'icons.custom' )->all(),
 			'migration'   => get_option( 'account_genius_v2_migration', null ),
 			'environment' => array(
-				'woocommerce_version' => defined( 'WC_VERSION' ) ? WC_VERSION : null,
-				'my_account_url'      => Assets::account_url(),
-				'can_update_plugins'  => current_user_can( 'update_plugins' ),
-				'locale'              => determine_locale(),
+				'woocommerce_version'  => defined( 'WC_VERSION' ) ? WC_VERSION : null,
+				'my_account_url'       => Assets::account_url(),
+				'can_update_plugins'   => current_user_can( 'update_plugins' ),
+				'can_install_plugins'  => current_user_can( 'install_plugins' ),
+				'can_activate_plugins' => current_user_can( 'activate_plugins' ),
+				'locale'               => determine_locale(),
 			),
 		);
 

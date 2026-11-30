@@ -187,6 +187,7 @@ final class Plugin {
 		$c->set( 'modules', fn( Container $c ) => new Module_Registry( $c ) );
 		$c->set( 'rest', fn( Container $c ) => new Route_Registry( $c ) );
 		$c->set( 'license', fn( Container $c ) => new License( $c->get( 'logger' ) ) );
+		$c->set( 'plugin_installer', fn() => new Plugin_Installer() );
 		$c->set( 'vite', fn() => new Vite_Manifest( ACCOUNT_GENIUS_DIR . 'app/dist/', ACCOUNT_GENIUS_URL . 'app/dist/' ) );
 		$c->set( 'icons.catalog', fn() => new Icon_Catalog( ACCOUNT_GENIUS_DIR . 'app/dist/icons/boxicons.json' ) );
 		$c->set( 'tabs', fn() => new Tab_Repository() );

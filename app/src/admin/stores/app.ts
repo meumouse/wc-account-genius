@@ -55,6 +55,26 @@ export const useAppStore = defineStore('ag-admin', {
       }
     },
 
+    /**
+     * Install (when missing) and activate a plugin a module requires, then reload the modules and
+     * their schemas: the plugin only loads on the next request. Settings already loaded keep their
+     * drafts.
+     */
+    async installPlugin(key: string): Promise<{ installed: boolean; activated: boolean }> {
+      const result = await adminApi.installPlugin(key);
+      const fresh = await adminApi.bootstrap();
+
+      if (this.bootstrap) {
+        this.bootstrap.modules = fresh.modules;
+        this.bootstrap.schema = fresh.schema;
+        this.bootstrap.settings = { ...fresh.settings, ...this.bootstrap.settings };
+      } else {
+        this.bootstrap = fresh;
+      }
+
+      return result;
+    },
+
     setLicense(license: LicenseSummary): void {
       if (this.bootstrap) {
         this.bootstrap.license = license;

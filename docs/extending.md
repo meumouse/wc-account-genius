@@ -76,6 +76,9 @@ add_action( 'Account_Genius/Modules/Register', function( $registry ) {
 `requirements()` takes integration keys (`woocommerce-subscriptions`, `woocommerce-memberships`,
 `joinotify`, `wpml`, `polylang`, or your own through `Account_Genius/Dependencies`); `routes()` lists route
 classes registered while the module is on; `boot()` runs only when it is available and enabled.
+A key registered with its `plugin` file and WordPress.org slug (`wporg`) gets "Install" / "Activate"
+buttons on the module card of the Features screen. `notice()` returns `{ tone: info|warning, message }`
+for that card (what the module depends on), or an empty array.
 
 ## PHP hooks
 
@@ -84,7 +87,7 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | Hook | Arguments | Use |
 |------|-----------|-----|
 | `Account_Genius/Capability` | `$capability` | Capability that manages the plugin (default `manage_account_genius`). |
-| `Account_Genius/Dependencies` | `$known` | Integration keys modules may require (`label`, `check`). |
+| `Account_Genius/Dependencies` | `$known` | Integration keys modules may require (`label`, `check`; `plugin` and `wporg` to install them from WordPress.org). |
 | `Account_Genius/Rest/Routes` | `$classes` | Route classes under `account-genius/v1`. |
 | `Account_Genius/Admin/Bootstrap` | `$payload` | Admin bootstrap payload. |
 | `Account_Genius/Settings/Fields/{module}` | `$fields`, `$module` | Settings fields of a module (extend an existing module). |
