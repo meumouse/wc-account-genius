@@ -9,7 +9,8 @@ the Vue frontend, REST routes as the only contract between them.
 > Distribution Service (MDS) with the MDS PHP SDK. The license gates **updates and version downloads
 > only**, never a feature. WordPress.org review rules still guide the code: no remote code, no external
 > request before the owner enables the feature that makes it, no tracking, and no minified asset
-> without its source (the package ships `app/src`).
+> without its source (the zip ships only the Vite build `app/dist`; the source is public on GitHub,
+> linked from the "Source code" section of `readme.txt`, which must stay in step).
 
 ---
 

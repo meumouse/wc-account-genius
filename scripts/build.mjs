@@ -75,7 +75,6 @@ const baseFilter = (src) => !denyList.has(path.basename(src));
 const isSdkDevFile = (src) => /[\\/]meumouse[\\/]mds-php-sdk[\\/](AGENTS\.md|CLAUDE\.md|bin)$/.test(src);
 
 // Unit tests next to the build helpers.
-const isTestFile = (src) => /\.test\.ts$/.test(src);
 
 async function copyDir(rel, filter = baseFilter) {
 	const source = path.join(root, rel);
@@ -152,7 +151,7 @@ async function stage() {
 	await fs.rm(releaseDir, { recursive: true, force: true });
 	await fs.mkdir(stagingDir, { recursive: true });
 
-	for (const file of ['readme.txt', 'license.md']) {
+	for (const file of ['readme.txt', 'LICENSE']) {
 		if (!existsSync(path.join(root, file))) {
 			throw new Error(`Required file "${file}" is missing from the package.`);
 		}
@@ -162,7 +161,7 @@ async function stage() {
 		throw new Error('app/dist is missing: build the apps first (drop --skip-app).');
 	}
 
-	for (const file of [`${slug}.php`, 'uninstall.php', 'readme.txt', 'license.md']) {
+	for (const file of [`${slug}.php`, 'uninstall.php', 'readme.txt', 'LICENSE']) {
 		await copyFile(file);
 	}
 
@@ -170,15 +169,9 @@ async function stage() {
 	await copyDir('admin/vendor', (src) => baseFilter(src) && !/[\\/]vendor[\\/](squizlabs|wp-coding-standards|phpcsstandards|phpcompatibility|dealerdirect)/.test(src) && !isSdkDevFile(src));
 	await copyFile('admin/composer.json');
 
-	// Built apps plus their human-readable source (GPL: the minified bundle ships with its source).
+	// Only the Vite build ships. The human-readable source of the minified bundle (app/src, app/build and
+	// the Vite/TS config) lives in the public repository, linked from the "Source code" section of readme.txt.
 	await copyDir('app/dist');
-	await copyDir('app/src', (src) => baseFilter(src) && !isTestFile(src));
-	await copyDir('app/build', (src) => baseFilter(src) && !isTestFile(src));
-
-	// The lockfile lives at the workspace root and also pins the build tooling: only the app manifest ships.
-	for (const file of ['app/package.json', 'app/vite.config.ts', 'app/tsconfig.json']) {
-		await copyFile(file);
-	}
 
 	// MDS has no language packs: the compiled locales ship with the .pot (phase 2 pipeline).
 	if (existsSync(path.join(root, 'languages'))) {

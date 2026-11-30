@@ -100,6 +100,13 @@ only after a license key is entered, to validate the license and check for updat
 license key, the site domain and URL, the environment type and the WordPress, PHP and plugin
 versions. Terms of use and privacy policy: https://meumouse.com/ (exact links to be confirmed before release).
 
+== Source code ==
+
+The admin and customer panels ship as a compiled Vite build (`app/dist`). Their human-readable source
+(Vue and TypeScript in `app/src`) and the build setup are public at
+https://github.com/meumouse/wc-account-genius. To rebuild the assets: `npm install`, then
+`npm run build:app`.
+
 == Upgrade Notice ==
 
 = 3.0.0 =
