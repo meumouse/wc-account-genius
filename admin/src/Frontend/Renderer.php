@@ -122,6 +122,47 @@ class Renderer {
 	}
 
 	/**
+	 * Color scheme the merchant chose for the panel (layout option `color_scheme`).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string light, dark or auto.
+	 */
+	public static function color_scheme(): string {
+		$appearance = account_genius()?->container()->get( 'appearance' );
+		$scheme     = $appearance ? (string) ( $appearance->layout()['color_scheme'] ?? 'light' ) : 'light';
+
+		return in_array( $scheme, array( 'light', 'dark', 'auto' ), true ) ? $scheme : 'light';
+	}
+
+	/**
+	 * Head tags of the Canvas document that set the color scheme of the whole page (root scrollbars,
+	 * the canvas behind the panel): `<meta name="color-scheme">` with the merchant's scheme and an
+	 * inline script that applies the customer's stored choice (`ag-color-scheme`, set by the panel's
+	 * switch) before the first paint. Classic pages belong to the theme, which owns the root element.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return void
+	 */
+	public static function print_color_scheme(): void {
+		$scheme = self::color_scheme();
+
+		printf( '<meta name="color-scheme" content="%s" data-ag-color-scheme />' . "\n", esc_attr( 'auto' === $scheme ? 'light dark' : $scheme ) );
+
+		// The preview drives the scheme itself: the stored choice is ignored there.
+		if ( Preview::is_active() ) {
+			return;
+		}
+
+		// Classic and inline on purpose: a module or deferred script would run after the first paint.
+		wp_print_inline_script_tag(
+			'(function(){try{var v=localStorage.getItem("ag-color-scheme"),m=document.querySelector("meta[data-ag-color-scheme]");'
+			. 'if(m&&(v==="light"||v==="dark"||v==="auto")){m.content=v==="auto"?"light dark":v;}}catch(e){}})();'
+		);
+	}
+
+	/**
 	 * Markup of the mount point.
 	 *
 	 * @since 3.0.0
@@ -130,9 +171,8 @@ class Renderer {
 	 * @return string
 	 */
 	public static function mount_markup( bool $full_width = false ): string {
-		$appearance = account_genius()?->container()->get( 'appearance' );
-		$scheme     = $appearance ? (string) ( $appearance->layout()['color_scheme'] ?? 'light' ) : 'light';
-		$server     = self::server_content();
+		$scheme = self::color_scheme();
+		$server = self::server_content();
 
 		$markup = sprintf(
 			'<div id="%1$s" class="%2$s" data-ag-theme="%3$s" aria-busy="true"><noscript>%4$s</noscript></div>',

@@ -82,6 +82,8 @@ export function useWhatsappCode() {
       return await task();
     } catch (reason) {
       code.value = '';
+      // The boxes are disabled while busy: enable them before the focus moves there.
+      busy.value = false;
       fail(reason);
       await nextTick();
       form.value?.focus();

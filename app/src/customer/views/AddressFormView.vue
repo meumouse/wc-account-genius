@@ -12,6 +12,7 @@ import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgRadioGroup from '@/shared/ui/AgRadioGroup.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { ApiError } from '@/shared/api/client';
@@ -33,6 +34,7 @@ const saving = ref(false);
 const reloading = ref(false);
 const address = ref<Address | null>(null);
 const options = ref<Record<string, boolean>>({});
+const form = ref<HTMLFormElement | null>(null);
 
 /**
  * Where the form was opened from: the query of the page (e.g. `?subscription=123` from a
@@ -108,6 +110,7 @@ async function save(): Promise<void> {
   } catch (reason) {
     if (reason instanceof ApiError) {
       errors.value = reason.fields;
+      void focusFirstInvalid(form.value);
     }
 
     toasts.error(reason instanceof Error ? reason.message : String(reason));
@@ -124,7 +127,7 @@ async function save(): Promise<void> {
     <ViewState :loading="loading" :error="error" :lines="6" @retry="reload">
       <AgNotice v-if="address?.notice" tone="info" class="ag:mb-4">{{ address.notice }}</AgNotice>
       <AgCard>
-        <form class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2" :aria-busy="reloading" @submit.prevent="save">
+        <form ref="form" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2" :aria-busy="reloading" @submit.prevent="save">
           <div v-for="field in visible" :key="field.key" :class="field.width === 'half' ? '' : 'ag:@2xl:col-span-2'">
             <AgCheckbox v-if="field.type === 'checkbox'" :model-value="values[field.key] === '1'" :label="field.label" @update:model-value="values[field.key] = $event ? '1' : ''" />
             <AgFormField v-else :label="field.label" :required="field.required" :error="errors[field.key]" :group="field.type === 'radio'">
@@ -136,11 +139,12 @@ async function save(): Promise<void> {
                 @change="onCountry(field)"
               />
               <AgRadioGroup v-else-if="field.type === 'radio'" v-model="values[field.key]" :options="field.options" inline />
-              <AgTextarea v-else-if="field.type === 'textarea'" v-model="values[field.key]" :placeholder="field.placeholder || undefined" />
+              <AgTextarea v-else-if="field.type === 'textarea'" v-model="values[field.key]" :name="field.key" :placeholder="field.placeholder || undefined" />
               <AgInput
                 v-else
                 v-model="values[field.key]"
                 :type="field.type === 'email' || field.type === 'tel' || field.type === 'number' || field.type === 'date' ? field.type : 'text'"
+                :name="field.key"
                 :placeholder="field.placeholder || undefined"
                 :autocomplete="field.autocomplete || undefined"
               />

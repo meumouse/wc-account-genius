@@ -5,6 +5,7 @@ import AgCardForm from '@/shared/ui/AgCardForm.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
 import AgModal from '@/shared/ui/AgModal.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import { validateCard, type CardValues } from '@/shared/cards/brands';
 import { cardErrorMessage, vaultErrorMessage } from '@/shared/cards/messages';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -49,6 +50,8 @@ async function submit(): Promise<void> {
   failure.value = '';
 
   if (Object.keys(errors.value).length) {
+    void focusFirstInvalid(document.getElementById(formId));
+
     return;
   }
 

@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="Row extends Record<string, any>">
+import { useId } from 'vue';
 import AgSkeleton from './AgSkeleton.vue';
 
 export interface TableColumn {
@@ -28,14 +29,20 @@ defineSlots<{
 }>();
 
 const align = { left: 'ag:text-left', right: 'ag:text-right', center: 'ag:text-center' } as const;
+const captionId = `ag-table-${useId()}-caption`;
 </script>
 
 <template>
   <div data-ag-component="table">
-    <!-- Wide screens: a real table. -->
-    <div class="ag:hidden ag:overflow-x-auto ag:@3xl:block">
+    <!-- Wide screens: a real table. Its scroll box takes the keyboard focus (arrows scroll it) and, named by the caption, is a region. -->
+    <div
+      class="ag:hidden ag:overflow-x-auto ag:rounded-control ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ag:@3xl:block"
+      tabindex="0"
+      :role="caption ? 'region' : undefined"
+      :aria-labelledby="caption ? captionId : undefined"
+    >
       <table class="ag:w-full ag:text-sm">
-        <caption v-if="caption" class="ag:sr-only">{{ caption }}</caption>
+        <caption v-if="caption" :id="captionId" class="ag:sr-only">{{ caption }}</caption>
         <thead class="ag:bg-(--ag-table-header-bg)">
           <tr>
             <th

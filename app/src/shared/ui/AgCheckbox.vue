@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { useId } from 'vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
+import { useFieldContext } from './form';
 
 const model = defineModel<boolean>({ default: false });
 
 withDefaults(defineProps<{ label?: string; description?: string; disabled?: boolean }>(), { label: '', description: '', disabled: false });
 
 const id = `ag-checkbox-${useId()}`;
+/** Inside an AgFormField (a consent the form requires): its error describes the box and marks it invalid. */
+const field = useFieldContext();
 </script>
 
 <template>
@@ -17,7 +20,10 @@ const id = `ag-checkbox-${useId()}`;
         v-model="model"
         type="checkbox"
         :disabled="disabled"
-        class="ag:peer ag:m-0 ag:size-5 ag:cursor-pointer ag:appearance-none ag:shadow-none ag:before:hidden ag:rounded-[calc(var(--ag-input-radius)/2)] ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:transition-colors ag:checked:border-primary ag:checked:bg-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary"
+        :required="field?.required.value || undefined"
+        :aria-invalid="field?.invalid.value || undefined"
+        :aria-describedby="field?.describedBy.value"
+        class="ag:peer ag:m-0 ag:size-5 ag:cursor-pointer ag:appearance-none ag:shadow-none ag:before:hidden ag:rounded-[calc(var(--ag-input-radius)/2)] ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:transition-colors ag:aria-invalid:border-danger ag:checked:border-primary ag:checked:bg-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary"
       />
       <AgIcon icon="check" :size="16" class="ag:pointer-events-none ag:absolute ag:left-0.5 ag:top-0.5 ag:hidden ag:text-primary-contrast ag:peer-checked:block" />
     </span>

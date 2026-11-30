@@ -78,10 +78,10 @@ async function save(): Promise<void> {
       <AgNotice v-else-if="done" tone="success">{{ __('Your password has been reset successfully.') }}</AgNotice>
       <form v-else class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="save">
         <AgFormField :label="__('New password')" required>
-          <AgPasswordInput v-model="password" autocomplete="new-password" show-strength />
+          <AgPasswordInput v-model="password" name="new-password" autocomplete="new-password" show-strength />
         </AgFormField>
         <AgFormField :label="__('Re-enter new password')" required>
-          <AgPasswordInput v-model="confirm" autocomplete="new-password" />
+          <AgPasswordInput v-model="confirm" name="confirm-password" autocomplete="new-password" />
         </AgFormField>
         <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Save') }}</AgButton>
       </form>
@@ -91,7 +91,7 @@ async function save(): Promise<void> {
       <AgNotice v-if="sent" tone="success">{{ __('If an account exists for this address, a password reset email is on its way. Check your inbox.') }}</AgNotice>
       <form v-else class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="request">
         <AgFormField :label="__('Username or email')" required>
-          <AgInput v-model="login" autocomplete="username" icon="envelope" />
+          <AgInput v-model="login" name="username" autocomplete="username" icon="envelope" :spellcheck="false" autocapitalize="none" />
         </AgFormField>
         <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Reset password') }}</AgButton>
       </form>

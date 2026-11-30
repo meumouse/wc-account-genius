@@ -4,6 +4,7 @@ import AgButton from '@/shared/ui/AgButton.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgModal from '@/shared/ui/AgModal.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import { __ } from '@/shared/i18n';
 import { vaultErrorMessage } from './messages';
 import type { CardVault } from './vault-client';
@@ -20,6 +21,7 @@ const emit = defineEmits<{ unlocked: []; forgot: [] }>();
 const password = ref('');
 const error = ref('');
 const busy = ref(false);
+const form = ref<HTMLFormElement | null>(null);
 
 watch(open, (value) => {
   if (value) {
@@ -31,6 +33,7 @@ watch(open, (value) => {
 async function submit(): Promise<void> {
   if (!password.value) {
     error.value = __('Enter your vault password.');
+    void focusFirstInvalid(form.value);
 
     return;
   }
@@ -45,6 +48,7 @@ async function submit(): Promise<void> {
     emit('unlocked');
   } catch (reason) {
     error.value = vaultErrorMessage(reason);
+    void focusFirstInvalid(form.value);
   } finally {
     busy.value = false;
   }
@@ -53,7 +57,7 @@ async function submit(): Promise<void> {
 
 <template>
   <AgModal v-model:open="open" :title="__('Unlock your card vault')" :description="description || __('Type the password you created for your card vault. It is not your account password.')" size="sm">
-    <form class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-unlock" @submit.prevent="submit">
+    <form ref="form" class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-unlock" @submit.prevent="submit">
       <AgFormField :label="__('Vault password')" :error="error">
         <AgPasswordInput v-model="password" autocomplete="off" :disabled="busy" />
       </AgFormField>

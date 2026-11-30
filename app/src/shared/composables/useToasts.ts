@@ -24,6 +24,10 @@ export interface ToastOptions {
 const state = reactive<{ toasts: Toast[] }>({ toasts: [] });
 const defaults = { timeout: 4000 };
 let next = 1;
+/** Toasts holding the focus: they don't close on their own while the customer is on them. */
+const held = new Set<number>();
+/** Held toasts whose time ran out: they close once the focus leaves. */
+const expired = new Set<number>();
 
 /**
  * Default lifetime of the toasts shown from now on (the customer panel follows the appearance
@@ -36,15 +40,42 @@ export function setToastTimeout(timeout: number): void {
 }
 
 /**
- * App-wide toast queue (one per app instance on the page). Toasts disappear after `timeout` ms;
- * errors stay until dismissed.
+ * App-wide toast queue (one per app instance on the page). Toasts disappear after `timeout` ms, but
+ * not while they hold the focus (`hold()`); errors stay until dismissed.
  */
 export function useToasts() {
   function dismiss(id: number): void {
     const index = state.toasts.findIndex((toast) => toast.id === id);
 
+    held.delete(id);
+    expired.delete(id);
+
     if (index !== -1) {
       state.toasts.splice(index, 1);
+    }
+  }
+
+  /** The time of a toast ran out: it closes now, or when the focus leaves it. */
+  function expire(id: number): void {
+    if (held.has(id)) {
+      expired.add(id);
+    } else {
+      dismiss(id);
+    }
+  }
+
+  /** The focus entered (`true`) or left a toast; leaving closes it when its time already ran out. */
+  function hold(id: number, value: boolean): void {
+    if (value) {
+      held.add(id);
+
+      return;
+    }
+
+    held.delete(id);
+
+    if (expired.has(id)) {
+      dismiss(id);
     }
   }
 
@@ -55,7 +86,7 @@ export function useToasts() {
     state.toasts.push({ id, tone, message, title: options.title, timeout });
 
     if (timeout > 0) {
-      window.setTimeout(() => dismiss(id), timeout);
+      window.setTimeout(() => expire(id), timeout);
     }
 
     return id;
@@ -65,6 +96,7 @@ export function useToasts() {
     toasts: readonly(state).toasts,
     show,
     dismiss,
+    hold,
     success: (message: string, options?: ToastOptions) => show('success', message, options),
     error: (message: string, options?: ToastOptions) => show('error', message, options),
     info: (message: string, options?: ToastOptions) => show('info', message, options),

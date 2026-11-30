@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgSpinner from './AgSpinner.vue';
 import { useFocusTrap } from '@/shared/composables/useFocusTrap';
+import { isCommitEnter } from './form';
 import type { IconRef } from '@/shared/icons/types';
 import { __ } from '@/shared/i18n';
 
@@ -81,7 +82,11 @@ function onKeydown(event: KeyboardEvent): void {
 
   if (event.key === 'Enter') {
     event.preventDefault();
-    choose(flat.value[active.value]);
+
+    // An Enter that confirms an IME composition only finishes the text being typed.
+    if (isCommitEnter(event)) {
+      choose(flat.value[active.value]);
+    }
 
     return;
   }
@@ -116,6 +121,8 @@ const indexOf = (item: CommandItem) => flat.value.indexOf(item);
           :aria-expanded="flat.length > 0"
           :aria-controls="`${id}-list`"
           :aria-activedescendant="flat.length ? `${id}-option-${active}` : undefined"
+          :aria-label="__('Search')"
+          enterkeyhint="search"
           :placeholder="placeholder || __('Search pages, orders and downloads…')"
           class="ag:h-14 ag:min-w-0 ag:flex-1 ag:bg-transparent ag:text-base ag:text-text ag:outline-none ag:placeholder:text-muted"
         />

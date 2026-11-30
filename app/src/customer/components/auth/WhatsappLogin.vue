@@ -5,6 +5,7 @@ import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import type { ButtonSize } from '@/shared/ui/button';
 import WhatsappCodeForm from './WhatsappCodeForm.vue';
 import { whatsappIcon } from './whatsappIcon';
@@ -33,7 +34,17 @@ function show(next: 'phone' | 'code'): void {
   emit('step', next);
 }
 
-const requestCode = () => send(() => customerApi.whatsappRequestCode(phone.value), () => show('code'));
+const phoneForm = ref<HTMLFormElement | null>(null);
+
+async function requestCode(): Promise<boolean> {
+  const sentCode = await send(() => customerApi.whatsappRequestCode(phone.value), () => show('code'));
+
+  if (!sentCode) {
+    void focusFirstInvalid(phoneForm.value);
+  }
+
+  return sentCode;
+}
 
 async function verify(): Promise<void> {
   const signedIn = await confirm(() => customerApi.whatsappVerifyCode(phone.value, code.value, remember.value));
@@ -56,7 +67,7 @@ function changeNumber(): void {
   <div class="ag:flex ag:flex-col ag:gap-5" data-ag-component="whatsapp-login" :data-ag-step="step">
     <AgNotice v-if="message" tone="error">{{ message }}</AgNotice>
 
-    <form v-if="step === 'phone'" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="requestCode">
+    <form v-if="step === 'phone'" ref="phoneForm" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="requestCode">
       <AgFormField :label="__('WhatsApp')" :hint="__('Use the WhatsApp number linked to your account.')" :error="errors.phone" required>
         <AgPhoneInput v-model="phone" v-model:country="country" :default-country="config.default_country" :size="size === 'sm' ? 'sm' : size" />
       </AgFormField>

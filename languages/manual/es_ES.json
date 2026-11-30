@@ -1747,5 +1747,7 @@
 	"Vault key": "Clave de la bóveda",
 	"The key that protects the vaults on the server. Account Genius writes it into wp-config.php when the file is writable; otherwise add the line below yourself. Keep it secret and never change it.": "La clave que protege las bóvedas en el servidor. Account Genius la escribe en wp-config.php cuando el archivo tiene permiso de escritura; si no, agrega tú la línea de abajo. Mantenla en secreto y nunca la cambies.",
 	"Line for wp-config.php": "Línea para wp-config.php",
-	"Shown while the key is only in the database. Add it above \"That's all, stop editing!\".": "Se muestra mientras la clave está solo en la base de datos. Agrégala encima de \"That's all, stop editing!\"."
+	"Shown while the key is only in the database. Add it above \"That's all, stop editing!\".": "Se muestra mientras la clave está solo en la base de datos. Agrégala encima de \"That's all, stop editing!\".",
+	"Copy %s": "Copiar %s",
+	"Could not copy. The text is selected: copy it with your keyboard.": "No se pudo copiar. El texto está seleccionado: cópialo con el teclado."
 }

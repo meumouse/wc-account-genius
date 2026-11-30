@@ -15,6 +15,7 @@ import AgProfileHeader from '@/shared/ui/AgProfileHeader.vue';
 import AgProgress from '@/shared/ui/AgProgress.vue';
 import AgSessionItem from '@/shared/ui/AgSessionItem.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import ProfileSummary from '../components/shell/ProfileSummary.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
@@ -114,6 +115,7 @@ async function saveDetails(): Promise<void> {
   // Only a number the customer typed is checked: a saved one (a landline billing phone) doesn't block the other fields.
   if (form.value.phone !== '' && form.value.phone !== (details.value?.phone ?? '') && phoneValid.value === false) {
     errors.value.phone = __('Enter a valid phone number, with the country code.');
+    void focusFirstInvalid(document.getElementById('ag-account-details'));
 
     return;
   }
@@ -136,6 +138,7 @@ async function saveDetails(): Promise<void> {
   } catch (reason) {
     if (reason instanceof ApiError) {
       errors.value = reason.fields;
+      void focusFirstInvalid(document.getElementById('ag-account-details'));
     }
 
     toasts.error(reason instanceof Error ? reason.message : String(reason));
@@ -159,6 +162,7 @@ async function savePassword(): Promise<void> {
 
   if (password.value.new_password !== password.value.confirm) {
     errors.value.confirm = __('New passwords do not match.');
+    void focusFirstInvalid(document.getElementById('ag-account-password'));
 
     return;
   }
@@ -188,6 +192,7 @@ async function savePassword(): Promise<void> {
 
     toasts.error(reason instanceof Error ? reason.message : String(reason));
     saving.value = false;
+    void focusFirstInvalid(document.getElementById('ag-account-password'));
   }
 }
 
@@ -396,16 +401,16 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
     <AgModal v-model:open="editing" :title="__('Personal information')" size="lg">
       <form id="ag-account-details" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2" @submit.prevent="saveDetails">
         <AgFormField :label="__('First name')" :error="errors.first_name" required>
-          <AgInput v-model="form.first_name" autocomplete="given-name" />
+          <AgInput v-model="form.first_name" name="first_name" autocomplete="given-name" />
         </AgFormField>
         <AgFormField :label="__('Last name')" :error="errors.last_name" required>
-          <AgInput v-model="form.last_name" autocomplete="family-name" />
+          <AgInput v-model="form.last_name" name="last_name" autocomplete="family-name" />
         </AgFormField>
         <AgFormField :label="__('Display name')" :hint="__('How your name appears in reviews and in your account.')" :error="errors.display_name" required>
-          <AgInput v-model="form.display_name" autocomplete="nickname" />
+          <AgInput v-model="form.display_name" name="display_name" autocomplete="nickname" />
         </AgFormField>
         <AgFormField :label="__('Email address')" :error="errors.email" required>
-          <AgInput v-model="form.email" type="email" autocomplete="email" />
+          <AgInput v-model="form.email" type="email" name="email" autocomplete="email" />
         </AgFormField>
         <AgFormField :label="__('Phone')" :hint="phoneIsWhatsapp ? __('Also your WhatsApp number: a new one needs to be confirmed.') : ''" :error="errors.phone">
           <AgPhoneInput v-model="form.phone" v-model:valid="phoneValid" :default-country="session.boot.store.country" :mobile-only="phoneIsWhatsapp" />
@@ -421,13 +426,13 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
       <form id="ag-account-password" class="ag:grid ag:gap-4" @submit.prevent="savePassword">
         <AgNotice tone="info">{{ __('You stay signed in on this device after the change.') }}</AgNotice>
         <AgFormField :label="__('Current password')" :error="errors.current_password" required>
-          <AgPasswordInput v-model="password.current_password" autocomplete="current-password" />
+          <AgPasswordInput v-model="password.current_password" name="current-password" autocomplete="current-password" />
         </AgFormField>
         <AgFormField :label="__('New password')" :error="errors.new_password" required>
-          <AgPasswordInput v-model="password.new_password" autocomplete="new-password" show-strength />
+          <AgPasswordInput v-model="password.new_password" name="new-password" autocomplete="new-password" show-strength />
         </AgFormField>
         <AgFormField :label="__('Confirm new password')" :error="errors.confirm" required>
-          <AgPasswordInput v-model="password.confirm" autocomplete="new-password" />
+          <AgPasswordInput v-model="password.confirm" name="confirm-password" autocomplete="new-password" />
         </AgFormField>
       </form>
       <template #footer>

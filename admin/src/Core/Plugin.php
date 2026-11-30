@@ -31,6 +31,7 @@ use MeuMouse\Account_Genius\Customer\Phone;
 use MeuMouse\Account_Genius\Customer\Security_Service;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Boot_Payload;
+use MeuMouse\Account_Genius\Frontend\Frame_Options;
 use MeuMouse\Account_Genius\Frontend\Preview;
 use MeuMouse\Account_Genius\Frontend\Preview_Data;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
@@ -314,6 +315,7 @@ final class Plugin {
 			( new Block() )->register_hooks();
 			$c->get( 'site_menu' )->register_hooks();
 			( new Cache() )->register_hooks();
+			( new Frame_Options() )->register_hooks();
 			( new Theme_Compatibility( $c->get( 'frontend.mode' ) ) )->register_hooks();
 		}, 20 );
 

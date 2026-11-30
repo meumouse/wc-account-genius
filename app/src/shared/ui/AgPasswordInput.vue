@@ -7,8 +7,25 @@ import { __ } from '@/shared/i18n';
 const model = defineModel<string>({ default: '' });
 
 const props = withDefaults(
-  defineProps<{ autocomplete?: 'current-password' | 'new-password' | 'off'; placeholder?: string; disabled?: boolean; showStrength?: boolean }>(),
-  { autocomplete: 'current-password', placeholder: undefined, disabled: false, showStrength: false },
+  defineProps<{
+    autocomplete?: 'current-password' | 'new-password' | 'off';
+    placeholder?: string;
+    disabled?: boolean;
+    showStrength?: boolean;
+    /** Stable field name for password managers. */
+    name?: string;
+    minlength?: number;
+    enterkeyhint?: 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send';
+  }>(),
+  {
+    autocomplete: 'current-password',
+    placeholder: undefined,
+    disabled: false,
+    showStrength: false,
+    name: undefined,
+    minlength: undefined,
+    enterkeyhint: undefined,
+  },
 );
 
 const visible = ref(false);
@@ -32,11 +49,24 @@ const strengthColor = computed(() => ['ag:bg-danger', 'ag:bg-danger', 'ag:bg-war
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-2" data-ag-component="password-input">
-    <AgInput v-model="model" :type="visible ? 'text' : 'password'" :autocomplete="props.autocomplete" :placeholder="placeholder" :disabled="disabled">
+    <AgInput
+      v-model="model"
+      :type="visible ? 'text' : 'password'"
+      :autocomplete="props.autocomplete"
+      :placeholder="placeholder"
+      :disabled="disabled"
+      :name="name"
+      :minlength="minlength"
+      :enterkeyhint="enterkeyhint"
+      :spellcheck="false"
+      autocapitalize="none"
+    >
       <template #end>
+        <!-- A toggle: the name stays put and aria-pressed carries the state. -->
         <AgIconButton
           :icon="visible ? 'eye-slash' : 'eye'"
-          :label="visible ? __('Hide password') : __('Show password')"
+          :label="__('Show password')"
+          :aria-pressed="visible"
           size="sm"
           @click="visible = !visible"
         />

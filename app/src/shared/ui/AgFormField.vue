@@ -46,6 +46,7 @@ provide(fieldKey, {
       <slot :id="id" />
     </div>
     <p v-if="hint && !inline" :id="hintId" class="ag:text-xs ag:text-muted">{{ hint }}</p>
-    <p v-if="error" :id="errorId" class="ag:text-xs ag:text-danger" role="alert">{{ error }}</p>
+    <!-- Not a live region: forms move the focus to the first invalid field (focusFirstInvalid), which reads it. -->
+    <p v-if="error" :id="errorId" class="ag:text-xs ag:text-danger">{{ error }}</p>
   </component>
 </template>

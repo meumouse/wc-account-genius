@@ -19,8 +19,16 @@ const props = withDefaults(
     max?: number | string;
     step?: number | string;
     maxlength?: number;
+    minlength?: number;
     /** Virtual keyboard on phones (`numeric` for card numbers and codes). */
     inputmode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none';
+    /** Label of the Enter key on phone keyboards. */
+    enterkeyhint?: 'enter' | 'done' | 'go' | 'next' | 'previous' | 'search' | 'send';
+    /** Stable field name: browsers and password managers need it (or a stable id) to autofill. */
+    name?: string;
+    /** `false` for user names and codes, which must not be corrected or capitalized. */
+    spellcheck?: boolean;
+    autocapitalize?: 'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters';
     /** Id override when used outside AgFormField. */
     id?: string;
     /** Accessible name when there is no visible label (AgFormField). */
@@ -38,7 +46,12 @@ const props = withDefaults(
     max: undefined,
     step: undefined,
     maxlength: undefined,
+    minlength: undefined,
     inputmode: undefined,
+    enterkeyhint: undefined,
+    name: undefined,
+    spellcheck: undefined,
+    autocapitalize: undefined,
     id: undefined,
     ariaLabel: undefined,
   },
@@ -63,7 +76,12 @@ const inputId = computed(() => props.id ?? field?.id);
       :max="max"
       :step="step"
       :maxlength="maxlength"
+      :minlength="minlength"
       :inputmode="inputmode"
+      :enterkeyhint="enterkeyhint"
+      :name="name"
+      :spellcheck="spellcheck"
+      :autocapitalize="autocapitalize"
       :required="field?.required.value || undefined"
       :aria-invalid="field?.invalid.value || undefined"
       :aria-describedby="field?.describedBy.value"

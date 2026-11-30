@@ -41,6 +41,7 @@ const color = computed(() => ({ primary: 'var(--ag-color-primary)', success: 'va
     role="progressbar"
     :aria-label="label"
     :aria-valuenow="Math.round(percent)"
+    :aria-valuetext="display"
     aria-valuemin="0"
     aria-valuemax="100"
     class="ag:relative ag:shrink-0"
@@ -51,6 +52,7 @@ const color = computed(() => ({ primary: 'var(--ag-color-primary)', success: 'va
       <circle cx="21" cy="21" r="17" fill="none" stroke="var(--ag-progress-track)" stroke-width="4" />
       <circle cx="21" cy="21" r="17" fill="none" :stroke="color" stroke-width="4" stroke-linecap="round" :stroke-dasharray="`${(percent / 100) * 106.8} 106.8`" class="ag:transition-[stroke-dasharray] ag:duration-500" />
     </svg>
-    <span class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:text-sm ag:font-semibold ag:text-text">{{ display ?? `${Math.round(percent)}%` }}</span>
+    <!-- The value is announced through aria-valuenow / aria-valuetext: the center text would repeat it. -->
+    <span aria-hidden="true" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:text-sm ag:font-semibold ag:text-text">{{ display ?? `${Math.round(percent)}%` }}</span>
   </div>
 </template>

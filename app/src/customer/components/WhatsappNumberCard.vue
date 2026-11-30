@@ -7,6 +7,7 @@ import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgModal from '@/shared/ui/AgModal.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import WhatsappCodeForm from './auth/WhatsappCodeForm.vue';
 import { whatsappIcon } from './auth/whatsappIcon';
 import { customerApi } from '../api';
@@ -30,6 +31,7 @@ const open = ref(false);
 const step = ref<'phone' | 'code'>('phone');
 const phone = ref('');
 const valid = ref<boolean | null>(null);
+const phoneForm = ref<HTMLFormElement | null>(null);
 const { sent, code, busy, message, errors, bindForm, clear, send, confirm } = useWhatsappCode();
 
 const hasNumber = computed(() => props.state.number !== '');
@@ -48,14 +50,21 @@ function start(mode: 'confirm' | 'change'): void {
   }
 }
 
-function requestCode(): Promise<boolean> {
+async function requestCode(): Promise<boolean> {
   if (step.value === 'phone' && valid.value === false) {
     errors.value = { phone: __('Enter a valid WhatsApp number.') };
+    void focusFirstInvalid(phoneForm.value);
 
-    return Promise.resolve(false);
+    return false;
   }
 
-  return send(() => customerApi.whatsappAccountCode(phone.value), () => (step.value = 'code'));
+  const sentCode = await send(() => customerApi.whatsappAccountCode(phone.value), () => (step.value = 'code'));
+
+  if (!sentCode) {
+    void focusFirstInvalid(phoneForm.value);
+  }
+
+  return sentCode;
 }
 
 async function confirmNumber(): Promise<void> {
@@ -97,7 +106,7 @@ async function confirmNumber(): Promise<void> {
       <div class="ag:flex ag:flex-col ag:gap-5">
         <AgNotice v-if="message" tone="error">{{ message }}</AgNotice>
 
-        <form v-if="step === 'phone'" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="requestCode">
+        <form v-if="step === 'phone'" ref="phoneForm" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="requestCode">
           <AgFormField :label="__('WhatsApp')" :error="errors.phone" required>
             <AgPhoneInput v-model="phone" v-model:valid="valid" :default-country="config.default_country" />
           </AgFormField>

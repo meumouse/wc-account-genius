@@ -21,6 +21,34 @@ function mountPoint(): HTMLElement | null {
   return document.getElementById('ag-customer');
 }
 
+/** The merchant's scheme as PHP printed it, read before the stored choice replaces it. */
+const serverScheme = (mountPoint()?.getAttribute('data-ag-theme') as ColorScheme | null) ?? 'light';
+
+/**
+ * Show a scheme: on the mount point (the panel's tokens) and, in the Canvas document, on its
+ * `<meta name="color-scheme">`, which themes the whole page (root scrollbars, the canvas behind the
+ * panel). Classic pages have no such tag: their root element belongs to the theme.
+ */
+function apply(value: ColorScheme): void {
+  mountPoint()?.setAttribute('data-ag-theme', value);
+
+  const meta = document.querySelector<HTMLMetaElement>('meta[data-ag-color-scheme]');
+
+  if (meta) {
+    meta.content = value === 'auto' ? 'light dark' : value;
+  }
+}
+
+// A choice made in another tab applies here too.
+if (!isPreview) {
+  window.addEventListener('storage', (event) => {
+    if (event.key === STORAGE_KEY || event.key === null) {
+      choice.value = read();
+      apply(choice.value ?? serverScheme);
+    }
+  });
+}
+
 /**
  * Light / dark / automatic choice of the customer (top bar switch), remembered in this browser only.
  * The merchant's `color_scheme` is the default; the appearance preview drives the scheme itself, so
@@ -32,7 +60,7 @@ export function useColorScheme() {
 
   function set(value: ColorScheme): void {
     choice.value = value;
-    mountPoint()?.setAttribute('data-ag-theme', value);
+    apply(value);
 
     try {
       window.localStorage.setItem(STORAGE_KEY, value);
@@ -49,9 +77,12 @@ export function useColorScheme() {
   return { scheme, set, cycle };
 }
 
-/** Apply the stored choice before the first render (no flash of the default scheme after it). */
+/**
+ * Apply the stored choice before the first render (no flash of the default scheme after it). The
+ * Canvas document's inline head script did the same for the page itself before the first paint.
+ */
 export function applyStoredColorScheme(): void {
   if (choice.value && !isPreview) {
-    mountPoint()?.setAttribute('data-ag-theme', choice.value);
+    apply(choice.value);
   }
 }

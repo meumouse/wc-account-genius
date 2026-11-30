@@ -81,7 +81,7 @@ function giftLabel(subscription: SubscriptionSummary): string {
       </AgEmptyState>
 
       <div v-else class="ag:flex ag:flex-col ag:gap-4">
-        <AgTabs v-if="split" v-model="tab" :tabs="tabs" />
+        <AgTabs v-if="split" v-model="tab" :tabs="tabs" :label="__('Subscriptions')" />
 
         <div class="ag:grid ag:gap-4">
           <AgCard v-for="subscription in visible" :key="subscription.id" data-ag-component="subscription-card">

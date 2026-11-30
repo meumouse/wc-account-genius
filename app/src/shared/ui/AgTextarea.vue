@@ -5,8 +5,8 @@ import { controlBase, useFieldContext } from './form';
 const model = defineModel<string>({ default: '' });
 
 const props = withDefaults(
-  defineProps<{ rows?: number; placeholder?: string; disabled?: boolean; maxlength?: number; monospace?: boolean; id?: string }>(),
-  { rows: 4, placeholder: undefined, disabled: false, maxlength: undefined, monospace: false, id: undefined },
+  defineProps<{ rows?: number; placeholder?: string; disabled?: boolean; maxlength?: number; monospace?: boolean; id?: string; name?: string }>(),
+  { rows: 4, placeholder: undefined, disabled: false, maxlength: undefined, monospace: false, id: undefined, name: undefined },
 );
 
 const field = useFieldContext();
@@ -21,6 +21,7 @@ const inputId = computed(() => props.id ?? field?.id);
     :placeholder="placeholder"
     :disabled="disabled"
     :maxlength="maxlength"
+    :name="name"
     :required="field?.required.value || undefined"
     :aria-invalid="field?.invalid.value || undefined"
     :aria-describedby="field?.describedBy.value"

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-30 19:34+0000\n"
+"PO-Revision-Date: 2026-11-30 19:55+0000\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -178,7 +178,7 @@ msgstr "%s instalado y activado."
 msgid "%s is a required field."
 msgstr "%s es un campo obligatorio."
 
-#: admin/src/Customer/Address_Service.php:357 admin/src/Customer/Address_Service.php:371
+#: admin/src/Customer/Address_Service.php:383 admin/src/Customer/Address_Service.php:397
 #. translators: %s: field label
 msgid "%s is not valid."
 msgstr "%s no es válido."
@@ -216,7 +216,7 @@ msgstr ""
 "Un título de grupo inicia una sección del menú: las pestañas debajo de él, "
 "hasta el siguiente título de grupo, se listan bajo él."
 
-#: app/src/customer/views/auth/LoginView.vue:312
+#: app/src/customer/views/auth/LoginView.vue:325
 msgid "A link to set a new password will be sent to your email address."
 msgstr ""
 "Se enviará a tu dirección de correo electrónico un enlace para establecer "
@@ -422,7 +422,7 @@ msgstr "Suscripciones activas"
 msgid "Active tab: %s"
 msgstr "Pestaña activa: %s"
 
-#: app/src/admin/schema/fields/ListField.vue:34 app/src/customer/components/WhatsappNumberCard.vue:77 app/src/customer/views/AccountView.vue:336 app/src/customer/views/AddressesView.vue:31
+#: app/src/admin/schema/fields/ListField.vue:42 app/src/customer/components/WhatsappNumberCard.vue:77 app/src/customer/views/AccountView.vue:336 app/src/customer/views/AddressesView.vue:31
 msgid "Add"
 msgstr "Añadir"
 
@@ -495,7 +495,7 @@ msgstr ""
 "Añade esta dirección en \"URI de redireccionamiento autorizados\" del "
 "cliente OAuth. Google exige HTTPS (salvo en localhost)."
 
-#: app/src/customer/views/DashboardView.vue:287
+#: app/src/customer/views/DashboardView.vue:296
 msgid "Add to cart"
 msgstr "Añadir al carrito"
 
@@ -515,7 +515,7 @@ msgstr "Añadida por otro plugin"
 msgid "Address"
 msgstr "Dirección"
 
-#: app/src/customer/views/AddressFormView.vue:106
+#: app/src/customer/views/AddressFormView.vue:108
 msgid "Address changed successfully."
 msgstr "Dirección modificada correctamente."
 
@@ -563,7 +563,7 @@ msgstr "Permitidas"
 msgid "Allowed Google Workspace domains"
 msgstr "Dominios de Google Workspace permitidos"
 
-#: app/src/customer/views/auth/LoginView.vue:346
+#: app/src/customer/views/auth/LoginView.vue:359
 msgid "Already have an account?"
 msgstr "¿Ya tienes una cuenta?"
 
@@ -801,7 +801,7 @@ msgstr "Volver al acceso"
 msgid "Back to store"
 msgstr "Volver a la tienda"
 
-#: app/src/admin/appearance/TokenControl.vue:108
+#: app/src/admin/appearance/TokenControl.vue:109
 msgid "Back to the default"
 msgstr "Volver al valor por defecto"
 
@@ -881,7 +881,7 @@ msgstr "Debajo del formulario"
 msgid "Billing"
 msgstr "Facturación"
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:571 app/src/customer/views/AccountView.vue:246 app/src/customer/views/AddressFormView.vue:47 app/src/customer/views/OrderView.vue:141 app/src/customer/views/SubscriptionView.vue:277
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:571 app/src/customer/views/AccountView.vue:246 app/src/customer/views/AddressFormView.vue:49 app/src/customer/views/OrderView.vue:141 app/src/customer/views/SubscriptionView.vue:277
 msgid "Billing address"
 msgstr "Dirección de facturación"
 
@@ -1027,7 +1027,7 @@ msgstr ""
 msgid "Call to action"
 msgstr "Llamada a la acción"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:295 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardAddModal.vue:81 app/src/customer/components/vault/CardVaultSection.vue:207 app/src/customer/components/vault/VaultPasswordDialog.vue:78 app/src/customer/components/vault/VaultResetDialog.vue:94 app/src/customer/components/vault/VaultSetupDialog.vue:98 app/src/customer/views/AccountView.vue:415 app/src/customer/views/AccountView.vue:434 app/src/customer/views/AddressFormView.vue:153 app/src/customer/views/LogoutView.vue:33 app/src/customer/views/ReviewsView.vue:226 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:295 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardAddModal.vue:81 app/src/customer/components/vault/CardVaultSection.vue:208 app/src/customer/components/vault/VaultPasswordDialog.vue:78 app/src/customer/components/vault/VaultResetDialog.vue:94 app/src/customer/components/vault/VaultSetupDialog.vue:98 app/src/customer/views/AccountView.vue:415 app/src/customer/views/AccountView.vue:434 app/src/customer/views/AddressFormView.vue:157 app/src/customer/views/LogoutView.vue:33 app/src/customer/views/ReviewsView.vue:226 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1091,7 +1091,7 @@ msgstr "Mayúscula inicial"
 msgid "Captions"
 msgstr "Leyendas"
 
-#: admin/src/Payments/Method_Types.php:50 app/src/checkout/CheckoutApp.vue:37 app/src/customer/components/vault/CardVaultSection.vue:126 app/src/customer/components/vault/CardVaultSection.vue:172
+#: admin/src/Payments/Method_Types.php:50 app/src/checkout/CheckoutApp.vue:37 app/src/customer/components/vault/CardVaultSection.vue:126 app/src/customer/components/vault/CardVaultSection.vue:173
 msgid "Card"
 msgstr "Tarjeta"
 
@@ -1229,15 +1229,15 @@ msgstr "Cambiar foto"
 msgid "Change the vault password"
 msgstr "Cambiar la contraseña de la bóveda"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:187
+#: app/src/customer/components/vault/CardVaultSection.vue:188
 msgid "Change vault password"
 msgstr "Cambiar contraseña de la bóveda"
 
-#: app/src/admin/appearance/TokenControl.vue:104 app/src/admin/appearance/TokenControl.vue:105
+#: app/src/admin/appearance/TokenControl.vue:105 app/src/admin/appearance/TokenControl.vue:106
 msgid "Changed"
 msgstr "Modificado"
 
-#: app/src/customer/api.ts:100 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96 app/src/customer/views/SubscriptionView.vue:129
+#: app/src/customer/api.ts:103 app/src/customer/preview.ts:30 app/src/customer/preview.ts:96 app/src/customer/views/SubscriptionView.vue:129
 msgid "Changes are disabled in the preview."
 msgstr "Los cambios están desactivados en la vista previa."
 
@@ -1421,7 +1421,7 @@ msgstr "ID de cliente"
 msgid "Client secret"
 msgstr "Secreto de cliente"
 
-#: app/src/admin/components/FeatureCard.vue:148 app/src/customer/components/MobileNav.vue:90 app/src/customer/components/shell/AppSidebar.vue:72 app/src/customer/components/shell/MoreSheet.vue:39 app/src/shared/ui/AgDrawer.vue:60 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:92 app/src/shared/ui/AgToastStack.vue:107
+#: app/src/admin/components/FeatureCard.vue:148 app/src/customer/components/MobileNav.vue:90 app/src/customer/components/shell/AppSidebar.vue:72 app/src/customer/components/shell/MoreSheet.vue:39 app/src/customer/components/shell/NotificationBell.vue:109 app/src/shared/ui/AgDrawer.vue:60 app/src/shared/ui/AgModal.vue:57 app/src/shared/ui/AgToastStack.vue:138 app/src/shared/ui/AgToastStack.vue:154
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1610,7 +1610,7 @@ msgstr "Cuentas conectadas"
 msgid "Content"
 msgstr "Contenido"
 
-#: admin/src/Modules/Google_Login/Google_Login_Module.php:230 app/src/customer/views/auth/LoginView.vue:121
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:230 app/src/customer/views/auth/LoginView.vue:124
 msgid "Continue with Google"
 msgstr "Continuar con Google"
 
@@ -1618,7 +1618,7 @@ msgstr "Continuar con Google"
 msgid "Control corners"
 msgstr "Esquinas de los controles"
 
-#: app/src/shared/nodes/AgNode.vue:126 app/src/shared/ui/AgCopyField.vue:39 app/src/shared/ui/AgCopyField.vue:40
+#: app/src/shared/nodes/AgNode.vue:126 app/src/shared/ui/AgCopyField.vue:54 app/src/shared/ui/AgCopyField.vue:58
 msgid "Copied"
 msgstr "Copiado"
 
@@ -1626,9 +1626,14 @@ msgstr "Copiado"
 msgid "Copied to the clipboard."
 msgstr "Copiado al portapapeles."
 
-#: app/src/admin/pages/ToolsPage.vue:174 app/src/shared/ui/AgCopyField.vue:39
+#: app/src/admin/pages/ToolsPage.vue:174 app/src/shared/ui/AgCopyField.vue:23
 msgid "Copy"
 msgstr "Copiar"
+
+#: app/src/shared/ui/AgCopyField.vue:22
+#. translators: %s: name of the value to copy (tracking number, license key)
+msgid "Copy %s"
+msgstr "Copiar %s"
 
 #: admin/src/Modules/Module_Registry.php:302
 msgid "Core modules cannot be disabled."
@@ -1660,6 +1665,10 @@ msgstr ""
 "No se pudieron buscar actualizaciones ahora. Inténtalo de nuevo en unos "
 "instantes."
 
+#: app/src/shared/ui/AgCopyField.vue:58
+msgid "Could not copy. The text is selected: copy it with your keyboard."
+msgstr "No se pudo copiar. El texto está seleccionado: cópialo con el teclado."
+
 #: app/src/admin/pages/AppearancePage.vue:195
 msgid "Could not load the appearance"
 msgstr "No se ha podido cargar la apariencia"
@@ -1672,7 +1681,7 @@ msgstr "No se han podido cargar los ajustes"
 msgid "Could not reach the licensing server. Please try again."
 msgstr "No se ha podido conectar con el servidor de licencias. Inténtalo de nuevo."
 
-#: app/src/shared/api/client.ts:79
+#: app/src/shared/api/client.ts:96
 msgid "Could not reach the server. Check your connection and try again."
 msgstr ""
 "No se ha podido conectar con el servidor. Comprueba tu conexión e inténtalo "
@@ -1706,7 +1715,7 @@ msgstr ""
 "Crea una bóveda protegida por una contraseña que solo tú conoces, y el pago "
 "completa la tarjeta por ti."
 
-#: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:290
+#: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:296
 msgid "Create account"
 msgstr "Crear cuenta"
 
@@ -1714,7 +1723,7 @@ msgstr "Crear cuenta"
 msgid "Create accounts"
 msgstr "Crear cuentas"
 
-#: app/src/customer/views/auth/LoginView.vue:246 app/src/customer/views/auth/LoginView.vue:343
+#: app/src/customer/views/auth/LoginView.vue:252 app/src/customer/views/auth/LoginView.vue:356
 msgid "Create an account"
 msgstr "Crear cuenta"
 
@@ -1821,7 +1830,7 @@ msgstr "Contraseña actual de la bóveda"
 msgid "Custom icon"
 msgstr "Icono personalizado"
 
-#: app/src/admin/appearance/TokenControl.vue:44
+#: app/src/admin/appearance/TokenControl.vue:45
 msgid "Custom value"
 msgstr "Valor personalizado"
 
@@ -2018,7 +2027,7 @@ msgstr "Por defecto"
 msgid "Defined in wp-config.php (%s): this field is ignored."
 msgstr "Definido en wp-config.php (%s): este campo se ignora."
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/components/vault/CardVaultSection.vue:178 app/src/customer/components/vault/CardVaultSection.vue:217 app/src/customer/views/PaymentMethodsView.vue:172 app/src/customer/views/PaymentMethodsView.vue:198
+#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/components/vault/CardVaultSection.vue:179 app/src/customer/components/vault/CardVaultSection.vue:218 app/src/customer/views/PaymentMethodsView.vue:172 app/src/customer/views/PaymentMethodsView.vue:198
 msgid "Delete"
 msgstr "Eliminar"
 
@@ -2030,7 +2039,7 @@ msgstr "Eliminar tarjetas y restablecer"
 msgid "Delete data on uninstall"
 msgstr "Eliminar los datos al desinstalar"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:214
+#: app/src/customer/components/vault/CardVaultSection.vue:215
 msgid "Delete this card from your vault?"
 msgstr "¿Eliminar esta tarjeta de tu bóveda?"
 
@@ -2124,7 +2133,7 @@ msgstr "No pedir"
 msgid "Domain"
 msgstr "Dominio"
 
-#: app/src/customer/views/auth/LoginView.vue:342
+#: app/src/customer/views/auth/LoginView.vue:355
 msgid "Don't have an account?"
 msgstr "¿Aún no tienes cuenta?"
 
@@ -2229,7 +2238,7 @@ msgstr "Efectos"
 msgid "Elementor"
 msgstr "Elementor"
 
-#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:308 app/src/customer/views/AccountView.vue:407 app/src/customer/views/auth/LoginView.vue:303
+#: admin/src/Customer/Account_Service.php:92 app/src/customer/views/AccountView.vue:308 app/src/customer/views/AccountView.vue:407 app/src/customer/views/auth/LoginView.vue:310
 msgid "Email address"
 msgstr "Dirección de correo electrónico"
 
@@ -2247,7 +2256,7 @@ msgstr ""
 "Vacío: los elementos elegidos en Account Genius → Navegación → Menú de la "
 "cuenta."
 
-#: admin/src/Frontend/Renderer.php:142
+#: admin/src/Frontend/Renderer.php:182
 msgid "Enable JavaScript to use your account."
 msgstr "Activa JavaScript para usar tu cuenta."
 
@@ -2337,7 +2346,7 @@ msgstr "Introduce un teléfono válido, con el código del país."
 msgid "Enter a valid URL, including https://."
 msgstr "Introduce una URL válida, incluido https://."
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:137 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:914 app/src/customer/components/WhatsappNumberCard.vue:53 app/src/customer/views/auth/LoginView.vue:172
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:137 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:914 app/src/customer/components/WhatsappNumberCard.vue:53 app/src/customer/views/auth/LoginView.vue:176
 msgid "Enter a valid WhatsApp number."
 msgstr "Introduce un número de WhatsApp válido."
 
@@ -2382,7 +2391,7 @@ msgstr "Introduce true o false."
 msgid "Enter your account password."
 msgstr "Escribe la contraseña de tu cuenta."
 
-#: app/src/customer/views/auth/LoginView.vue:84
+#: app/src/customer/views/auth/LoginView.vue:85
 msgid "Enter your username or email and your password."
 msgstr "Introduce tu nombre de usuario o correo electrónico y tu contraseña."
 
@@ -2390,11 +2399,11 @@ msgstr "Introduce tu nombre de usuario o correo electrónico y tu contraseña."
 msgid "Enter your vault password."
 msgstr "Escribe la contraseña de la bóveda."
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:129 app/src/customer/views/auth/LoginView.vue:169
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:129 app/src/customer/views/auth/LoginView.vue:173
 msgid "Enter your WhatsApp number."
 msgstr "Introduce tu número de WhatsApp."
 
-#: app/src/admin/components/FeatureCard.vue:97 app/src/shared/ui/AgToastStack.vue:50
+#: app/src/admin/components/FeatureCard.vue:97 app/src/shared/ui/AgToastStack.vue:89
 msgid "Error"
 msgstr "Error"
 
@@ -2464,7 +2473,7 @@ msgstr "Expandir la barra lateral contraída al pasar el ratón"
 msgid "Expanded"
 msgstr "Expandida"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:43 app/src/checkout/CheckoutApp.vue:191 app/src/customer/components/vault/CardVaultSection.vue:169
+#: app/src/admin/pages/license/LicenseStatusCard.vue:43 app/src/checkout/CheckoutApp.vue:191 app/src/customer/components/vault/CardVaultSection.vue:170
 msgid "Expired"
 msgstr "Caducada"
 
@@ -2472,7 +2481,7 @@ msgstr "Caducada"
 msgid "Expires"
 msgstr "Caduca"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:172 app/src/shared/ui/AgPaymentMethodCard.vue:55
+#: app/src/customer/components/vault/CardVaultSection.vue:173 app/src/shared/ui/AgPaymentMethodCard.vue:55
 msgid "Expires %s"
 msgstr "Caduca %s"
 
@@ -2500,7 +2509,7 @@ msgstr "Exporta, importa o restablece los ajustes y revisa el estado del sistema
 msgid "Extra CSS classes."
 msgstr "Clases CSS adicionales."
 
-#: app/src/shared/ui/AgPasswordInput.vue:29 app/src/shared/ui/AgRatingInput.vue:23
+#: app/src/shared/ui/AgPasswordInput.vue:46 app/src/shared/ui/AgRatingInput.vue:23
 msgid "Fair"
 msgstr "Aceptable"
 
@@ -2608,7 +2617,7 @@ msgstr ""
 "Para visitantes: menu (iniciar sesión y crear cuenta, predeterminado), link "
 "(directo a la página de acceso) o hidden (oculto)."
 
-#: app/src/customer/components/vault/CardVaultSection.vue:188 app/src/shared/cards/VaultUnlockDialog.vue:61
+#: app/src/customer/components/vault/CardVaultSection.vue:189 app/src/shared/cards/VaultUnlockDialog.vue:61
 msgid "Forgot the vault password?"
 msgstr "¿Olvidaste la contraseña de la bóveda?"
 
@@ -2693,7 +2702,7 @@ msgstr ""
 msgid "Go to Icons"
 msgstr "Ir a Iconos"
 
-#: app/src/shared/ui/AgPasswordInput.vue:29
+#: app/src/shared/ui/AgPasswordInput.vue:46
 msgid "Good"
 msgstr "Buena"
 
@@ -2808,10 +2817,6 @@ msgstr "Contenido oculto."
 #: app/src/admin/components/AccountMenuCard.vue:144
 msgid "Hidden in the navigation"
 msgstr "Oculta en la navegación"
-
-#: app/src/shared/ui/AgPasswordInput.vue:39
-msgid "Hide password"
-msgstr "Ocultar contraseña"
 
 #: app/src/customer/components/vault/CardRevealModal.vue:74
 msgid "Hides in %d seconds"
@@ -2988,7 +2993,7 @@ msgstr ""
 msgid "In progress"
 msgstr "En curso"
 
-#: admin/src/Appearance/Token_Schema.php:94 admin/src/Modules/Dashboard/Dashboard_Module.php:133 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:106 app/src/shared/ui/AgToastStack.vue:51
+#: admin/src/Appearance/Token_Schema.php:94 admin/src/Modules/Dashboard/Dashboard_Module.php:133 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:106 app/src/shared/ui/AgToastStack.vue:90
 msgid "Information"
 msgstr "Información"
 
@@ -3366,7 +3371,7 @@ msgstr "Bloquear"
 msgid "Lock after (minutes)"
 msgstr "Bloquear después de (minutos)"
 
-#: app/src/customer/views/auth/LoginView.vue:246 app/src/customer/views/auth/LoginView.vue:278 app/src/customer/views/auth/LoginView.vue:347
+#: app/src/customer/views/auth/LoginView.vue:252 app/src/customer/views/auth/LoginView.vue:284 app/src/customer/views/auth/LoginView.vue:360
 msgid "Log in"
 msgstr "Acceder"
 
@@ -3390,7 +3395,7 @@ msgstr "Listas largas"
 msgid "Lost password"
 msgstr "Contraseña olvidada"
 
-#: app/src/customer/views/auth/LoginView.vue:276 app/src/customer/views/auth/LostPasswordView.vue:70
+#: app/src/customer/views/auth/LoginView.vue:282 app/src/customer/views/auth/LostPasswordView.vue:70
 msgid "Lost your password?"
 msgstr "¿Olvidaste la contraseña?"
 
@@ -3406,7 +3411,7 @@ msgstr "Establecer por defecto"
 msgid "Manage license"
 msgstr "Gestionar licencia"
 
-#: app/src/customer/components/shell/NotificationBell.vue:104
+#: app/src/customer/components/shell/NotificationBell.vue:107
 msgid "Mark all as read"
 msgstr "Marcar todas como leídas"
 
@@ -3724,7 +3729,7 @@ msgstr "Próxima renovación (suscripciones)"
 msgid "Next renewal: %s"
 msgstr "Próxima renovación: %s"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:566 app/src/customer/components/vault/CardVaultSection.vue:202
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:566 app/src/customer/components/vault/CardVaultSection.vue:203
 msgid "Nickname"
 msgstr "Alias"
 
@@ -3764,7 +3769,7 @@ msgstr "Aún no hay iconos"
 msgid "No image"
 msgstr "Sin imagen"
 
-#: app/src/customer/components/shell/NotificationBell.vue:108
+#: app/src/customer/components/shell/NotificationBell.vue:114
 msgid "No notifications yet."
 msgstr "Aún no hay notificaciones."
 
@@ -3776,7 +3781,7 @@ msgstr "Aún no hay número."
 msgid "No optional features"
 msgstr "No hay funciones opcionales"
 
-#: app/src/shared/ui/AgSelect.vue:346
+#: app/src/shared/ui/AgSelect.vue:351
 msgid "No options found"
 msgstr "No se encontraron opciones"
 
@@ -3882,7 +3887,7 @@ msgstr "Set de cuadernos"
 msgid "Notes"
 msgstr "Notas"
 
-#: app/src/shared/ui/AgCommandPalette.vue:147
+#: app/src/shared/ui/AgCommandPalette.vue:154
 msgid "Nothing found."
 msgstr "No se encontró nada."
 
@@ -3918,11 +3923,11 @@ msgstr "Los avisos se cierran tras"
 msgid "Notification"
 msgstr "Notificación"
 
-#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:88 app/src/customer/components/shell/NotificationBell.vue:93 app/src/customer/components/shell/NotificationBell.vue:103
+#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:95 app/src/customer/components/shell/NotificationBell.vue:105 app/src/shared/ui/AgToastStack.vue:101
 msgid "Notifications"
 msgstr "Notificaciones"
 
-#: app/src/customer/components/shell/NotificationBell.vue:93
+#: app/src/customer/components/shell/NotificationBell.vue:95
 msgid "Notifications: %d unread"
 msgid_plural "Notifications: %d unread"
 msgstr[0] "Notificaciones: %d sin leer"
@@ -4036,7 +4041,7 @@ msgstr "Descripción opcional."
 msgid "Optional short text next to the tab, such as “New”."
 msgstr "Texto corto opcional junto a la pestaña, como “Nuevo”."
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:242 app/src/customer/views/auth/LoginView.vue:260 app/src/customer/views/auth/LoginView.vue:328
+#: app/src/admin/pages/ComponentCatalogPage.vue:242 app/src/customer/views/auth/LoginView.vue:266 app/src/customer/views/auth/LoginView.vue:341
 msgid "or"
 msgstr "o"
 
@@ -4110,7 +4115,7 @@ msgstr "Actualizaciones del pedido"
 msgid "orders"
 msgstr "pedidos"
 
-#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:81 app/src/admin/pages/AppearancePage.vue:53 app/src/admin/pages/ComponentCatalogPage.vue:95 app/src/admin/pages/ComponentCatalogPage.vue:228 app/src/customer/components/shell/SearchPalette.vue:79 app/src/customer/views/DashboardView.vue:195 app/src/customer/views/OrdersView.vue:185 app/src/customer/views/OrdersView.vue:252
+#: admin/src/Account/Navigation_Counts.php:42 admin/src/Account/Tab_Repository.php:81 app/src/admin/pages/AppearancePage.vue:53 app/src/admin/pages/ComponentCatalogPage.vue:95 app/src/admin/pages/ComponentCatalogPage.vue:228 app/src/customer/components/shell/SearchPalette.vue:79 app/src/customer/views/DashboardView.vue:195 app/src/customer/views/OrdersView.vue:185 app/src/customer/views/OrdersView.vue:196 app/src/customer/views/OrdersView.vue:252
 msgid "Orders"
 msgstr "Pedidos"
 
@@ -4226,7 +4231,7 @@ msgstr "Pedidos pagados en los últimos 12 meses"
 msgid "Panel features"
 msgstr "Funciones del panel"
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:347 app/src/customer/views/auth/LoginView.vue:271 app/src/customer/views/auth/LoginView.vue:309
+#: app/src/admin/pages/ComponentCatalogPage.vue:196 app/src/customer/views/AccountView.vue:347 app/src/customer/views/auth/LoginView.vue:277 app/src/customer/views/auth/LoginView.vue:322
 msgid "Password"
 msgstr "Contraseña"
 
@@ -4469,11 +4474,11 @@ msgstr "Fondo principal (al pasar el ratón)"
 msgid "Primary text"
 msgstr "Texto principal"
 
-#: app/src/customer/views/auth/LoginView.vue:41
+#: app/src/customer/views/auth/LoginView.vue:42
 msgid "privacy policy"
 msgstr "política de privacidad"
 
-#: app/src/customer/views/auth/LoginView.vue:321
+#: app/src/customer/views/auth/LoginView.vue:334
 msgid "Privacy policy"
 msgstr "Política de privacidad"
 
@@ -4610,11 +4615,11 @@ msgstr "Rehacer"
 msgid "Refresh"
 msgstr "Actualizar lista"
 
-#: app/src/customer/views/auth/LoginView.vue:324
+#: app/src/customer/views/auth/LoginView.vue:337
 msgid "Register"
 msgstr "Registrarse"
 
-#: app/src/customer/views/auth/LoginView.vue:72
+#: app/src/customer/views/auth/LoginView.vue:73
 msgid "Register to follow your orders and check out faster."
 msgstr "Regístrate para seguir tus pedidos y pagar más rápido."
 
@@ -4634,11 +4639,11 @@ msgstr "Pedidos relacionados"
 msgid "Related subscriptions"
 msgstr "Suscripciones relacionadas"
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:82 app/src/customer/views/auth/LoginView.vue:275
+#: app/src/customer/components/auth/WhatsappLogin.vue:82 app/src/customer/views/auth/LoginView.vue:281
 msgid "Remember me"
 msgstr "Recuérdame"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:586 app/src/admin/appearance/MediaControl.vue:103 app/src/admin/components/SectionsEditor.vue:102 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/pages/NavigationPage.vue:232 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:586 app/src/admin/appearance/MediaControl.vue:103 app/src/admin/components/SectionsEditor.vue:102 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/pages/NavigationPage.vue:232 app/src/admin/schema/fields/ListField.vue:38 app/src/admin/schema/fields/RepeaterField.vue:41
 msgid "Remove"
 msgstr "Quitar"
 
@@ -4682,11 +4687,11 @@ msgstr "¿Quitar esta pestaña?"
 msgid "Remove your profile picture?"
 msgstr "¿Quitar tu foto de perfil?"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:177
+#: app/src/customer/components/vault/CardVaultSection.vue:178
 msgid "Rename"
 msgstr "Renombrar"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:200
+#: app/src/customer/components/vault/CardVaultSection.vue:201
 msgid "Rename card"
 msgstr "Renombrar tarjeta"
 
@@ -4852,7 +4857,7 @@ msgid_plural "Review the products you bought and help other customers choose."
 msgstr[0] "Reseña el producto que compraste y ayuda a otros clientes a elegir."
 msgstr[1] "Reseña los productos que compraste y ayuda a otros clientes a elegir."
 
-#: admin/src/Modules/Reviews/Reviews_Module.php:264 admin/src/Modules/Reviews/Reviews_Module.php:342 admin/src/Modules/Reviews/Reviews_Module.php:401 app/src/customer/views/ReviewsView.vue:150
+#: admin/src/Modules/Reviews/Reviews_Module.php:264 admin/src/Modules/Reviews/Reviews_Module.php:342 admin/src/Modules/Reviews/Reviews_Module.php:401 app/src/customer/views/ReviewsView.vue:150 app/src/customer/views/ReviewsView.vue:154
 msgid "Reviews"
 msgstr "Reseñas"
 
@@ -4900,11 +4905,11 @@ msgstr "Filas con divisores"
 msgid "Sand"
 msgstr "Arena"
 
-#: app/src/admin/pages/AppearancePage.vue:228 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardVaultSection.vue:208 app/src/customer/views/auth/LostPasswordView.vue:86
+#: app/src/admin/pages/AppearancePage.vue:228 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardVaultSection.vue:209 app/src/customer/views/auth/LostPasswordView.vue:86
 msgid "Save"
 msgstr "Guardar"
 
-#: app/src/customer/views/AddressFormView.vue:154
+#: app/src/customer/views/AddressFormView.vue:158
 msgid "Save address"
 msgstr "Guardar dirección"
 
@@ -4924,7 +4929,7 @@ msgstr "Guardar los cambios"
 msgid "Saved"
 msgstr "Guardado"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:164
+#: app/src/customer/components/vault/CardVaultSection.vue:165
 msgid "Saved as"
 msgstr "Guardada como"
 
@@ -4964,7 +4969,7 @@ msgstr "Pantalla mostrada en la vista previa"
 msgid "Scrolling tabs"
 msgstr "Pestañas desplazables"
 
-#: admin/src/Modules/General/General_Module.php:166 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:104
+#: admin/src/Modules/General/General_Module.php:166 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:109 app/src/shared/ui/AgCommandPalette.vue:124
 msgid "Search"
 msgstr "Buscar"
 
@@ -4988,7 +4993,7 @@ msgstr ""
 msgid "Search icons"
 msgstr "Buscar iconos"
 
-#: app/src/shared/ui/AgSelect.vue:338
+#: app/src/shared/ui/AgSelect.vue:343
 msgid "Search options"
 msgstr "Buscar opciones"
 
@@ -4996,11 +5001,11 @@ msgstr "Buscar opciones"
 msgid "Search orders"
 msgstr "Buscar pedidos"
 
-#: app/src/shared/ui/AgCommandPalette.vue:119
+#: app/src/shared/ui/AgCommandPalette.vue:126
 msgid "Search pages, orders and downloads…"
 msgstr "Buscar páginas, pedidos y descargas…"
 
-#: app/src/customer/components/shell/SearchPalette.vue:129 app/src/shared/ui/AgSelect.vue:339
+#: app/src/customer/components/shell/SearchPalette.vue:129 app/src/shared/ui/AgSelect.vue:344
 msgid "Search…"
 msgstr "Buscar…"
 
@@ -5036,7 +5041,7 @@ msgstr "Código de seguridad"
 msgid "Segmented controls"
 msgstr "Controles segmentados"
 
-#: app/src/customer/views/AddressFormView.vue:135 app/src/shared/ui/AgSelect.vue:310
+#: app/src/customer/views/AddressFormView.vue:138 app/src/shared/ui/AgSelect.vue:315
 msgid "Select an option…"
 msgstr "Elige una opción…"
 
@@ -5107,7 +5112,7 @@ msgstr "Enviado el %s"
 msgid "Shipping"
 msgstr "Envío"
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:571 app/src/customer/views/AddressFormView.vue:47 app/src/customer/views/OrderView.vue:145 app/src/customer/views/SubscriptionView.vue:283
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:571 app/src/customer/views/AddressFormView.vue:49 app/src/customer/views/OrderView.vue:145 app/src/customer/views/SubscriptionView.vue:283
 msgid "Shipping address"
 msgstr "Dirección de envío"
 
@@ -5131,7 +5136,7 @@ msgstr "Opciones del shortcode"
 msgid "Shortcut"
 msgstr "Acceso directo"
 
-#: admin/src/Appearance/Layout_Schema.php:223 admin/src/Modules/Dashboard/Dashboard_Module.php:155 app/src/customer/views/DashboardView.vue:293
+#: admin/src/Appearance/Layout_Schema.php:223 admin/src/Modules/Dashboard/Dashboard_Module.php:155 app/src/customer/views/DashboardView.vue:302
 msgid "Shortcuts"
 msgstr "Accesos directos"
 
@@ -5168,7 +5173,7 @@ msgstr ""
 msgid "Show as a step of the order progress"
 msgstr "Mostrar como paso del progreso del pedido"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:176
+#: app/src/customer/components/vault/CardVaultSection.vue:177
 msgid "Show card"
 msgstr "Mostrar tarjeta"
 
@@ -5184,7 +5189,7 @@ msgstr "Mostrar solo a"
 msgid "Show or hide the navigation"
 msgstr "Mostrar u ocultar la navegación"
 
-#: app/src/shared/ui/AgPasswordInput.vue:39
+#: app/src/shared/ui/AgPasswordInput.vue:68
 msgid "Show password"
 msgstr "Mostrar contraseña"
 
@@ -5328,7 +5333,7 @@ msgstr "El inicio de sesión con Google no está disponible en este momento."
 msgid "Sign in with Google was canceled."
 msgstr "Se canceló el inicio de sesión con Google."
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:65 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:196 app/src/customer/views/auth/LoginView.vue:280
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:65 admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:196 app/src/customer/views/auth/LoginView.vue:286
 msgid "Sign in with WhatsApp"
 msgstr "Iniciar sesión con WhatsApp"
 
@@ -5340,7 +5345,7 @@ msgstr ""
 "El inicio de sesión con WhatsApp depende del plugin Joinotify y de una "
 "cuenta activa en Joinotify: Joinotify envía los códigos a tus clientes."
 
-#: app/src/customer/views/auth/LoginView.vue:81
+#: app/src/customer/views/auth/LoginView.vue:82
 #. translators: %d: number of digits of the code
 msgid "Sign in with your WhatsApp: we send you a %d-digit code."
 msgstr "Inicia sesión con tu WhatsApp: te enviamos un código de %d dígitos."
@@ -5357,7 +5362,7 @@ msgstr "Cerrar sesión en otros dispositivos"
 msgid "Sign out of other devices?"
 msgstr "¿Cerrar sesión en otros dispositivos?"
 
-#: admin/src/Modules/Google_Login/Google_Login_Module.php:231 app/src/customer/views/auth/LoginView.vue:121
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:231 app/src/customer/views/auth/LoginView.vue:124
 msgid "Sign up with Google"
 msgstr "Registrarse con Google"
 
@@ -5556,7 +5561,7 @@ msgstr "Pasos siguientes"
 msgid "Steps done"
 msgstr "Pasos completados"
 
-#: app/src/shared/ui/AgPasswordInput.vue:29
+#: app/src/shared/ui/AgPasswordInput.vue:46
 msgid "Strong"
 msgstr "Fuerte"
 
@@ -5600,7 +5605,7 @@ msgstr "Suscripción no encontrada."
 msgid "Subscription updates"
 msgstr "Actualizaciones de la suscripción"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Module.php:65 admin/src/Modules/Subscriptions/Subscriptions_Module.php:156 app/src/customer/components/shell/SearchPalette.vue:89 app/src/customer/views/SubscriptionsView.vue:71
+#: admin/src/Modules/Subscriptions/Subscriptions_Module.php:65 admin/src/Modules/Subscriptions/Subscriptions_Module.php:156 app/src/customer/components/shell/SearchPalette.vue:89 app/src/customer/views/SubscriptionsView.vue:71 app/src/customer/views/SubscriptionsView.vue:84
 msgid "Subscriptions"
 msgstr "Suscripciones"
 
@@ -5612,7 +5617,7 @@ msgstr "Las suscripciones que compres aparecen aquí."
 msgid "Subtotal:"
 msgstr "Subtotal:"
 
-#: admin/src/Appearance/Token_Schema.php:91 admin/src/Modules/Dashboard/Dashboard_Module.php:134 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:107 app/src/shared/ui/AgToastStack.vue:49
+#: admin/src/Appearance/Token_Schema.php:91 admin/src/Modules/Dashboard/Dashboard_Module.php:134 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:107 app/src/shared/ui/AgToastStack.vue:88
 msgid "Success"
 msgstr "Éxito"
 
@@ -5709,7 +5714,7 @@ msgstr ""
 msgid "Tell us how your purchases went and follow the reviews you wrote."
 msgstr "Cuéntanos qué tal tus compras y sigue las reseñas que escribiste."
 
-#: app/src/customer/views/auth/LoginView.vue:42
+#: app/src/customer/views/auth/LoginView.vue:43
 msgid "terms and conditions"
 msgstr "términos y condiciones"
 
@@ -5972,7 +5977,7 @@ msgstr "El pago de la renovación de la suscripción #%s falló"
 msgid "The request body must be a JSON object."
 msgstr "El cuerpo de la solicitud debe ser un objeto JSON."
 
-#: app/src/customer/components/ConnectedAccountsCard.vue:37 app/src/shared/api/client.ts:90 app/src/shared/api/client.ts:120 app/src/shared/nodes/request.ts:60
+#: app/src/customer/components/ConnectedAccountsCard.vue:37 app/src/shared/api/client.ts:107 app/src/shared/api/client.ts:137 app/src/shared/nodes/request.ts:60
 msgid "The request failed."
 msgstr "La solicitud ha fallado."
 
@@ -6275,7 +6280,7 @@ msgstr "Título y descripción a la izquierda, el control a la derecha."
 msgid "To review"
 msgstr "Por reseñar"
 
-#: app/src/customer/views/auth/LoginView.vue:306
+#: app/src/customer/views/auth/LoginView.vue:319
 msgid "To sign in with a code and receive updates about your orders."
 msgstr "Para iniciar sesión con un código y recibir novedades de tus pedidos."
 
@@ -6415,7 +6420,7 @@ msgstr ""
 "Escribe la contraseña que creaste para tu bóveda de tarjetas. No es la "
 "contraseña de tu cuenta."
 
-#: app/src/shared/ui/AgCommandPalette.vue:147
+#: app/src/shared/ui/AgCommandPalette.vue:154
 msgid "Type to search."
 msgstr "Escribe para buscar."
 
@@ -6587,11 +6592,11 @@ msgstr "Usa {name} para el nombre del cliente. Vacío: \"Hola, {name}\"."
 msgid "Use a CSS length such as 72rem or 1200px."
 msgstr "Usa una longitud CSS, como 72rem o 1200px."
 
-#: app/src/admin/appearance/TokenControl.vue:78
+#: app/src/admin/appearance/TokenControl.vue:79
 msgid "Use a CSS length such as 8px, 0.5rem or 150ms."
 msgstr "Usa una longitud CSS, como 8px, 0.5rem o 150ms."
 
-#: app/src/admin/appearance/TokenControl.vue:84
+#: app/src/admin/appearance/TokenControl.vue:85
 msgid "Use a hex color (#1f2937), rgb() or transparent."
 msgstr "Usa un color hexadecimal (#1f2937), rgb() o transparent."
 
@@ -6640,7 +6645,7 @@ msgstr "Usar esta imagen"
 msgid "User"
 msgstr "Usuario"
 
-#: app/src/customer/views/auth/LoginView.vue:300
+#: app/src/customer/views/auth/LoginView.vue:306
 msgid "Username"
 msgstr "Nombre de usuario"
 
@@ -6652,7 +6657,7 @@ msgstr "El nombre de usuario es obligatorio."
 msgid "Username or email"
 msgstr "Nombre de usuario o correo electrónico"
 
-#: app/src/customer/views/auth/LoginView.vue:268
+#: app/src/customer/views/auth/LoginView.vue:274
 msgid "Username or email address"
 msgstr "Nombre de usuario o dirección de correo electrónico"
 
@@ -6661,7 +6666,7 @@ msgstr "Nombre de usuario o dirección de correo electrónico"
 msgid "Valid until %s"
 msgstr "Válida hasta %s"
 
-#: app/src/admin/appearance/TokenControl.vue:113
+#: app/src/admin/appearance/TokenControl.vue:114
 msgid "Value source"
 msgstr "Origen del valor"
 
@@ -6721,11 +6726,11 @@ msgstr "Las versiones aparecen aquí después de guardar la apariencia."
 msgid "Very good"
 msgstr "Muy bueno"
 
-#: app/src/shared/ui/AgPasswordInput.vue:29
+#: app/src/shared/ui/AgPasswordInput.vue:46
 msgid "Very weak"
 msgstr "Muy débil"
 
-#: app/src/customer/components/shell/NotificationBell.vue:72 app/src/customer/views/OrdersView.vue:266 app/src/customer/views/OrderView.vue:181 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/AgOrderCard.vue:26 app/src/shared/ui/AgOrderRow.vue:38
+#: app/src/customer/components/shell/NotificationBell.vue:74 app/src/customer/views/OrdersView.vue:266 app/src/customer/views/OrderView.vue:181 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/AgOrderCard.vue:26 app/src/shared/ui/AgOrderRow.vue:38
 msgid "View"
 msgstr "Ver"
 
@@ -6749,7 +6754,7 @@ msgstr "Ver panel del cliente"
 msgid "View on WordPress.org"
 msgstr "Ver en WordPress.org"
 
-#: app/src/customer/views/DashboardView.vue:287
+#: app/src/customer/views/DashboardView.vue:296
 msgid "View product"
 msgstr "Ver producto"
 
@@ -6781,7 +6786,7 @@ msgstr "vs. 30 días anteriores"
 msgid "Warm tones, serif type and uppercase buttons."
 msgstr "Tonos cálidos, tipografía serif y botones en mayúsculas."
 
-#: admin/src/Appearance/Token_Schema.php:92 admin/src/Modules/Dashboard/Dashboard_Module.php:135 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:108 app/src/shared/ui/AgToastStack.vue:52
+#: admin/src/Appearance/Token_Schema.php:92 admin/src/Modules/Dashboard/Dashboard_Module.php:135 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:108 app/src/shared/ui/AgToastStack.vue:91
 msgid "Warning"
 msgstr "Advertencia"
 
@@ -6871,7 +6876,7 @@ msgstr "Enviamos un código a %s."
 msgid "We won’t ask about %s again."
 msgstr "No volveremos a pedirte una reseña de %s."
 
-#: app/src/shared/ui/AgPasswordInput.vue:29
+#: app/src/shared/ui/AgPasswordInput.vue:46
 msgid "Weak"
 msgstr "Débil"
 
@@ -6923,7 +6928,7 @@ msgstr ""
 msgid "What to reset"
 msgstr "Qué restablecer"
 
-#: app/src/customer/components/auth/WhatsappLogin.vue:60 app/src/customer/components/WhatsappNumberCard.vue:73 app/src/customer/components/WhatsappNumberCard.vue:101 app/src/customer/views/auth/LoginView.vue:306
+#: app/src/customer/components/auth/WhatsappLogin.vue:60 app/src/customer/components/WhatsappNumberCard.vue:73 app/src/customer/components/WhatsappNumberCard.vue:101 app/src/customer/views/auth/LoginView.vue:319
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
@@ -7444,7 +7449,7 @@ msgstr ""
 msgid "Your subscriptions were updated."
 msgstr "Tus suscripciones se actualizaron."
 
-#: app/src/customer/components/vault/CardVaultSection.vue:184
+#: app/src/customer/components/vault/CardVaultSection.vue:185
 msgid "Your vault is full (%d cards). Delete one to save another."
 msgstr "Tu bóveda está llena (%d tarjetas). Elimina una para guardar otra."
 

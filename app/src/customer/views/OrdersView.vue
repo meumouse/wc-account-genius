@@ -193,7 +193,7 @@ const customColumns = computed(() => (manifest.value?.columns ?? []).filter((col
       </template>
 
       <template #tabs>
-        <AgTabs v-model="tab" :tabs="tabs" />
+        <AgTabs v-model="tab" :tabs="tabs" :label="__('Orders')" />
       </template>
 
       <template #filters>

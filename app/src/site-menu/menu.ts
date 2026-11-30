@@ -95,14 +95,14 @@ export function install(doc: Document, config: SiteMenuConfig | undefined, win: 
     panel.style.left = `${left}px`;
   }
 
-  /** Counters of the signed-in customer, requested once per page. */
+  /** Counters of the signed-in customer, requested once per page (warmed on hover: low priority). */
   function loadCounts(): Promise<Record<string, number>> {
     if (!config?.nonce || !doc.querySelector('[data-ag-count]')) {
       return Promise.resolve({});
     }
 
     counts ??= view
-      .fetch(`${config.restUrl}customer/navigation/counts`, { credentials: 'same-origin', headers: { 'X-WP-Nonce': config.nonce } })
+      .fetch(`${config.restUrl}customer/navigation/counts`, { credentials: 'same-origin', headers: { 'X-WP-Nonce': config.nonce }, priority: 'low' })
       .then((response) => (response.ok ? response.json() : {}))
       .then((data: { counts?: Record<string, number> }) => data.counts ?? {})
       .catch(() => ({}));

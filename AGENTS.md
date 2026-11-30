@@ -77,7 +77,8 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Admin/               Menu (top-level menu: Settings, Tools, License), Assets, Views/App_View (mount point)
                            Plugin_Row ("Check for updates" link in the plugins list)
   src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Preview,
-                           Preview_Data, Views/canvas.php
+                           Preview_Data, Frame_Options (frame-ancestors / X-Frame-Options on panel
+                           pages), Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
 tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
@@ -470,6 +471,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `Ui\Section_Types` (`Account_Genius/Tabs/Section_Types`: blocks for "sections" tabs, edited through
   `SchemaForm` in `SectionsEditor`, drawn from `ui` in `ContentView`). The example add-on
   (`examples/account-genius-loyalty`) uses all of it without JavaScript.
+- **Forms**: text controls take a stable `name` (autofill and password managers need it) and the
+  right `autocomplete` (`username` for the e-mail when no user name is asked; address fields come
+  scoped as `billing …` / `shipping …` from `Address_Service`). Field errors are not live regions:
+  after a failed submission call `focusFirstInvalid(form)` (`shared/ui/form.ts`), which focuses the
+  first `aria-invalid` control so its description (the error) is read. Custom Enter handlers check
+  `isCommitEnter(event)`, so an Enter that confirms an IME composition doesn't submit.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may

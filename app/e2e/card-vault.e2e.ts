@@ -103,7 +103,11 @@ test.describe.serial('Card vault', () => {
     await card.locator('[data-ag-action="vault-card-reveal"]').click();
 
     await unlock(page, 'wrong password');
-    await expect(page.locator('[data-ag-component="vault-unlock"] [role="alert"]')).toBeVisible();
+    // The refused password is marked invalid and takes the focus back, which reads its error (its description).
+    const field = page.locator('[data-ag-component="vault-unlock"] input[aria-invalid="true"]');
+
+    await expect(field).toBeFocused();
+    await expect(field).toHaveAccessibleDescription(/.+/);
 
     await page.locator('[data-ag-component="vault-unlock"] input[type="password"]').fill(PASSWORD);
     await page.locator('[data-ag-action="vault-unlock"]').click();

@@ -1747,5 +1747,7 @@
 	"Vault key": "Chave do cofre",
 	"The key that protects the vaults on the server. Account Genius writes it into wp-config.php when the file is writable; otherwise add the line below yourself. Keep it secret and never change it.": "A chave que protege os cofres no servidor. O Account Genius a grava no wp-config.php quando o arquivo tem permissão de escrita; se não tiver, adicione você mesmo a linha abaixo. Mantenha-a em segredo e nunca a altere.",
 	"Line for wp-config.php": "Linha para o wp-config.php",
-	"Shown while the key is only in the database. Add it above \"That's all, stop editing!\".": "Aparece enquanto a chave está só no banco de dados. Adicione-a acima de \"That's all, stop editing!\"."
+	"Shown while the key is only in the database. Add it above \"That's all, stop editing!\".": "Aparece enquanto a chave está só no banco de dados. Adicione-a acima de \"That's all, stop editing!\".",
+	"Copy %s": "Copiar %s",
+	"Could not copy. The text is selected: copy it with your keyboard.": "Não foi possível copiar. O texto está selecionado: copie pelo teclado."
 }

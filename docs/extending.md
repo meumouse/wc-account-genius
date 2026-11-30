@@ -356,6 +356,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Frontend/Is_Panel_Request` | `$is_panel` | Whether the request renders the panel. |
 | `Account_Genius/Frontend/Panel_Enabled` | `$enabled` | Whether the panel replaces My Account (false brings the WooCommerce templates back). |
 | `Account_Genius/Frontend/Render_Mode` | `$mode` | `canvas` or `classic`. |
+| `Account_Genius/Frontend/Frame_Ancestors` | `$ancestors` | Sources allowed to frame the panel (CSP `frame-ancestors`, `'self'` by default, plus `X-Frame-Options: SAMEORIGIN` while only the site may). Add the origin of an app that embeds My Account; an empty array sends no framing headers. |
 | `Account_Genius/Frontend/Base_Path` | `$path` | Path the panel router is mounted on. |
 | `Account_Genius/Frontend/Server_Endpoint` | `$endpoint` | Endpoint rendered by PHP for the request. |
 | `Account_Genius/Customer/Boot_Payload` | `$payload`, `$user` | Data printed with the panel (add yours here). |
