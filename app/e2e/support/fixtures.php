@@ -23,7 +23,7 @@ const ACCOUNT_GENIUS_E2E_LOGIN   = 'ag_e2e_customer';
 const ACCOUNT_GENIUS_E2E_BACKUP  = 'account_genius_e2e_backup';
 const ACCOUNT_GENIUS_E2E_PREFIX  = 'AG E2E ';
 const ACCOUNT_GENIUS_E2E_MISSING = '__account_genius_missing__';
-const ACCOUNT_GENIUS_E2E_OPTIONS = array( 'account_genius_settings', 'account_genius_appearance', 'account_genius_tabs', 'account_genius_modules' );
+const ACCOUNT_GENIUS_E2E_OPTIONS = array( 'account_genius_settings', 'account_genius_appearance', 'account_genius_tabs', 'account_genius_modules', 'woocommerce_enable_myaccount_registration' );
 
 /**
  * Print the answer of a command.
@@ -161,13 +161,23 @@ if ( 'setup' === $account_genius_command ) {
 	account_genius_e2e_mode( (string) ( $args[1] ?? 'canvas' ), is_array( $account_genius_layout ) ? $account_genius_layout : array() );
 	account_genius_e2e_out( array( 'mode' => (string) ( $args[1] ?? 'canvas' ) ) );
 } elseif ( 'google' === $account_genius_command ) {
-	// Sign in with Google with demo credentials (Google itself is never reached: the test intercepts it).
+	// Sign in with Google with demo credentials (Google itself is never reached: the test intercepts it),
+	// with the registration screen open; `off` puts the site's registration setting back.
 	$account_genius_container = account_genius()->container();
 	$account_genius_on        = 'off' !== (string) ( $args[1] ?? 'on' );
+	$account_genius_backup    = (array) get_option( ACCOUNT_GENIUS_E2E_BACKUP, array() );
+	$account_genius_register  = $account_genius_backup['woocommerce_enable_myaccount_registration'] ?? ACCOUNT_GENIUS_E2E_MISSING;
 
 	$account_genius_container->get( 'modules' )->set_enabled( 'google_login', $account_genius_on );
 
+	if ( ! $account_genius_on && ACCOUNT_GENIUS_E2E_MISSING === $account_genius_register ) {
+		delete_option( 'woocommerce_enable_myaccount_registration' );
+	} elseif ( ! $account_genius_on ) {
+		update_option( 'woocommerce_enable_myaccount_registration', $account_genius_register );
+	}
+
 	if ( $account_genius_on ) {
+		update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
 		$account_genius_container->get( 'settings' )->save( 'google_login', array(
 			'client_id'       => 'e2e-client.apps.googleusercontent.com',
 			'client_secret'   => 'e2e-secret',

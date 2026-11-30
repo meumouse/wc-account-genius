@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, watchEffect } from 'vue';
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import CanvasAppLayout from './layouts/CanvasAppLayout.vue';
 import CanvasLayout from './layouts/CanvasLayout.vue';
 import ClassicLayout from './layouts/ClassicLayout.vue';
@@ -12,6 +12,7 @@ import { useSession } from './stores/session';
 const session = useSession();
 const toasts = useToasts();
 const route = useRoute();
+const router = useRouter();
 
 /** Guest screens (the preview shows them next to the customer screens). */
 const guest = computed(() => !session.user || route.name === 'login' || route.name === 'lost-password');
@@ -37,13 +38,16 @@ watchEffect(() => setToastTimeout(Number(session.layout.toast_duration ?? 5000))
 onMounted(() => {
   session.boot.notices.forEach((notice) => toasts.show(notice.tone, notice.message));
 
-  // A notice carried by a redirect (`?ag_notice=`, see Notices::url() in PHP) shows once.
-  const url = new URL(window.location.href);
+  // A notice carried by a redirect (`?ag_notice=`, see Notices::url() in PHP) shows once. Through the
+  // router, after its first navigation: it would put the argument back otherwise.
+  void router.isReady().then(() => {
+    if (route.query.ag_notice !== undefined) {
+      const query = { ...route.query };
 
-  if (url.searchParams.has('ag_notice')) {
-    url.searchParams.delete('ag_notice');
-    window.history.replaceState(window.history.state, '', url.toString());
-  }
+      delete query.ag_notice;
+      void router.replace({ query, hash: route.hash });
+    }
+  });
 });
 </script>
 
