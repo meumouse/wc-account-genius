@@ -44,14 +44,21 @@ class Render_Mode {
 	public function __construct( private Repository $settings ) {}
 
 	/**
-	 * Whether the panel replaces the My Account page at all.
+	 * Whether the panel replaces the My Account page. Always, unless a filter turns it off.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @return bool
 	 */
 	public function is_panel_enabled(): bool {
-		return (bool) $this->settings->get( General_Module::ID, 'enable_panel', true );
+		/**
+		 * Filter whether the customer panel replaces the My Account page (false brings the WooCommerce
+		 * templates back).
+		 *
+		 * @since 3.0.0
+		 * @param bool $enabled True by default.
+		 */
+		return (bool) apply_filters( 'Account_Genius/Frontend/Panel_Enabled', true );
 	}
 
 	/**

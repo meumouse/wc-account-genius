@@ -219,7 +219,6 @@ final class Plugin {
 			$c->get( 'appearance.presets' )
 		) );
 		$c->set( 'migration.v2', fn( Container $c ) => new V2_Migrator(
-			$c->get( 'settings' ),
 			$c->get( 'modules' ),
 			$c->get( 'tabs' ),
 			$c->get( 'appearance.repository' ),

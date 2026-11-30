@@ -70,7 +70,6 @@ function account_genius_e2e_mode( string $mode, array $layout = array() ): void 
 	$settings = (array) get_option( 'account_genius_settings', array() );
 
 	$settings['general'] = array_merge( (array) ( $settings['general'] ?? array() ), array(
-		'enable_panel'  => true,
 		'render_mode'   => 'canvas' === $mode ? 'canvas' : 'classic',
 		'full_width'    => 'classic' === $mode,
 		'notifications' => true,

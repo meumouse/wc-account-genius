@@ -90,6 +90,7 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Settings/Fields/{module}` | `$fields`, `$module` | Settings fields of a module (extend an existing module). |
 | `Account_Genius/Modules/Validate_Toggle` | `$error`, `$id`, `$enabled` | Refuse turning a module on or off (return a `WP_Error`). |
 | `Account_Genius/Frontend/Is_Panel_Request` | `$is_panel` | Whether the request renders the panel. |
+| `Account_Genius/Frontend/Panel_Enabled` | `$enabled` | Whether the panel replaces My Account (false brings the WooCommerce templates back). |
 | `Account_Genius/Frontend/Render_Mode` | `$mode` | `canvas` or `classic`. |
 | `Account_Genius/Frontend/Base_Path` | `$path` | Path the panel router is mounted on. |
 | `Account_Genius/Frontend/Server_Endpoint` | `$endpoint` | Endpoint rendered by PHP for the request. |

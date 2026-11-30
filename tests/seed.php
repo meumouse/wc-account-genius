@@ -809,7 +809,6 @@ function account_genius_seed_subscription_state( WC_Subscription $subscription, 
 function account_genius_seed_settings( string $mode ): void {
 	$settings = (array) get_option( 'account_genius_settings', array() );
 	$general  = array(
-		'enable_panel'    => true,
 		'notifications'   => true,
 		'search'          => true,
 		'show_sessions'   => true,

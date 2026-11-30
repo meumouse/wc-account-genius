@@ -368,7 +368,8 @@ would deactivate the plugin on every 2.x site that updates.
 
 ## 6. Settings and render modes
 
-- `general.enable_panel` turns the panel off entirely (WooCommerce templates come back).
+- The panel always replaces My Account; the filter `Account_Genius/Frontend/Panel_Enabled` (false) brings the
+  WooCommerce templates back.
 - `general.render_mode`: `classic` (default, the panel replaces the `woocommerce_my_account`
   shortcode output inside the theme) or `canvas` (own document through `template_include`, with
   `wp_head()` / `wp_footer()` but no theme header or footer). Filter: `Account_Genius/Frontend/Render_Mode`.

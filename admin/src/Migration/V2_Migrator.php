@@ -6,15 +6,13 @@ use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Appearance\Repository as Appearance;
 use MeuMouse\Account_Genius\Core\Logger;
 use MeuMouse\Account_Genius\Modules\Avatar\Avatar_Module;
-use MeuMouse\Account_Genius\Modules\General\General_Module;
 use MeuMouse\Account_Genius\Modules\Module_Registry;
-use MeuMouse\Account_Genius\Settings\Repository as Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Moves the version 2 data to the version 3 storage: settings, module states, navigation tabs,
- * appearance and the license key.
+ * Moves the version 2 data to the version 3 storage: module states, navigation tabs, appearance
+ * and the license key.
  *
  * Idempotent: it runs once (the report in `account_genius_v2_migration` marks it done) and never
  * deletes the version 2 options, so a rollback to 2.x through MDS finds them untouched. They are
@@ -88,7 +86,6 @@ class V2_Migrator {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @param Settings        $settings Settings repository.
 	 * @param Module_Registry $modules Module registry.
 	 * @param Tab_Repository  $tabs Tab repository.
 	 * @param Appearance      $appearance Appearance repository.
@@ -96,7 +93,6 @@ class V2_Migrator {
 	 * @param Logger          $logger Logger.
 	 */
 	public function __construct(
-		private Settings $settings,
 		private Module_Registry $modules,
 		private Tab_Repository $tabs,
 		private Appearance $appearance,
@@ -146,13 +142,12 @@ class V2_Migrator {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return array Report: migrated_at, settings, modules, tabs, unmapped_icons, appearance, license.
+	 * @return array Report: migrated_at, modules, tabs, unmapped_icons, appearance, license.
 	 */
 	public function run(): array {
 		$legacy = $this->legacy_settings();
 		$report = array(
 			'migrated_at'    => gmdate( 'c' ),
-			'settings'       => $this->migrate_settings( $legacy ),
 			'modules'        => $this->migrate_modules( $legacy ),
 			'tabs'           => 0,
 			'unmapped_icons' => array(),
@@ -194,35 +189,10 @@ class V2_Migrator {
 		$stored = maybe_unserialize( get_option( self::LEGACY_SETTINGS, array() ) );
 
 		return array_merge( array(
-			'replace_default_template_my_account' => 'yes',
-			'primary_main_color'                  => '#008aff',
-			'display_background_slanted'          => 'yes',
-			'enable_upload_avatar'                => 'yes',
+			'primary_main_color'         => '#008aff',
+			'display_background_slanted' => 'yes',
+			'enable_upload_avatar'       => 'yes',
 		), is_array( $stored ) ? $stored : array() );
-	}
-
-	/**
-	 * General settings.
-	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
-	 * @param array $legacy Version 2 settings.
-	 * @return array Saved values.
-	 */
-	private function migrate_settings( array $legacy ): array {
-		$values = array(
-			'enable_panel' => 'yes' === $legacy['replace_default_template_my_account'],
-		);
-
-		$result = $this->settings->save( General_Module::ID, $values );
-
-		if ( is_wp_error( $result ) ) {
-			$this->logger->error( 'Version 2 settings could not be migrated.', array( 'error' => $result->get_error_message() ) );
-
-			return array();
-		}
-
-		return $values;
 	}
 
 	/**

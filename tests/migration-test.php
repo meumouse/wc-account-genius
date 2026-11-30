@@ -54,9 +54,7 @@ account_genius_check( is_array( $account_genius_report ), 'the migration runs on
 account_genius_check( $account_genius_migrator->is_done(), 'the migration is marked as done' );
 account_genius_check_same( null, $account_genius_migrator->maybe_run(), 'the migration does not run twice' );
 
-// Settings and modules.
-$account_genius_settings = $account_genius_container->get( 'settings' );
-account_genius_check_same( true, $account_genius_settings->get( 'general', 'enable_panel' ), 'replace_default_template_my_account → enable_panel' );
+// Modules.
 account_genius_check_same( false, $account_genius_container->get( 'modules' )->is_enabled( 'avatar' ), 'enable_upload_avatar → avatar module state' );
 
 // Appearance.

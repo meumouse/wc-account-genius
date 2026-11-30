@@ -61,7 +61,7 @@ account_genius_check_same( 'fallback', $account_genius_settings->get( 'general',
 $account_genius_saved = $account_genius_settings->save( 'general', array( 'render_mode' => 'canvas' ) );
 account_genius_check( is_array( $account_genius_saved ), 'a valid partial update saves', $account_genius_saved );
 account_genius_check_same( 'canvas', $account_genius_settings->get( 'general', 'render_mode' ), 'the saved value is read back' );
-account_genius_check_same( true, $account_genius_settings->get( 'general', 'enable_panel' ), 'keys not sent keep their value' );
+account_genius_check_same( true, $account_genius_settings->get( 'general', 'search' ), 'keys not sent keep their value' );
 
 $account_genius_error = $account_genius_settings->save( 'general', array( 'render_mode' => 'fullscreen' ) );
 account_genius_check( is_wp_error( $account_genius_error ) && 422 === ( $account_genius_error->get_error_data()['status'] ?? 0 ), 'invalid values answer 422' );

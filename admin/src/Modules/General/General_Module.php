@@ -8,8 +8,8 @@ use MeuMouse\Account_Genius\Modules\Abstract_Module;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Core settings of the customer panel: whether it replaces My Account, how it renders and what
- * happens to the data on uninstall (shown on the Tools screen, not in the settings form).
+ * Core settings of the customer panel: how it renders, what it offers and what happens to the data
+ * on uninstall (shown on the Tools screen, not in the settings form).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -116,14 +116,6 @@ class General_Module extends Abstract_Module {
 	public function settings(): array {
 		return array(
 			array(
-				'key'         => 'enable_panel',
-				'type'        => 'toggle',
-				'section'     => 'display',
-				'label'       => __( 'Replace the My Account page', 'wc-account-genius' ),
-				'description' => __( 'Show the Account Genius panel instead of the WooCommerce templates.', 'wc-account-genius' ),
-				'default'     => true,
-			),
-			array(
 				'key'         => 'render_mode',
 				'type'        => 'select',
 				'section'     => 'display',
@@ -135,7 +127,6 @@ class General_Module extends Abstract_Module {
 					Render_Mode::CLASSIC => __( 'Classic (inside the theme)', 'wc-account-genius' ),
 					Render_Mode::CANVAS  => __( 'Canvas (without theme header and footer)', 'wc-account-genius' ),
 				),
-				'depends_on'  => array( 'enable_panel' => true ),
 			),
 			array(
 				'key'         => 'full_width',
