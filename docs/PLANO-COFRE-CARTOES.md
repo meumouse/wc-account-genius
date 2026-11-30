@@ -274,18 +274,16 @@ app/src/shared/ui/
 ## 9. Pendências
 
 1. Texto final do aceite do lojista sobre PCI DSS (revisão jurídica recomendada).
-2. Testes e2e (Playwright) do painel e do checkout: não foram rodados porque o site de
-   desenvolvimento é compartilhado por várias sessões e as execuções simultâneas sobrescreviam as
-   configurações da loja. O fluxo do checkout foi conferido numa página de teste com o formulário de
-   cartão padrão do WooCommerce.
-3. Regenerar `languages/wc-account-genius.pot` e compilar as traduções (`npm run pot`,
-   `npm run translate:file`, `npm run i18n:compile`) depois do merge: as traduções manuais pt_BR e
-   es_ES já têm os textos do cofre.
+2. Contraste da cor primária padrão (`#008aff` com texto branco dá 3,45:1, abaixo de 4,5:1): derruba
+   `accessibility.e2e.ts` em todas as telas do painel. É do token global, não do cofre; o teste do
+   cofre deixa essa regra para o teste de acessibilidade.
+3. E2E do checkout em blocos: o gateway de teste não tem integração com blocos, então o preenchimento
+   no bloco é coberto só pelos testes unitários de `fill.ts`.
 4. CV7 (headless) quando for a hora.
 
 ---
 
-## 10. Estado da implementação (branch `feature/card-vault`)
+## 10. Estado da implementação (no `v3`)
 
 | Fase | Estado |
 |------|--------|
@@ -294,5 +292,6 @@ app/src/shared/ui/
 | CV3 | Feita: seção "Cartões para o checkout" em Métodos de pagamento e os diálogos. |
 | CV4 | Feita: `src/checkout`, adaptador genérico, filtro de adaptadores e `accountGeniusCardFillers`. |
 | CV5 | Não se aplica (ver 6). |
-| CV6 | Feita: AGENTS.md, `docs/api/customer.md`, `docs/extending.md`, traduções manuais. |
+| CV6 | Feita: AGENTS.md, `docs/api/customer.md`, `docs/extending.md`, traduções (pt_BR e es_ES compiladas). |
+| E2E | `app/e2e/card-vault.e2e.ts`: criar o cofre e salvar um cartão (número e senha nunca enviados), revelar só com a senha, trancar e preencher o checkout clássico. Passa. |
 | CV7 | Não iniciada (fica para depois, como decidido). |
