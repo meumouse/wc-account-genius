@@ -398,6 +398,7 @@ class Views {
 					'personal'  => array( 'area' => 'cards' ) + $title,
 					'whatsapp'  => array( 'area' => 'cards' ),
 					'google'    => array( 'area' => 'cards' ),
+					'connections' => array( 'area' => 'cards' ),
 					'addresses' => array( 'area' => 'cards' ) + $title,
 					'security'  => array( 'area' => 'cards' ) + $title,
 					'privacy'   => array( 'area' => 'cards' ) + $title,

@@ -25,7 +25,7 @@
   "payment_methods": { "areas": ["header", "main"], "sections": { "add": "header", "list": "main" } },
   "account": {
     "areas": ["top", "cards", "bottom"],
-    "sections": { "profile": "top", "personal": "cards", "whatsapp": "cards", "google": "cards", "addresses": "cards", "security": "cards", "privacy": "cards" }
+    "sections": { "profile": "top", "personal": "cards", "whatsapp": "cards", "google": "cards", "connections": "cards", "addresses": "cards", "security": "cards", "privacy": "cards" }
   },
   "subscription": {
     "areas": ["header", "top", "main", "sidebar", "bottom"],

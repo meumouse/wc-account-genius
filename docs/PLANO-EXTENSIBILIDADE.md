@@ -398,6 +398,17 @@ Não verificado no navegador: o exemplo não foi instalado no site de desenvolvi
 Features; adaptadores escolhidos na decisão 5.2; `Login_Challenge`.
 **Aceite:** e2e de Google e WhatsApp sem mudança; um provedor de exemplo `redirect` aparece no login,
 no cadastro e em "Contas conectadas" sem tocar no core.
+**Status (30/11/2026): implementada.** `Auth\Providers` com Google (rota `start`) e WhatsApp
+(`type: component`) registrados como provedores; botões ordenados no login (`ProviderButton`; o Google
+mantém o `GoogleButton`); cartão "Contas conectadas" (`ConnectedAccountsCard`, seção `connections` da
+conta, `DELETE /customer/connections/{id}`); `Account_Genius/Auth/Login_Challenge` dentro do
+`authenticate` (prioridade 99). Diferenças: o Google continua com o próprio cartão de conta
+(`GoogleAccountCard`, que mostra foto e data do vínculo), e a ordenação dos provedores é por código
+(`order`), não por uma tela no Features. **Adaptadores de plugins de terceiros (Nextend, Super
+Socializer, WooCommerce Social Login, miniOrange) não foram escritos**: nenhum deles está instalado no
+site de desenvolvimento, e a regra 7 do AGENTS.md proíbe escrever contra APIs não conferidas — o
+registro está pronto para eles (decisão 5.2). Testes: `tests/providers-test.php`,
+`ProviderButton.test.ts`; e2e do login e do Google passaram.
 
 ### EX5 — Status de pedido
 `Status_Registry`, grupos no boot payload, tracker com etapas de status personalizados, tela de

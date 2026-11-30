@@ -18,6 +18,7 @@ use MeuMouse\Account_Genius\Appearance\Preset_Registry;
 use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
 use MeuMouse\Account_Genius\Appearance\Token_Schema;
 use MeuMouse\Account_Genius\Auth\Auth_Service;
+use MeuMouse\Account_Genius\Auth\Providers as Auth_Providers;
 use MeuMouse\Account_Genius\Customer\Account_Service;
 use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Dashboard_Service;
@@ -212,6 +213,7 @@ final class Plugin {
 		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
 		$c->set( 'auth', fn() => new Auth_Service() );
 		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
+		$c->set( 'auth.providers', fn() => new Auth_Providers() );
 		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
 		$c->set( 'icons.custom', fn() => new Custom_Icon_Repository( new Svg_Sanitizer() ) );
 		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );

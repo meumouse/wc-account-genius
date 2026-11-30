@@ -63,6 +63,10 @@ class Boot_Payload {
 			$icon_refs[] = $shortcut['icon'] ?? array();
 		}
 
+		// Marks of the sign-in providers (brand logos of social login plugins).
+		$providers = $this->container->get( 'auth.providers' );
+		$icon_refs = array_merge( $icon_refs, $providers->icon_refs() );
+
 		// Icons of the order statuses (badges of the order list and view).
 		$statuses = $logged_in ? $this->container->get( 'customer.statuses' ) : null;
 
@@ -105,6 +109,8 @@ class Boot_Payload {
 			'ui'           => $this->ui( $logged_in ? $user->ID : 0, $layout, $preview ),
 			// Tabs of the order list (statuses grouped by Customer\Order_Statuses).
 			'order_groups' => $statuses ? $statuses->groups() : array(),
+			// Ways to sign in other than the password (Auth\Providers), for the sign-in screens.
+			'auth_providers' => $logged_in && ! $preview ? array() : $providers->for_panel(),
 			'urls'         => array(
 				'home'    => home_url( '/' ),
 				'shop'    => function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/' ),

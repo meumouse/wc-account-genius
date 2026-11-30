@@ -19,6 +19,7 @@ import ProfileSummary from '../components/shell/ProfileSummary.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
 import { sectionTitle } from '../components/viewSections';
+import ConnectedAccountsCard from '../components/ConnectedAccountsCard.vue';
 import GoogleAccountCard from '../components/GoogleAccountCard.vue';
 import WhatsappNumberCard from '../components/WhatsappNumberCard.vue';
 import { customerApi } from '../api';
@@ -317,6 +318,11 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
 
       <template #google>
         <GoogleAccountCard v-if="google && details && details.google !== undefined" :account="details.google" @update="googleChanged" />
+      </template>
+
+      <!-- Sign-in providers of plugins the customer can link (Auth\Providers). -->
+      <template #connections>
+        <ConnectedAccountsCard v-if="details?.connections?.length" :connections="details.connections" @update="details.connections = $event" />
       </template>
 
       <template #addresses="{ props: section }">

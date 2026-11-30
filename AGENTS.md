@@ -252,6 +252,14 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   numbers (`AgCopyField`), invoices (`AgInvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
+- **Sign-in providers** (`Auth\Providers`, service `auth.providers`, action `Account_Genius/Auth/Providers`):
+  Google (module, `start` route) and WhatsApp (`type` component) register there like social login
+  plugins. `boot.auth_providers` orders the buttons of `LoginView` (above or below the form; Google keeps
+  `GoogleButton`, others use `components/auth/ProviderButton.vue`); providers with `account` fill the
+  `connections` of GET /customer/account (`ConnectedAccountsCard`, section `connections` of the account
+  view; DELETE /customer/connections/{id}). `Auth_Service::login()` runs
+  `Account_Genius/Auth/Login_Challenge` through an `authenticate` filter at priority 99, so a refused
+  second step never sets the cookie; its `challenge` nodes show under the error.
 - **Order statuses** (`Customer\Order_Statuses`, service `customer.statuses`): every status of
   `wc_get_order_statuses()` (plugins' included) gets a tone, icon, list tab (`group`), optional progress
   step (`step.after`, `step.label`, dates from `_account_genius_status_dates`) and `stopped`. Defaults,

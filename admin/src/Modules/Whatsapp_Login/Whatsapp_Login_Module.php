@@ -190,6 +190,18 @@ class Whatsapp_Login_Module extends Abstract_Module {
 	public function boot(): void {
 		$service = fn() => account_genius()?->container()->get( 'whatsapp_login' );
 
+		// The WhatsApp code form among the sign-in providers (Auth\Providers): the panel draws it.
+		add_action( 'Account_Genius/Auth/Providers', function ( $providers ) use ( $service ) {
+			$providers->register( 'whatsapp', array(
+				'label'    => __( 'Sign in with WhatsApp', 'wc-account-genius' ),
+				'mark'     => 'whatsapp',
+				'type'     => 'component',
+				'contexts' => array( 'login' ),
+				'order'    => 20,
+				'ready'    => fn() => (bool) $service()?->is_ready(),
+			) );
+		} );
+
 		add_filter( 'Account_Genius/Auth/Register_Args', function( $args ) {
 			return array_merge( (array) $args, array(
 				'phone'             => array( 'type' => 'string', 'maxLength' => 40 ),

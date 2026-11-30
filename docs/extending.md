@@ -251,6 +251,42 @@ add_filter( 'Account_Genius/Tabs/Section_Types', function ( array $types ) {
 `fields` are settings field definitions (drawn like module settings, values sanitized by type); the
 values stay on the server and the panel gets the nodes of `render`.
 
+## Sign-in providers (social login)
+
+Other ways to sign in (a social login plugin, an SSO) register on `Account_Genius/Auth/Providers`
+(`MeuMouse\Account_Genius\Auth\Providers`). Google and WhatsApp are providers too:
+
+```php
+add_action( 'Account_Genius/Auth/Providers', function ( Providers $providers ) {
+	$providers->register( 'facebook', array(
+		'label'   => __( 'Continue with Facebook', 'my-plugin' ),
+		'labels'  => array( 'register' => __( 'Sign up with Facebook', 'my-plugin' ), 'account' => 'Facebook' ),
+		'mark'    => array( 'source' => 'boxicons', 'name' => 'facebook', 'pack' => 'brands' ),
+		'url'     => fn( string $context ) => my_plugin_login_url( $context ), // login or register
+		'ready'   => fn() => my_plugin_is_configured(),
+		'account' => array(
+			'linked' => fn( int $user_id ) => my_plugin_linked_email( $user_id ), // '' when not linked
+			'link'   => fn( int $user_id ) => my_plugin_login_url( 'link' ),
+			'unlink' => fn( int $user_id ) => my_plugin_unlink( $user_id ),     // true or WP_Error
+		),
+	) );
+} );
+```
+
+| Argument | Use |
+|----------|-----|
+| `label`, `labels` | Button text; `labels.register` on the registration screen, `labels.account` in "Connected accounts". |
+| `mark` | Icon reference (brand logos: Boxicons `brands` pack), a Boxicons name, or `google` / `whatsapp`. |
+| `url` or `start` | `url( $context )` is the page the button opens; `start` is a REST route (relative to the REST root) the panel POSTs `context` to, answering `url` (keep state server-side, like Google's PKCE flow). |
+| `position`, `order`, `contexts` | `above` (default) or `below` the form; order among the providers; `login` and/or `register`. |
+| `type` | `component` for providers the panel draws itself (WhatsApp's code form). |
+| `ready` | Hide the button while the provider can't work. |
+| `account` | A row of the "Connected accounts" card of the account details: what is linked, a link URL, unlinking (`DELETE /customer/connections/{id}`). |
+
+**Second step**: `Account_Genius/Auth/Login_Challenge` (`$error`, `$user`) runs once the password
+matched, inside the panel's sign-in: return a `WP_Error` to refuse it (a second factor, a confirmation);
+nodes in its `challenge` data show under the message.
+
 ## JavaScript API — admin panel
 
 Same pattern with `window.accountGeniusAdminAddons`, enqueued on `Account_Genius/Admin/Enqueue_Scripts`.
@@ -349,6 +385,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Customer/Url_Notices` | `$notices` | Notices a redirect may show through `?ag_notice=<code>` (`Customer\Notices::url()`): code => `array( 'tone' => 'success'\|'info'\|'warning'\|'error', 'message' => … )`. For flows that end outside a WooCommerce session, such as a REST route the browser is sent to. |
 | `Account_Genius/Google_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with Google or link a Google account (default: not accounts with `manage_options`). |
 | `Account_Genius/Google_Login/Endpoints` | `$endpoints` | Google's OAuth endpoints (`authorize`, `token`), e.g. for tests. |
+| `Account_Genius/Auth/Login_Challenge` | `$error`, `$user` | Ask for a second step once the password matched in the panel's sign-in: return a `WP_Error` (its `challenge` data: nodes shown under the message). |
 | `Account_Genius/Google_Login/Redirect_Uri` | `$uri` | Redirect URI sent to Google (default: the `/auth/google/callback` route); it must match the one registered in Google Cloud. |
 
 ### Actions
@@ -389,3 +426,4 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Ui/View_Built` | `$manifest`, `$context` | A view manifest is ready (after the region and view filters). |
 | `Account_Genius/Ui/Screens` | `$screens` | Register panel screens described in PHP (`Ui\Screens::register()`). |
 | `Account_Genius/Ui/Widgets` | `$widgets` | Register dashboard widgets described in PHP (`Ui\Widgets::register()`). |
+| `Account_Genius/Auth/Providers` | `$providers` | Register ways to sign in other than the password (`Auth\Providers::register()`, see "Sign-in providers"). |

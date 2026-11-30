@@ -32,6 +32,8 @@ export interface Address {
 
 export interface AccountDetails {
   ui?: ViewManifest | null;
+  /** Providers of plugins the customer can link (`Auth\Providers`). */
+  connections?: AccountConnection[];
   first_name: string;
   last_name: string;
   display_name: string;
@@ -260,6 +262,36 @@ export interface GoogleLoginConfig {
 /** The Google account linked to a customer. */
 export interface GoogleAccount {
   email: string;
+/** A way to sign in other than the password (PHP `Auth\Providers`). */
+export interface AuthProvider {
+  id: string;
+  label: string;
+  /** Label per screen (`register`). */
+  labels?: Partial<Record<'login' | 'register', string>>;
+  /** An icon reference (brand logo), or a mark the panel bundles. */
+  mark: IconRef | 'google' | 'whatsapp' | '';
+  /** `component`: drawn by the panel itself (WhatsApp's code form). */
+  type: 'redirect' | 'component';
+  position: 'above' | 'below';
+  contexts: ('login' | 'register')[];
+  /** REST URL the panel POSTs `context` to; the answer has the `url` to open. */
+  start?: string;
+  /** Or the URL to open per screen. */
+  urls?: Partial<Record<'login' | 'register', string>>;
+}
+
+/** A provider the customer can link (the "Connected accounts" card). */
+export interface AccountConnection {
+  id: string;
+  label: string;
+  mark: IconRef | 'google' | 'whatsapp' | '';
+  linked: boolean;
+  /** What is linked (an e-mail, a name). */
+  detail: string;
+  link_url: string;
+  can_unlink: boolean;
+}
+
   linked_at: DateValue | null;
 }
 
@@ -308,12 +340,14 @@ export interface BootPayload {
   store: { name: string; logo: string; auth_image?: string; country?: string };
   cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
-  /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
-  ui?: {
   /** Tabs of the order list after "All" (Customer\Order_Statuses::groups()); core tabs have no label. */
   order_groups?: { id: string; label: string; statuses: string[] }[];
     version: number;
     views: Partial<Record<string, ViewManifest>>;
+  /** Ways to sign in other than the password, in order (sign-in screens only). */
+  auth_providers?: AuthProvider[];
+  /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
+  ui?: {
     /** Screens add-ons describe in PHP (Ui\Screens): routed to ScreenView. */
     screens?: { id: string; endpoint: string }[];
     /** Dashboard widgets described in PHP (Ui\Widgets): id => default size; nodes come with the dashboard data. */

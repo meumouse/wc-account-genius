@@ -101,7 +101,26 @@ class Auth_Service {
 			}
 		}
 
+		// Once the password matched, plugins may ask for a second step (Providers::challenge()).
+		$challenge = function ( $user ) {
+			if ( $user instanceof WP_User && account_genius() ) {
+				$result = account_genius()->container()->get( 'auth.providers' )->challenge( null, $user );
+
+				return is_wp_error( $result ) ? $result : $user;
+			}
+
+			return $user;
+		};
+
+		add_filter( 'authenticate', $challenge, 99 );
+
 		$user = wp_signon( (array) apply_filters( 'woocommerce_login_credentials', $credentials ), is_ssl() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WooCommerce hook.
+
+		remove_filter( 'authenticate', $challenge, 99 );
+
+		if ( is_wp_error( $user ) && isset( ( (array) $user->get_error_data() )['challenge'] ) ) {
+			return new WP_Error( 'account_genius_login_challenge', Formatter::text( $user->get_error_message() ), (array) $user->get_error_data() );
+		}
 
 		if ( is_wp_error( $user ) ) {
 			// WordPress messages may contain links (lost password); the panel shows plain text.
