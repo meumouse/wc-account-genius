@@ -66,17 +66,24 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
         :aria-label="__('Account navigation')"
         :class="['ag:flex ag:min-w-0 ag:flex-col ag:gap-4 ag:@3xl:sticky ag:@3xl:top-[calc(var(--wp-admin--admin-bar--height,0px)+var(--ag-panel-sticky-offset))]', position === 'right' ? 'ag:@3xl:order-2' : '']"
       >
-        <!-- Wide panels only: a narrow one has the compact card of MobileNav. -->
+        <!-- Wide panels only: a narrow one has the compact card of MobileNav. The card doesn't clip
+             (the notifications panel opens past its edge); the navigation clips itself to the corners. -->
         <div
-          class="ag:hidden ag:overflow-hidden ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:shadow-(--ag-panel-shadow) ag:@3xl:block"
+          class="ag:hidden ag:rounded-(--ag-card-radius) ag:border ag:border-(--ag-card-border) ag:bg-(--ag-nav-bg) ag:shadow-(--ag-panel-shadow) ag:@3xl:block"
           data-ag-component="panel-sidebar"
         >
           <div v-if="tools" class="ag:flex ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-nav-group-divider) ag:px-4 ag:py-3">
             <div class="ag:min-w-0 ag:flex-1"><SearchPalette v-if="general.search !== false" /></div>
-            <NotificationBell v-if="general.notifications !== false" />
+            <NotificationBell v-if="general.notifications !== false" :align="position === 'right' ? 'end' : 'start'" />
           </div>
           <div v-if="session.layout.show_user_card" class="ag:px-6 ag:pb-6 ag:pt-8"><ProfileSummary /></div>
-          <div :class="[variant === 'divided' ? (session.layout.show_user_card ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : '') : 'ag:p-3']">
+          <div
+            :class="[
+              'ag:overflow-hidden',
+              tools || session.layout.show_user_card ? 'ag:rounded-b-[inherit]' : 'ag:rounded-[inherit]',
+              variant === 'divided' ? (session.layout.show_user_card ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : '') : 'ag:p-3',
+            ]"
+          >
             <AgNavMenu :items="tree" :active-id="activeId" :variant="variant" :label="__('Account')" />
           </div>
         </div>

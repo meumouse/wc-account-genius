@@ -12,8 +12,11 @@ import type { NotificationItem } from '../../types';
 
 /**
  * The bell: a dot when something is unread; the panel lists the notifications (newest first), opens
- * the related page and marks them as read. Reloads each time it opens.
+ * the related page and marks them as read. Reloads each time it opens. `align` picks the edge of the
+ * bell the panel lines up with, so it opens toward the room the shell has (into the page from a sidebar).
  */
+withDefaults(defineProps<{ align?: 'start' | 'end' }>(), { align: 'end' });
+
 const open = ref(false);
 const items = ref<NotificationItem[]>([]);
 const unread = ref(0);
@@ -82,7 +85,7 @@ function onListClick(event: MouseEvent): void {
 </script>
 
 <template>
-  <AgPopover v-model:open="open" :label="__('Notifications')" width="24rem" sheet data-ag-component="notifications">
+  <AgPopover v-model:open="open" :align="align" :label="__('Notifications')" width="24rem" sheet data-ag-component="notifications">
     <template #trigger="{ toggle: base, attrs }">
       <button
         type="button"
