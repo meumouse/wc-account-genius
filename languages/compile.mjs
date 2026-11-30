@@ -30,9 +30,9 @@ export const languagesDir = path.dirname(fileURLToPath(import.meta.url));
 export const TEXT_DOMAIN = 'wc-account-genius';
 export const TEMPLATE = path.join(languagesDir, `${TEXT_DOMAIN}.pot`);
 
-// Must match Admin\Assets::HANDLE and Frontend\Assets::HANDLE: WordPress looks for
-// "<domain>-<locale>-<handle>.json" first. Both apps share the strings of app/src (shared components).
-const SCRIPT_HANDLES = ['account-genius-admin', 'account-genius-customer'];
+// Must match Admin\Assets::HANDLE, Frontend\Assets::HANDLE and Card_Vault\Checkout_Integration::HANDLE: WordPress looks for
+// "<domain>-<locale>-<handle>.json" first. The apps share the strings of app/src (shared components).
+const SCRIPT_HANDLES = ['account-genius-admin', 'account-genius-customer', 'account-genius-checkout'];
 const SCRIPT_SOURCES = 'app/src/';
 
 /**

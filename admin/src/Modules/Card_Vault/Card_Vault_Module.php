@@ -253,10 +253,16 @@ class Card_Vault_Module extends Abstract_Module {
 			$c->get( 'customer.notifications' ),
 			$c->get( 'logger' )
 		) );
+		$container->set( 'card_vault.checkout', fn( Container $c ) => new Checkout_Integration(
+			$c->get( 'card_vault' ),
+			$c->get( 'card_vault.repository' ),
+			$c->get( 'settings' ),
+			$c->get( 'vite' )
+		) );
 	}
 
 	/**
-	 * Personal data tools and the preview's sample vault.
+	 * The checkout button, personal data tools and the preview's sample vault.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -264,6 +270,8 @@ class Card_Vault_Module extends Abstract_Module {
 	 */
 	public function boot(): void {
 		$service = fn() => account_genius()?->container()->get( 'card_vault' );
+
+		account_genius()?->container()->get( 'card_vault.checkout' )->register_hooks();
 
 		add_filter( 'wp_privacy_personal_data_exporters', function( $exporters ) use ( $service ) {
 			$exporters['account-genius-card-vault'] = array(
