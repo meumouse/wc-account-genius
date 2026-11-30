@@ -159,7 +159,8 @@ const time = (date: Date) => date.toLocaleString(undefined, { dateStyle: 'short'
           <AgButton icon="plus" @click="withVault(() => (addOpen = true))">{{ __('Add card') }}</AgButton>
         </AgEmptyState>
 
-        <ul v-else class="ag:grid ag:grid-cols-1 ag:gap-5 ag:@xl:grid-cols-2">
+        <ul v-else class="ag:grid ag:grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),20rem))] ag:gap-5">
+          <!-- As many columns as fit, each the size of a card on screen (never wider than 20rem). -->
           <li v-for="card in cards" :key="card.id" class="ag:flex ag:min-w-0 ag:flex-col ag:gap-3" data-ag-widget="vault-card">
             <AgCreditCard :brand="card.brand" :last4="card.last4" masked :expiry="card.expires" :holder="title(card)" :holder-caption="__('Saved as')" />
             <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">

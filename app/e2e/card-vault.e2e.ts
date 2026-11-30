@@ -81,6 +81,12 @@ test.describe.serial('Card vault', () => {
 
     await expect(card).toHaveCount(1);
     await expect(card).toContainText('1111');
+
+    // A card-sized card, not one stretched across the panel.
+    const box = await card.locator('[data-ag-component="credit-card"]').boundingBox();
+
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(240);
+    expect(box?.width ?? 0).toBeLessThanOrEqual(320);
     expect(bodies.join('\n')).not.toContain(NUMBER);
     expect(bodies.join('\n')).not.toContain(PASSWORD);
 
