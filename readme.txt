@@ -102,6 +102,7 @@ automatically and kept for rollback.
 * Rebuilt from the ground up: REST API, Vue.js admin and customer panels, Tailwind CSS 4 design tokens.
 * New: Canvas and Classic render modes for the customer panel.
 * New: on phones, the Canvas dashboard works like an app: tab bar with a "More" sheet, a navigation bar with Back, bottom sheets for menus and screen transitions.
+* New: on phones, the Classic panel opens with one compact card (menu, search, notifications), its menu opens as a bottom sheet and the optional tab bar floats above the theme's footer.
 * New: visual customizer with presets, live preview, click-to-edit, undo/redo, import/export and saved versions.
 * New: login, registration and password recovery screens.
 * New: WooCommerce Subscriptions views.

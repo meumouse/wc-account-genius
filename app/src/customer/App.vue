@@ -8,7 +8,9 @@ import GuestLayout from './layouts/GuestLayout.vue';
 import AgToastStack from '@/shared/ui/AgToastStack.vue';
 import { setToastTimeout, useToasts } from '@/shared/composables/useToasts';
 import { useSession } from './stores/session';
-import { useTabBar } from './composables/useTabBar';
+import { useMediaQuery } from '@/shared/composables/useMediaQuery';
+import { PHONE_QUERY, useTabBar } from './composables/useTabBar';
+import { useViewTransitions } from './composables/useViewTransitions';
 import { useThemeColor } from './composables/useThemeColor';
 
 const session = useSession();
@@ -36,6 +38,11 @@ useThemeColor(() => session.mode === 'canvas', layout);
 
 /** Bottom toasts clear the phone tab bar. */
 const raised = useTabBar().enabled;
+
+// On phones the screens of the panel cross-fade like an app's (every layout).
+const phone = useMediaQuery(PHONE_QUERY);
+
+useViewTransitions(computed(() => phone.value && Boolean(session.user)));
 
 watchEffect(() => setToastTimeout(Number(session.layout.toast_duration ?? 5000)));
 

@@ -407,11 +407,18 @@ would deactivate the plugin on every 2.x site that updates.
   current tab scrolls to the top. The top bar turns into a 56px navigation bar fed by the page bar
   (`shared/ui/pageBar.ts`, provided by the layout): `AgPageHeader` hands it its title and "Back" and
   drops its own back button and breadcrumb; the title shows in the bar once the page's h1 scrolls
-  under it. Screens cross-fade through the View Transitions API (`useViewTransitions`, off with
-  reduced motion). The Canvas document sets `viewport-fit=cover` (and removes the block theme's second
+  under it. On phones, in every layout, screens cross-fade through the View Transitions API
+  (`useViewTransitions` in `App.vue`, off with reduced motion). The Canvas document sets `viewport-fit=cover` (and removes the block theme's second
   viewport tag) and `useThemeColor()` paints the browser bar with the element marked
-  `data-ag-theme-color` (top bar, simple header), following the light/dark switch. The simple layout
-  and Classic keep `mobile_nav` (`MobileNav`).
+  `data-ag-theme-color` (top bar, simple header), following the light/dark switch.
+- **Classic (and the simple Canvas layout) on phones**: `mobile_nav` decides. A narrow panel opens with
+  one compact card (`MobileNav`): the menu button naming the current screen (`drawer`) or the customer,
+  next to the search and the notifications (`tools`, Classic cards; the sidebar card shows only in a
+  wide panel); `scroll` adds the pill tabs below it. The menu opens `shell/MoreSheet` as a bottom sheet
+  on phones (navigation only: the store shortcuts are the Canvas dashboard's) and a side drawer in a
+  narrow column on a wider screen. `bottom_bar` on phones renders `AppTabBar floating` at the end of the
+  shell: sticky, not fixed, so it rests above the theme's footer instead of covering it;
+  `useBottomBarOffset(…, FLOATING_TAB_BAR_HEIGHT)` lifts `AgActionBar` above it.
 - **Layout options** (`Appearance\Layout_Schema`) belong to a `group` (general, navigation, canvas,
   classic, lists, notices) that the layout editor uses as sections; types: select, toggle, length,
   media, text, url and widgets.

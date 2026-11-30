@@ -12,7 +12,6 @@ import { useMediaQuery } from '@/shared/composables/useMediaQuery';
 import { __ } from '@/shared/i18n';
 import { usePageTrail } from '../composables/usePageTrail';
 import { useBottomBarOffset, useTabBar } from '../composables/useTabBar';
-import { useViewTransitions } from '../composables/useViewTransitions';
 import { useSession } from '../stores/session';
 
 /**
@@ -48,9 +47,6 @@ const { visible: tabBar } = useTabBar();
 
 // What sticks to the bottom of the screen (AgActionBar) clears the tab bar.
 const bottomBar = useBottomBarOffset(tabBar);
-
-// Phone app layout: screens cross-fade like an app's.
-useViewTransitions(tabBar);
 
 // Phone app layout: the top bar shows the page title and "Back" (AgPageHeader hands them over).
 provide(pageBarKey, createPageBar(tabBar));

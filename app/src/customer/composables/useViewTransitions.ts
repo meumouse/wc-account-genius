@@ -2,11 +2,11 @@ import { nextTick, onBeforeUnmount, type Ref } from 'vue';
 import { useRouter } from 'vue-router';
 
 /**
- * Screens of the phone app layout cross-fade into each other (View Transitions API) instead of
+ * Screens of the panel cross-fade into each other on phones (View Transitions API) instead of
  * swapping at once. The old screen is captured when the route resolves; the new one once it renders.
  * Browsers without the API, reduced motion and same-page changes (a query, a hash) switch at once.
  *
- * @param enabled Whether the app layout shows (phones).
+ * @param enabled Whether to cross-fade (a phone, signed in).
  */
 export function useViewTransitions(enabled: Ref<boolean>): void {
   const router = useRouter();
