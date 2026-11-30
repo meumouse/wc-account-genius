@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  *     array(
  *         'schema_version' => 1,
  *         'preset'         => 'default',
- *         'tokens'         => array( 'color.primary' => '#008aff', … ),       // global tokens (light)
+ *         'tokens'         => array( 'color.primary' => '#006ecc', … ),       // global tokens (light)
  *         'tokens_dark'    => array( 'color.primary' => '#3ba2ff', … ),       // global tokens (dark)
  *         'components'     => array( 'button.primary.bg' => '{color.primary}', … ),
  *         'layout'         => array( 'color_scheme' => 'light', 'canvas_background' => 'plain', … ),

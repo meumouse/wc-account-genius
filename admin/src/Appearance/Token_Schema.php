@@ -74,8 +74,10 @@ class Token_Schema {
 	 */
 	public function tokens(): array {
 		$tokens = array(
-			$this->color( 'color.primary', __( 'Primary', 'wc-account-genius' ), '#008aff', '#3ba2ff' ),
-			$this->color( 'color.primary-hover', __( 'Primary (hover)', 'wc-account-genius' ), '#0071d1', '#70bcff' ),
+			// #006ecc / #005ba8: the brand blue (#008aff) darkened to 4.5:1 with white text and as link or
+			// active-item text (WCAG AA); the dark colors already pass.
+			$this->color( 'color.primary', __( 'Primary', 'wc-account-genius' ), '#006ecc', '#3ba2ff' ),
+			$this->color( 'color.primary-hover', __( 'Primary (hover)', 'wc-account-genius' ), '#005ba8', '#70bcff' ),
 			$this->color( 'color.primary-contrast', __( 'Text on primary', 'wc-account-genius' ), '#ffffff', '#0b1220' ),
 			$this->color( 'color.secondary', __( 'Secondary', 'wc-account-genius' ), '#1f2937', '#e5e7eb' ),
 			$this->color( 'color.secondary-hover', __( 'Secondary (hover)', 'wc-account-genius' ), '#111827', '#f9fafb' ),

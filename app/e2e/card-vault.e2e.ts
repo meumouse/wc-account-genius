@@ -107,13 +107,11 @@ test.describe.serial('Card vault', () => {
     await expect(reveal).toContainText('4111 1111 1111 1111');
     await expect(reveal).toContainText('ANA TESTER');
 
-    // The vault's own components. Colors come from the appearance tokens, whose contrast
-    // accessibility.e2e.ts checks on every screen, so that rule is left to it.
+    // The vault's own components (the rest of the panel is accessibility.e2e.ts's).
     const results = await new AxeBuilder({ page })
       .include('[data-ag-widget="card-vault"]')
       .include('[role="dialog"]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .disableRules(['color-contrast'])
       .analyze();
 
     const serious = results.violations.filter((item) => item.impact === 'serious' || item.impact === 'critical');

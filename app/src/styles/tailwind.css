@@ -20,8 +20,8 @@
  * tests/appearance-test.php keeps the light colors below in sync with the schema.
  */
 @theme {
-  --color-primary: #008aff;
-  --color-primary-hover: #0071d1;
+  --color-primary: #006ecc;
+  --color-primary-hover: #005ba8;
   --color-primary-contrast: #ffffff;
   --color-secondary: #1f2937;
   --color-secondary-hover: #111827;
