@@ -46,6 +46,7 @@ function account_genius_uninstall_site(): void {
 		'account_genius_v2_migration',
 		'account_genius_legacy_license_key',
 		'account_genius_flush_rewrites',
+		'account_genius_screen_endpoints',
 		'mds_account_genius_license_key',
 		'mds_account_genius_license_state',
 		// Version 2 options, kept by the migration for rollbacks.

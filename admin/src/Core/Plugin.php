@@ -52,6 +52,9 @@ use MeuMouse\Account_Genius\Ui\Sanitizer as Ui_Sanitizer;
 
 use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
 defined( 'ABSPATH' ) || exit;
+use MeuMouse\Account_Genius\Ui\Screens as Ui_Screens;
+use MeuMouse\Account_Genius\Ui\Section_Types as Ui_Section_Types;
+use MeuMouse\Account_Genius\Ui\Widgets as Ui_Widgets;
 
 /**
  * Plugin kernel: defines constants, builds the service container and wires the core services.
@@ -211,10 +214,13 @@ final class Plugin {
 		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );
 		$c->set( 'ui.catalog', fn() => new Ui_Catalog() );
 		$c->set( 'ui.sanitizer', fn( Container $c ) => new Ui_Sanitizer( $c->get( 'ui.catalog' ), $c->get( 'logger' ) ) );
-		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
 		$c->set( 'ui.views', fn( Container $c ) => new Ui_Views( $c->get( 'ui.sanitizer' ), $c->get( 'icons.resolver' ), $c->get( 'logger' ) ) );
 		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
 		$c->set( 'appearance.components', fn() => new Component_Schema() );
+		$c->set( 'ui.screens', fn() => new Ui_Screens() );
+		$c->set( 'ui.widgets', fn() => new Ui_Widgets() );
+		$c->set( 'ui.section_types', fn() => new Ui_Section_Types() );
+		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
 		$c->set( 'appearance.presets', fn() => new Preset_Registry() );
 		$c->set( 'appearance.history', fn( Container $c ) => new Appearance_History( $c->get( 'appearance.repository' ) ) );
 		$c->set( 'appearance', fn( Container $c ) => new Appearance_Service(
@@ -276,6 +282,10 @@ final class Plugin {
 		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
 
 		// Every saved appearance becomes a version the editor can restore.
+		// Screens and dashboard widgets add-ons describe in PHP (Ui\Screens, Ui\Widgets).
+		$c->get( 'ui.screens' )->register_hooks();
+		$c->get( 'ui.widgets' )->register_hooks();
+
 		add_action( 'Account_Genius/Appearance/Saved', fn( $appearance ) => $c->get( 'appearance.history' )->record( (array) $appearance ) );
 
 		// The Boxicons catalog may change with an update: resolved icons are cached from it.

@@ -107,6 +107,7 @@ class Route_Registry {
 			Routes\Customer\Payment_Method_Delete::class,
 			Routes\Customer\Payment_Method_Default::class,
 			Routes\Customer\Tab_Content_Get::class,
+			Routes\Customer\Screen_Get::class,
 			Routes\Customer\Sessions_List::class,
 			Routes\Customer\Notifications_List::class,
 			Routes\Customer\Notifications_Read::class,

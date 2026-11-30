@@ -117,14 +117,16 @@ class Boot_Payload {
 	/**
 	 * Manifests of the views drawn from the boot payload (the rest come with their REST answer): the
 	 * shell and, for customers, the dashboard, orders, downloads and addresses; the sign-in screen for
-	 * visitors (and in the preview, which may switch to it).
+	 * visitors (and in the preview, which may switch to it). Also the screens and dashboard widgets
+	 * add-ons describe in PHP: `screens` (id and endpoint, for the router) and `widgets` (id and default
+	 * size; their nodes come with GET /customer/dashboard).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param int   $user_id Customer, 0 for visitors.
 	 * @param array $layout Layout options.
 	 * @param bool  $preview Appearance preview.
-	 * @return array{version: int, views: object}
+	 * @return array{version: int, views: object, screens: array[], widgets: object}
 	 */
 	private function ui( int $user_id, array $layout, bool $preview ): array {
 		$views   = $this->container->get( 'ui.views' );
@@ -148,9 +150,22 @@ class Boot_Payload {
 			$payloads[ $view ] = $views->payload( $view, $view_context );
 		}
 
+		$screens = array();
+		$user    = $user_id > 0 ? get_userdata( $user_id ) : false;
+
+		if ( $user ) {
+			foreach ( $this->container->get( 'ui.screens' )->all() as $screen ) {
+				if ( $this->container->get( 'ui.screens' )->visible( $screen, $user ) ) {
+					$screens[] = array( 'id' => $screen['id'], 'endpoint' => $screen['endpoint'] );
+				}
+			}
+		}
+
 		return array(
 			'version' => 1,
 			'views'   => (object) array_filter( $payloads ),
+			'screens' => $screens,
+			'widgets' => (object) ( $user_id > 0 ? $this->container->get( 'ui.widgets' )->sizes() : array() ),
 		);
 	}
 

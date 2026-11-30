@@ -14,7 +14,7 @@ import AgCard from '@/shared/ui/AgCard.vue';
 import AgMetricCard from '@/shared/ui/AgMetricCard.vue';
 
 /** Components of the PHP catalog (admin/src/Ui/Catalog.php): every one must render. */
-const CATALOG = ['stack', 'grid', 'card', 'section', 'heading', 'text', 'notice', 'badge', 'button', 'link', 'icon', 'description_list', 'list', 'metric', 'stat_tile', 'progress', 'timeline', 'copy_field', 'empty_state', 'divider', 'image', 'html'];
+const CATALOG = ['stack', 'grid', 'card', 'section', 'heading', 'text', 'notice', 'badge', 'button', 'link', 'icon', 'description_list', 'list', 'metric', 'stat_tile', 'progress', 'timeline', 'copy_field', 'empty_state', 'divider', 'image', 'html', 'form'];
 
 function setup(nodes: UiNode[], context: Partial<NodeContext> = {}) {
   const router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/:path(.*)*', component: { render: () => null } }] });

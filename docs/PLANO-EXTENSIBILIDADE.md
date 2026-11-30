@@ -384,6 +384,14 @@ comparação com `views/sections.json`), `ViewSections.test.ts`.
 layout; nó `form` com erros 422; `account_genius_render_ui()` no `ServerView`; `Section_Types`.
 **Aceite:** o add-on de exemplo `examples/account-genius-loyalty` é reescrito **só em PHP** (tela,
 widget, formulário de resgate) com o mesmo resultado visual da versão JS.
+**Status (30/11/2026): implementada.** `Ui\Screens`, `Ui\Widgets`, `Ui\Section_Types`, `Ui\Html`,
+rota `GET /customer/screens/{id}`, nó `form` (`AgNodeForm`), `account_genius_render_ui()` e ilhas no
+`ServerView`. O exemplo de fidelidade agora é só PHP: tela com resgate, widget, selo nos pedidos,
+coluna na tabela e card no pedido. Diferenças: o card de pontos usa `metric` (o componente com cor
+própria da versão JS exigia CSS do add-on); as ilhas ficam dentro de `.ag-raw` (conteúdo de terceiros),
+então o reset do painel não se aplica a elas — os componentes usam utilitários `!important` e ficam
+corretos, mas o tema pode influenciar detalhes. Testes: `tests/screens-test.php`, `AgNodeForm.test.ts`.
+Não verificado no navegador: o exemplo não foi instalado no site de desenvolvimento.
 
 ### EX4 — Provedores de login
 `Provider_Registry`; Google e WhatsApp migrados; cartão genérico de contas conectadas; ordenação no

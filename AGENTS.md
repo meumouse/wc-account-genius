@@ -360,6 +360,15 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   in `Views::defaults()`, the slot in the view and `views/sections.json` (tests/views-test.php
   compares them). Regions drawn per list item (`orders.row.meta`, `downloads.item.actions`,
   `payment_methods.method.actions`) come as `ui` on each item and render through `ItemNodes`.
+- **Screens, widgets, forms from PHP**: `Ui\Screens` (endpoint, menu item, module-like tab, Vue
+  endpoint, `GET /customer/screens/{id}`, plain HTML fallback; routed to `views/ScreenView.vue` from
+  `boot.ui.screens`; each screen is the view `screen-{id}`), `Ui\Widgets` (Dashboard screen option,
+  nodes in `widgets` of GET /customer/dashboard, default sizes in `boot.ui.widgets`), the `form` node
+  (`shared/nodes/AgNodeForm.vue`; requests of buttons and forms share `shared/nodes/request.ts`),
+  islands (`account_genius_render_ui()`, mounted by `ServerView`; plain HTML by `Ui\Html`) and
+  `Ui\Section_Types` (`Account_Genius/Tabs/Section_Types`: blocks for "sections" tabs, edited through
+  `SchemaForm` in `SectionsEditor`, drawn from `ui` in `ContentView`). The example add-on
+  (`examples/account-genius-loyalty`) uses all of it without JavaScript.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may

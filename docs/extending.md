@@ -193,6 +193,64 @@ another version never breaks a view.
 Add-on screens register their own views with `Account_Genius/Ui/Views/Register`
 (`$views->register( 'my-view', array( 'areas' => …, 'sections' => …, 'regions' => … ) )`).
 
+## Screens, widgets and forms from PHP
+
+A complete add-on written only in PHP is in
+[`examples/account-genius-loyalty`](../examples/account-genius-loyalty/README.md).
+
+**Screens** (`MeuMouse\Account_Genius\Ui\Screens`): a whole panel page from a callback.
+
+```php
+add_action( 'Account_Genius/Ui/Screens', function ( Screens $screens ) {
+	$screens->register( 'loyalty', array(
+		'label'       => __( 'Loyalty points', 'my-plugin' ),
+		'icon'        => 'gift',
+		'description' => __( 'One point for each unit spent.', 'my-plugin' ),
+		'render'      => fn( WP_User $user, array $query ) => array( Ui::metric( … ) ),
+	) );
+} );
+```
+
+The core adds the My Account endpoint (`endpoint`, default the id; rewrite rules flushed once), the
+menu item and a navigation tab the merchant edits like the module ones, the Vue renderer and
+`GET /customer/screens/{id}` (`?value=` is the endpoint value: `/loyalty/42/`). `title` (default the
+label) and `visible` (`fn( WP_User $user ): bool`) are optional. `$query['preview']` is true in the
+appearance editor: return sample data. Each screen is the view `screen-{id}` (its nodes are the
+sections `content-1`, `content-2`…, plus the region `screen.{id}.after`), so other plugins change it
+too. Without the panel, WooCommerce shows the nodes as plain HTML.
+
+**Dashboard widgets** (`Ui\Widgets`): `add_action( 'Account_Genius/Ui/Widgets', fn( Widgets $widgets ) =>
+$widgets->register( 'loyalty', array( 'label' => …, 'size' => 'third', 'render' => fn( int $user_id, array
+$context ) => array( … ) ) ) )`. The widget joins the options of the Dashboard screen; its nodes come
+with `GET /customer/dashboard` (`widgets.{id}`), so it never slows the first screen.
+
+**Forms**: `Ui::form( $fields, $submit_label, $props )->action( Ui::request( 'POST', 'my-plugin/v1/x',
+array( 'then' => 'reload' ) ) )`. Fields: `key`, `type` (text, email, number, tel, url, password,
+date, textarea, select, checkbox, toggle, hidden), `label`, `hint`, `placeholder`, `required`, `value`,
+`checked`, `options` (`value`, `label`). The values go in the request body (merged with the action's
+`body`); a 422 answer with `data.fields` (field => message) shows each message under its field.
+
+**Islands**: `echo account_genius_render_ui( $nodes );` in markup a plugin prints itself (its own
+endpoint content, a shortcode). Inside the panel the element becomes the panel's components; elsewhere
+it shows plain HTML of the nodes.
+
+**Blocks for "sections" tabs**: `Account_Genius/Tabs/Section_Types` adds blocks the merchant picks in
+the tab editor, next to text, cards, FAQ, call to action and links:
+
+```php
+add_filter( 'Account_Genius/Tabs/Section_Types', function ( array $types ) {
+	$types['coupon'] = array(
+		'label'  => __( 'Coupon', 'my-plugin' ),
+		'fields' => array( array( 'key' => 'code', 'type' => 'text', 'label' => __( 'Code', 'my-plugin' ) ) ),
+		'render' => fn( array $values, WP_User $user ) => array( Ui::copy_field( $values['code'] ) ),
+	);
+	return $types;
+} );
+```
+
+`fields` are settings field definitions (drawn like module settings, values sanitized by type); the
+values stay on the server and the panel gets the nodes of `render`.
+
 ## JavaScript API — admin panel
 
 Same pattern with `window.accountGeniusAdminAddons`, enqueued on `Account_Genius/Admin/Enqueue_Scripts`.
@@ -281,6 +339,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Ui/View/{view}` | `$manifest`, `$context` | Sections of a panel view (`View_Manifest`): hide, move, rename, wrap, replace, insert nodes, add table columns. See "Changing the panel views from PHP". |
 | `Account_Genius/Ui/Region/{region}` | `$nodes`, `$context` | Nodes added at a fixed spot of a view (list in "Changing the panel views from PHP"). |
 | `Account_Genius/Ui/Component_Defaults` | `$defaults` | Props every node of a component gets unless it sets them: component => props. |
+| `Account_Genius/Tabs/Section_Types` | `$types` | Blocks add-ons offer to "sections" tabs: type => `label`, `fields` (settings field definitions), `render` (`fn( array $values, WP_User $user ): array` of nodes). |
 | `Account_Genius/Ui/Catalog` | `$components` | Components nodes built in PHP may use: name => `props` (name => spec), `children`, `action` (true or the action types). Declare the components you register with `registerNodeComponent()` here. |
 | `Account_Genius/Customer/Url_Notices` | `$notices` | Notices a redirect may show through `?ag_notice=<code>` (`Customer\Notices::url()`): code => `array( 'tone' => 'success'\|'info'\|'warning'\|'error', 'message' => … )`. For flows that end outside a WooCommerce session, such as a REST route the browser is sent to. |
 | `Account_Genius/Google_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with Google or link a Google account (default: not accounts with `manage_options`). |
@@ -323,3 +382,5 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Google_Login/Unlinked` | `$user_id` | A customer removed their Google account (account details or data erasure). |
 | `Account_Genius/Ui/Views/Register` | `$views` | Register panel views PHP can change (`Ui\Views::register()`). |
 | `Account_Genius/Ui/View_Built` | `$manifest`, `$context` | A view manifest is ready (after the region and view filters). |
+| `Account_Genius/Ui/Screens` | `$screens` | Register panel screens described in PHP (`Ui\Screens::register()`). |
+| `Account_Genius/Ui/Widgets` | `$widgets` | Register dashboard widgets described in PHP (`Ui\Widgets::register()`). |

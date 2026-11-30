@@ -17,7 +17,8 @@ $account_genius_views = account_genius()->container()->get( 'ui.views' );
 // The native sections match the slots the Vue views implement (app/src/customer/views/sections.json).
 $account_genius_json = json_decode( (string) file_get_contents( ACCOUNT_GENIUS_DIR . 'app/src/customer/views/sections.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- local file.
 
-foreach ( $account_genius_views->definitions() as $account_genius_id => $account_genius_definition ) {
+// Core views only: screens add-ons register are views too (screen-{id}).
+foreach ( array_filter( $account_genius_views->definitions(), fn( $id ) => ! str_starts_with( $id, 'screen-' ), ARRAY_FILTER_USE_KEY ) as $account_genius_id => $account_genius_definition ) {
 	$account_genius_sections = is_callable( $account_genius_definition['sections'] ) ? array() : array_map( fn( $section ) => $section['area'], $account_genius_definition['sections'] );
 
 	account_genius_check_same( $account_genius_json[ $account_genius_id ]['areas'] ?? null, $account_genius_definition['areas'], "areas of the {$account_genius_id} view match sections.json" );

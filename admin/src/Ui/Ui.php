@@ -343,6 +343,25 @@ final class Ui {
 	}
 
 	/**
+	 * Form drawn with the panel's form controls; give it a request action (`->action( Ui::request(
+	 * 'POST', 'my-plugin/v1/redeem', array( 'then' => 'reload' ) ) )`): the values go in the body, and
+	 * the messages of a 422 answer (`data.fields`) show under their fields.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array  $fields Fields: `key` (required), `type` (text, email, number, tel, url, password,
+	 *                       date, textarea, select, checkbox, toggle, hidden), `label`, `hint`,
+	 *                       `placeholder`, `required`, `value`, `checked` (checkbox, toggle),
+	 *                       `options` (select: `value`, `label`).
+	 * @param string $submit_label Label of the submit button.
+	 * @param array  $props `submit_icon`, `columns` (1 or 2).
+	 * @return Node
+	 */
+	public static function form( array $fields, string $submit_label, array $props = array() ): Node {
+		return new Node( 'form', array_merge( $props, array( 'fields' => $fields, 'submit_label' => $submit_label ) ) );
+	}
+
+	/**
 	 * Action: open a URL.
 	 *
 	 * @since 3.0.0

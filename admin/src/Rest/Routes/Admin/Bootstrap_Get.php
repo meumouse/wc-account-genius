@@ -40,19 +40,21 @@ class Bootstrap_Get extends Abstract_Route {
 		$schema   = $this->container->get( 'settings.schema' );
 		$settings = $this->container->get( 'settings' );
 		$payload  = array(
-			'version'     => ACCOUNT_GENIUS_VERSION,
-			'modules'     => array(),
-			'schema'      => array(),
-			'settings'    => array(),
-			'license'     => $this->container->get( 'license' )->summary(),
-			'roles'       => array_map(
+			'version'       => ACCOUNT_GENIUS_VERSION,
+			'modules'       => array(),
+			'schema'        => array(),
+			'settings'      => array(),
+			'license'       => $this->container->get( 'license' )->summary(),
+			'roles'         => array_map(
 				fn( $key, $name ) => array( 'value' => (string) $key, 'label' => translate_user_role( (string) $name ) ),
 				array_keys( wp_roles()->get_names() ),
 				array_values( wp_roles()->get_names() )
 			),
-			'icons'       => $this->container->get( 'icons.custom' )->all(),
-			'migration'   => get_option( 'account_genius_v2_migration', null ),
-			'environment' => array(
+			'icons'         => $this->container->get( 'icons.custom' )->all(),
+			// Blocks add-ons offer to "sections" tabs (Ui\Section_Types), for the tab editor.
+			'section_types' => $this->container->get( 'ui.section_types' )->for_admin(),
+			'migration'     => get_option( 'account_genius_v2_migration', null ),
+			'environment'   => array(
 				'woocommerce_version'  => defined( 'WC_VERSION' ) ? WC_VERSION : null,
 				'my_account_url'       => Assets::account_url(),
 				'can_update_plugins'   => current_user_can( 'update_plugins' ),

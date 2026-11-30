@@ -71,8 +71,8 @@ export const nodeRegistry: Record<string, NodeEntry> = {
   divider: { component: AgDivider },
 };
 
-/** Names `AgNode` draws itself. */
-export const primitiveNodes = ['stack', 'grid', 'heading', 'text', 'image', 'html'] as const;
+/** Names `AgNode` draws itself (`form` through `AgNodeForm`). */
+export const primitiveNodes = ['stack', 'grid', 'heading', 'text', 'image', 'html', 'form'] as const;
 
 /** Entry of a node name: a core component or one an add-on registered. */
 export function nodeEntry(name: string): NodeEntry | null {

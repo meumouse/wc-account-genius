@@ -20,6 +20,7 @@ import WhatsappVerifyBanner from '../components/WhatsappVerifyBanner.vue';
 import { sectionTitle } from '../components/viewSections';
 import { isPreview } from '../preview';
 import AgNode from '@/shared/nodes/AgNode.vue';
+import AgNodeRenderer from '@/shared/nodes/AgNodeRenderer.vue';
 import { customSectionComponents } from '@/shared/nodes/custom';
 import type { ViewSection } from '@/shared/nodes/types';
 import { customerApi } from '../api';
@@ -36,7 +37,7 @@ import { useSession } from '../stores/session';
  */
 const session = useSession();
 const { items } = useNavigation();
-const { data, loading } = useResource(() => customerApi.dashboard());
+const { data, loading, reload } = useResource(() => customerApi.dashboard());
 
 const settings = computed(() => session.settings('dashboard') as { welcome_title?: string; welcome_text?: string; shortcuts?: { label: string; url: string; icon: IconRef | [] }[] });
 /** Sections of the dashboard after the plugins' changes (`Account_Genius/Ui/View/dashboard`). */
@@ -60,11 +61,14 @@ const widgetSections = computed<ViewSection[]>(() => {
 });
 
 const widgets = computed(() => widgetSections.value.map((section) => section.id));
+
+/** A widget described in PHP (Ui\Widgets): its nodes come with the dashboard data. */
+const phpWidget = (widget: string) => Boolean(session.boot.ui?.widgets?.[widget]);
 const sectionOf = (widget: string) => widgetSections.value.find((section) => section.id === widget);
 const added = (widget: string) => {
   const section = sectionOf(widget);
 
-  return Boolean(section?.node || customSectionComponents[`dashboard:${widget}`]);
+  return Boolean(section?.node || customSectionComponents[`dashboard:${widget}`] || phpWidget(widget));
 };
 const name = computed(() => session.user?.first_name || session.user?.display_name || '');
 const title = computed(() => (settings.value.welcome_title || __('Hello, {name}')).replace('{name}', name.value));
@@ -143,7 +147,7 @@ const layout = computed(() => {
   const rows: { widget: string; columns: number }[][] = [[]];
 
   for (const widget of widgets.value.filter(visible)) {
-    const size = columns[sectionOf(widget)?.size || session.layout.dashboard_sizes?.[widget] || 'full'] ?? 12;
+    const size = columns[sectionOf(widget)?.size || session.layout.dashboard_sizes?.[widget] || session.boot.ui?.widgets?.[widget] || 'full'] ?? 12;
     const row = rows[rows.length - 1];
     const used = row.reduce((total, entry) => total + entry.columns, 0);
 
@@ -306,6 +310,10 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
           <!-- Added from PHP: a node, or a section drawn by a component an add-on registered. -->
           <div v-else-if="customSectionComponents[`dashboard:${widget}`]" :class="span(widget)" :data-ag-widget="widget">
             <component :is="customSectionComponents[`dashboard:${widget}`]" :data="data" v-bind="sectionOf(widget)?.props ?? {}" />
+          </div>
+          <div v-else-if="phpWidget(widget)" :class="span(widget)" :data-ag-widget="widget">
+            <AgNodeRenderer v-if="data?.widgets?.[widget]" :payload="data.widgets[widget]" @reload="reload" />
+            <AgSkeleton v-else height="8.5rem" rounded="card" />
           </div>
           <div v-else-if="sectionOf(widget)?.node" :class="span(widget)" :data-ag-widget="widget">
             <AgNode :node="sectionOf(widget)!.node!" />

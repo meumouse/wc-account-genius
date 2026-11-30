@@ -306,11 +306,11 @@ class Views {
 		$title = array( 'props' => array( 'title' ) );
 
 		$views = array(
-			'shell'          => array(
+			'shell'           => array(
 				'areas'   => array( 'announcements' ),
 				'regions' => array( 'shell.announcements' => array( 'area' => 'announcements' ) ),
 			),
-			'login'          => array(
+			'login'           => array(
 				'areas'   => array( 'before_form', 'register_fields', 'after_form', 'footer' ),
 				'regions' => array(
 					'auth.login.before_form'     => array( 'area' => 'before_form' ),
@@ -319,7 +319,7 @@ class Views {
 					'auth.footer'                => array( 'area' => 'footer' ),
 				),
 			),
-			'dashboard'      => array(
+			'dashboard'       => array(
 				'areas'    => array( 'before', 'widgets', 'after' ),
 				'sections' => fn( array $context ): array => array_fill_keys( (array) ( $context['widgets'] ?? array() ), array( 'area' => 'widgets', 'props' => array( 'title' ) ) ),
 				'regions'  => array(
@@ -327,7 +327,7 @@ class Views {
 					'dashboard.after'  => array( 'area' => 'after' ),
 				),
 			),
-			'orders'         => array(
+			'orders'          => array(
 				'areas'    => array( 'top', 'main' ),
 				'sections' => array(
 					'tabs'    => array( 'area' => 'top' ),
@@ -344,7 +344,7 @@ class Views {
 				),
 				'items'    => array( 'orders.row.meta' ),
 			),
-			'order'          => array(
+			'order'           => array(
 				'areas'    => array( 'header', 'top', 'main', 'sidebar', 'bottom' ),
 				'sections' => array(
 					'status'           => array( 'area' => 'header' ),
@@ -368,13 +368,13 @@ class Views {
 					'order.after'             => array( 'area' => 'bottom' ),
 				),
 			),
-			'downloads'      => array(
+			'downloads'       => array(
 				'areas'    => array( 'main' ),
 				'sections' => array( 'list' => array( 'area' => 'main' ) ),
 				'regions'  => array( 'downloads.before' => array( 'before' => 'list' ) ),
 				'items'    => array( 'downloads.item.actions' ),
 			),
-			'addresses'      => array(
+			'addresses'       => array(
 				'areas'    => array( 'main' ),
 				'sections' => array( 'list' => array( 'area' => 'main' ) ),
 				'regions'  => array( 'addresses.after' => array( 'after' => 'list' ) ),
@@ -391,7 +391,7 @@ class Views {
 				),
 				'items'    => array( 'payment_methods.method.actions' ),
 			),
-			'account'        => array(
+			'account'         => array(
 				'areas'    => array( 'top', 'cards', 'bottom' ),
 				'sections' => array(
 					'profile'   => array( 'area' => 'top' ),
@@ -408,7 +408,7 @@ class Views {
 					'account.after'    => array( 'area' => 'bottom' ),
 				),
 			),
-			'subscription'   => array(
+			'subscription'    => array(
 				'areas'    => array( 'header', 'top', 'main', 'sidebar', 'bottom' ),
 				'sections' => array(
 					'status'           => array( 'area' => 'header' ),

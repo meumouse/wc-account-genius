@@ -136,6 +136,15 @@ class Preview_Data {
 		$routes['customer/account']['ui']         = $views->payload( 'account', $context );
 		$routes['customer/payment-methods']['ui'] = $views->payload( 'payment_methods', $context );
 
+		// Dashboard widgets described in PHP: every registered one, so the editor shows them once enabled.
+		$widgets                                 = account_genius()->container()->get( 'ui.widgets' );
+		$routes['customer/dashboard']['widgets'] = (object) $widgets->payloads( get_current_user_id(), array_keys( $widgets->all() ), true );
+
+		// Screens described in PHP, with their sample nodes.
+		foreach ( account_genius()->container()->get( 'ui.screens' )->all() as $id => $screen ) {
+			$routes[ 'customer/screens/' . $id ] = account_genius()->container()->get( 'ui.screens' )->payload( $screen, wp_get_current_user(), array( 'preview' => true ) );
+		}
+
 		$data = array(
 			'user'   => array(
 				'id'           => 0,

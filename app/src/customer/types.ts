@@ -1,7 +1,7 @@
 import type { IconData, IconRef } from '@/shared/icons/types';
 import type { DateValue, Money, OrderSummary, PaymentMethod } from '@/shared/commerce';
 import type { ToastPosition, ToastStyle } from '@/shared/composables/useToasts';
-import type { ViewManifest } from '@/shared/nodes/types';
+import type { UiPayload, ViewManifest } from '@/shared/nodes/types';
 
 export * from '@/shared/commerce';
 
@@ -49,7 +49,10 @@ export interface AccountDetails {
 /** A block of a "sections" tab. */
 export interface SectionBlock {
   id: string;
-  type: 'text' | 'cards' | 'faq' | 'cta' | 'links';
+  /** A core block, or one an add-on offers (drawn from `ui`). */
+  type: 'text' | 'cards' | 'faq' | 'cta' | 'links' | (string & {});
+  /** Add-on blocks: their nodes. */
+  ui?: UiPayload;
   title: string;
   /** Text blocks: rendered HTML. */
   html?: string;
@@ -132,6 +135,8 @@ export interface AttentionItem {
 }
 
 export interface DashboardData {
+  /** Nodes of the dashboard widgets described in PHP, by id. */
+  widgets?: Record<string, UiPayload>;
   stats: {
     orders: number;
     total_spent: Money;
@@ -303,6 +308,13 @@ export interface BootPayload {
   store: { name: string; logo: string; auth_image?: string; country?: string };
   cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
-}
   /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
-  ui?: { version: number; views: Partial<Record<string, ViewManifest>> };
+  ui?: {
+    version: number;
+    views: Partial<Record<string, ViewManifest>>;
+    /** Screens add-ons describe in PHP (Ui\Screens): routed to ScreenView. */
+    screens?: { id: string; endpoint: string }[];
+    /** Dashboard widgets described in PHP (Ui\Widgets): id => default size; nodes come with the dashboard data. */
+    widgets?: Record<string, string>;
+  };
+}

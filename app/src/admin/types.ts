@@ -106,6 +106,7 @@ export interface Bootstrap {
   license: LicenseSummary;
   roles: { value: string; label: string }[];
   icons: CustomIcon[];
+  section_types?: SectionType[];
   migration: { migrated_at: string; tabs: number; unmapped_icons: string[] } | null;
   environment: {
     woocommerce_version: string | null;
@@ -152,13 +153,23 @@ export interface Tab {
 /** A block of a "sections" tab as the editor holds it. */
 export interface SectionBlockDraft {
   id: string;
-  type: 'text' | 'cards' | 'faq' | 'cta' | 'links';
+  /** A core block, or one an add-on offers (`section_types` of the bootstrap). */
+  type: 'text' | 'cards' | 'faq' | 'cta' | 'links' | (string & {});
   title: string;
   content?: string;
   text?: string;
   label?: string;
   url?: string;
   items?: { icon?: IconRef | []; title?: string; text?: string; url?: string; question?: string; answer?: string; label?: string }[];
+  /** Values of an add-on block, by field key. */
+  values?: Record<string, unknown>;
+}
+
+/** A block an add-on offers to "sections" tabs (Ui\Section_Types). */
+export interface SectionType {
+  type: string;
+  label: string;
+  fields: FieldDefinition[];
 }
 
 export interface Endpoint {

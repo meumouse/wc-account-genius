@@ -97,7 +97,15 @@ class Tab_Content_Get extends Abstract_Route {
 		$sections = array();
 		$icons    = array();
 
+		$types = $this->container->get( 'ui.section_types' );
+
 		foreach ( (array) $tab['sections'] as $block ) {
+			// Blocks add-ons offer (Ui\Section_Types) come as nodes; their values stay on the server.
+			if ( $types->has( $block['type'] ) ) {
+				$block['ui'] = $types->payload( $block, wp_get_current_user() );
+				unset( $block['values'] );
+			}
+
 			if ( 'text' === $block['type'] ) {
 				$block['html'] = Tab_Endpoints::render_content( array_merge( $tab, array( 'content' => (string) $block['content'] ) ) );
 				unset( $block['content'] );

@@ -354,6 +354,35 @@ class Catalog {
 					'html' => array( 'type' => 'html', 'required' => true ),
 				),
 			),
+			'form'             => array(
+				'props'  => array(
+					'fields'       => array(
+						'type'     => 'items',
+						'required' => true,
+						'fields'   => array(
+							'key'         => $required,
+							'type'        => array( 'type' => 'enum', 'values' => array( 'text', 'email', 'number', 'tel', 'url', 'password', 'date', 'textarea', 'select', 'checkbox', 'toggle', 'hidden' ) ),
+							'label'       => $string,
+							'hint'        => $string,
+							'placeholder' => $string,
+							'required'    => array( 'type' => 'bool' ),
+							'value'       => array( 'type' => 'scalar' ),
+							'checked'     => array( 'type' => 'bool' ),
+							'options'     => array(
+								'type'   => 'items',
+								'fields' => array(
+									'value' => array( 'type' => 'scalar', 'required' => true ),
+									'label' => $required,
+								),
+							),
+						),
+					),
+					'submit_label' => $required,
+					'submit_icon'  => $icon,
+					'columns'      => array( 'type' => 'enum', 'values' => array( 1, 2 ) ),
+				),
+				'action' => array( 'request' ),
+			),
 		);
 	}
 }
