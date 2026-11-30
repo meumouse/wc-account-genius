@@ -37,6 +37,14 @@ class Preview {
 	public const NONCE_ACTION = 'account_genius_preview';
 
 	/**
+	 * Whether this request is a preview, once checked.
+	 *
+	 * @since 3.0.0
+	 * @var bool|null
+	 */
+	private ?bool $active = null;
+
+	/**
 	 * Register hooks.
 	 *
 	 * @since 3.0.0
@@ -45,6 +53,29 @@ class Preview {
 	 */
 	public function register_hooks(): void {
 		add_action( 'template_redirect', array( $this, 'setup' ), 0 );
+		add_filter( 'show_admin_bar', array( $this, 'hide_admin_bar' ) );
+	}
+
+	/**
+	 * Hide the admin bar in the preview. Done through the filter, not `show_admin_bar( false )` in
+	 * setup(): WordPress initializes the bar on `template_redirect` at the same priority, before setup(),
+	 * and would already have enqueued its stylesheet and the `html { margin-top: 32px }` bump, which
+	 * left a gap above the sticky top bar of the panel.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param bool $show Whether the admin bar shows.
+	 * @return bool
+	 */
+	public function hide_admin_bar( $show ): bool {
+		// The user (and so the nonce) is known from `init` on: never remember an earlier answer.
+		if ( ! did_action( 'init' ) ) {
+			return (bool) $show;
+		}
+
+		$this->active ??= self::is_active();
+
+		return $this->active ? false : (bool) $show;
 	}
 
 	/**
@@ -76,7 +107,7 @@ class Preview {
 	}
 
 	/**
-	 * Prepare a preview request: no admin bar, no caching, no indexing.
+	 * Prepare a preview request: no caching, no indexing (the admin bar is hidden by hide_admin_bar()).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -87,7 +118,6 @@ class Preview {
 			return;
 		}
 
-		show_admin_bar( false );
 		nocache_headers();
 		add_filter( 'wp_robots', 'wp_robots_no_robots' );
 	}
