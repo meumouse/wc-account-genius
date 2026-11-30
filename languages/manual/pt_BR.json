@@ -1443,8 +1443,9 @@
 	"What guests see on My Account: sign in, registration and password recovery.": "O que os visitantes veem em Minha conta: login, cadastro e recuperação de senha.",
 	"In Classic mode the sign-in form sits in a card inside your theme. The layout and the image below apply in Canvas mode.": "No modo Classic o formulário de login fica em um cartão dentro do seu tema. O layout e a imagem abaixo valem no modo Canvas.",
 	"Image": "Imagem",
-	"Fills the side panel next to the form on large screens. Without an image the panel shows your store name over a pattern.": "Preenche o painel lateral ao lado do formulário em telas grandes. Sem imagem, o painel mostra o nome da loja sobre um padrão.",
-	"Over the image or the pattern. Empty: the store name (no text over an image).": "Sobre a imagem ou o padrão. Vazio: o nome da loja (nenhum texto sobre uma imagem).",
+	"Fills the side panel next to the form on large screens. Without an image the panel shows the site icon, title and tagline over a pattern.": "Preenche o painel lateral ao lado do formulário em telas grandes. Sem imagem, o painel mostra o ícone, o título e a descrição do site sobre um padrão.",
+	"Over the image or the pattern. Empty: the site title from Settings → General (no text over an image).": "Sobre a imagem ou o padrão. Vazio: o título do site em Configurações → Geral (nenhum texto sobre uma imagem).",
+	"Empty: the site tagline from Settings → General (no text over an image).": "Vazio: a descrição do site em Configurações → Geral (nenhum texto sobre uma imagem).",
 	"Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.": "Escolha quais blocos o painel inicial mostra e a largura de cada um; arraste-os (ou use as setas) para mudar a ordem. As larguras valem em telas grandes; celulares mostram um bloco por linha.",
 	"privacy policy": "política de privacidade",
 	"terms and conditions": "termos e condições",
@@ -1749,5 +1750,7 @@
 	"Line for wp-config.php": "Linha para o wp-config.php",
 	"Shown while the key is only in the database. Add it above \"That's all, stop editing!\".": "Aparece enquanto a chave está só no banco de dados. Adicione-a acima de \"That's all, stop editing!\".",
 	"Copy %s": "Copiar %s",
-	"Could not copy. The text is selected: copy it with your keyboard.": "Não foi possível copiar. O texto está selecionado: copie pelo teclado."
+	"Could not copy. The text is selected: copy it with your keyboard.": "Não foi possível copiar. O texto está selecionado: copie pelo teclado.",
+	"Empty: the site logo.": "Vazio: a logo do site.",
+	"Empty: the site icon and title. The site logo is used once you set one.": "Vazio: o ícone e o título do site. A logo do site passa a ser usada quando você definir uma."
 }

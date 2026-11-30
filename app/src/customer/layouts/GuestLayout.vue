@@ -13,7 +13,8 @@ import { useSession } from '../stores/session';
  * Sign in, registration and password recovery.
  *
  * - Canvas, `auth_layout: split` (default): a visual panel on the left (the sign-in image edge to edge,
- *   or the brand panel: store monogram, title and text over a fading grid; hidden below 1024px) and,
+ *   or the brand panel: site icon (or the store monogram), title and text over a fading grid; hidden
+ *   below 1024px) and,
  *   on the right, one column with the brand and the light/dark switch, the form straight on the page
  *   and a footer (store link, copyright).
  * - Canvas, `centered`: a card centered on the page.
@@ -21,9 +22,11 @@ import { useSession } from '../stores/session';
  */
 const session = useSession();
 const split = computed(() => session.mode === 'canvas' && session.layout.auth_layout !== 'centered');
+/** Empty options fall back to the site's title and tagline (Settings → General). */
 const title = computed(() => session.layout.auth_title || session.boot.store.name);
-const text = computed(() => session.layout.auth_text || __('Track your orders, download your files and manage your account in one place.'));
+const text = computed(() => session.layout.auth_text || session.boot.store.tagline || __('Track your orders, download your files and manage your account in one place.'));
 const image = computed(() => session.boot.store.auth_image ?? '');
+const icon = computed(() => session.boot.store.icon ?? '');
 /** Over a photo, only the merchant's own words show (as a caption). */
 const caption = computed(() => Boolean(session.layout.auth_title || session.layout.auth_text));
 const initial = computed(() => session.boot.store.name.trim().charAt(0).toUpperCase() || 'A');
@@ -75,7 +78,8 @@ provide(authPlainKey, split);
           <rect width="100%" height="100%" fill="url(#ag-auth-grid)" />
         </svg>
         <div class="ag:relative ag:flex ag:max-w-md ag:flex-col ag:items-center ag:gap-5 ag:px-10 ag:text-center">
-          <span aria-hidden="true" class="ag:flex ag:size-14 ag:items-center ag:justify-center ag:rounded-2xl ag:bg-primary ag:text-2xl ag:font-bold ag:text-primary-contrast">{{ initial }}</span>
+          <img v-if="icon" :src="icon" alt="" class="ag:size-14 ag:rounded-2xl ag:object-contain" />
+          <span v-else aria-hidden="true" class="ag:flex ag:size-14 ag:items-center ag:justify-center ag:rounded-2xl ag:bg-primary ag:text-2xl ag:font-bold ag:text-primary-contrast">{{ initial }}</span>
           <h2 class="ag:text-3xl ag:font-semibold ag:leading-tight">{{ title }}</h2>
           <p class="ag:text-base ag:opacity-70">{{ text }}</p>
         </div>

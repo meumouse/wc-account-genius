@@ -138,6 +138,7 @@ automatically and kept for rollback.
 * New: Sign in with Google.
 * New: Sign in and WhatsApp confirmation through Joinotify.
 * New: Visual customizer with presets, live preview and saved versions.
+* New: Store brand taken from the site title, tagline, logo and icon.
 * New: Custom SVG icon uploads.
 * New: Account Genius block for block themes.
 * New: Encrypted card vault that fills checkout card fields.

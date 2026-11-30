@@ -297,6 +297,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`). Its layout options
   (`auth_layout`, `auth_image`, `auth_title`, `auth_text`) are edited in the appearance editor and in
   the "Sign-in screen" card of the General screen (`components/SignInScreenCard.vue`, layout save).
+- **Store brand from the site**: `Appearance\Site_Brand::get()` (filter `Account_Genius/Appearance/Site_Brand`)
+  reads the WordPress title and tagline, the site logo (`custom_logo`, else `site_logo`) and the site
+  icon. It fills `boot.store` (`name`, `tagline`, `logo`, `icon`) and `site` of GET /admin/appearance;
+  empty brand options fall back to it (`canvas_logo` → site logo, `auth_title` → title, `auth_text` →
+  tagline, the monogram → site icon), and the admin shows those values as placeholders and hints.
+  Never copy them into the layout options: a change in Settings → General must reach the panel.
 - **Sign in with WhatsApp** (module `whatsapp_login`, requires Joinotify): `components/auth/WhatsappLogin.vue`
   (`AgPhoneInput` → POST /auth/whatsapp/request, `AgOtpInput` → /auth/whatsapp/verify) on the sign-in
   screen, first or second (`default_method`). `Modules\Whatsapp_Login\Whatsapp_Login_Service` is the

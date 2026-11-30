@@ -398,6 +398,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Appearance/Components` | `$components` | Styleable components: `label`, `targets`, `properties` (`--ag-<id>-<key>`). |
 | `Account_Genius/Appearance/Layout` | `$options` | Layout options (e.g. dashboard widgets). |
 | `Account_Genius/Appearance/Presets` | `$presets` | Ready-made looks. |
+| `Account_Genius/Appearance/Site_Brand` | `$brand` | The site brand the panel falls back to when the brand options are empty: `name`, `tagline` (Settings → General), `logo`, `logo_id` (site logo), `icon` (site icon), `links`. |
 | `Account_Genius/Preview/Data` | `$data` | Sample answers of the appearance preview, keyed by route path. |
 | `Account_Genius/Security/Client_IP` | `$ip` | Client IP for rate limits (behind proxies). |
 | `Account_Genius/Avatar/Image_Options` | `$options`, `$user_id` | How an uploaded profile picture is processed: `size` (side of the stored square, default 512), `mime` (`image/avif`, `image/webp`; `''` keeps the uploaded format), `quality` (1–100: 64 for AVIF, 80 for WebP) and `sizes` (smaller squares generated with it, default `96`, `192`). |

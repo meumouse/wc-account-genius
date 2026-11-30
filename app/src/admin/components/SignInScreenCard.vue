@@ -11,12 +11,13 @@ import { useScreenForm } from '../composables/useSettingsScreen';
 import { adminApi } from '../api';
 import { useAppStore } from '../stores/app';
 import { useToasts } from '@/shared/composables/useToasts';
-import { optionList, type LayoutOption } from '@/shared/tokens';
+import { optionList, type LayoutOption, type SiteBrand } from '@/shared/tokens';
 import { __ } from '@/shared/i18n';
 
 /**
  * Sign-in screen of the customer panel (layout, image, title and text). These are layout options of
  * the appearance (also in the appearance editor); the screen saves only them, the layout save merges.
+ * Empty title and text fall back to the site title and tagline (Settings → General), shown as placeholders.
  */
 interface SignInDraft {
   auth_layout: string;
@@ -31,6 +32,7 @@ const store = useAppStore();
 const toasts = useToasts();
 const loading = ref(true);
 const options = ref<Record<string, LayoutOption>>({});
+const site = ref<SiteBrand | null>(null);
 const draft = ref<SignInDraft>({ auth_layout: 'split', auth_image: 0, auth_title: '', auth_text: '' });
 const saved = ref('');
 
@@ -44,6 +46,7 @@ onMounted(async () => {
     const appearance = await adminApi.appearance();
     const layout = appearance.values.layout as Record<string, unknown>;
 
+    site.value = appearance.site ?? null;
     options.value = Object.fromEntries(appearance.layout.filter((option) => (KEYS as readonly string[]).includes(option.key)).map((option) => [option.key, option]));
     draft.value = {
       auth_layout: String(layout.auth_layout ?? options.value.auth_layout?.default ?? 'split'),
@@ -90,14 +93,14 @@ useScreenForm({ dirty, save, discard: () => (draft.value = JSON.parse(saved.valu
         <AgSelect v-model="draft.auth_layout" :options="optionList(options.auth_layout?.options ?? {})" />
       </FieldRow>
       <template v-if="split">
-        <FieldRow :label="__('Image')" :description="__('Fills the side panel next to the form on large screens. Without an image the panel shows your store name over a pattern.')">
+        <FieldRow :label="__('Image')" :description="__('Fills the side panel next to the form on large screens. Without an image the panel shows the site icon, title and tagline over a pattern.')">
           <MediaControl v-model="draft.auth_image" large :hint="__('Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.')" />
         </FieldRow>
-        <FieldRow :label="__('Title')" :description="__('Over the image or the pattern. Empty: the store name (no text over an image).')">
-          <AgInput v-model="draft.auth_title" />
+        <FieldRow :label="__('Title')" :description="__('Over the image or the pattern. Empty: the site title from Settings → General (no text over an image).')">
+          <AgInput v-model="draft.auth_title" :placeholder="site?.name || undefined" />
         </FieldRow>
-        <FieldRow :label="__('Text')">
-          <AgInput v-model="draft.auth_text" />
+        <FieldRow :label="__('Text')" :description="__('Empty: the site tagline from Settings → General (no text over an image).')">
+          <AgInput v-model="draft.auth_text" :placeholder="site?.tagline || __('Track your orders, download your files and manage your account in one place.')" />
         </FieldRow>
       </template>
     </div>

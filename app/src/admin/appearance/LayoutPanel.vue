@@ -27,6 +27,35 @@ const sections = computed(() => {
     .filter((section) => section.options.length > 0);
 });
 
+/** The site's brand (Settings → General, site logo): what empty brand options fall back to. */
+const site = computed(() => store.payload?.site);
+
+/** Placeholder of a text option: the site setting it falls back to. */
+function placeholder(key: string): string | undefined {
+  if (key === 'auth_title') {
+    return site.value?.name || undefined;
+  }
+
+  if (key === 'auth_text') {
+    return site.value?.tagline || __('Track your orders, download your files and manage your account in one place.');
+  }
+
+  return undefined;
+}
+
+/** Hint under an image option. */
+function mediaHint(key: string): string {
+  if (key === 'auth_image') {
+    return __('Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.');
+  }
+
+  if (key === 'canvas_logo') {
+    return site.value?.logo ? __('Empty: the site logo.') : __('Empty: the site icon and title. The site logo is used once you set one.');
+  }
+
+  return '';
+}
+
 function setLength(key: string, value: string): void {
   if (!/^(0|\d*\.?\d+(px|rem|em|%|vw))$/.test(value.trim())) {
     errors.value[key] = __('Use a CSS length such as 72rem or 1200px.');
@@ -72,13 +101,15 @@ function setText(option: LayoutOption, value: string): void {
               :model-value="String(store.values.layout[option.key] ?? option.default ?? '')"
               :type="option.type === 'url' ? 'url' : 'text'"
               size="sm"
+              :placeholder="placeholder(option.key)"
               :aria-label="option.label"
               @change="setText(option, ($event.target as HTMLInputElement).value)"
             />
             <MediaControl
               v-else-if="option.type === 'media'"
               :model-value="Number(store.values.layout[option.key] ?? 0)"
-              :hint="option.key === 'auth_image' ? __('Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.') : ''"
+              :hint="mediaHint(option.key)"
+              :fallback="option.key === 'canvas_logo' ? site?.logo : ''"
               @update:model-value="store.setLayout(option.key, $event)"
             />
             <p v-if="errors[option.key]" class="ag:text-xs ag:text-danger" role="alert">{{ errors[option.key] }}</p>

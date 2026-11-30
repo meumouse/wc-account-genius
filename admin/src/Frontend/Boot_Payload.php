@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Frontend;
 
+use MeuMouse\Account_Genius\Appearance\Site_Brand;
 use MeuMouse\Account_Genius\Core\Container;
 use MeuMouse\Account_Genius\Customer\Notices;
 use MeuMouse\Account_Genius\Customer\Phone;
@@ -87,6 +88,7 @@ class Boot_Payload {
 
 		$preview = Preview::is_active();
 		$layout  = $this->container->get( 'appearance' )->layout();
+		$brand   = array_merge( array( 'name' => '', 'tagline' => '', 'logo' => '', 'icon' => '' ), Site_Brand::get() );
 
 		$payload = array(
 			'user'         => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
@@ -99,9 +101,12 @@ class Boot_Payload {
 			'auth'         => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
 			'reset'        => $logged_in ? null : $this->reset_link(),
 			'notices'      => $preview ? array() : array_merge( Notices::from_url(), Notices::take_all() ),
+			// The brand comes from the site settings (title, tagline, logo, icon) unless the layout overrides it.
 			'store'        => array(
-				'name'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
-				'logo'       => $this->logo(),
+				'name'       => $brand['name'],
+				'tagline'    => $brand['tagline'],
+				'logo'       => $this->logo( $brand ),
+				'icon'       => $brand['icon'],
 				'auth_image' => $this->auth_image(),
 				'country'    => Phone::store_country(),
 			),
@@ -462,17 +467,13 @@ class Boot_Payload {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
+	 * @param array $brand Site brand (Appearance\Site_Brand::get()).
 	 * @return string
 	 */
-	private function logo(): string {
-		$id = (int) ( $this->container->get( 'appearance' )->layout()['canvas_logo'] ?? 0 );
-
-		if ( $id <= 0 ) {
-			$id = (int) get_theme_mod( 'custom_logo' );
-		}
-
+	private function logo( array $brand ): string {
+		$id  = (int) ( $this->container->get( 'appearance' )->layout()['canvas_logo'] ?? 0 );
 		$url = $id > 0 ? wp_get_attachment_image_url( $id, 'medium' ) : false;
 
-		return $url ? (string) $url : '';
+		return $url ? (string) $url : (string) ( $brand['logo'] ?? '' );
 	}
 }

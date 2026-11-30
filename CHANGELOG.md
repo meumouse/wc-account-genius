@@ -42,6 +42,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 - Sign in with Google.
 - Sign in and WhatsApp confirmation through Joinotify.
 - Visual customizer with presets, live preview and saved versions.
+- Store brand taken from the site title, tagline, logo and icon.
 - Custom SVG icon uploads.
 - Account Genius block for block themes.
 - Encrypted card vault that fills checkout card fields.

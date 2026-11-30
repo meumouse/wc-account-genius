@@ -385,8 +385,12 @@ export interface BootPayload {
   } | null;
   reset: { login: string; key: string; valid: boolean } | null;
   notices: { tone: 'success' | 'info' | 'error'; message: string }[];
-  /** `country`: the store's country (ISO code), first in phone fields. */
-  store: { name: string; logo: string; auth_image?: string; country?: string };
+  /**
+   * The store's brand, from the site settings unless the layout overrides it (Appearance\Site_Brand):
+   * `name` and `tagline` (Settings → General), `logo` (Canvas logo, else the site logo), `icon` (site
+   * icon, square). `country`: the store's country (ISO code), first in phone fields.
+   */
+  store: { name: string; tagline?: string; logo: string; icon?: string; auth_image?: string; country?: string };
   cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
   /** Tabs of the order list after "All" (Customer\Order_Statuses::groups()); core tabs have no label. */

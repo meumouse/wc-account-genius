@@ -127,7 +127,7 @@ class Appearance_Service {
 
 	/**
 	 * Everything the editor needs: schemas, groups, presets, stored values, the resolved variables, the
-	 * CSS of the shadow and font presets (to compile the live preview) and the preview URL.
+	 * CSS of the shadow and font presets (to compile the live preview), the preview URL and the site brand.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -163,6 +163,8 @@ class Appearance_Service {
 				'url'      => Preview::url(),
 				'selector' => self::CUSTOMER_SELECTOR,
 			),
+			// What empty brand options fall back to (the editor shows it as placeholders and hints).
+			'site'          => Site_Brand::get(),
 		);
 	}
 
