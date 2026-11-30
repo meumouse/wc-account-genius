@@ -109,23 +109,40 @@ automatically and kept for rollback.
 == Changelog ==
 
 = 3.0.0 =
-* Rebuilt from the ground up: REST API, Vue.js admin and customer panels, Tailwind CSS 4 design tokens.
-* New: Canvas and Classic render modes for the customer panel.
-* New: on phones, the Canvas dashboard works like an app: tab bar with a "More" sheet, a navigation bar with Back, bottom sheets for menus and screen transitions.
-* New: on phones, the Classic panel opens with one compact card (menu, search, notifications), its menu opens as a bottom sheet and the optional tab bar floats above the theme's footer.
-* New: visual customizer with presets, live preview, click-to-edit, undo/redo, import/export and saved versions.
-* New: login, registration and password recovery screens.
+* Changed: Rebuilt on a REST API with Vue.js panels and Tailwind CSS 4.
+* Changed: Requires PHP 8.1 and WordPress 6.8.
+* Changed: Version 2 settings migrate automatically.
+* Changed: The panel always replaces My Account.
+* Changed: Canvas is the default render mode.
+* Changed: Own admin menu with Settings, Tools and License screens.
+* Changed: Optional modules moved to a Features screen.
+* Changed: Updates delivered through MDS.
+* Changed: Default primary color meets WCAG AA contrast.
+* Changed: Forms and accessibility follow Modern Web Guidance.
+* New: Canvas and Classic render modes.
+* New: Dashboard layout for Canvas and cards layout for Classic.
+* New: App-like phone layout with tab bar and bottom sheets.
+* New: Navigation groups, submenus, counters, badges and visibility conditions.
+* New: Editable URL slugs for WooCommerce tabs.
+* New: Dashboard widgets on a grid.
+* New: Order filters, progress, tracking, documents and invoices.
+* New: Custom order status presentation.
+* New: Review requests for purchased products.
+* New: Profile page with signed-in devices and personal data requests.
+* New: Profile pictures converted to AVIF or WebP.
+* New: Notifications, Ctrl K search and store announcements.
+* New: Pages built from blocks.
 * New: WooCommerce Subscriptions views.
-* New: custom icon uploads (SVG sanitized) next to the Boxicons library.
+* New: Account menu in the site header.
+* New: Login, registration and password recovery screens.
+* New: Sign in with Google.
+* New: Sign in and WhatsApp confirmation through Joinotify.
+* New: Visual customizer with presets, live preview and saved versions.
+* New: Custom SVG icon uploads.
 * New: Account Genius block for block themes.
-* New: card vault (optional): cards saved in an encrypted vault fill in the checkout card fields.
-* New: WPML and Polylang support for tab texts; cache plugin compatibility.
-* New: extension APIs for add-ons (PHP hooks and JavaScript).
-* New: distribution through the Modular Distribution Service (MDS).
-* Version 2 settings are migrated automatically.
-* New: dashboard layout for Canvas mode (collapsible sidebar, top bar with search, cart, notifications, light/dark switch and account menu) and a cards layout for Classic mode.
-* New: navigation groups, submenus, counters, badges and visibility conditions.
-* New: dashboard widgets on a grid with per-widget widths: metrics with trends, spending chart, orders by status, items that need attention, next renewal, buy again.
-* New: order list with status tabs, search, period and sort; order progress, shipment tracking and documents.
-* New: profile page with signed-in devices and personal data requests.
-* New: notifications, Ctrl K search, store announcements and pages built from blocks.
+* New: Encrypted card vault that fills checkout card fields.
+* New: WPML and Polylang support for tab texts.
+* New: Cache plugin compatibility.
+* New: PHP and JavaScript extension APIs for add-ons.
+* New: pt_BR and es_ES translations.
+* Security: Security headers on the customer panel.

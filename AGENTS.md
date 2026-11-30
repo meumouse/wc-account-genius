@@ -602,6 +602,13 @@ would deactivate the plugin on every 2.x site that updates.
   `Stable tag` and `package.json` disagree (`scripts/version.mjs`).
 - Releases: pushing a `vx.y.z` tag runs `.github/workflows/release.yml` (build, GitHub Release, MDS
   ingestion). Product setup, secrets and the version 2 bridge are in `docs/distribution.md`.
+- **Changelog.** Record every user-facing change in `CHANGELOG.md` under the next version, in the
+  [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) sections (Added, Changed, Deprecated,
+  Removed, Fixed, Security), and mirror it in the `readme.txt` `== Changelog ==` entry with the
+  `New:`, `Changed:`, `Deprecated:`, `Removed:`, `Fixed:` or `Security:` prefix (the readme entry is
+  the release body on MDS). Each item is one short, direct sentence naming the change: no
+  explanations, examples, lists of sub-features or nested items (`Sign in with Google.`, not a
+  paragraph about the OAuth flow). README.md only links to `CHANGELOG.md`.
 - Not versioned: `app/dist/`, `admin/vendor/`, `node_modules/`, `release/`, `.env`.
 - The package never contains `legacy/`, `docs/`, `scripts/`, `brand/`, `updater/`, `dist/`, tests, dotfiles or agent docs, `examples/` or `languages/manual/`.
 - Plugin Check (`wp plugin check <path to release/wc-account-genius>`) reports only WordPress.org
