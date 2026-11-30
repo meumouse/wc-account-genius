@@ -13,7 +13,7 @@ const background = computed(() => session.layout.canvas_background);
 </script>
 
 <template>
-  <div class="ag:relative ag:min-h-screen ag:bg-background" data-ag-layout="canvas">
+  <div class="ag:relative ag:min-h-dvh ag:bg-background ag:pl-[env(safe-area-inset-left)] ag:pr-[env(safe-area-inset-right)]" data-ag-layout="canvas">
     <div
       v-if="background !== 'plain'"
       aria-hidden="true"
@@ -23,7 +23,7 @@ const background = computed(() => session.layout.canvas_background);
       ]"
     />
 
-    <header class="ag:relative ag:z-10 ag:border-b ag:border-(--ag-header-border) ag:bg-(--ag-header-bg) ag:text-(--ag-header-text)" data-ag-component="header">
+    <header class="ag:relative ag:z-10 ag:border-b ag:border-(--ag-header-border) ag:bg-(--ag-header-bg) ag:text-(--ag-header-text)" data-ag-component="header" data-ag-theme-color>
       <div class="ag:mx-auto ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-4 ag:py-3" :style="{ maxWidth: session.layout.container_width }">
         <a :href="session.boot.urls.home" class="ag:flex ag:min-w-0 ag:items-center ag:gap-3">
           <img v-if="session.boot.store.logo" :src="session.boot.store.logo" :alt="session.boot.store.name" class="ag:h-9 ag:w-auto ag:max-w-40 ag:object-contain" />

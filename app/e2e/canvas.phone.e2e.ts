@@ -41,6 +41,16 @@ test.describe('Canvas dashboard on a phone', () => {
     });
   }
 
+  test('owns the document like an app: safe areas and the browser bar color', async ({ page }) => {
+    await openPanel(page);
+
+    await expect(page.locator('meta[name="viewport"]')).toHaveAttribute('content', /viewport-fit=cover/);
+
+    const topbar = await page.locator('[data-ag-theme-color]').first().evaluate((element) => getComputedStyle(element).backgroundColor);
+
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', topbar);
+  });
+
   test('shows dialogs as bottom sheets', async ({ page }) => {
     await openPanel(page, 'edit-account/');
     await page.locator('[data-ag-action="edit-details"]').click();

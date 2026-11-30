@@ -31,6 +31,7 @@ const cartCount = computed(() => session.boot.cart?.count ?? 0);
   <header
     class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:px-3 ag:text-(--ag-topbar-text) ag:sm:gap-4 ag:sm:px-4 ag:lg:h-[4.75rem] ag:lg:px-6"
     data-ag-component="topbar"
+    data-ag-theme-color
   >
     <AgIconButton
       icon="menu"

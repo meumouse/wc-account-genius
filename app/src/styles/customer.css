@@ -18,6 +18,28 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Native parts (scrollbars, form controls, the date picker) follow the panel's light/dark scheme. */
+#ag-customer[data-ag-theme="light"] {
+  color-scheme: light;
+}
+
+#ag-customer[data-ag-theme="dark"] {
+  color-scheme: dark;
+}
+
+#ag-customer[data-ag-theme="auto"] {
+  color-scheme: light dark;
+}
+
+/*
+ * Touch: no grey flash over tapped controls (they show their own pressed state) and no double-tap
+ * zoom delay on them.
+ */
+#ag-customer :where(a, button, [role="button"], [role="tab"], label, summary):not(:where(.ag-raw *)) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
 /*
  * Classic mode, full width: no max-width from the theme; block themes widen `alignfull` with negative
  * margins, so the width stays automatic (100% plus those margins would push the panel off-center).

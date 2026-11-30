@@ -64,7 +64,8 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
 </script>
 
 <template>
-  <div class="ag:flex ag:min-h-dvh ag:bg-background" data-ag-layout="canvas-app">
+  <!-- Horizontal safe-area insets: phones in landscape keep the notch off the content. -->
+  <div class="ag:flex ag:min-h-dvh ag:bg-background ag:pl-[env(safe-area-inset-left)] ag:pr-[env(safe-area-inset-right)]" data-ag-layout="canvas-app">
     <aside
       v-if="large"
       :aria-label="__('Account navigation')"
@@ -79,7 +80,7 @@ const bottomBar = computed(() => session.layout.mobile_nav === 'bottom_bar');
     <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col">
       <AppTopbar :navigation-open="navigationOpen" @toggle-navigation="toggleNavigation" />
 
-      <main :class="['ag:flex-1 ag:p-4 ag:md:p-6', bottomBar ? 'ag:pb-24 ag:md:pb-6' : '']" data-ag-region="content">
+      <main :class="['ag:flex-1 ag:p-4 ag:md:p-6', bottomBar ? 'ag:pb-[calc(6rem+env(safe-area-inset-bottom))] ag:md:pb-6' : '']" data-ag-region="content">
         <div class="ag:@container ag:mx-auto ag:flex ag:w-full ag:flex-col ag:gap-6" :style="{ maxWidth: session.layout.container_width }">
           <AnnouncementBanner />
           <RouterView />

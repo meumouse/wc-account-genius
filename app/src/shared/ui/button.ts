@@ -10,7 +10,9 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 export const buttonBase =
   'ag:inline-flex ag:items-center ag:justify-center ag:gap-2 ag:whitespace-nowrap ag:select-none ' +
   'ag:[font-weight:var(--ag-button-font-weight)] ag:[text-transform:var(--ag-button-text-transform)] ag:leading-none ' +
-  'ag:transition-colors ag:duration-(--ag-duration) ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ' +
+  'ag:transition-[color,background-color,border-color,opacity,scale] ag:duration-(--ag-duration) ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary ' +
+  // Pressed state: touch screens have no hover, so a tap needs its own feedback.
+  'ag:active:scale-[0.97] ag:disabled:active:scale-100 ' +
   'ag:disabled:opacity-50 ag:disabled:cursor-not-allowed ag:aria-busy:cursor-progress';
 
 export const buttonVariants: Record<ButtonVariant, string> = {

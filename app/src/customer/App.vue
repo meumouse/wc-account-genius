@@ -8,6 +8,7 @@ import GuestLayout from './layouts/GuestLayout.vue';
 import AgToastStack from '@/shared/ui/AgToastStack.vue';
 import { setToastTimeout, useToasts } from '@/shared/composables/useToasts';
 import { useSession } from './stores/session';
+import { useThemeColor } from './composables/useThemeColor';
 
 const session = useSession();
 const toasts = useToasts();
@@ -28,6 +29,9 @@ const layout = computed(() => {
 
   return ClassicLayout;
 });
+
+// Canvas owns the document: the phone's browser bar takes the panel's top color.
+useThemeColor(() => session.mode === 'canvas', layout);
 
 /** Bottom toasts clear the phone bottom bar while it shows. */
 const raised = computed(() => Boolean(session.user) && session.layout.mobile_nav === 'bottom_bar');
