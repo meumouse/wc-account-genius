@@ -1357,5 +1357,11 @@
 	"You will no longer be able to sign in with Google. If you never set a password, use “Lost your password?” on the sign in screen to create one.": "Ya no podrás iniciar sesión con Google. Si nunca has creado una contraseña, usa “¿Olvidaste la contraseña?” en la pantalla de inicio de sesión para crearla.",
 	"Your Google account is linked. You can now sign in with it.": "Tu cuenta de Google está vinculada. Ya puedes iniciar sesión con ella.",
 	"Your Google account is no longer linked.": "Tu cuenta de Google ya no está vinculada.",
-	"Link account": "Vincular cuenta"
+	"Link account": "Vincular cuenta",
+	"Configure": "Configurar",
+	"Unsaved changes": "Cambios sin guardar",
+	"Turn the feature on to change its settings.": "Activa la función para cambiar sus ajustes.",
+	"Turn optional features on or off and configure each one.": "Activa o desactiva las funciones opcionales y configura cada una.",
+	"No optional features": "No hay funciones opcionales",
+	"How the customer panel looks and what it offers.": "Cómo se muestra el panel del cliente y qué ofrece."
 }

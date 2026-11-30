@@ -17,6 +17,7 @@ export interface AdminScreen {
 /** Sections of the Settings screen, in tab order. */
 export const screens: AdminScreen[] = [
   { name: 'general', path: '/', icon: 'cog', label: () => __('General'), component: () => import('../pages/GeneralPage.vue') },
+  { name: 'features', path: '/features', icon: 'extension', label: () => __('Features'), component: () => import('../pages/FeaturesPage.vue') },
   { name: 'navigation', path: '/navigation', icon: 'menu', label: () => __('Navigation'), component: () => import('../pages/NavigationPage.vue') },
   { name: 'dashboard', path: '/dashboard', icon: 'grid', label: () => __('Dashboard'), component: () => import('../pages/DashboardPage.vue') },
   { name: 'appearance', path: '/appearance', icon: 'palette', label: () => __('Appearance'), component: () => import('../pages/AppearancePage.vue'), wide: true },

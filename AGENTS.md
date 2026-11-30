@@ -183,7 +183,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   (`screens`: tabs and routes); Tools and License are `pageScreens`. State comes from `stores/app.ts` (GET /admin/bootstrap); every route has a typed function
   in `api.ts`. Module settings render from their PHP schema through `schema/SchemaForm.vue` and
   `ModuleSettingsCard` (save, discard, 422 field errors): adding a setting needs no Vue code. Field
-  types map to components in `schema/registry.ts`.
+  types map to components in `schema/registry.ts`. Optional modules (core and add-on) live on the
+  Features screen (`#/features`, `pages/FeaturesPage.vue`): one `FeatureCard` each (switch, then a
+  "Configure" dialog with the module's schema, like the Joinotify integrations); the draft lives in
+  the card (`composables/useModuleSettings.ts`, shared with `ModuleSettingsCard`), so the save bar sees it
+  after the dialog closes.
 - **Customer panel** (`src/customer`): the boot payload (`window.accountGeniusCustomer.boot`, built by
   `FrontendBoot_Payload`) carries the user, the navigation, the layout, icons and notices, so the
   first screen renders without a request. Notices (the boot payload's WooCommerce notices and every
