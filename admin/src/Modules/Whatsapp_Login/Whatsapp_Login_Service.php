@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Modules\Whatsapp_Login;
 
+use MeuMouse\Account_Genius\Auth\Registration_Phone;
 use MeuMouse\Account_Genius\Core\Logger;
 use MeuMouse\Account_Genius\Customer\Formatter;
 use MeuMouse\Account_Genius\Customer\Phone;
@@ -47,14 +48,14 @@ class Whatsapp_Login_Service {
 	public const RESEND_AFTER = 60;
 
 	/**
-	 * Values of the `register_phone` setting.
+	 * Values of the General `register_phone` setting (Registration_Phone).
 	 *
 	 * @since 3.0.0
 	 * @var string
 	 */
-	public const PHONE_REQUIRED = 'required';
-	public const PHONE_OPTIONAL = 'optional';
-	public const PHONE_HIDDEN   = 'hidden';
+	public const PHONE_REQUIRED = Registration_Phone::REQUIRED;
+	public const PHONE_OPTIONAL = Registration_Phone::OPTIONAL;
+	public const PHONE_HIDDEN   = Registration_Phone::HIDDEN;
 
 	/**
 	 * User meta of a confirmed number: `{ phone, at }`.
@@ -87,26 +88,27 @@ class Whatsapp_Login_Service {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param Logger     $logger Logger (delivery failures go to the WooCommerce log, never to the customer).
-	 * @param Repository $settings Settings (`register_phone`).
+	 * @param Repository              $settings Settings (`verify_register`).
+	 * @param Registration_Phone|null $phone The phone of the registration form (none: not asked).
 	 */
-	public function __construct( private Logger $logger, private Repository $settings ) {}
+	public function __construct( private Logger $logger, private Repository $settings, private ?Registration_Phone $phone = null ) {}
 
 	/**
-	 * Whether the registration asks for the number: required, optional or hidden.
+	 * Whether the registration asks for the number: required, optional or hidden (General setting
+	 * `register_phone`).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @return string
 	 */
 	public function register_phone(): string {
-		$mode = (string) $this->settings->get( Whatsapp_Login_Module::ID, 'register_phone', self::PHONE_REQUIRED );
-
-		return in_array( $mode, array( self::PHONE_REQUIRED, self::PHONE_OPTIONAL, self::PHONE_HIDDEN ), true ) ? $mode : self::PHONE_REQUIRED;
+		return $this->phone?->mode() ?? self::PHONE_HIDDEN;
 	}
 
 	/**
-	 * Errors of the WhatsApp number of a registration: missing (when required), invalid, or already
-	 * used by another account (neither could then sign in with it).
+	 * Errors of the WhatsApp number of a registration: already used by another account (neither could
+	 * then sign in with it), or not confirmed with a code when the setting asks for it. A missing or
+	 * malformed number was already refused by Registration_Phone.
 	 *
 	 * Accounts created by a sign in through another service (Google) have no number to check: the
 	 * dashboard asks for it afterwards.
@@ -114,28 +116,13 @@ class Whatsapp_Login_Service {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param WP_Error $errors Errors so far.
-	 * @param array    $input Submitted fields (`phone`, `source`).
+	 * @param array    $input Submitted fields (`phone`, `phone_code`, `source`).
 	 * @return WP_Error
 	 */
 	public function registration_errors( WP_Error $errors, array $input ): WP_Error {
-		$mode = $this->register_phone();
-		$raw  = trim( (string) ( $input['phone'] ?? '' ) );
+		$phone = $this->phone?->number( $input ) ?? '';
 
-		if ( 'form' !== ( $input['source'] ?? 'form' ) || self::PHONE_HIDDEN === $mode || ( '' === $raw && self::PHONE_OPTIONAL === $mode ) ) {
-			return $errors;
-		}
-
-		if ( '' === $raw ) {
-			$errors->add( 'account_genius_phone_required', __( 'Enter your WhatsApp number.', 'wc-account-genius' ), array( 'field' => 'phone' ) );
-
-			return $errors;
-		}
-
-		$phone = $this->normalize( $raw );
-
-		if ( '' === $phone ) {
-			$errors->add( 'account_genius_phone_invalid', __( 'Enter a valid WhatsApp number.', 'wc-account-genius' ), array( 'field' => 'phone' ) );
-
+		if ( '' === $phone || $this->has_field_error( $errors, 'phone' ) ) {
 			return $errors;
 		}
 
@@ -167,6 +154,27 @@ class Whatsapp_Login_Service {
 		}
 
 		return $errors;
+	}
+
+	/**
+	 * Whether an error of the registration already points at a field.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param WP_Error $errors Errors so far.
+	 * @param string   $field Field name.
+	 * @return bool
+	 */
+	private function has_field_error( WP_Error $errors, string $field ): bool {
+		foreach ( $errors->get_error_codes() as $code ) {
+			$data = $errors->get_error_data( $code );
+
+			if ( is_array( $data ) && ( $data['field'] ?? '' ) === $field ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -228,7 +236,8 @@ class Whatsapp_Login_Service {
 	}
 
 	/**
-	 * User meta of a registration: the customer's phone and Joinotify's copy of it.
+	 * User meta of a registration: Joinotify's copy of the customer's phone (Registration_Phone saves
+	 * the phone itself).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -236,9 +245,9 @@ class Whatsapp_Login_Service {
 	 * @return array
 	 */
 	public function registration_meta( array $input ): array {
-		$phone = self::PHONE_HIDDEN === $this->register_phone() ? '' : $this->normalize( (string) ( $input['phone'] ?? '' ) );
+		$phone = $this->phone?->number( $input ) ?? '';
 
-		return '' === $phone ? array() : array( Phone::META => $phone, self::JOINOTIFY_META => $phone );
+		return '' === $phone ? array() : array( self::JOINOTIFY_META => $phone );
 	}
 
 	/**

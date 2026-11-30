@@ -59,12 +59,28 @@ const buttonSize = computed(() => (plain.value ? 'lg' : 'md'));
 const whatsappModule = computed(() => session.boot.modules.whatsapp_login as unknown as WhatsappLoginConfig | undefined);
 /** Sign in with WhatsApp, while Joinotify can deliver the codes. */
 const whatsapp = computed(() => (whatsappModule.value?.ready ? whatsappModule.value : null));
-/** The WhatsApp number on registration: required, optional, or not asked (null). */
+/** The phone on registration (General setting): required, optional, or not asked (null). */
 const askPhone = computed(() => {
-  const mode = whatsappModule.value ? (whatsappModule.value.register_phone ?? 'required') : 'hidden';
+  const mode = auth.value?.register_phone ?? 'hidden';
 
   return mode === 'hidden' ? null : mode;
 });
+/** With Sign in with WhatsApp the phone is the WhatsApp number (mobile only); otherwise any phone. */
+const phoneField = computed(() =>
+  whatsappModule.value
+    ? {
+        label: __('WhatsApp'),
+        hint: __('To sign in with a code and receive updates about your orders.'),
+        missing: __('Enter your WhatsApp number.'),
+        invalid: __('Enter a valid WhatsApp number.'),
+      }
+    : {
+        label: __('Phone'),
+        hint: __('Choose your country and type your number.'),
+        missing: __('Enter your phone number.'),
+        invalid: __('Enter a valid phone number, with the country code.'),
+      },
+);
 const method = ref<'whatsapp' | 'password'>(whatsapp.value && whatsapp.value.default_method !== 'password' ? 'whatsapp' : 'password');
 /** Step of the WhatsApp form: once the code is sent, the form itself says where it went. */
 const whatsappStep = ref<'phone' | 'code'>('phone');
@@ -170,10 +186,10 @@ function phoneError(): string {
   }
 
   if (register.value.phone === '') {
-    return askPhone.value === 'required' ? __('Enter your WhatsApp number.') : '';
+    return askPhone.value === 'required' ? phoneField.value.missing : '';
   }
 
-  return register.value.phoneValid === false ? __('Enter a valid WhatsApp number.') : '';
+  return register.value.phoneValid === false ? phoneField.value.invalid : '';
 }
 
 function signUp(): void {
@@ -316,8 +332,14 @@ async function finishSignUp(): Promise<void> {
               icon="envelope"
             />
           </AgFormField>
-          <AgFormField v-if="askPhone" :label="__('WhatsApp')" :hint="__('To sign in with a code and receive updates about your orders.')" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
-            <AgPhoneInput v-model="register.phone" v-model:valid="register.phoneValid" :default-country="whatsappModule?.default_country" :size="buttonSize" />
+          <AgFormField v-if="askPhone" :label="phoneField.label" :hint="phoneField.hint" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
+            <AgPhoneInput
+              v-model="register.phone"
+              v-model:valid="register.phoneValid"
+              :default-country="whatsappModule?.default_country || session.boot.store.country"
+              :mobile-only="Boolean(whatsappModule)"
+              :size="buttonSize"
+            />
           </AgFormField>
           <AgFormField v-if="!auth?.generate_password" :label="__('Password')" :error="errors.password" required>
             <AgPasswordInput v-model="register.password" name="new-password" autocomplete="new-password" show-strength />

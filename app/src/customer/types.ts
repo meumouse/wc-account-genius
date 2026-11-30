@@ -240,8 +240,6 @@ export interface WhatsappLoginConfig {
   ready: boolean;
   default_method?: 'whatsapp' | 'password';
   default_country?: string;
-  /** The WhatsApp number on registration. */
-  register_phone?: 'required' | 'optional' | 'hidden';
   /** Joinotify's marketing consent text, when the store asks for it; empty otherwise. */
   consent?: string;
   /** Registration confirms the number with a code. */
@@ -382,6 +380,8 @@ export interface BootPayload {
     privacy_text: string;
     privacy_url: string;
     terms_url?: string;
+    /** The phone on registration (General setting; the WhatsApp number with module whatsapp_login). */
+    register_phone?: 'required' | 'optional' | 'hidden';
   } | null;
   reset: { login: string; key: string; valid: boolean } | null;
   notices: { tone: 'success' | 'info' | 'error'; message: string }[];

@@ -149,7 +149,10 @@ try {
 	account_genius_check( '' !== ( $account_genius_config['default_country'] ?? '' ), 'the store country preselects the number field' );
 
 	// Registration: the number is validated, unique and saved where Joinotify reads it, before user_register.
-	if ( ! has_filter( 'Account_Genius/Auth/Register_Errors' ) ) {
+	// Whether it is asked for is a General setting (Auth\Registration_Phone); this module adds its checks.
+	$account_genius_container->get( 'settings' )->save( 'general', array( 'register_phone' => 'required' ) );
+
+	if ( ! has_action( 'Account_Genius/Auth/Before_Register' ) ) {
 		( new Whatsapp_Login_Module() )->boot();
 		$GLOBALS['wp_rest_server'] = null;
 	}
@@ -176,7 +179,7 @@ try {
 	$account_genius_missing = $account_genius_register( array( 'email' => 'ag_wa_reg1@example.test' ) );
 	$account_genius_taken   = $account_genius_register( array( 'email' => 'ag_wa_reg1@example.test', 'phone' => '+5511931415926' ) );
 
-	account_genius_check_same( 422, $account_genius_missing->get_status(), 'the number is required by default' );
+	account_genius_check_same( 422, $account_genius_missing->get_status(), 'the number is required when the General setting asks for it' );
 	account_genius_check( isset( $account_genius_missing->get_data()['data']['fields']['phone'] ), 'the error belongs to the number field' );
 	account_genius_check_same( 422, $account_genius_taken->get_status(), 'a number another account uses is refused' );
 	account_genius_check_same( 422, $account_genius_register( array( 'email' => 'ag_wa_reg1@example.test', 'phone' => '12' ) )->get_status(), 'an invalid number is refused' );

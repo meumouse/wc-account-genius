@@ -22,9 +22,10 @@ defined( 'ABSPATH' ) || exit;
  * sender and an approved AUTHENTICATION template). Joinotify's own login form doesn't need to be
  * turned on.
  *
- * Registration asks for the WhatsApp number too (`register_phone`), saved as the customer's phone
- * (`user_phone`) and in Joinotify's copy (`joinotify_user_phone`) before `user_register` runs, so
- * Joinotify's workflows and contact sync see it; a phone changed in the profile updates the copy.
+ * The phone the registration asks for (General setting `register_phone`, Auth\Registration_Phone, which
+ * saves it as `user_phone`) is the WhatsApp number: this module refuses a number another account uses,
+ * confirms it with a code and keeps Joinotify's copy (`joinotify_user_phone`) before `user_register`
+ * runs, so Joinotify's workflows and contact sync see it; a phone changed in the profile updates the copy.
  * When Joinotify asks customers for marketing consent, the form shows its checkbox and Joinotify
  * records the answer.
  *
@@ -144,23 +145,10 @@ class Whatsapp_Login_Module extends Abstract_Module {
 				),
 			),
 			array(
-				'key'         => 'register_phone',
-				'type'        => 'select',
-				'label'       => __( 'WhatsApp on registration', 'wc-account-genius' ),
-				'description' => __( 'Ask for the WhatsApp number when a customer creates an account, so they can sign in with it and receive your Joinotify messages.', 'wc-account-genius' ),
-				'visibility'  => 'public',
-				'default'     => Whatsapp_Login_Service::PHONE_REQUIRED,
-				'options'     => array(
-					Whatsapp_Login_Service::PHONE_REQUIRED => __( 'Required', 'wc-account-genius' ),
-					Whatsapp_Login_Service::PHONE_OPTIONAL => __( 'Optional', 'wc-account-genius' ),
-					Whatsapp_Login_Service::PHONE_HIDDEN   => __( 'Do not ask', 'wc-account-genius' ),
-				),
-			),
-			array(
 				'key'         => 'verify_register',
 				'type'        => 'toggle',
 				'label'       => __( 'Confirm the number on registration', 'wc-account-genius' ),
-				'description' => __( 'Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile.', 'wc-account-genius' ),
+				'description' => __( 'Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile. Whether the registration asks for the number is set in Settings → General (Phone on registration).', 'wc-account-genius' ),
 				'visibility'  => 'public',
 				'default'     => true,
 			),
@@ -176,7 +164,7 @@ class Whatsapp_Login_Module extends Abstract_Module {
 	 * @return void
 	 */
 	public function register( Container $container ): void {
-		$container->set( 'whatsapp_login', fn( Container $c ) => new Whatsapp_Login_Service( $c->get( 'logger' ), $c->get( 'settings' ) ) );
+		$container->set( 'whatsapp_login', fn( Container $c ) => new Whatsapp_Login_Service( $c->get( 'logger' ), $c->get( 'settings' ), $c->get( 'auth.phone' ) ) );
 	}
 
 	/**
@@ -204,7 +192,6 @@ class Whatsapp_Login_Module extends Abstract_Module {
 
 		add_filter( 'Account_Genius/Auth/Register_Args', function( $args ) {
 			return array_merge( (array) $args, array(
-				'phone'             => array( 'type' => 'string', 'maxLength' => 40 ),
 				'phone_code'        => array( 'type' => 'string', 'maxLength' => 12 ),
 				'marketing_consent' => array( 'type' => 'boolean', 'default' => false ),
 			) );

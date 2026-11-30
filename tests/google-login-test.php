@@ -206,11 +206,13 @@ try {
 	account_genius_check_same( $GLOBALS['account_genius_google_challenge'], Google_Client::challenge( (string) ( $GLOBALS['account_genius_google_posted']['code_verifier'] ?? '' ) ), 'the code exchange sends the PKCE verifier of the challenge' );
 	account_genius_check_same( 'GOCSPX-test', $GLOBALS['account_genius_google_posted']['client_secret'] ?? null, 'and the client secret' );
 
-	// A required WhatsApp number on registration doesn't stop accounts created by Google.
+	// A required phone on registration doesn't stop accounts created by Google.
+	$account_genius_settings->save( 'general', array( 'register_phone' => 'required' ) );
+	account_genius_check( ! $account_genius_container->get( 'auth.phone' )->errors( new WP_Error(), array( 'source' => 'google' ) )->has_errors(), 'Google accounts skip the phone' );
+	account_genius_check( $account_genius_container->get( 'auth.phone' )->errors( new WP_Error(), array( 'source' => 'form' ) )->has_errors(), 'the registration form still asks for it' );
+
 	if ( $account_genius_container->has( 'whatsapp_login' ) ) {
-		$account_genius_settings->save( 'whatsapp_login', array( 'register_phone' => 'required' ) );
-		account_genius_check( ! $account_genius_container->get( 'whatsapp_login' )->registration_errors( new WP_Error(), array( 'source' => 'google' ) )->has_errors(), 'Google accounts skip the WhatsApp number' );
-		account_genius_check( $account_genius_container->get( 'whatsapp_login' )->registration_errors( new WP_Error(), array( 'source' => 'form' ) )->has_errors(), 'the registration form still asks for it' );
+		account_genius_check( ! $account_genius_container->get( 'whatsapp_login' )->registration_errors( new WP_Error(), array( 'source' => 'google', 'phone' => '+5511982821717' ) )->has_errors(), 'Google accounts skip the WhatsApp checks' );
 	}
 
 	// The same Google account again: the same customer.

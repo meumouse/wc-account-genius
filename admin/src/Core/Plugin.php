@@ -19,6 +19,7 @@ use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
 use MeuMouse\Account_Genius\Appearance\Token_Schema;
 use MeuMouse\Account_Genius\Auth\Auth_Service;
 use MeuMouse\Account_Genius\Auth\Providers as Auth_Providers;
+use MeuMouse\Account_Genius\Auth\Registration_Phone;
 use MeuMouse\Account_Genius\Customer\Account_Service;
 use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Dashboard_Service;
@@ -215,7 +216,8 @@ final class Plugin {
 		$c->set( 'customer.payment_methods', fn() => new Payment_Methods_Service() );
 		$c->set( 'payments.types', fn() => new Payment_Method_Types() );
 		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
-		$c->set( 'auth', fn() => new Auth_Service() );
+		$c->set( 'auth.phone', fn( Container $c ) => new Registration_Phone( $c->get( 'settings' ) ) );
+		$c->set( 'auth', fn( Container $c ) => new Auth_Service( $c->get( 'auth.phone' ) ) );
 		$c->set( 'auth.providers', fn() => new Auth_Providers() );
 		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
 		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
@@ -288,6 +290,7 @@ final class Plugin {
 		$c->get( 'customer.statuses' )->register_hooks();
 		$c->get( 'payments.types' )->register_hooks();
 		Phone::register_hooks();
+		$c->get( 'auth.phone' )->register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 
@@ -302,6 +305,9 @@ final class Plugin {
 
 		// The Boxicons catalog may change with an update: resolved icons are cached from it.
 		add_action( 'Account_Genius/Core/Upgraded', fn() => $c->get( 'icons.resolver' )->flush() );
+
+		// The phone of the registration moved from Sign in with WhatsApp to the General settings.
+		add_action( 'Account_Genius/Core/Upgraded', array( Registration_Phone::class, 'migrate' ) );
 
 		// The customer panel needs WooCommerce, which loads after this plugin (alphabetical order).
 		add_action( 'plugins_loaded', function() use ( $c ) {
