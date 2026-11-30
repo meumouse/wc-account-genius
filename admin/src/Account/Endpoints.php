@@ -7,7 +7,8 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The My Account endpoints of the site: WooCommerce core ones and those added by other plugins
  * (`woocommerce_account_menu_items`), with their current URL slugs. The slugs of the WooCommerce
- * tabs are edited here too and saved in the WooCommerce settings (Advanced → Account endpoints).
+ * tabs, and of the module ones (Subscriptions), are edited here too and saved in the WooCommerce
+ * settings (Advanced → Account endpoints).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -41,14 +42,16 @@ class Endpoints {
 	public function __construct( private Tab_Repository $tabs ) {}
 
 	/**
-	 * Endpoints keyed by menu key: label, slug and whether WooCommerce core provides it.
+	 * Endpoints keyed by menu key: label, slug, whether WooCommerce core provides it and the module
+	 * that brings it to the navigation (empty for none).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return array<string, array{key: string, label: string, slug: string, native: bool}>
+	 * @return array<string, array{key: string, label: string, slug: string, native: bool, module: string}>
 	 */
 	public function all(): array {
 		$natives = Tab_Repository::native_endpoints();
+		$modules = Tab_Repository::module_endpoints();
 		$items   = function_exists( 'wc_get_account_menu_items' ) ? (array) wc_get_account_menu_items() : array();
 		$all     = array();
 
@@ -58,6 +61,7 @@ class Endpoints {
 				'label'  => $native['label'],
 				'slug'   => $this->slug( $key ),
 				'native' => true,
+				'module' => '',
 			);
 		}
 
@@ -73,6 +77,7 @@ class Endpoints {
 				'label'  => wp_strip_all_tags( (string) $label ),
 				'slug'   => $this->slug( $key ),
 				'native' => false,
+				'module' => $modules[ $key ]['module'] ?? '',
 			);
 		}
 
@@ -93,13 +98,40 @@ class Endpoints {
 			return '';
 		}
 
+		// Module endpoints read their option like their plugin does when it registers the query var.
+		$option = Tab_Repository::module_endpoints()[ $key ]['slug_option'] ?? '';
+
+		if ( '' !== $option ) {
+			return (string) get_option( $option, $key );
+		}
+
 		$vars = function_exists( 'WC' ) && WC()->query ? (array) WC()->query->get_query_vars() : array();
 
 		return (string) ( $vars[ $key ] ?? $key );
 	}
 
 	/**
-	 * Whether the slug of a menu key can be edited (WooCommerce core tabs with a slug option).
+	 * Options holding the editable slugs: the WooCommerce core tabs and the module endpoints.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, string> Menu key => option name.
+	 */
+	public function slug_options(): array {
+		$options = self::SLUG_OPTIONS;
+
+		foreach ( Tab_Repository::module_endpoints() as $key => $endpoint ) {
+			if ( '' !== $endpoint['slug_option'] ) {
+				$options[ $key ] = $endpoint['slug_option'];
+			}
+		}
+
+		return $options;
+	}
+
+	/**
+	 * Whether the slug of a menu key can be edited (WooCommerce core tabs and module endpoints with a
+	 * slug option).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -107,7 +139,7 @@ class Endpoints {
 	 * @return bool
 	 */
 	public function editable( string $key ): bool {
-		return isset( self::SLUG_OPTIONS[ $key ] );
+		return isset( $this->slug_options()[ $key ] );
 	}
 
 	/**
@@ -150,7 +182,7 @@ class Endpoints {
 	}
 
 	/**
-	 * Save the slugs of native tabs in the WooCommerce settings. Unknown keys are ignored.
+	 * Save the slugs of native and module tabs in the WooCommerce settings. Unknown keys are ignored.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -165,7 +197,7 @@ class Endpoints {
 				continue;
 			}
 
-			update_option( self::SLUG_OPTIONS[ $key ], $slug );
+			update_option( $this->slug_options()[ $key ], $slug );
 
 			// WooCommerce read its query vars on init: keep this request in step.
 			if ( function_exists( 'WC' ) && WC()->query ) {

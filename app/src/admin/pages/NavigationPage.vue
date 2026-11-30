@@ -42,6 +42,9 @@ const typeLabels = computed(() => ({
 const labelOf = (id: string) => tabs.value.find((tab) => tab.id === id)?.label ?? id;
 const sourceLabel = (key: string) => countSources.value.find((source) => source.value === key)?.label ?? key;
 
+/** An endpoint tab whose plugin is no longer active: customers don't see it. */
+const unavailable = (tab: Tab) => tab.type === 'endpoint' && !endpoints.value.some((endpoint) => endpoint.key === tab.endpoint);
+
 /** Address of a tab inside My Account: WooCommerce and third-party endpoints use their current slug. */
 function pathOf(tab: Tab): string {
   if (tab.type === 'link') {
@@ -186,6 +189,7 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
               <AgBadge v-if="tab.count" tone="neutral">{{ __('Counter') }}: {{ sourceLabel(tab.count) }}</AgBadge>
               <AgBadge v-if="tab.condition" tone="warning">{{ __('Conditional') }}</AgBadge>
               <AgBadge v-if="tab.native" tone="info">WooCommerce</AgBadge>
+              <AgBadge v-if="unavailable(tab)" tone="warning">{{ __('Unavailable') }}</AgBadge>
               <AgBadge v-if="tab.legacy_icon" tone="warning">{{ __('Review icon') }}</AgBadge>
               <AgBadge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles') }}</AgBadge>
             </p>
@@ -197,7 +201,7 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
             <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === tabs.length - 1" @click="move(index, index + 1)" />
             <AgSwitch v-model="tab.enabled" :label="__('Visible')" class="ag:mx-2" />
             <AgIconButton icon="edit" :label="__('Edit')" size="sm" @click="edit(tab)" />
-            <AgIconButton v-if="!tab.native" icon="trash" :label="__('Remove')" size="sm" @click="removing = tab" />
+            <AgIconButton v-if="!tab.native && !tab.module" icon="trash" :label="__('Remove')" size="sm" @click="removing = tab" />
           </div>
         </li>
       </ul>

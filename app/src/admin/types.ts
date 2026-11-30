@@ -125,6 +125,8 @@ export interface Tab {
   icon: IconRef | [];
   enabled: boolean;
   native: boolean;
+  /** Id of the active module that provides the endpoint (Subscriptions): edited like a WooCommerce tab. */
+  module?: string;
   css_class: string;
   roles: string[];
   endpoint: string;
@@ -142,7 +144,7 @@ export interface Tab {
   /** Extra visibility rule. */
   condition: string;
   highlight: boolean;
-  /** URL slug of a WooCommerce tab, saved in the WooCommerce settings (absent for the dashboard and other tabs). */
+  /** URL slug of a WooCommerce or module tab, saved in the WooCommerce settings (absent for the dashboard and other tabs). */
   slug?: string;
   legacy_icon?: string;
 }
@@ -164,6 +166,8 @@ export interface Endpoint {
   label: string;
   slug: string;
   native: boolean;
+  /** Module that brings the endpoint to the navigation (empty for none). */
+  module?: string;
 }
 
 export interface TabsPayload {

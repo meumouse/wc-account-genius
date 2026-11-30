@@ -17,7 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * suspend, reactivate, resubscribe, renew early, change payment method or address) as links it
  * processes itself, the auto-renew toggle, switching and removing items, dates, notes, downloads,
  * related orders and gifts. Elsewhere in the panel (Panel_Integration): the subscriptions of an
- * order, addresses and saved cards that update the subscriptions, notifications and search.
+ * order, addresses and saved cards that update the subscriptions, notifications and search. On the
+ * Navigation screen, the "Subscriptions" tab is edited like the WooCommerce ones (URL slug included).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -134,8 +135,31 @@ class Subscriptions_Module extends Abstract_Module {
 		add_filter( 'Account_Genius/Customer/Vue_Endpoints', $endpoints );
 		add_filter( 'Account_Genius/Customer/Endpoint_Keys', $endpoints );
 		add_filter( 'Account_Genius/Preview/Data', array( Subscriptions_Service::class, 'preview_data' ) );
+		add_filter( 'Account_Genius/Tabs/Module_Endpoints', array( $this, 'navigation_endpoint' ) );
 
 		account_genius()?->container()->get( 'subscriptions.panel' )->register_hooks();
+	}
+
+	/**
+	 * The "Subscriptions" tab of the navigation: edited on the Navigation screen like the WooCommerce
+	 * tabs, its URL slug saved where Subscriptions keeps it (Advanced → Account endpoints).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $endpoints Module endpoints.
+	 * @return array
+	 */
+	public function navigation_endpoint( $endpoints ): array {
+		$endpoints = (array) $endpoints;
+
+		$endpoints['subscriptions'] = array(
+			'label'       => __( 'Subscriptions', 'wc-account-genius' ),
+			'icon'        => 'refresh-cw',
+			'module'      => self::ID,
+			'slug_option' => 'woocommerce_myaccount_subscriptions_endpoint',
+		);
+
+		return $endpoints;
 	}
 
 	/**

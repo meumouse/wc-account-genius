@@ -9,7 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * GET /admin/tabs — the navigation tabs, the available endpoints and the render data of their icons.
- * WooCommerce tabs with a URL slug carry it (`slug`, read from the WooCommerce settings).
+ * WooCommerce and module tabs (Subscriptions) with a URL slug carry it (`slug`, read from the
+ * WooCommerce settings).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -51,7 +52,7 @@ class Tabs_Get extends Abstract_Route {
 		$endpoints = $container->get( 'endpoints' );
 
 		foreach ( $tabs as $index => $tab ) {
-			if ( $tab['native'] && $endpoints->editable( $tab['endpoint'] ) ) {
+			if ( ( $tab['native'] || '' !== $tab['module'] ) && $endpoints->editable( $tab['endpoint'] ) ) {
 				$tabs[ $index ]['slug'] = $endpoints->slug( $tab['endpoint'] );
 			}
 		}

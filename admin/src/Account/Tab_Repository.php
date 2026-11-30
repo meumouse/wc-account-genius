@@ -23,7 +23,10 @@ defined( 'ABSPATH' ) || exit;
  * - parent:    id of the tab this one nests under (one level, shown as a submenu);
  * - badge:     short text next to the label ("New"); count: counter source (Navigation_Counts);
  * - condition: extra visibility rule (Navigation_Counts::conditions()); highlight: accent style;
- * - native:    WooCommerce core endpoints, which can be hidden but never deleted.
+ * - native:    WooCommerce core endpoints, which can be hidden but never deleted;
+ * - module:    id of the active module that provides the endpoint of the tab (Subscriptions), empty
+ *              otherwise. Module tabs join the navigation on their own, like the WooCommerce ones,
+ *              and come back while the module is active if they are removed.
  *
  * Endpoint slugs are resolved from the WooCommerce settings at runtime, so renaming an endpoint in
  * WooCommerce keeps working; the admin edits them through `Endpoints::save_slugs()`, never here.
@@ -85,7 +88,46 @@ class Tab_Repository {
 	}
 
 	/**
-	 * Default tabs: the WooCommerce core endpoints.
+	 * Endpoints the active modules bring to the navigation (WooCommerce Subscriptions), keyed by menu
+	 * key, with their default label and icon, the module and the WooCommerce option of their URL slug.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array<string, array{label: string, icon: string, module: string, slug_option: string}>
+	 */
+	public static function module_endpoints(): array {
+		/**
+		 * Filter the endpoints the active modules bring to the navigation. Each one gets a tab of its
+		 * own (before "Log out") that the merchant edits on the Navigation screen like the WooCommerce
+		 * tabs: label, icon, URL slug (saved in `slug_option`), visibility, counter and position.
+		 *
+		 * @since 3.0.0
+		 * @param array $endpoints Menu key => array( label, icon (Boxicons name), module, slug_option ).
+		 */
+		$endpoints = (array) apply_filters( 'Account_Genius/Tabs/Module_Endpoints', array() );
+		$clean     = array();
+
+		foreach ( $endpoints as $key => $endpoint ) {
+			$key      = sanitize_title( (string) $key );
+			$endpoint = (array) $endpoint;
+
+			if ( '' === $key || isset( self::native_endpoints()[ $key ] ) ) {
+				continue;
+			}
+
+			$clean[ $key ] = array(
+				'label'       => (string) ( $endpoint['label'] ?? $key ),
+				'icon'        => (string) ( $endpoint['icon'] ?? '' ),
+				'module'      => sanitize_key( (string) ( $endpoint['module'] ?? $key ) ),
+				'slug_option' => (string) ( $endpoint['slug_option'] ?? '' ),
+			);
+		}
+
+		return $clean;
+	}
+
+	/**
+	 * Default tabs: the WooCommerce core endpoints, with the module ones before "Log out".
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -105,11 +147,56 @@ class Tab_Repository {
 			) );
 		}
 
+		return $this->with_module_tabs( $tabs );
+	}
+
+	/**
+	 * Add the tabs of the module endpoints no tab opens yet, before "Log out".
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array[] $tabs Normalized tabs.
+	 * @return array[]
+	 */
+	private function with_module_tabs( array $tabs ): array {
+		$ids     = array_column( $tabs, 'id', 'id' );
+		$covered = array();
+		$missing = array();
+
+		foreach ( $tabs as $tab ) {
+			if ( 'endpoint' === $tab['type'] ) {
+				$covered[ $tab['endpoint'] ] = true;
+			}
+		}
+
+		foreach ( self::module_endpoints() as $key => $endpoint ) {
+			if ( isset( $covered[ $key ] ) || isset( $ids[ $key ] ) ) {
+				continue;
+			}
+
+			$missing[] = $this->normalize( array(
+				'id'       => $key,
+				'type'     => 'endpoint',
+				'endpoint' => $key,
+				'label'    => $endpoint['label'],
+				'icon'     => '' !== $endpoint['icon'] ? Icon_Ref::boxicons( $endpoint['icon'] ) : array(),
+			) );
+		}
+
+		if ( empty( $missing ) ) {
+			return $tabs;
+		}
+
+		$position = array_search( 'customer-logout', array_column( $tabs, 'id' ), true );
+
+		array_splice( $tabs, false === $position ? count( $tabs ) : $position, 0, $missing );
+
 		return $tabs;
 	}
 
 	/**
-	 * Every tab, in order. Native tabs missing from the stored list are appended, so they can't be lost.
+	 * Every tab, in order. Native tabs missing from the stored list are appended, so they can't be lost;
+	 * module tabs missing from it are added before "Log out".
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -137,12 +224,12 @@ class Tab_Repository {
 		}
 
 		foreach ( $this->defaults() as $default ) {
-			if ( ! isset( $ids[ $default['id'] ] ) ) {
+			if ( $default['native'] && ! isset( $ids[ $default['id'] ] ) ) {
 				$tabs[] = $default;
 			}
 		}
 
-		return $tabs;
+		return $this->with_module_tabs( $tabs );
 	}
 
 	/**
@@ -286,6 +373,7 @@ class Tab_Repository {
 			'icon'      => Icon_Ref::sanitize( $tab['icon'] ?? array() ),
 			'enabled'   => ! isset( $tab['enabled'] ) || (bool) $tab['enabled'],
 			'native'    => isset( self::native_endpoints()[ $id ] ) && 'endpoint' === $type,
+			'module'    => '',
 			'css_class' => implode( ' ', array_filter( array_map( 'sanitize_html_class', preg_split( '/\s+/', (string) ( $tab['css_class'] ?? '' ) ) ) ) ),
 			'roles'     => array_values( array_filter( array_map( 'sanitize_key', (array) ( $tab['roles'] ?? array() ) ) ) ),
 			'endpoint'  => 'endpoint' === $type ? sanitize_title( (string) ( $tab['endpoint'] ?? $id ) ) : '',
@@ -299,6 +387,10 @@ class Tab_Repository {
 			'condition' => sanitize_key( (string) ( $tab['condition'] ?? '' ) ),
 			'highlight' => 'heading' !== $type && ! empty( $tab['highlight'] ),
 		);
+
+		if ( 'endpoint' === $type && ! $normalized['native'] ) {
+			$normalized['module'] = self::module_endpoints()[ $normalized['endpoint'] ]['module'] ?? '';
+		}
 
 		if ( ! empty( $tab['legacy_icon'] ) ) {
 			$normalized['legacy_icon'] = sanitize_text_field( (string) $tab['legacy_icon'] );

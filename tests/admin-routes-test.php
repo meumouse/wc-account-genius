@@ -19,7 +19,10 @@ delete_option( 'account_genius_appearance' );
 // Tabs.
 $account_genius_tabs = account_genius_rest( 'GET', '/admin/tabs', array(), $account_genius_admin )->get_data();
 
-account_genius_check_same( array( 'dashboard', 'orders', 'downloads', 'edit-address', 'payment-methods', 'edit-account', 'customer-logout' ), array_column( $account_genius_tabs['tabs'] ?? array(), 'id' ), 'default tabs are the WooCommerce endpoints' );
+// Module endpoints (Subscriptions, when active) join before "Log out".
+$account_genius_default_ids = array_merge( array( 'dashboard', 'orders', 'downloads', 'edit-address', 'payment-methods', 'edit-account' ), array_keys( MeuMouse\Account_Genius\Account\Tab_Repository::module_endpoints() ), array( 'customer-logout' ) );
+
+account_genius_check_same( $account_genius_default_ids, array_column( $account_genius_tabs['tabs'] ?? array(), 'id' ), 'default tabs are the WooCommerce endpoints and the module ones' );
 account_genius_check( in_array( 'orders', array_column( $account_genius_tabs['endpoints'] ?? array(), 'key' ), true ), 'available endpoints are listed' );
 account_genius_check( isset( ( (array) $account_genius_tabs['icons'] )['boxicons:cart:basic'] ), 'the icons of the tabs are resolved' );
 

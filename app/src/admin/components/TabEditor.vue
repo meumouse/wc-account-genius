@@ -47,6 +47,7 @@ function blank(): Tab {
     icon: [],
     enabled: true,
     native: false,
+    module: '',
     css_class: '',
     roles: [],
     endpoint: '',
@@ -63,6 +64,9 @@ function blank(): Tab {
 }
 
 const isHeading = computed(() => draft.value.type === 'heading');
+
+/** WooCommerce tabs and module tabs (Subscriptions): their type and endpoint are fixed. */
+const isManaged = computed(() => draft.value.native || !!draft.value.module);
 
 /** Parents: top-level tabs (submenus are one level deep), never a group title, "Log out" or itself. */
 const parentOptions = computed(() => [
@@ -107,8 +111,8 @@ watch(
   },
 );
 
-/** WooCommerce tabs with a slug edit it here; it is saved in the WooCommerce settings. */
-const editsSlug = computed(() => draft.value.native && draft.value.slug !== undefined);
+/** WooCommerce and module tabs with a slug edit it here; it is saved in the WooCommerce settings. */
+const editsSlug = computed(() => isManaged.value && draft.value.slug !== undefined);
 
 /** Slugs in use by the other tabs and endpoints (the address of each one inside My Account). */
 const usedSlugs = computed(() => {
@@ -136,7 +140,7 @@ const usedSlugs = computed(() => {
 });
 
 const endpointOptions = computed(() =>
-  props.endpoints.filter((endpoint) => !endpoint.native || endpoint.key === draft.value.endpoint).map((endpoint) => ({ value: endpoint.key, label: `${endpoint.label} (${endpoint.key})` })),
+  props.endpoints.filter((endpoint) => (!endpoint.native && !endpoint.module) || endpoint.key === draft.value.endpoint).map((endpoint) => ({ value: endpoint.key, label: `${endpoint.label} (${endpoint.key})` })),
 );
 
 function toggleRole(role: string, checked: boolean): void {
@@ -192,7 +196,7 @@ function submit(): void {
         {{ __('A group title starts a section of the menu: the tabs below it, up to the next group title, are listed under it.') }}
       </AgNotice>
 
-      <AgFormField v-if="!draft.native && !isHeading" :label="__('Type')" group>
+      <AgFormField v-if="!isManaged && !isHeading" :label="__('Type')" group>
         <AgRadioGroup
           v-model="draft.type"
           inline
@@ -262,7 +266,7 @@ function submit(): void {
         <AgCheckbox v-model="draft.new_tab" :label="__('Open in a new browser tab')" />
       </template>
 
-      <AgFormField v-if="draft.type === 'endpoint' && !draft.native" :label="__('Endpoint')" :error="errors.endpoint" required>
+      <AgFormField v-if="draft.type === 'endpoint' && !isManaged" :label="__('Endpoint')" :error="errors.endpoint" required>
         <AgSelect v-model="draft.endpoint" :options="endpointOptions" :placeholder="__('Choose an endpoint')" />
       </AgFormField>
 

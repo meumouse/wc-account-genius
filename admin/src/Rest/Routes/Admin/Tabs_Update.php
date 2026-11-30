@@ -10,8 +10,9 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * PUT /admin/tabs — replace the navigation tabs (order included). Body: `{ tabs: [...] }`. Native
- * WooCommerce tabs can be hidden but not removed (422); their `slug` is saved in the WooCommerce
- * settings (Advanced → Account endpoints) and must be unique among the endpoints and tabs (422).
+ * WooCommerce tabs can be hidden but not removed (422); their `slug`, and the one of module tabs
+ * (Subscriptions), is saved in the WooCommerce settings (Advanced → Account endpoints) and must be
+ * unique among the endpoints and tabs (422).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -71,7 +72,7 @@ class Tabs_Update extends Abstract_Route {
 		foreach ( array_values( (array) $request['tabs'] ) as $index => $raw ) {
 			$tab = $this->container->get( 'tabs' )->normalize( (array) $raw );
 
-			if ( $tab['native'] && $endpoints->editable( $tab['endpoint'] ) && isset( $raw['slug'] ) ) {
+			if ( ( $tab['native'] || '' !== $tab['module'] ) && $endpoints->editable( $tab['endpoint'] ) && isset( $raw['slug'] ) ) {
 				$slugs[ $tab['endpoint'] ]   = sanitize_title( (string) $raw['slug'] );
 				$indexes[ $tab['endpoint'] ] = $index;
 			} elseif ( in_array( $tab['type'], array( 'content', 'sections' ), true ) ) {

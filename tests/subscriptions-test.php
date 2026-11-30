@@ -4,7 +4,8 @@
  * WooCommerce Subscriptions in the panel (Subscriptions module): the subscription detail (dates,
  * items, notes, related orders, action links and confirmations, early renewal), the auto-renew
  * route, access, the subscriptions of an order, addresses that update subscriptions, saved cards
- * that renew them, notifications and search. Skipped without WooCommerce Subscriptions.
+ * that renew them, notifications, search and the "Subscriptions" tab of the Navigation screen.
+ * Skipped without WooCommerce Subscriptions.
  *
  * @since 3.0.0
  * @package MeuMouse\Account_Genius\Tests
@@ -17,6 +18,55 @@ defined( 'ABSPATH' ) || exit;
 if ( ! Dependencies::is_active( 'woocommerce-subscriptions' ) || ! function_exists( 'wcs_create_subscription' ) ) {
 	WP_CLI::log( '  (skipped: WooCommerce Subscriptions is not active)' );
 	return;
+}
+
+// The "Subscriptions" tab: part of the navigation like the WooCommerce tabs, URL slug included.
+$account_genius_tabs_backup = get_option( 'account_genius_tabs', '__missing__' );
+$account_genius_slug_backup = get_option( 'woocommerce_myaccount_subscriptions_endpoint', '__missing__' );
+$account_genius_admin       = account_genius_test_user( 'administrator' );
+
+delete_option( 'account_genius_tabs' );
+
+$account_genius_tab_ids = array_column( account_genius()->container()->get( 'tabs' )->all(), 'id' );
+$account_genius_payload = account_genius_rest( 'GET', '/admin/tabs', array(), $account_genius_admin )->get_data();
+$account_genius_sub_tab = array_column( (array) ( $account_genius_payload['tabs'] ?? array() ), null, 'id' )['subscriptions'] ?? array();
+
+account_genius_check( array_search( 'subscriptions', $account_genius_tab_ids, true ) === array_search( 'customer-logout', $account_genius_tab_ids, true ) - 1, 'the Subscriptions tab joins the default navigation before "Log out"', $account_genius_tab_ids );
+account_genius_check( 'subscriptions' === ( $account_genius_sub_tab['module'] ?? '' ) && isset( $account_genius_sub_tab['slug'] ), 'the Subscriptions tab is a module tab with an editable URL slug', $account_genius_sub_tab );
+
+// Saved without it (removed on the screen): it comes back, before "Log out".
+$account_genius_without = array_values( array_filter( $account_genius_payload['tabs'], fn( $tab ) => 'subscriptions' !== $tab['id'] ) );
+
+account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_without ), $account_genius_admin );
+account_genius_check( in_array( 'subscriptions', array_column( account_genius()->container()->get( 'tabs' )->all(), 'id' ), true ), 'the Subscriptions tab can be hidden but comes back when removed' );
+
+// A tab migrated from version 2 with another id keeps its place: no second tab.
+$account_genius_migrated = array_map( fn( $tab ) => 'subscriptions' === $tab['id'] ? array_merge( $tab, array( 'id' => 'my-subscriptions', 'label' => 'My plans' ) ) : $tab, $account_genius_payload['tabs'] );
+
+account_genius()->container()->get( 'tabs' )->save( $account_genius_migrated );
+account_genius_check_same( 1, count( array_filter( account_genius()->container()->get( 'tabs' )->all(), fn( $tab ) => 'subscriptions' === $tab['endpoint'] ) ), 'a tab that already opens Subscriptions is not doubled' );
+
+// URL slug: saved where Subscriptions keeps it; a slug another endpoint uses is refused.
+$account_genius_renamed = array_map( fn( $tab ) => 'subscriptions' === $tab['id'] ? array_merge( $tab, array( 'slug' => 'my-plans' ) ) : $tab, $account_genius_payload['tabs'] );
+$account_genius_saved   = account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_renamed ), $account_genius_admin );
+
+account_genius_check_same( 'my-plans', get_option( 'woocommerce_myaccount_subscriptions_endpoint' ), 'the URL slug of the Subscriptions tab is saved in the Subscriptions setting' );
+account_genius_check_same( 'my-plans', array_column( (array) ( $account_genius_saved->get_data()['tabs'] ?? array() ), 'slug', 'id' )['subscriptions'] ?? '', 'the saved tabs carry the new slug' );
+
+$account_genius_clash = array_map( fn( $tab ) => 'subscriptions' === $tab['id'] ? array_merge( $tab, array( 'slug' => 'view-subscription' ) ) : $tab, $account_genius_payload['tabs'] );
+
+account_genius_check_same( 422, account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_clash ), $account_genius_admin )->get_status(), 'a slug another endpoint uses is refused' );
+
+if ( '__missing__' === $account_genius_slug_backup ) {
+	delete_option( 'woocommerce_myaccount_subscriptions_endpoint' );
+} else {
+	update_option( 'woocommerce_myaccount_subscriptions_endpoint', $account_genius_slug_backup );
+}
+
+if ( '__missing__' === $account_genius_tabs_backup ) {
+	delete_option( 'account_genius_tabs' );
+} else {
+	update_option( 'account_genius_tabs', $account_genius_tabs_backup );
 }
 
 $account_genius_subscriber = account_genius_test_user( 'customer' );
