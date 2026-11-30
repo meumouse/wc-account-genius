@@ -82,10 +82,10 @@ tests/                     PHP harnesses run inside the dev site (run.php + *-te
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
-  src/site-menu/           Site menu entry (no Vue): menu.ts, behavior of the PHP-rendered account menu
-  src/plugin-row/          Plugins list entry (no Vue): update-check.ts, in-place "Check for updates"
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
+  src/site-menu/           Site menu entry (no Vue): menu.ts, behavior of the PHP-rendered account menu
+  src/plugin-row/          Plugins list entry (no Vue): update-check.ts, in-place "Check for updates"
   src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/,
                            composables/, commerce.ts
   src/styles/              tailwind.css (shared), admin.css, customer.css, site-menu.css

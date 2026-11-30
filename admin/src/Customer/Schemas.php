@@ -316,7 +316,7 @@ class Schemas {
 		$summary['actions']['items']['properties']['confirm'] = array( 'type' => 'string', 'description' => 'Asked before following the link ("" for none).' );
 
 		return array_merge( $summary, array(
-			'ui'                   => self::ui(),
+			'ui'           => self::ui(),
 			'name'         => array( 'type' => 'string', 'description' => 'First product, "and N more" when there are others.' ),
 			'current'      => array( 'type' => 'boolean', 'description' => 'Still runs (active, pending, on hold, pending cancellation).' ),
 			'recurring'    => array( 'type' => 'string' ),

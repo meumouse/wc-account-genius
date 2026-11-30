@@ -309,8 +309,6 @@ export interface GoogleLoginConfig {
 }
 
 /** The Google account linked to a customer. */
-export interface GoogleAccount {
-  email: string;
 /** A way to sign in other than the password (PHP `Auth\Providers`). */
 export interface AuthProvider {
   id: string;
@@ -341,6 +339,8 @@ export interface AccountConnection {
   can_unlink: boolean;
 }
 
+export interface GoogleAccount {
+  email: string;
   linked_at: DateValue | null;
 }
 
@@ -391,12 +391,12 @@ export interface BootPayload {
   urls: { home: string; shop: string; cart: string; account: string };
   /** Tabs of the order list after "All" (Customer\Order_Statuses::groups()); core tabs have no label. */
   order_groups?: { id: string; label: string; statuses: string[] }[];
-    version: number;
-    views: Partial<Record<string, ViewManifest>>;
   /** Ways to sign in other than the password, in order (sign-in screens only). */
   auth_providers?: AuthProvider[];
   /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
   ui?: {
+    version: number;
+    views: Partial<Record<string, ViewManifest>>;
     /** Screens add-ons describe in PHP (Ui\Screens): routed to ScreenView. */
     screens?: { id: string; endpoint: string }[];
     /** Dashboard widgets described in PHP (Ui\Widgets): id => default size; nodes come with the dashboard data. */
