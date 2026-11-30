@@ -50,6 +50,7 @@ use MeuMouse\Account_Genius\Tools\Tools_Service;
 use MeuMouse\Account_Genius\Ui\Catalog as Ui_Catalog;
 use MeuMouse\Account_Genius\Ui\Sanitizer as Ui_Sanitizer;
 
+use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -211,6 +212,7 @@ final class Plugin {
 		$c->set( 'ui.catalog', fn() => new Ui_Catalog() );
 		$c->set( 'ui.sanitizer', fn( Container $c ) => new Ui_Sanitizer( $c->get( 'ui.catalog' ), $c->get( 'logger' ) ) );
 		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
+		$c->set( 'ui.views', fn( Container $c ) => new Ui_Views( $c->get( 'ui.sanitizer' ), $c->get( 'icons.resolver' ), $c->get( 'logger' ) ) );
 		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
 		$c->set( 'appearance.components', fn() => new Component_Schema() );
 		$c->set( 'appearance.presets', fn() => new Preset_Registry() );

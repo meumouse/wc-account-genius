@@ -13,7 +13,7 @@ import { registerIconComponent } from '@/shared/icons/registry';
 import type { IconRef } from '@/shared/icons/types';
 import { __, _n, sprintf } from '@/shared/i18n';
 import { nodeContextKey } from '@/shared/nodes/context';
-import { registerNodeComponent } from '@/shared/nodes/custom';
+import { registerNodeComponent, registerSectionComponent } from '@/shared/nodes/custom';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
@@ -69,6 +69,12 @@ export interface CustomerExtensionApi {
    * it gets the node's props in camelCase and its child nodes in the default slot.
    */
   registerNodeComponent: typeof registerNodeComponent;
+  /**
+   * Component of a view section (`order`, `account`…): one a plugin added on the server
+   * (`View_Manifest::add_section()`), or a native one it replaces. It gets `data` (what the view
+   * loaded) and the section's props.
+   */
+  registerSectionComponent: typeof registerSectionComponent;
   /** JSON request to a route of the account-genius/v1 namespace (nonce included). */
   request: typeof client.request;
   /** Load data with loading and error state: `const { data, loading, error, reload } = useResource(loader)`. */
@@ -149,6 +155,7 @@ export function setupCustomerExtensions(app: App, router: Router, vue: typeof Vu
     },
     registerIconComponent,
     registerNodeComponent,
+    registerSectionComponent,
     request: client.request,
     useResource,
     toasts: useToasts(),

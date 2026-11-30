@@ -40,6 +40,14 @@ class Catalog {
 	private ?array $components = null;
 
 	/**
+	 * Default props per component, once filtered.
+	 *
+	 * @since 3.0.0
+	 * @var array|null
+	 */
+	private ?array $prop_defaults = null;
+
+	/**
 	 * Every component, add-on ones included.
 	 *
 	 * @since 3.0.0
@@ -83,6 +91,31 @@ class Catalog {
 	}
 
 	/**
+	 * Props every node of a component gets unless it sets them.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $name Component name.
+	 * @return array
+	 */
+	public function defaults_for( string $name ): array {
+		if ( null === $this->prop_defaults ) {
+			/**
+			 * Filter the props nodes get by default, per component: behavior and wording shared by
+			 * every node of the panel, e.g. `array( 'button' => array( 'size' => 'sm' ) )`. Colors,
+			 * radii and spacing belong to the appearance settings, not here.
+			 *
+			 * @since 3.0.0
+			 * @param array $defaults Component name => props.
+			 */
+			$defaults            = (array) apply_filters( 'Account_Genius/Ui/Component_Defaults', array() );
+			$this->prop_defaults = array_filter( $defaults, 'is_array' );
+		}
+
+		return $this->prop_defaults[ $name ] ?? array();
+	}
+
+	/**
 	 * One component, or null.
 	 *
 	 * @since 3.0.0
@@ -102,7 +135,8 @@ class Catalog {
 	 * @return void
 	 */
 	public function flush(): void {
-		$this->components = null;
+		$this->components    = null;
+		$this->prop_defaults = null;
 	}
 
 	/**

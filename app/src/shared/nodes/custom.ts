@@ -15,3 +15,15 @@ export const customNodeComponents = reactive<Record<string, Component>>({});
 export function registerNodeComponent(name: string, component: Component): void {
   customNodeComponents[name] = markRaw(component);
 }
+
+/** Components add-ons register for view sections, keyed `view:id`. */
+export const customSectionComponents = reactive<Record<string, Component>>({});
+
+/**
+ * Register the component of a view section: a section a plugin added on the server
+ * (`View_Manifest::add_section()`), or a native one it replaces. It receives `data` (what the view
+ * loaded) and the section's props.
+ */
+export function registerSectionComponent(view: string, id: string, component: Component): void {
+  customSectionComponents[`${view}:${id}`] = markRaw(component);
+}

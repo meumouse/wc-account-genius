@@ -24,13 +24,22 @@ class Payment_Methods_Service {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param int $user_id User id.
-	 * @return array{methods: array[], can_add: bool, add_url: string}
+	 * @return array{methods: array[], can_add: bool, add_url: string, ui: array|null}
 	 */
 	public function list( int $user_id ): array {
 		$methods = array();
 
+		$views   = function_exists( 'account_genius' ) && account_genius() ? account_genius()->container()->get( 'ui.views' ) : null;
+
 		foreach ( WC_Payment_Tokens::get_customer_tokens( $user_id ) as $token ) {
-			$methods[] = $this->shape( $token );
+			$method  = $this->shape( $token );
+			$actions = $views ? $views->item_region( 'payment_methods.method.actions', array( 'user_id' => $user_id, 'token' => $token ) ) : null;
+
+			if ( null !== $actions ) {
+				$method['ui'] = array( 'actions' => $actions );
+			}
+
+			$methods[] = $method;
 		}
 
 		$can_add = false;
@@ -46,6 +55,7 @@ class Payment_Methods_Service {
 			'methods' => $methods,
 			'can_add' => $can_add,
 			'add_url' => $can_add ? (string) wc_get_endpoint_url( 'add-payment-method', '', wc_get_page_permalink( 'myaccount' ) ) : '',
+			'ui'      => $views ? $views->payload( 'payment_methods', array( 'user_id' => $user_id ) ) : null,
 		);
 	}
 

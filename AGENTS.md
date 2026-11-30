@@ -349,6 +349,17 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   it stays out of the first screen. Actions use the `nodeContextKey` the customer app provides
   (`client.requestUrl()`: same-origin REST URLs only). A new catalog component means: the PHP
   `Catalog` entry, the `registry.ts` entry and the `CATALOG` list of `AgNodeRenderer.test.ts`.
+- **View manifests**: `Ui\Views` lists, per view, its areas, native sections, regions and table
+  columns; `payload( view, context )` runs `Account_Genius/Ui/Region/{region}` and
+  `Account_Genius/Ui/View/{view}` (a `Ui\View_Manifest`: hide, move, set_props, insert, wrap, replace,
+  add_section, add_column) and goes to the panel as `ui` of the view's REST answer (order, account,
+  payment methods, subscription) or in `boot.ui.views` (shell, login, dashboard, orders, downloads,
+  addresses). Each Vue view renders through `components/ViewSections.vue`: one slot per native section
+  (receiving `props`, e.g. a renamed title through `sectionTitle()`) plus a `layout` slot placing the
+  areas, so a moved section renders in its new area. A new native section means: the PHP definition
+  in `Views::defaults()`, the slot in the view and `views/sections.json` (tests/views-test.php
+  compares them). Regions drawn per list item (`orders.row.meta`, `downloads.item.actions`,
+  `payment_methods.method.actions`) come as `ui` on each item and render through `ItemNodes`.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may

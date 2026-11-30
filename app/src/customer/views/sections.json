@@ -1,0 +1,45 @@
+{
+  "shell": { "areas": ["announcements"], "sections": {} },
+  "login": { "areas": ["before_form", "register_fields", "after_form", "footer"], "sections": {} },
+  "dashboard": { "areas": ["before", "widgets", "after"], "sections": {} },
+  "orders": { "areas": ["top", "main"], "sections": { "tabs": "top", "filters": "top", "list": "main" } },
+  "order": {
+    "areas": ["header", "top", "main", "sidebar", "bottom"],
+    "sections": {
+      "status": "header",
+      "tracker": "top",
+      "actions": "top",
+      "items": "main",
+      "invoices": "sidebar",
+      "tracking": "sidebar",
+      "billing_address": "sidebar",
+      "shipping_address": "sidebar",
+      "note": "sidebar",
+      "downloads": "bottom",
+      "updates": "bottom",
+      "subscriptions": "bottom"
+    }
+  },
+  "downloads": { "areas": ["main"], "sections": { "list": "main" } },
+  "addresses": { "areas": ["main"], "sections": { "list": "main" } },
+  "payment_methods": { "areas": ["header", "main"], "sections": { "add": "header", "list": "main" } },
+  "account": {
+    "areas": ["top", "cards", "bottom"],
+    "sections": { "profile": "top", "personal": "cards", "whatsapp": "cards", "google": "cards", "addresses": "cards", "security": "cards", "privacy": "cards" }
+  },
+  "subscription": {
+    "areas": ["header", "top", "main", "sidebar", "bottom"],
+    "sections": {
+      "status": "header",
+      "notices": "top",
+      "actions": "top",
+      "details": "main",
+      "items": "main",
+      "billing_address": "sidebar",
+      "shipping_address": "sidebar",
+      "downloads": "bottom",
+      "updates": "bottom",
+      "related_orders": "bottom"
+    }
+  }
+}

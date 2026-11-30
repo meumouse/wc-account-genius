@@ -125,6 +125,17 @@ class Preview_Data {
 			$routes[ 'customer/addresses/' . $type ] = $this->address_form( $type );
 		}
 
+		// What plugins change in the views (Ui\Views), built without real objects: `preview` is true.
+		$views   = account_genius()->container()->get( 'ui.views' );
+		$context = array( 'user_id' => get_current_user_id(), 'preview' => true );
+
+		foreach ( $orders as $order ) {
+			$routes[ 'customer/orders/' . $order['id'] ]['ui'] = $views->payload( 'order', $context );
+		}
+
+		$routes['customer/account']['ui']         = $views->payload( 'account', $context );
+		$routes['customer/payment-methods']['ui'] = $views->payload( 'payment_methods', $context );
+
 		$data = array(
 			'user'   => array(
 				'id'           => 0,

@@ -75,13 +75,14 @@ class Boot_Payload {
 		$icon_refs = (array) apply_filters( 'Account_Genius/Customer/Icon_Refs', $icon_refs, $modules );
 
 		$preview = Preview::is_active();
+		$layout  = $this->container->get( 'appearance' )->layout();
 
 		$payload = array(
 			'user'       => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
 			'navigation' => $navigation,
 			'endpoints'  => $this->endpoints(),
 			'modules'    => (object) $modules,
-			'layout'     => $this->container->get( 'appearance' )->layout(),
+			'layout'     => $layout,
 			'icons'      => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
 			// The preview may switch to the guest screens.
 			'auth'       => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
@@ -94,6 +95,7 @@ class Boot_Payload {
 				'country'    => Phone::store_country(),
 			),
 			'cart'       => $this->cart(),
+			'ui'         => $this->ui( $logged_in ? $user->ID : 0, $layout, $preview ),
 			'urls'       => array(
 				'home'    => home_url( '/' ),
 				'shop'    => function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/' ),
@@ -113,6 +115,46 @@ class Boot_Payload {
 	}
 
 	/**
+	 * Manifests of the views drawn from the boot payload (the rest come with their REST answer): the
+	 * shell and, for customers, the dashboard, orders, downloads and addresses; the sign-in screen for
+	 * visitors (and in the preview, which may switch to it).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int   $user_id Customer, 0 for visitors.
+	 * @param array $layout Layout options.
+	 * @param bool  $preview Appearance preview.
+	 * @return array{version: int, views: object}
+	 */
+	private function ui( int $user_id, array $layout, bool $preview ): array {
+		$views   = $this->container->get( 'ui.views' );
+		$context = array( 'user_id' => $user_id, 'preview' => $preview );
+		$list    = array( 'shell' => $context );
+
+		if ( $user_id > 0 ) {
+			$list['dashboard'] = $context + array( 'widgets' => array_values( (array) ( $layout['dashboard_widgets'] ?? array() ) ) );
+			$list['orders']    = $context;
+			$list['downloads'] = $context;
+			$list['addresses'] = $context;
+		}
+
+		if ( 0 === $user_id || $preview ) {
+			$list['login'] = $context;
+		}
+
+		$payloads = array();
+
+		foreach ( $list as $view => $view_context ) {
+			$payloads[ $view ] = $views->payload( $view, $view_context );
+		}
+
+		return array(
+			'version' => 1,
+			'views'   => (object) array_filter( $payloads ),
+		);
+	}
+
+	/**
 	 * The current user.
 	 *
 	 * @since 3.0.0
@@ -120,7 +162,7 @@ class Boot_Payload {
 	 * @param WP_User $user User.
 	 * @return array
 	 */
-	private function user( WP_User $user ): array {
+	public function user( WP_User $user ): array {
 		$modules = $this->container->get( 'modules' );
 		$avatar  = $modules->is_active( Avatar_Module::ID ) ? $this->container->get( 'avatar' )->url( $user->ID, 192 ) : '';
 

@@ -40,6 +40,7 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `registerNavItem({ id, label, path?, url?, icon?, position?, group?, parent?, badge?, count?, highlight? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. `group` defaults to the group of the item it lands after; `count` names a counter source. |
 | `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
 | `registerNodeComponent(name, component)` | The component of a node name declared in `Account_Genius/Ui/Catalog` (see "Building panel UI from PHP"): it gets the node's props in camelCase, its child nodes in the default slot and, with a click action, an `onClick` listener. |
+| `registerSectionComponent(view, id, component)` | The component of a view section added with `View_Manifest::add_section()`, or of a native section it replaces (see "Changing the panel views from PHP"): it gets `data` (what the view loaded) and the section's props. |
 | `request(method, path, body?)` | JSON request to `account-genius/v1` (nonce included); throws `ApiError` with `fields` for 422 answers. |
 | `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
 | `toasts` | `success()`, `error()`, `info()`, `warning()` (message, `{ title?, timeout? }`). Position, style and default duration follow the appearance layout; errors stay until dismissed. |
@@ -121,6 +122,76 @@ add_filter( 'Account_Genius/Ui/Catalog', function ( array $components ) {
 
 Prop types: `string`, `text` (keeps line breaks), `int`, `number`, `bool`, `scalar`, `enum`
 (`values`), `icon`, `url` (`protocols`), `html`, `nodes`, `numbers`, `items` (`fields`) and `link`.
+
+**Defaults**: `Account_Genius/Ui/Component_Defaults` gives every node of a component props it doesn't
+set (`array( 'button' => array( 'size' => 'sm' ) )`). Colors and spacing stay in the appearance settings.
+
+## Changing the panel views from PHP
+
+Each view of the panel is a list of **sections** (Vue blocks with a stable id) placed in **areas**.
+The `Account_Genius/Ui/View/{view}` filter receives them as a `MeuMouse\Account_Genius\Ui\View_Manifest`
+and the context (`user_id`, the view's object, `preview` in the appearance editor, where objects are
+absent):
+
+```php
+use MeuMouse\Account_Genius\Ui\Ui;
+use MeuMouse\Account_Genius\Ui\View_Manifest;
+
+add_filter( 'Account_Genius/Ui/View/order', function ( View_Manifest $view, array $context ) {
+	$view->hide( 'downloads' )
+		->move( 'tracking', 'main', array( 'before' => 'items' ) )
+		->set_props( 'items', array( 'title' => __( 'Products', 'my-plugin' ) ) )
+		->insert( Ui::notice( array( 'tone' => 'info', 'text' => __( 'Ships tomorrow.', 'my-plugin' ) ) ), array( 'after' => 'tracker' ) )
+		->wrap( 'note', Ui::card( array( 'title' => __( 'Your note', 'my-plugin' ) ) ) );
+	return $view;
+}, 10, 2 );
+```
+
+| Method | Does |
+|--------|------|
+| `hide( $id )`, `show( $id )` | Hide or show a section. |
+| `move( $id, $area, $position )` | Move a section to an area; `$position`: `before`/`after` a section, or `at` (`start`, `end`). |
+| `set_props( $id, $props )` | Change public props of a native section (`title`); props of a node section. |
+| `insert( $node, $position, $id )` | Add a node: `before`/`after` a section (its area) or `area` + `at`; `size` on the dashboard (full, two_thirds, half, third), `wide` on the account cards. |
+| `wrap( $id, $node )` | Draw a section inside a container node (card, section, stack, notice). |
+| `replace( $id, $node )` | Put a node in place of a section. |
+| `add_section( $id, $position, $props )` | A section drawn by a Vue component you register with `registerSectionComponent( view, id, component )` (it gets `data`, what the view loaded, and the props). Registering a component with a native id replaces that section. |
+| `add_column( $key, $label, $cell, $args )`, `hide_column()`, `set_column_label()` | Orders table: `$cell( WC_Order $order )` returns the node of each row; `before`/`after` another column. |
+
+Section ids may carry the view prefix (`order.items`); unknown ids are ignored, so a plugin written for
+another version never breaks a view.
+
+| View | Areas | Sections (public props: `title` unless noted) |
+|------|-------|-----------------------------------------------|
+| `order` | header, top, main, sidebar, bottom | `status` (header), `tracker`, `actions` (top, no props), `items` (main), `invoices`, `tracking`, `billing_address`, `shipping_address`, `note` (sidebar), `downloads`, `updates`, `subscriptions` (bottom) |
+| `orders` | top, main | `tabs`, `filters`, `list` (no props); columns `number`, `date`, `status`, `total`, `actions` |
+| `account` | top, cards, bottom | `profile` (top), `personal`, `whatsapp`, `google`, `addresses`, `security`, `privacy` (cards) |
+| `subscription` | header, top, main, sidebar, bottom | `status`, `notices`, `actions`, `details`, `items`, `billing_address`, `shipping_address`, `downloads`, `updates`, `related_orders` |
+| `dashboard` | before, widgets, after | the enabled widgets (`welcome`, `stats`, `recent_orders`…), with `title` on card widgets |
+| `payment_methods` | header, main | `add` (header), `list` |
+| `downloads`, `addresses` | main | `list` |
+| `login` | before_form, register_fields, after_form, footer | nodes only |
+| `shell` | announcements | nodes only (every page, under the store announcement) |
+
+**Regions** are fixed spots that take nodes without touching the manifest:
+`Account_Genius/Ui/Region/{region}` returns nodes (`$nodes`, `$context`).
+
+| Region | Where |
+|--------|-------|
+| `shell.announcements` | Top of every page. |
+| `auth.login.before_form`, `auth.login.after_form`, `auth.register.after_fields`, `auth.footer` | Sign-in and registration screens. |
+| `dashboard.before`, `dashboard.after` | Around the dashboard widgets. |
+| `orders.before_list` | Above the order list. |
+| `orders.row.meta` | Each order row (context `order`). |
+| `order.header.actions`, `order.main.before_items`, `order.main.after_items`, `order.sidebar`, `order.after` | Order view (context `order`). |
+| `downloads.before`, `downloads.item.actions` | Downloads (per file: context `download`). |
+| `addresses.after` | Addresses. |
+| `payment_methods.before`, `payment_methods.method.actions`, `payment_methods.after` | Saved methods (per method: context `token`). |
+| `account.cards`, `account.security`, `account.after` | Account details. |
+| `subscription.sidebar`, `subscription.after` | Subscription view (context `subscription`). |
+
+Add-on screens register their own views with `Account_Genius/Ui/Views/Register`
+(`$views->register( 'my-view', array( 'areas' => …, 'sections' => …, 'regions' => … ) )`).
 
 ## JavaScript API — admin panel
 
@@ -207,6 +278,9 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Whatsapp_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with a WhatsApp code (default: not accounts with `manage_options`). |
 | `Account_Genius/Whatsapp_Login/Phone_Meta_Keys` | `$keys` | User meta keys an account is found by from its WhatsApp number (`user_phone`, then Joinotify's `Joinotify/Otp_Login/Phone_Meta_Keys`). |
 | `Account_Genius/Whatsapp_Login/Resend_After` | `$seconds` | Wait between two codes to the same number (default 60). |
+| `Account_Genius/Ui/View/{view}` | `$manifest`, `$context` | Sections of a panel view (`View_Manifest`): hide, move, rename, wrap, replace, insert nodes, add table columns. See "Changing the panel views from PHP". |
+| `Account_Genius/Ui/Region/{region}` | `$nodes`, `$context` | Nodes added at a fixed spot of a view (list in "Changing the panel views from PHP"). |
+| `Account_Genius/Ui/Component_Defaults` | `$defaults` | Props every node of a component gets unless it sets them: component => props. |
 | `Account_Genius/Ui/Catalog` | `$components` | Components nodes built in PHP may use: name => `props` (name => spec), `children`, `action` (true or the action types). Declare the components you register with `registerNodeComponent()` here. |
 | `Account_Genius/Customer/Url_Notices` | `$notices` | Notices a redirect may show through `?ag_notice=<code>` (`Customer\Notices::url()`): code => `array( 'tone' => 'success'\|'info'\|'warning'\|'error', 'message' => … )`. For flows that end outside a WooCommerce session, such as a REST route the browser is sent to. |
 | `Account_Genius/Google_Login/Allow_User` | `$allowed`, `$user` | Whether an account may sign in with Google or link a Google account (default: not accounts with `manage_options`). |
@@ -247,3 +321,5 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Google_Login/Signed_In` | `$user`, `$identity`, `$created` | A customer signed in with Google (after `wp_login`); `$identity` holds the checked claims (`sub`, `email`, `email_verified`, `given_name`, `family_name`, `picture`, `hd`), `$created` whether the account was created by this sign in. |
 | `Account_Genius/Google_Login/Linked` | `$user_id`, `$identity` | A Google account was linked to a customer (first sign in, verified e-mail match or the account details). |
 | `Account_Genius/Google_Login/Unlinked` | `$user_id` | A customer removed their Google account (account details or data erasure). |
+| `Account_Genius/Ui/Views/Register` | `$views` | Register panel views PHP can change (`Ui\Views::register()`). |
+| `Account_Genius/Ui/View_Built` | `$manifest`, `$context` | A view manifest is ready (after the region and view filters). |

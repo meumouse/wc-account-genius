@@ -1,3 +1,4 @@
+import type { ItemUi, ViewManifest } from '@/shared/nodes/types';
 import type { BadgeTone } from '@/shared/ui/AgBadge.vue';
 
 /**
@@ -34,10 +35,14 @@ export interface OrderSummary {
   total: Money;
   item_count: number;
   actions: OrderAction[];
+  /** Cells of columns plugins added to the orders table and nodes of `orders.row.meta`. */
+  ui?: ItemUi;
 }
 
 export interface Download {
   id: string;
+  /** Nodes of `downloads.item.actions`. */
+  ui?: ItemUi;
   product: { id: number; name: string; url: string };
   name: string;
   url: string;
@@ -57,7 +62,9 @@ export interface OrderItem {
   meta: { label: string; value: string }[];
 }
 
-export interface Order extends OrderSummary {
+export interface Order extends Omit<OrderSummary, 'ui'> {
+  /** Sections of the view after the plugins' changes. */
+  ui?: ViewManifest | null;
   items: OrderItem[];
   totals: { key: string; label: string; value: string }[];
   payment_method: string;
@@ -103,6 +110,8 @@ export interface AddressOverview {
 
 export interface PaymentMethod {
   id: number;
+  /** Nodes of `payment_methods.method.actions`. */
+  ui?: ItemUi;
   type: string;
   gateway: string;
   label: string;
@@ -164,6 +173,7 @@ export interface SubscriptionOrder extends OrderSummary {
 }
 
 export interface Subscription extends SubscriptionSummary {
+  ui?: ViewManifest | null;
   /** Start, last order, next payment, end, trial end: the ones that are set. */
   dates: { key: string; label: string; date: DateValue }[];
   /** The auto-renew toggle, when the store offers it for this subscription. */

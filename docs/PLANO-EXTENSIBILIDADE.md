@@ -369,6 +369,15 @@ larguras de referência); um plugin de teste só em PHP esconde os downloads do 
 rastreio para cima dos itens, renomeia o card "Itens", adiciona uma coluna à tabela de pedidos, um
 card na conta e um botão no cabeçalho do pedido — e tudo aparece também na prévia do editor de
 aparência.
+**Status (30/11/2026): implementada.** `Ui\Views` + `Ui\View_Manifest` no PHP; no Vue,
+`components/ViewSections.vue` (um slot por seção nativa + slot `layout` com as áreas) e `ItemNodes`
+(nós por item de lista). Todas as views da tabela 2.3 refatoradas. Diferenças em relação ao plano: as
+regiões viraram inserções no próprio manifesto (um só canal, `ui` da resposta ou `boot.ui.views`, em
+vez de um `ui.regions` separado); login e shell aceitam só nós (o login ganha seções nativas na EX4,
+com os provedores); no editor de aparência, a ordem dos widgets do dashboard segue o layout em edição e
+as adições dos plugins vêm depois. `Component_Defaults` vale para os nós (não para os componentes
+nativos das views, cujo visual é do editor de aparência). Testes: `tests/views-test.php` (inclui a
+comparação com `views/sections.json`), `ViewSections.test.ts`.
 
 ### EX3 — Telas, widgets, formulários e ilhas
 `Screen_Registry` + `ScreenView` + `GET /customer/screens/{id}`; `Widget_Registry` integrado ao

@@ -11,7 +11,8 @@ import AgModal from '@/shared/ui/AgModal.vue';
 /**
  * One node of a tree the server described (`Ui\Node`): the panel component of its catalog name, with
  * its props, child nodes, slot nodes and action. Layout and text nodes (`stack`, `grid`, `heading`,
- * `text`, `image`, `html`) are drawn here. Unknown names render nothing.
+ * `text`, `image`, `html`) are drawn here. Unknown names render nothing. The default slot goes after
+ * the child nodes (a view section a plugin wrapped in this node).
  */
 const props = defineProps<{ node: UiNode }>();
 
@@ -179,6 +180,7 @@ async function send(): Promise<void> {
 <template>
   <div v-if="node.component === 'stack' || node.component === 'grid'" :class="layoutClasses" :data-ag-node="node.component">
     <AgNode v-for="(child, index) in children" :key="child.key ?? index" :node="child" />
+    <slot />
   </div>
   <component
     :is="`h${level}`"
@@ -210,7 +212,7 @@ async function send(): Promise<void> {
   <div v-else-if="node.component === 'html'" class="ag-raw" data-ag-node="html" v-html="str('html')" />
   <component :is="entry.component" v-else-if="entry" v-bind="componentProps" :data-ag-node="node.component">
     <!-- No whitespace around the text: a button's label sits right next to its icons. -->
-    <template v-if="text || children.length" #default><template v-if="text">{{ text }}</template><AgNode v-for="(child, index) in children" :key="child.key ?? index" :node="child" /></template>
+    <template v-if="text || children.length || $slots.default" #default><template v-if="text">{{ text }}</template><AgNode v-for="(child, index) in children" :key="child.key ?? index" :node="child" /><slot /></template>
     <template v-for="slot in slotNodes" :key="slot.name" #[slot.name]>
       <AgNode v-for="(child, index) in slot.nodes" :key="child.key ?? index" :node="child" />
     </template>

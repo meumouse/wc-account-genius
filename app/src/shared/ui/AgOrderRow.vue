@@ -38,5 +38,9 @@ defineProps<{ order: OrderSummary; to: string }>();
         <AgButton :to="to" size="sm" variant="outline">{{ __('View') }}</AgButton>
       </div>
     </div>
+    <!-- Extra details plugins add to the row (orders.row.meta). -->
+    <div v-if="$slots.meta" class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:border-t ag:border-(--ag-order-row-border) ag:px-4 ag:py-2 ag:text-sm ag:@xl:px-6">
+      <slot name="meta" />
+    </div>
   </article>
 </template>

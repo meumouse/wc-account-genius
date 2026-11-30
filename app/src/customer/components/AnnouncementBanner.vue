@@ -2,10 +2,12 @@
 import { computed, ref } from 'vue';
 import AgBanner from '@/shared/ui/AgBanner.vue';
 import { useSession } from '../stores/session';
+import ViewSections from './ViewSections.vue';
 
 /**
  * The store announcement (Dashboard settings) at the top of every page. Dismissing hides that text in
- * this browser; a new text shows again.
+ * this browser; a new text shows again. Plugins add their own notices from PHP (region
+ * `shell.announcements`), shown below it on every page.
  */
 const session = useSession();
 const settings = computed(() => session.settings('dashboard') as { announcement_text?: string; announcement_tone?: 'info' | 'success' | 'warning'; announcement_label?: string; announcement_url?: string });
@@ -44,12 +46,17 @@ function dismiss(): void {
 </script>
 
 <template>
-  <AgBanner
-    v-if="text && !dismissed"
-    :text="text"
-    :tone="settings.announcement_tone ?? 'info'"
-    :action-label="settings.announcement_label"
-    :action-url="settings.announcement_url"
-    @dismiss="dismiss"
-  />
+  <ViewSections view="shell" :manifest="session.boot.ui?.views.shell">
+    <template #layout="{ area }">
+      <AgBanner
+        v-if="text && !dismissed"
+        :text="text"
+        :tone="settings.announcement_tone ?? 'info'"
+        :action-label="settings.announcement_label"
+        :action-url="settings.announcement_url"
+        @dismiss="dismiss"
+      />
+      <component :is="area('announcements')" />
+    </template>
+  </ViewSections>
 </template>

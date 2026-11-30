@@ -1,6 +1,7 @@
 import type { IconData, IconRef } from '@/shared/icons/types';
 import type { DateValue, Money, OrderSummary, PaymentMethod } from '@/shared/commerce';
 import type { ToastPosition, ToastStyle } from '@/shared/composables/useToasts';
+import type { ViewManifest } from '@/shared/nodes/types';
 
 export * from '@/shared/commerce';
 
@@ -30,6 +31,7 @@ export interface Address {
 }
 
 export interface AccountDetails {
+  ui?: ViewManifest | null;
   first_name: string;
   last_name: string;
   display_name: string;
@@ -105,6 +107,7 @@ export interface AccountSession {
 
 export interface PaymentMethods {
   methods: PaymentMethod[];
+  ui?: ViewManifest | null;
   can_add: boolean;
   add_url: string;
   /** After a change: what else changed (e.g. the subscriptions now renew with another card). */
@@ -301,3 +304,5 @@ export interface BootPayload {
   cart?: { count: number };
   urls: { home: string; shop: string; cart: string; account: string };
 }
+  /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
+  ui?: { version: number; views: Partial<Record<string, ViewManifest>> };

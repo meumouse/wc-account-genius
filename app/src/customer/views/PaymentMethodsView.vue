@@ -7,6 +7,8 @@ import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgPaymentMethodCard from '@/shared/ui/AgPaymentMethodCard.vue';
 import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import ItemNodes from '../components/ItemNodes.vue';
+import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
@@ -92,41 +94,54 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="payment-methods">
-    <AgPageHeader :title="__('Payment methods')">
-      <template v-if="data?.can_add" #actions>
-        <AgButton :href="data.add_url" icon="plus" size="sm">{{ __('Add payment method') }}</AgButton>
-      </template>
-    </AgPageHeader>
+    <ViewSections view="payment_methods" :manifest="data?.ui" :data="data" @reload="reload">
+      <template #layout="{ area, has }">
+        <AgPageHeader :title="__('Payment methods')">
+          <template v-if="data && has('header')" #actions>
+            <component :is="area('header')" />
+          </template>
+        </AgPageHeader>
 
-    <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
-      <AgEmptyState v-if="data && data.methods.length === 0" icon="credit-card" :title="__('No saved methods found.')" />
-      <div v-else-if="data" class="ag:flex ag:flex-col ag:gap-3">
-        <div v-for="method in data.methods" :key="method.id" class="ag:flex ag:flex-col ag:gap-2">
-          <AgPaymentMethodCard :method="method">
-            <template #actions>
-              <AgButton v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default') }}</AgButton>
-              <!-- Why the card can't be deleted, when it can't. -->
-              <AgTooltip :text="method.can_delete === false ? (method.delete_warning ?? '') : ''">
-                <AgButton
-                  variant="ghost"
-                  size="sm"
-                  icon="trash"
-                  :disabled="busy === method.id || method.can_delete === false"
-                  data-ag-action="payment-method-delete"
-                  @click="removing = method"
-                >
-                  {{ __('Delete') }}
-                </AgButton>
-              </AgTooltip>
-            </template>
-          </AgPaymentMethodCard>
-          <p v-if="method.subscriptions" class="ag:px-1 ag:text-xs ag:text-muted" data-ag-widget="payment-method-subscriptions">
-            {{ sprintf(_n('Renews %d subscription automatically.', 'Renews %d subscriptions automatically.', method.subscriptions), method.subscriptions) }}
-          </p>
-          <AgNotice v-if="method.can_delete === false && method.delete_warning" tone="warning">{{ method.delete_warning }}</AgNotice>
+        <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
+          <component :is="area('main')" />
+        </ViewState>
+      </template>
+
+      <template #add>
+        <AgButton v-if="data?.can_add" :href="data.add_url" icon="plus" size="sm">{{ __('Add payment method') }}</AgButton>
+      </template>
+
+      <template #list>
+        <AgEmptyState v-if="data && data.methods.length === 0" icon="credit-card" :title="__('No saved methods found.')" />
+        <div v-else-if="data" class="ag:flex ag:flex-col ag:gap-3">
+          <div v-for="method in data.methods" :key="method.id" class="ag:flex ag:flex-col ag:gap-2">
+            <AgPaymentMethodCard :method="method">
+              <template #actions>
+                <ItemNodes :payload="method.ui?.actions" @reload="reload" />
+                <AgButton v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default') }}</AgButton>
+                <!-- Why the card can't be deleted, when it can't. -->
+                <AgTooltip :text="method.can_delete === false ? (method.delete_warning ?? '') : ''">
+                  <AgButton
+                    variant="ghost"
+                    size="sm"
+                    icon="trash"
+                    :disabled="busy === method.id || method.can_delete === false"
+                    data-ag-action="payment-method-delete"
+                    @click="removing = method"
+                  >
+                    {{ __('Delete') }}
+                  </AgButton>
+                </AgTooltip>
+              </template>
+            </AgPaymentMethodCard>
+            <p v-if="method.subscriptions" class="ag:px-1 ag:text-xs ag:text-muted" data-ag-widget="payment-method-subscriptions">
+              {{ sprintf(_n('Renews %d subscription automatically.', 'Renews %d subscriptions automatically.', method.subscriptions), method.subscriptions) }}
+            </p>
+            <AgNotice v-if="method.can_delete === false && method.delete_warning" tone="warning">{{ method.delete_warning }}</AgNotice>
+          </div>
         </div>
-      </div>
-    </ViewState>
+      </template>
+    </ViewSections>
 
     <AgConfirmDialog
       :open="removing !== null"
