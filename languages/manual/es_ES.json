@@ -1430,5 +1430,13 @@
 	"Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.": "Elige qué bloques muestra el panel inicial y su ancho; arrástralos (o usa las flechas) para cambiar el orden. Los anchos se aplican en pantallas grandes; los móviles muestran un bloque por fila.",
 	"privacy policy": "política de privacidad",
 	"terms and conditions": "términos y condiciones",
-	"Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.": "Tamaño recomendado: 960 × 1080 px (JPG, PNG o WebP). La imagen se recorta para llenar el panel."
+	"Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.": "Tamaño recomendado: 960 × 1080 px (JPG, PNG o WebP). La imagen se recorta para llenar el panel.",
+	"Checking for updates…": "Buscando actualizaciones…",
+	"Update to version %s": "Actualizar a la versión %s",
+	"A new version of Account Genius is available.": "Hay una nueva versión de Account Genius disponible.",
+	"Account Genius %s is available, but installing it needs an active license.": "Account Genius %s está disponible, pero instalarlo requiere una licencia activa.",
+	"A new version of Account Genius is available, but installing it needs an active license.": "Hay una nueva versión de Account Genius disponible, pero instalarla requiere una licencia activa.",
+	"Account Genius is already on the latest version.": "Account Genius ya está en la versión más reciente.",
+	"No update was found: Account Genius updates need an active license.": "No se encontró ninguna actualización: las actualizaciones de Account Genius requieren una licencia activa.",
+	"Could not check for updates right now. Please try again in a moment.": "No se pudieron buscar actualizaciones ahora. Inténtalo de nuevo en unos instantes."
 }

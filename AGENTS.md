@@ -71,6 +71,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
   src/Admin/               Menu (top-level menu: Settings, Tools, License), Assets, Views/App_View (mount point)
+                           Plugin_Row ("Check for updates" link in the plugins list)
   src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Preview,
                            Preview_Data, Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
@@ -78,6 +79,7 @@ tests/                     PHP harnesses run inside the dev site (run.php + *-te
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
+  src/plugin-row/          Plugins list entry (no Vue): update-check.ts, in-place "Check for updates"
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
   src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/,
@@ -114,6 +116,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   is not registered and the license screen says licensing is unavailable. SDK `^1.4`: activation
   failures carry the SDK's diagnosis (`ApiException::user_message()`: blocked HTTP, site clock, CA
   certificates, timeout) to the license screen.
+  The plugin row meta carries "Check for updates" (`Admin\Plugin_Row`, same format as Parcelas
+  Customizadas Pro): without JavaScript it is a nonced admin-post handler that redirects back with
+  `?account-genius-update-check=<result>` and a notice; with JavaScript the `plugin-row` entry posts to
+  `/admin/updates/check` and shows its `outcome` below the row as core's update row (an installable
+  update keeps core's `update-link`, so updates.js updates in place). Both read
+  `License::check_updates()` and `Plugin_Row::outcome()`.
 - **Appearance**: `Appearance\Token_Schema` (global tokens) and `Component_Schema` (per-component
   properties, `--ag-<component>-<property>`, defaulting to `{global.token}` references) are the source
   of truth; `Css_Compiler` emits every variable on `#ag-customer` (light, `[data-ag-theme=dark]`,

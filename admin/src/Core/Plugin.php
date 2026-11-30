@@ -8,6 +8,7 @@ use MeuMouse\Account_Genius\Account\Tab_Endpoints;
 use MeuMouse\Account_Genius\Account\Tab_Repository;
 use MeuMouse\Account_Genius\Admin\Assets as Admin_Assets;
 use MeuMouse\Account_Genius\Admin\Menu;
+use MeuMouse\Account_Genius\Admin\Plugin_Row;
 use MeuMouse\Account_Genius\Appearance\Appearance_Service;
 use MeuMouse\Account_Genius\Appearance\Component_Schema;
 use MeuMouse\Account_Genius\Appearance\Css_Compiler;
@@ -308,6 +309,7 @@ final class Plugin {
 		if ( is_admin() ) {
 			( new Menu() )->register_hooks();
 			( new Admin_Assets( $c->get( 'vite' ) ) )->register_hooks();
+			( new Plugin_Row( $c->get( 'license' ), $c->get( 'vite' ) ) )->register_hooks();
 		}
 	}
 

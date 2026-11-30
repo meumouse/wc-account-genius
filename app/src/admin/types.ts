@@ -207,6 +207,15 @@ export interface UpdateCheck {
   package_available: boolean;
   update_url: string | null;
   notice: LicenseNotice | null;
+  /** What the plugin row link shows below the row (Admin\Plugin_Row::outcome()). */
+  outcome?: UpdateCheckOutcome;
+}
+
+export interface UpdateCheckOutcome {
+  result: 'available' | 'current' | 'unlicensed' | 'error';
+  type: 'info' | 'warning' | 'error';
+  message: string;
+  action: { url: string; label: string; update: boolean } | null;
 }
 
 export interface StatusRow {
