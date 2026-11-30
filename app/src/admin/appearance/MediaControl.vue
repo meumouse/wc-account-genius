@@ -5,11 +5,12 @@ import { __ } from '@/shared/i18n';
 
 /**
  * An image from the media library, stored as its attachment id (0: none). The media modal also
- * uploads new images. `large` shows a photo-sized preview (the sign-in image) instead of a logo slot.
+ * uploads new images. `large` shows a photo-sized preview (the sign-in image, 8:9 like its recommended
+ * 960 × 1080 px) instead of a logo slot; `hint` (recommended size, formats) shows below the buttons.
  */
 const model = defineModel<number>({ default: 0 });
 
-withDefaults(defineProps<{ large?: boolean }>(), { large: false });
+withDefaults(defineProps<{ large?: boolean; hint?: string }>(), { large: false, hint: '' });
 
 interface MediaAttachment {
   id: number;
@@ -87,15 +88,12 @@ watch(model, refresh);
     <div
       v-if="large"
       :class="[
-        'ag:relative ag:flex ag:aspect-[4/3] ag:w-full ag:max-w-xs ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-lg ag:bg-shell-50 ag:text-slate-500',
+        'ag:relative ag:flex ag:aspect-[8/9] ag:w-full ag:max-w-60 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-lg ag:bg-shell-50 ag:text-slate-500',
         url ? 'ag:border ag:border-slate-200' : 'ag:border ag:border-dashed ag:border-slate-300',
       ]"
     >
       <img v-if="url" :src="url" alt="" class="ag:absolute ag:inset-0 ag:size-full ag:object-cover" />
-      <span v-else class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:px-4 ag:text-center ag:text-sm">
-        <span class="ag:font-semibold">{{ __('No image') }}</span>
-        <span class="ag:text-xs">{{ __('Upload a JPG, PNG or WebP photo, at least 1200px tall.') }}</span>
-      </span>
+      <span v-else class="ag:px-4 ag:text-center ag:text-sm ag:font-semibold">{{ __('No image') }}</span>
     </div>
     <div v-else class="ag:flex ag:h-12 ag:w-20 ag:shrink-0 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
       <img v-if="url" :src="url" alt="" class="ag:max-h-full ag:max-w-full ag:object-contain" />
@@ -104,5 +102,6 @@ watch(model, refresh);
       <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : large ? __('Choose or upload') : __('Choose') }}</AgButton>
       <AgButton v-if="model" size="sm" variant="ghost" @click="model = 0">{{ __('Remove') }}</AgButton>
     </div>
+    <p v-if="hint" class="ag:text-xs ag:text-slate-500">{{ hint }}</p>
   </div>
 </template>

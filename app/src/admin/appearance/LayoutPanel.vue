@@ -75,7 +75,12 @@ function setText(option: LayoutOption, value: string): void {
               :aria-label="option.label"
               @change="setText(option, ($event.target as HTMLInputElement).value)"
             />
-            <MediaControl v-else-if="option.type === 'media'" :model-value="Number(store.values.layout[option.key] ?? 0)" @update:model-value="store.setLayout(option.key, $event)" />
+            <MediaControl
+              v-else-if="option.type === 'media'"
+              :model-value="Number(store.values.layout[option.key] ?? 0)"
+              :hint="option.key === 'auth_image' ? __('Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.') : ''"
+              @update:model-value="store.setLayout(option.key, $event)"
+            />
             <p v-if="errors[option.key]" class="ag:text-xs ag:text-danger" role="alert">{{ errors[option.key] }}</p>
           </template>
         </div>

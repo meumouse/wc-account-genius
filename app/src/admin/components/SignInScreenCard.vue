@@ -91,7 +91,7 @@ useScreenForm({ dirty, save, discard: () => (draft.value = JSON.parse(saved.valu
       </FieldRow>
       <template v-if="split">
         <FieldRow :label="__('Image')" :description="__('Fills the side panel next to the form on large screens. Without an image the panel shows your store name over a pattern.')">
-          <MediaControl v-model="draft.auth_image" large />
+          <MediaControl v-model="draft.auth_image" large :hint="__('Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.')" />
         </FieldRow>
         <FieldRow :label="__('Title')" :description="__('Over the image or the pattern. Empty: the store name (no text over an image).')">
           <AgInput v-model="draft.auth_title" />

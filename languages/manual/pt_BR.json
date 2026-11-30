@@ -1420,7 +1420,6 @@
 	"Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s.": "Seus dados pessoais serão usados para apoiar sua experiência neste site, gerenciar o acesso à sua conta e para outros fins descritos em nossa %s.",
 	"Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our %s.": "Seus dados pessoais serão usados para processar seu pedido, apoiar sua experiência neste site e para outros fins descritos em nossa %s.",
 	"No image": "Nenhuma imagem",
-	"Upload a JPG, PNG or WebP photo, at least 1200px tall.": "Envie uma foto JPG, PNG ou WebP com pelo menos 1200px de altura.",
 	"Choose or upload": "Escolher ou enviar",
 	"What guests see on My Account: sign in, registration and password recovery.": "O que os visitantes veem em Minha conta: login, cadastro e recuperação de senha.",
 	"In Classic mode the sign-in form sits in a card inside your theme. The layout and the image below apply in Canvas mode.": "No modo Classic o formulário de login fica em um cartão dentro do seu tema. O layout e a imagem abaixo valem no modo Canvas.",
@@ -1429,5 +1428,6 @@
 	"Over the image or the pattern. Empty: the store name (no text over an image).": "Sobre a imagem ou o padrão. Vazio: o nome da loja (nenhum texto sobre uma imagem).",
 	"Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.": "Escolha quais blocos o painel inicial mostra e a largura de cada um; arraste-os (ou use as setas) para mudar a ordem. As larguras valem em telas grandes; celulares mostram um bloco por linha.",
 	"privacy policy": "política de privacidade",
-	"terms and conditions": "termos e condições"
+	"terms and conditions": "termos e condições",
+	"Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.": "Tamanho recomendado: 960 × 1080 px (JPG, PNG ou WebP). A imagem é recortada para preencher o painel."
 }

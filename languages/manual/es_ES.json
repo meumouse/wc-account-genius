@@ -1420,7 +1420,6 @@
 	"Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s.": "Tus datos personales se utilizarán para respaldar tu experiencia en este sitio web, gestionar el acceso a tu cuenta y otros propósitos descritos en nuestra %s.",
 	"Your personal data will be used to process your order, support your experience throughout this website, and for other purposes described in our %s.": "Tus datos personales se utilizarán para procesar tu pedido, respaldar tu experiencia en este sitio web y otros propósitos descritos en nuestra %s.",
 	"No image": "Sin imagen",
-	"Upload a JPG, PNG or WebP photo, at least 1200px tall.": "Sube una foto JPG, PNG o WebP de al menos 1200px de alto.",
 	"Choose or upload": "Elegir o subir",
 	"What guests see on My Account: sign in, registration and password recovery.": "Lo que ven los invitados en Mi cuenta: acceso, registro y recuperación de la contraseña.",
 	"In Classic mode the sign-in form sits in a card inside your theme. The layout and the image below apply in Canvas mode.": "En el modo Classic el formulario de acceso está en una tarjeta dentro de tu tema. El diseño y la imagen de abajo se aplican en el modo Canvas.",
@@ -1429,5 +1428,6 @@
 	"Over the image or the pattern. Empty: the store name (no text over an image).": "Sobre la imagen o el patrón. Vacío: el nombre de la tienda (ningún texto sobre una imagen).",
 	"Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.": "Elige qué bloques muestra el panel inicial y su ancho; arrástralos (o usa las flechas) para cambiar el orden. Los anchos se aplican en pantallas grandes; los móviles muestran un bloque por fila.",
 	"privacy policy": "política de privacidad",
-	"terms and conditions": "términos y condiciones"
+	"terms and conditions": "términos y condiciones",
+	"Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.": "Tamaño recomendado: 960 × 1080 px (JPG, PNG o WebP). La imagen se recorta para llenar el panel."
 }
