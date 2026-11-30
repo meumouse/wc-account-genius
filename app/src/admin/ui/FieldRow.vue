@@ -49,7 +49,7 @@ provide(fieldKey, {
       <p v-if="description" :id="descriptionId" class="ag:mt-1 ag:max-w-xl ag:text-[13px] ag:leading-5 ag:text-slate-500">{{ description }}</p>
     </div>
 
-    <div class="ag:flex ag:min-w-0 ag:max-w-xl ag:flex-col ag:gap-1.5" :class="stacked ? 'ag:max-w-none' : ''">
+    <div class="ag:flex ag:min-w-0 ag:flex-col ag:gap-1.5" :class="stacked ? '' : 'ag:max-w-xl'">
       <slot :id="id" />
       <p v-if="error" :id="errorId" class="ag:text-xs ag:text-danger" role="alert">{{ error }}</p>
     </div>

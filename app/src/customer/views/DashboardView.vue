@@ -16,6 +16,7 @@ import AgSegmented from '@/shared/ui/AgSegmented.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import { TONE_COLORS } from '@/shared/charts/scale';
 import ViewSections from '../components/ViewSections.vue';
+import ReviewRequestBanner from '../components/ReviewRequestBanner.vue';
 import WhatsappVerifyBanner from '../components/WhatsappVerifyBanner.vue';
 import { sectionTitle } from '../components/viewSections';
 import { isPreview } from '../preview';
@@ -178,6 +179,7 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
     <template #layout="{ area, has }">
       <div class="ag:grid ag:grid-cols-1 ag:gap-6 ag:@2xl:grid-cols-6 ag:@4xl:grid-cols-12" data-ag-view="dashboard">
         <WhatsappVerifyBanner class="ag:col-span-full" />
+        <ReviewRequestBanner class="ag:col-span-full" />
         <div v-if="has('before')" class="ag:col-span-full ag:flex ag:flex-col ag:gap-6"><component :is="area('before')" /></div>
         <template v-for="widget in widgets" :key="widget">
           <AgCard v-if="widget === 'welcome'" :class="span(widget)" data-ag-widget="welcome">

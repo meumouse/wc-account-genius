@@ -2,7 +2,7 @@ import { createApiClient } from '@/shared/api/client';
 import { __ } from '@/shared/i18n';
 import { isPreview, previewTransport } from './preview';
 import type { WhatsappState } from './types';
-import type { AccountDetails, AccountSession, NotificationItem, TabContent, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, Subscription, SubscriptionSummary, WhatsappCodeSent } from './types';
+import type { AccountDetails, AccountSession, NotificationItem, TabContent, Address, AddressOverview, BootPayload, DashboardData, Download, Order, OrderSummary, PaymentMethods, ReviewsData, Subscription, SubscriptionSummary, WhatsappCodeSent } from './types';
 
 const config = window.accountGeniusCustomer;
 
@@ -62,6 +62,11 @@ export const customerApi = {
   subscriptions: () => client.request<SubscriptionSummary[]>('GET', 'customer/subscriptions'),
   subscription: (id: number) => client.request<Subscription>('GET', `customer/subscriptions/${id}`),
   subscriptionAutoRenew: (id: number, enabled: boolean) => client.request<Subscription>('POST', `customer/subscriptions/${id}/auto-renew`, { enabled }),
+
+  /** Reviews module. */
+  reviews: () => client.request<ReviewsData>('GET', 'customer/reviews'),
+  createReview: (productId: number, rating: number, content: string) => client.request<ReviewsData>('POST', 'customer/reviews', { product_id: productId, rating, content }),
+  skipReview: (productId: number) => client.request<ReviewsData>('POST', 'customer/reviews/skip', { product_id: productId }),
 
   tabContent: (id: string) => client.request<TabContent>('GET', `customer/tabs/${id}`),
 

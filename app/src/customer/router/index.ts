@@ -41,6 +41,11 @@ export function createCustomerRouter(baseUrl: string, boot: BootPayload, preview
       );
     }
 
+    // Review requests (Reviews module).
+    if ('reviews' in boot.modules) {
+      routes.push({ path: `/${slug('reviews')}/`, name: 'reviews', component: () => import('../views/ReviewsView.vue'), meta: { nav: 'reviews' } });
+    }
+
     // Screens add-ons describe in PHP (Ui\Screens): one generic view, the nodes come from the API.
     for (const screen of boot.ui?.screens ?? []) {
       routes.push({

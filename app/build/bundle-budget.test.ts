@@ -49,6 +49,14 @@ describe('bundle budget', () => {
     expect(initialSize(manifest, entry as string, (file) => readFileSync(resolve(dist, file)))).toBeLessThan(BUDGET_KB);
   });
 
+  it.skipIf(!existsSync(manifestPath))('keeps the site menu widget (every page of the store) under 4 KB of gzipped JavaScript', () => {
+    const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Record<string, Chunk>;
+    const entry = Object.keys(manifest).find((key) => manifest[key].isEntry && key.includes('site-menu'));
+
+    expect(entry).toBeDefined();
+    expect(initialSize(manifest, entry as string, (file) => readFileSync(resolve(dist, file)))).toBeLessThan(4);
+  });
+
   it.skipIf(!existsSync(manifestPath))('keeps the plugins list link (no Vue, no shared chunk) under 2 KB of gzipped JavaScript', () => {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as Record<string, Chunk>;
     const entry = Object.keys(manifest).find((key) => manifest[key].isEntry && key.includes('plugin-row'));

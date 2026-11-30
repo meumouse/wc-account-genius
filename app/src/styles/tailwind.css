@@ -89,10 +89,11 @@
 
 /*
  * Scoped reset (replaces preflight). Unlayered and scoped by id, so it beats theme selectors such as
- * `.woocommerce button.button`; the important utilities still beat it. Content we don't render
+ * `.woocommerce button.button`; the important utilities still beat it. `.ag-site-menu` (the account
+ * menu widget in the site header) counts as an id too: `:is()` takes its most specific selector. Content we don't render
  * (shortcodes, third-party endpoints) goes inside `.ag-raw` and keeps the theme styles.
  */
-:is(#ag-admin, #ag-customer) :where(*, ::before, ::after):not(:where(.ag-raw, .ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(*, ::before, ::after):not(:where(.ag-raw, .ag-raw *)) {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -100,7 +101,7 @@
   border-color: var(--ag-color-border);
 }
 
-:is(#ag-admin, #ag-customer) :where(button, input, select, textarea):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(button, input, select, textarea):not(:where(.ag-raw *)) {
   font: inherit;
   color: inherit;
   letter-spacing: inherit;
@@ -113,17 +114,17 @@
   appearance: none;
 }
 
-:is(#ag-admin, #ag-customer) :where(button, [role="button"]):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(button, [role="button"]):not(:where(.ag-raw *)) {
   cursor: pointer;
 }
 
-:is(#ag-admin, #ag-customer) :where(a):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(a):not(:where(.ag-raw *)) {
   color: inherit;
   text-decoration: inherit;
   box-shadow: none;
 }
 
-:is(#ag-admin, #ag-customer) :where(h1, h2, h3, h4, h5, h6):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(h1, h2, h3, h4, h5, h6):not(:where(.ag-raw *)) {
   font-size: inherit;
   font-weight: inherit;
   line-height: inherit;
@@ -132,16 +133,16 @@
   letter-spacing: inherit;
 }
 
-:is(#ag-admin, #ag-customer) :where(ol, ul, menu):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(ol, ul, menu):not(:where(.ag-raw *)) {
   list-style: none;
 }
 
-:is(#ag-admin, #ag-customer) :where(img, svg, video):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(img, svg, video):not(:where(.ag-raw *)) {
   display: block;
   max-width: 100%;
 }
 
-:is(#ag-admin, #ag-customer) :where(table):not(:where(.ag-raw *)) {
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(table):not(:where(.ag-raw *)) {
   border-collapse: collapse;
   width: auto;
 }
@@ -149,7 +150,7 @@
 /* Reduced motion: drawers, dialogs, the sidebar and charts appear without animating (loading
    indicators keep spinning: they are feedback, not decoration). */
 @media (prefers-reduced-motion: reduce) {
-  :is(#ag-admin, #ag-customer) :where(*, ::before, ::after):not([class*="animate-ag-spin"], [class*="animate-ag-pulse"]) {
+  :is(#ag-admin, #ag-customer, .ag-site-menu) :where(*, ::before, ::after):not([class*="animate-ag-spin"], [class*="animate-ag-pulse"]) {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;

@@ -50,15 +50,16 @@ use MeuMouse\Account_Genius\Payments\Method_Types as Payment_Method_Types;
 use MeuMouse\Account_Genius\Rest\Route_Registry;
 use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
 use MeuMouse\Account_Genius\Settings\Schema_Registry;
+use MeuMouse\Account_Genius\Site_Menu\Account_Menu as Site_Menu;
 use MeuMouse\Account_Genius\Tools\Tools_Service;
 use MeuMouse\Account_Genius\Ui\Catalog as Ui_Catalog;
 use MeuMouse\Account_Genius\Ui\Sanitizer as Ui_Sanitizer;
-
-use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
-defined( 'ABSPATH' ) || exit;
 use MeuMouse\Account_Genius\Ui\Screens as Ui_Screens;
 use MeuMouse\Account_Genius\Ui\Section_Types as Ui_Section_Types;
+use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
 use MeuMouse\Account_Genius\Ui\Widgets as Ui_Widgets;
+
+defined( 'ABSPATH' ) || exit;
 
 /**
  * Plugin kernel: defines constants, builds the service container and wires the core services.
@@ -204,30 +205,30 @@ final class Plugin {
 		$c->set( 'endpoints', fn( Container $c ) => new Endpoints( $c->get( 'tabs' ) ) );
 		$c->set( 'navigation.counts', fn() => new Navigation_Counts() );
 		$c->set( 'customer.orders', fn() => new Orders_Service() );
-		$c->set( 'customer.downloads', fn() => new Downloads_Service() );
 		$c->set( 'customer.statuses', fn( Container $c ) => new Order_Statuses( $c->get( 'settings' ) ) );
+		$c->set( 'customer.downloads', fn() => new Downloads_Service() );
 		$c->set( 'customer.addresses', fn() => new Address_Service() );
 		$c->set( 'customer.account', fn() => new Account_Service() );
 		$c->set( 'customer.security', fn() => new Security_Service() );
 		$c->set( 'customer.notifications', fn( Container $c ) => new Notifications_Service( $c->get( 'settings' ) ) );
 		$c->set( 'customer.payment_methods', fn() => new Payment_Methods_Service() );
-		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
 		$c->set( 'payments.types', fn() => new Payment_Method_Types() );
+		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
 		$c->set( 'auth', fn() => new Auth_Service() );
-		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
 		$c->set( 'auth.providers', fn() => new Auth_Providers() );
+		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
 		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
 		$c->set( 'icons.custom', fn() => new Custom_Icon_Repository( new Svg_Sanitizer() ) );
 		$c->set( 'icons.resolver', fn( Container $c ) => new Icon_Resolver( $c->get( 'icons.catalog' ), $c->get( 'icons.custom' ) ) );
 		$c->set( 'ui.catalog', fn() => new Ui_Catalog() );
 		$c->set( 'ui.sanitizer', fn( Container $c ) => new Ui_Sanitizer( $c->get( 'ui.catalog' ), $c->get( 'logger' ) ) );
 		$c->set( 'ui.views', fn( Container $c ) => new Ui_Views( $c->get( 'ui.sanitizer' ), $c->get( 'icons.resolver' ), $c->get( 'logger' ) ) );
-		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
-		$c->set( 'appearance.components', fn() => new Component_Schema() );
 		$c->set( 'ui.screens', fn() => new Ui_Screens() );
 		$c->set( 'ui.widgets', fn() => new Ui_Widgets() );
 		$c->set( 'ui.section_types', fn() => new Ui_Section_Types() );
 		$c->set( 'appearance.repository', fn() => new Appearance_Repository() );
+		$c->set( 'appearance.tokens', fn() => new Token_Schema() );
+		$c->set( 'appearance.components', fn() => new Component_Schema() );
 		$c->set( 'appearance.presets', fn() => new Preset_Registry() );
 		$c->set( 'appearance.history', fn( Container $c ) => new Appearance_History( $c->get( 'appearance.repository' ) ) );
 		$c->set( 'appearance', fn( Container $c ) => new Appearance_Service(
@@ -248,6 +249,7 @@ final class Plugin {
 		$c->set( 'frontend.mode', fn( Container $c ) => new Render_Mode( $c->get( 'settings' ) ) );
 		$c->set( 'frontend.assets', fn( Container $c ) => new Frontend_Assets( $c->get( 'vite' ), $c->get( 'frontend.mode' ) ) );
 		$c->set( 'frontend.renderer', fn( Container $c ) => new Renderer( $c->get( 'frontend.mode' ) ) );
+		$c->set( 'site_menu', fn( Container $c ) => new Site_Menu( $c ) );
 		$c->set( 'preview.data', fn( Container $c ) => new Preview_Data( $c->get( 'customer.addresses' ), $c->get( 'settings' ) ) );
 	}
 
@@ -282,20 +284,19 @@ final class Plugin {
 		$c->get( 'rest' )->register_hooks();
 		$c->get( 'customer.dashboard' )->register_hooks();
 		$c->get( 'customer.notifications' )->register_hooks();
-		Phone::register_hooks();
-		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 		$c->get( 'customer.statuses' )->register_hooks();
 		$c->get( 'payments.types' )->register_hooks();
-		$c->get( 'customer.statuses' )->register_hooks();
+		Phone::register_hooks();
+		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 
-		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
-
-		// Every saved appearance becomes a version the editor can restore.
 		// Screens and dashboard widgets add-ons describe in PHP (Ui\Screens, Ui\Widgets).
 		$c->get( 'ui.screens' )->register_hooks();
 		$c->get( 'ui.widgets' )->register_hooks();
 
+		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );
+
+		// Every saved appearance becomes a version the editor can restore.
 		add_action( 'Account_Genius/Appearance/Saved', fn( $appearance ) => $c->get( 'appearance.history' )->record( (array) $appearance ) );
 
 		// The Boxicons catalog may change with an update: resolved icons are cached from it.
@@ -311,6 +312,7 @@ final class Plugin {
 			$c->get( 'frontend.assets' )->register_hooks();
 			( new Preview() )->register_hooks();
 			( new Block() )->register_hooks();
+			$c->get( 'site_menu' )->register_hooks();
 			( new Cache() )->register_hooks();
 			( new Theme_Compatibility( $c->get( 'frontend.mode' ) ) )->register_hooks();
 		}, 20 );

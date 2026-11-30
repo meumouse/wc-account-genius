@@ -8,7 +8,7 @@ import PageHeader from './ui/PageHeader.vue';
 import SectionTabs from './ui/SectionTabs.vue';
 import SettingsActionBar from './ui/SettingsActionBar.vue';
 import SettingsPanel from './ui/SettingsPanel.vue';
-import ToastStack from './ui/ToastStack.vue';
+import AgToastStack from '@/shared/ui/AgToastStack.vue';
 import { useFullscreen, useFullscreenLayer } from './composables/useFullscreen';
 import { provideSettingsScreen } from './composables/useSettingsScreen';
 import { __ } from '@/shared/i18n';
@@ -107,5 +107,5 @@ onMounted(() => store.load());
     </div>
   </div>
   <div data-ag-portal />
-  <ToastStack />
+  <AgToastStack :title="__('Account Genius')" />
 </template>

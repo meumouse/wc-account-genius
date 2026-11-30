@@ -1,8 +1,13 @@
 # Extending Account Genius
 
 Account Genius is API-first: PHP owns the data and the REST routes, the Vue panels render them.
-Add-ons extend both sides without a build step. A complete working add-on is in
-[`examples/account-genius-loyalty`](../examples/account-genius-loyalty/README.md).
+Add-ons extend both sides without a build step. Working add-ons, written only in PHP, are in
+`examples/`: [`account-genius-loyalty`](../examples/account-genius-loyalty/README.md) (screen, form,
+dashboard widget, order list column and regions), [`account-genius-shipping-status`](../examples/account-genius-shipping-status/README.md)
+(order statuses as progress steps, a list tab, an order action through the API) and
+[`account-genius-social-login`](../examples/account-genius-social-login/README.md) (a sign-in provider,
+"Connected accounts", a login challenge). Add-ons written in TypeScript can copy the types of the
+JavaScript API and of the shapes PHP sends from [`examples/types/account-genius.d.ts`](../examples/types/account-genius.d.ts).
 
 ## Adding a screen to the customer panel
 
@@ -381,11 +386,12 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Notifications/Customer_Note` | `$notification`, `$order` | Notification of a note the store sent; `$order` may be another order type (a subscription). |
 | `Account_Genius/Search/Results` | `$results`, `$term`, `$user_id` | Groups of the panel search (add yours). |
 | `Account_Genius/Subscriptions/Detail` | `$detail`, `$subscription` | Detail of GET /customer/subscriptions/{id}. |
+| `Account_Genius/Reviews/Pending` | `$pending`, `$user_id` | Products a customer is asked to review (Reviews module): `product_id`, `name`, `image`, `url`, `order` (`id`, `number`), `date`. |
 | `Account_Genius/Subscriptions/Confirmations` | `$confirmations` | Confirmation asked before a subscription action: action id => message (`cancel`, `suspend`; empty skips it). |
 | `Account_Genius/Orders/Invoices` | `$invoices`, `$order` | Invoices of an order, shown in an "Invoice" card: `id` and `title` (required), `description`, `date` (WC_DateTime, DateTimeInterface, timestamp or UTC string), `reference` (`label`, `value`: copyable, e.g. an NF-e access key) and `documents` (label, url). Bling ERP fills it with the authorized NF-e and NFS-e. |
 | `Account_Genius/Tabs/Localize` | `$tab` | A tab before it reaches customers (translations). |
 | `Account_Genius/Tabs/Content` | `$html`, `$tab` | Rendered HTML of a content tab. |
-| `Account_Genius/Tabs/Module_Endpoints` | `$endpoints` | Endpoints an active module brings to the navigation: menu key => `label`, `icon` (Boxicons name), `module`, `slug_option` (WooCommerce option of the URL slug). Each gets a tab before "Log out", edited like the WooCommerce tabs (URL slug included) and added again if removed. The Subscriptions module adds `subscriptions`. |
+| `Account_Genius/Tabs/Module_Endpoints` | `$endpoints` | Endpoints an active module brings to the navigation: menu key => `label`, `icon` (Boxicons name), `module`, `slug_option` (WooCommerce option of the URL slug), `count` (counter source the new tab starts with). Each gets a tab before "Log out", edited like the WooCommerce tabs (URL slug included) and added again if removed. The Subscriptions module adds `subscriptions`, the Reviews module `reviews`. |
 | `Account_Genius/Appearance/Tokens` | `$tokens` | Global design tokens. |
 | `Account_Genius/Appearance/Components` | `$components` | Styleable components: `label`, `targets`, `properties` (`--ag-<id>-<key>`). |
 | `Account_Genius/Appearance/Layout` | `$options` | Layout options (e.g. dashboard widgets). |
@@ -411,6 +417,8 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Google_Login/Endpoints` | `$endpoints` | Google's OAuth endpoints (`authorize`, `token`), e.g. for tests. |
 | `Account_Genius/Auth/Login_Challenge` | `$error`, `$user` | Ask for a second step once the password matched in the panel's sign-in: return a `WP_Error` (its `challenge` data: nodes shown under the message). |
 | `Account_Genius/Google_Login/Redirect_Uri` | `$uri` | Redirect URI sent to Google (default: the `/auth/google/callback` route); it must match the one registered in Google Cloud. |
+| `Account_Genius/Site_Menu/Items` | `$items`, `$user` | Items of the site account menu (shortcode `[account_genius_menu]`, Elementor widget) for a customer: `id`, `label`, `url`, `new_tab`, `icon` (icon reference), `count` (counter source), `danger`. |
+| `Account_Genius/Site_Menu/View` | `$view`, `$user` | Data of the site account menu template before it renders: `id`, `atts`, `user`, `items`, `icons`, `account_url`, `register`. `$user` is null for visitors. |
 
 ### Actions
 
@@ -435,6 +443,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Card_Vault/Card_Added` | `$card`, `$user_id` | A card was saved in a vault (metadata only: brand, last digits, expiry, nickname). |
 | `Account_Genius/Card_Vault/Unlock_Failed` | `$user_id`, `$failures` | A wrong vault password was typed (`$failures` in the last 24 hours). |
 | `Account_Genius/Card_Vault/Reset` | `$user_id` | A customer reset their card vault (every card deleted). |
+| `Account_Genius/Reviews/Created` | `$comment_id`, `$user_id`, `$product` | A customer reviewed a product from the panel (a WooCommerce product review, maybe held for moderation). |
 | `Account_Genius/Subscriptions/Auto_Renew_Changed` | `$subscription`, `$enabled`, `$user_id` | Automatic renewal of a subscription was turned on or off from the panel. |
 | `Account_Genius/Frontend/Enqueue_Scripts` | `$handle` | Customer panel enqueued: enqueue add-on scripts. |
 | `Account_Genius/Admin/Enqueue_Scripts` | `$handle` | Admin panel enqueued. |

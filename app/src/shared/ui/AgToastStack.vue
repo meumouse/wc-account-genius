@@ -7,8 +7,11 @@ import { useToasts, type ToastPosition, type ToastStyle } from '@/shared/composa
 import { __ } from '@/shared/i18n';
 
 /**
- * Toasts of the customer panel, styled by the `toast` component tokens (`--ag-toast-*`) and placed
- * by the layout (`toast_position`, `toast_style`). Reads the shared queue (`useToasts()`).
+ * Toasts of both panels (the MeuMouse toast of the settings screens: colored header with the icon,
+ * the title and the close button, the message below and a bar counting down to the auto close).
+ * Styled by the `toast` component tokens (`--ag-toast-*`: the merchant's appearance on the customer
+ * panel, `Appearance\Admin_Theme` on the admin) and, on the customer panel, placed by the layout
+ * (`toast_position`, `toast_style`). Reads the shared queue (`useToasts()`).
  */
 const props = withDefaults(
   defineProps<{
@@ -16,8 +19,10 @@ const props = withDefaults(
     variant?: ToastStyle;
     /** Bottom positions clear the phone bottom bar. */
     raised?: boolean;
+    /** Header title of the toasts that bring none; the tone name when empty. */
+    title?: string;
   }>(),
-  { position: 'top-right', variant: 'header', raised: false },
+  { position: 'top-right', variant: 'header', raised: false, title: '' },
 );
 
 const { toasts, dismiss } = useToasts();
@@ -40,11 +45,11 @@ const placement = computed(() => {
 
 const fromTop = computed(() => props.position.startsWith('top'));
 
-const tones: Record<NoticeTone, { icon: string; title: string; fill: string; text: string; border: string }> = {
-  success: { icon: 'check-circle', title: __('Success'), fill: 'ag:bg-(--ag-toast-success)', text: 'ag:text-(--ag-toast-success)', border: 'ag:border-l-(--ag-toast-success)' },
-  error: { icon: 'alert-circle', title: __('Error'), fill: 'ag:bg-(--ag-toast-error)', text: 'ag:text-(--ag-toast-error)', border: 'ag:border-l-(--ag-toast-error)' },
-  info: { icon: 'info-circle', title: __('Information'), fill: 'ag:bg-(--ag-toast-info)', text: 'ag:text-(--ag-toast-info)', border: 'ag:border-l-(--ag-toast-info)' },
-  warning: { icon: 'alert-triangle', title: __('Warning'), fill: 'ag:bg-(--ag-toast-warning)', text: 'ag:text-(--ag-toast-warning)', border: 'ag:border-l-(--ag-toast-warning)' },
+const tones: Record<NoticeTone, { icon: string; title: string; fill: string; header: string; text: string; border: string }> = {
+  success: { icon: 'check-circle', title: __('Success'), fill: 'ag:bg-(--ag-toast-success)', header: 'ag:text-(--ag-toast-header-text)', text: 'ag:text-(--ag-toast-success)', border: 'ag:border-l-(--ag-toast-success)' },
+  error: { icon: 'alert-circle', title: __('Error'), fill: 'ag:bg-(--ag-toast-error)', header: 'ag:text-(--ag-toast-header-text)', text: 'ag:text-(--ag-toast-error)', border: 'ag:border-l-(--ag-toast-error)' },
+  info: { icon: 'info-circle', title: __('Information'), fill: 'ag:bg-(--ag-toast-info)', header: 'ag:text-(--ag-toast-header-text)', text: 'ag:text-(--ag-toast-info)', border: 'ag:border-l-(--ag-toast-info)' },
+  warning: { icon: 'alert-triangle', title: __('Warning'), fill: 'ag:bg-(--ag-toast-warning)', header: 'ag:text-(--ag-toast-warning-header-text)', text: 'ag:text-(--ag-toast-warning)', border: 'ag:border-l-(--ag-toast-warning)' },
 };
 </script>
 
@@ -77,18 +82,20 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; tex
         :data-ag-variant="toast.tone"
       >
         <template v-if="variant === 'header'">
-          <header
-            :class="[
-              'ag:flex ag:items-center ag:gap-2 ag:py-1.5 ag:pl-4 ag:pr-2 ag:font-semibold ag:text-(--ag-toast-header-text)',
-              'ag:[--ag-button-ghost-text:var(--ag-toast-header-text)] ag:[--ag-button-ghost-hover-bg:color-mix(in_srgb,var(--ag-toast-header-text)_15%,transparent)]',
-              tones[toast.tone].fill,
-            ]"
-          >
+          <header :class="['ag:flex ag:items-center ag:gap-2 ag:px-4 ag:py-2 ag:font-bold', tones[toast.tone].fill, tones[toast.tone].header]">
             <AgIcon :icon="tones[toast.tone].icon" :size="20" />
-            <span class="ag:mr-auto ag:min-w-0 ag:truncate ag:text-sm">{{ toast.title || tones[toast.tone].title }}</span>
-            <AgIconButton icon="x" :label="__('Close')" size="sm" @click="dismiss(toast.id)" />
+            <span class="ag:mr-auto ag:min-w-0 ag:truncate ag:text-sm">{{ toast.title || title || tones[toast.tone].title }}</span>
+            <!-- Plain close button of the MeuMouse toast: the icon alone, brighter on hover and focus. -->
+            <button
+              type="button"
+              class="ag:flex ag:size-6 ag:shrink-0 ag:cursor-pointer ag:items-center ag:justify-center ag:rounded ag:border-0 ag:bg-transparent ag:p-0 ag:text-current ag:opacity-60 ag:transition-opacity ag:hover:opacity-90 ag:focus-visible:opacity-100 ag:focus-visible:outline-2 ag:focus-visible:outline-current"
+              :aria-label="__('Close')"
+              @click="dismiss(toast.id)"
+            >
+              <AgIcon icon="x" :size="18" />
+            </button>
           </header>
-          <div class="ag:px-4 ag:py-3 ag:text-sm ag:leading-6">{{ toast.message }}</div>
+          <div class="ag:px-4 ag:py-4 ag:text-[15px] ag:leading-6">{{ toast.message }}</div>
         </template>
 
         <div v-else class="ag:flex ag:items-start ag:gap-3 ag:py-3 ag:pl-3 ag:pr-2">
@@ -102,7 +109,11 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; tex
 
         <div
           v-if="toast.timeout > 0"
-          :class="['ag:absolute ag:inset-x-0 ag:bottom-0 ag:h-[3px] ag:origin-left ag:animate-ag-toast-progress ag:motion-reduce:animate-none', tones[toast.tone].fill]"
+          :class="[
+            'ag:h-[3px] ag:w-full ag:origin-left ag:animate-ag-toast-progress ag:motion-reduce:animate-none',
+            variant === 'minimal' && 'ag:absolute ag:inset-x-0 ag:bottom-0',
+            tones[toast.tone].fill,
+          ]"
           :style="{ animationDuration: `${toast.timeout}ms` }"
         />
       </article>

@@ -1,0 +1,109 @@
+@import "./tailwind.css";
+
+/* The markup is rendered by PHP (Site_Menu\Views); the script only adds behavior. */
+@source "../../../admin/src/Site_Menu";
+
+/*
+ * Account menu widget of the site header (shortcode [account_genius_menu], Elementor widget). The
+ * button takes the color and font of the theme header around it; the menu reads the panel tokens,
+ * compiled on `.ag-site-menu` by Appearance_Service::scoped_css().
+ */
+.ag-site-menu {
+  line-height: 1.5;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ag-site-menu__panel {
+  font-family: var(--ag-font-panel, inherit);
+  font-size: var(--ag-font-size-base, 15px);
+  font-weight: 400;
+  color: var(--ag-color-text);
+}
+
+.ag-site-menu[data-ag-theme="light"] .ag-site-menu__panel {
+  color-scheme: light;
+}
+
+.ag-site-menu[data-ag-theme="dark"] .ag-site-menu__panel {
+  color-scheme: dark;
+}
+
+.ag-site-menu[data-ag-theme="auto"] .ag-site-menu__panel {
+  color-scheme: light dark;
+}
+
+/*
+ * The menu is a popover (top layer: no theme header clips it or stacks over it), tethered below its
+ * button and flipping at the viewport edges. Browsers without anchor positioning get coordinates
+ * from the script (src/site-menu/menu.ts). The gap is the panel's `ag:my-2` utility: the scoped
+ * reset (id specificity) would beat a margin set here.
+ */
+@supports (position-area: block-end) {
+  .ag-site-menu__panel {
+    inset: auto;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  .ag-site-menu__panel[data-ag-align="start"] {
+    position-area: block-end span-inline-end;
+  }
+}
+
+@supports not (position-area: block-end) {
+  .ag-site-menu__panel {
+    inset: auto;
+  }
+}
+
+/* Phones: a bottom sheet over a dimmed page, like the panel's menus (AgPopover `sheet`). */
+@media (max-width: 639.98px) {
+  .ag-site-menu__panel {
+    position-area: none;
+    inset: auto 0 0 0;
+  }
+
+  .ag-site-menu__panel::backdrop {
+    background: var(--ag-modal-overlay, rgb(15 23 42 / 0.5));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ag-site-menu__panel {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition: opacity 0.15s ease-out, translate 0.15s ease-out, display 0.15s, overlay 0.15s;
+    /* Apart from the shorthand: browsers without it would drop the whole declaration. */
+    transition-behavior: allow-discrete;
+  }
+
+  .ag-site-menu__panel:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.1s;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
+
+  @media (max-width: 639.98px) {
+    .ag-site-menu__panel {
+      opacity: 1;
+      translate: 0 100%;
+      transition-duration: 0.2s;
+    }
+
+    .ag-site-menu__panel:popover-open {
+      translate: 0 0;
+      transition-duration: 0.2s;
+
+      @starting-style {
+        opacity: 1;
+        translate: 0 100%;
+      }
+    }
+  }
+}

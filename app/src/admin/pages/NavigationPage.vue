@@ -7,6 +7,8 @@ import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import AccountMenuCard from '../components/AccountMenuCard.vue';
+import SiteMenuCard from '../components/SiteMenuCard.vue';
 import TabEditor from '../components/TabEditor.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
@@ -207,6 +209,9 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
       </ul>
 
     </SectionCard>
+
+    <AccountMenuCard :tabs="tabs" :loading="loading" class="ag:mt-6" />
+    <SiteMenuCard class="ag:mt-6" />
 
     <TabEditor
       v-model:open="editorOpen"

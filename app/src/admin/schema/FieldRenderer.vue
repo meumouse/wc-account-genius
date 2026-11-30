@@ -12,7 +12,7 @@ const props = withDefaults(defineProps<{ field: FieldDefinition; error?: string;
 const component = computed(() => fieldComponent(props.field.type));
 const groups = ['multiselect', 'repeater', 'object', 'list'];
 /** Wide controls that need the full row below their title. */
-const stacked = ['repeater', 'list'];
+const stacked = ['repeater', 'list', 'object'];
 </script>
 
 <template>
