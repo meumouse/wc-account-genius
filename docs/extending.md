@@ -391,6 +391,8 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Google_Login/Endpoints` | `$endpoints` | Google's OAuth endpoints (`authorize`, `token`), e.g. for tests. |
 | `Account_Genius/Auth/Login_Challenge` | `$error`, `$user` | Ask for a second step once the password matched in the panel's sign-in: return a `WP_Error` (its `challenge` data: nodes shown under the message). |
 | `Account_Genius/Google_Login/Redirect_Uri` | `$uri` | Redirect URI sent to Google (default: the `/auth/google/callback` route); it must match the one registered in Google Cloud. |
+| `Account_Genius/Site_Menu/Items` | `$items`, `$user` | Items of the site account menu (shortcode `[account_genius_menu]`, Elementor widget) for a customer: `id`, `label`, `url`, `new_tab`, `icon` (icon reference), `count` (counter source), `danger`. |
+| `Account_Genius/Site_Menu/View` | `$view`, `$user` | Data of the site account menu template before it renders: `id`, `atts`, `user`, `items`, `icons`, `account_url`, `register`. `$user` is null for visitors. |
 
 ### Actions
 

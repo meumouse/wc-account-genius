@@ -51,6 +51,23 @@ class Layout_Schema {
 	public const SIZES = array( 'full', 'two_thirds', 'half', 'third' );
 
 	/**
+	 * Navigation items of the account menu (the avatar menu of the Canvas top bar and the site menu
+	 * widget), in order. "Log out" always shows last.
+	 *
+	 * @since 3.0.0
+	 * @var string[]
+	 */
+	public const USER_MENU = array( 'edit-account', 'edit-address', 'payment-methods', 'customer-logout' );
+
+	/**
+	 * Most items the account menu takes.
+	 *
+	 * @since 3.0.0
+	 * @var int
+	 */
+	public const USER_MENU_MAX = 30;
+
+	/**
 	 * Groups the layout editor shows the options in.
 	 *
 	 * @since 3.0.0
@@ -104,6 +121,8 @@ class Layout_Schema {
 				'scroll'     => __( 'Scrolling tabs', 'wc-account-genius' ),
 			), 'navigation' ),
 			$this->option( 'show_user_card', 'toggle', __( 'Show the customer card in the navigation', 'wc-account-genius' ), true, 'navigation' ),
+			// Edited on the Navigation screen (ids of navigation items, which the layout editor doesn't list).
+			$this->option( 'user_menu', 'menu_items', __( 'Account menu', 'wc-account-genius' ), self::USER_MENU, 'navigation' ),
 
 			// Canvas mode.
 			$this->select( 'canvas_shell', __( 'Canvas layout', 'wc-account-genius' ), 'app', array(
@@ -270,16 +289,32 @@ class Layout_Schema {
 	 */
 	public static function sanitize_value( array $option, mixed $value ): mixed {
 		return match ( $option['type'] ) {
-			'select'  => ( is_scalar( $value ) && array_key_exists( (string) $value, $option['options'] ) ? (string) $value : null ),
-			'toggle'  => ( is_bool( $value ) || in_array( $value, array( 0, 1, '0', '1' ), true ) ? (bool) $value : null ),
-			'media'   => ( is_numeric( $value ) && (int) $value >= 0 ? (int) $value : null ),
-			'length'  => Token_Schema::sanitize_value( array( 'type' => 'length' ), $value ),
-			'text'    => ( is_scalar( $value ) ? mb_substr( sanitize_text_field( (string) $value ), 0, 300 ) : null ),
-			'url'     => ( is_scalar( $value ) ? esc_url_raw( trim( (string) $value ) ) : null ),
-			'widgets' => ( is_array( $value ) ? array_values( array_unique( array_filter( array_map( 'strval', $value ), fn( $id ) => array_key_exists( $id, $option['options'] ) ) ) ) : null ),
-			'sizes'   => ( is_array( $value ) ? self::sanitize_sizes( $value ) : null ),
-			default   => null,
+			'select'     => ( is_scalar( $value ) && array_key_exists( (string) $value, $option['options'] ) ? (string) $value : null ),
+			'toggle'     => ( is_bool( $value ) || in_array( $value, array( 0, 1, '0', '1' ), true ) ? (bool) $value : null ),
+			'media'      => ( is_numeric( $value ) && (int) $value >= 0 ? (int) $value : null ),
+			'length'     => Token_Schema::sanitize_value( array( 'type' => 'length' ), $value ),
+			'text'       => ( is_scalar( $value ) ? mb_substr( sanitize_text_field( (string) $value ), 0, 300 ) : null ),
+			'url'        => ( is_scalar( $value ) ? esc_url_raw( trim( (string) $value ) ) : null ),
+			'widgets'    => ( is_array( $value ) ? array_values( array_unique( array_filter( array_map( 'strval', $value ), fn( $id ) => array_key_exists( $id, $option['options'] ) ) ) ) : null ),
+			'sizes'      => ( is_array( $value ) ? self::sanitize_sizes( $value ) : null ),
+			'menu_items' => ( is_array( $value ) ? self::sanitize_menu_items( $value ) : null ),
+			default      => null,
 		};
+	}
+
+	/**
+	 * Account menu items: navigation item ids (tab ids or endpoint keys), unique, in order. Ids are
+	 * not checked against the navigation: a tab may come back with its plugin.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param array $value Raw list.
+	 * @return string[]
+	 */
+	public static function sanitize_menu_items( array $value ): array {
+		$ids = array_filter( array_map( fn( $id ) => is_scalar( $id ) ? sanitize_title( (string) $id ) : '', $value ) );
+
+		return array_slice( array_values( array_unique( $ids ) ), 0, self::USER_MENU_MAX );
 	}
 
 	/**
@@ -326,7 +361,7 @@ class Layout_Schema {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param string $key Key.
-	 * @param string $type Type: select, toggle, length, media, text, url, widgets, sizes.
+	 * @param string $type Type: select, toggle, length, media, text, url, widgets, sizes, menu_items.
 	 * @param string $label Label.
 	 * @param mixed  $fallback Default.
 	 * @param string $group Editor group.

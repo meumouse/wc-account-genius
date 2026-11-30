@@ -50,6 +50,7 @@ use MeuMouse\Account_Genius\Payments\Method_Types as Payment_Method_Types;
 use MeuMouse\Account_Genius\Rest\Route_Registry;
 use MeuMouse\Account_Genius\Settings\Repository as Settings_Repository;
 use MeuMouse\Account_Genius\Settings\Schema_Registry;
+use MeuMouse\Account_Genius\Site_Menu\Account_Menu as Site_Menu;
 use MeuMouse\Account_Genius\Tools\Tools_Service;
 use MeuMouse\Account_Genius\Ui\Catalog as Ui_Catalog;
 use MeuMouse\Account_Genius\Ui\Sanitizer as Ui_Sanitizer;
@@ -248,6 +249,7 @@ final class Plugin {
 		$c->set( 'frontend.mode', fn( Container $c ) => new Render_Mode( $c->get( 'settings' ) ) );
 		$c->set( 'frontend.assets', fn( Container $c ) => new Frontend_Assets( $c->get( 'vite' ), $c->get( 'frontend.mode' ) ) );
 		$c->set( 'frontend.renderer', fn( Container $c ) => new Renderer( $c->get( 'frontend.mode' ) ) );
+		$c->set( 'site_menu', fn( Container $c ) => new Site_Menu( $c ) );
 		$c->set( 'preview.data', fn( Container $c ) => new Preview_Data( $c->get( 'customer.addresses' ), $c->get( 'settings' ) ) );
 	}
 
@@ -311,6 +313,7 @@ final class Plugin {
 			$c->get( 'frontend.assets' )->register_hooks();
 			( new Preview() )->register_hooks();
 			( new Block() )->register_hooks();
+			$c->get( 'site_menu' )->register_hooks();
 			( new Cache() )->register_hooks();
 			( new Theme_Compatibility( $c->get( 'frontend.mode' ) ) )->register_hooks();
 		}, 20 );

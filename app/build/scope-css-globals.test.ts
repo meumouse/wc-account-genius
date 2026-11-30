@@ -9,11 +9,12 @@ describe('scopeGlobals', () => {
     expect(scoped).not.toContain('*,:before');
     expect(scoped).toContain('#ag-customer *,#ag-customer ::before,#ag-customer ::after,#ag-customer ::backdrop');
     expect(scoped).toContain('#ag-admin,');
+    expect(scoped).toContain('.ag-site-menu *,.ag-site-menu ::before');
     expect(scoped).toContain('{--tw-shadow:0 0 #0000}');
   });
 
   it('handles the unminified form', () => {
-    expect(scopeGlobals('*, ::before, ::after, ::backdrop {\n  --tw-x: 0;\n}')).toMatch(/^#ag-admin,.*#ag-customer ::backdrop\{/);
+    expect(scopeGlobals('*, ::before, ::after, ::backdrop {\n  --tw-x: 0;\n}')).toMatch(/^#ag-admin,.*#ag-customer ::backdrop,.*\.ag-site-menu ::backdrop\{/);
   });
 
   it('moves the intl-tel-input variables from :root to the mount points', () => {

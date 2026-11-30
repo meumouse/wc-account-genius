@@ -204,6 +204,8 @@ export interface Layout {
   toast_duration: string;
   container_width: string;
   show_user_card: boolean;
+  /** Navigation item ids of the account menu (avatar menu of the top bar, site menu widget), in order. */
+  user_menu: string[];
   canvas_logo: number;
   show_store_link: boolean;
   dashboard_widgets: string[];

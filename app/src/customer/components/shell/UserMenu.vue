@@ -7,21 +7,39 @@ import { __, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
 import { useSession } from '../../stores/session';
 
-/** Avatar button of the top bar: who is signed in, shortcuts to the account screens and "Log out". */
+/** Avatar button of the top bar: who is signed in, the account menu items and "Log out". */
 const session = useSession();
 const { items } = useNavigation();
 
-/** Account screens the customer can reach (only those in their navigation), then "Log out". */
+const LOGOUT = 'customer-logout';
+/** Layout_Schema::USER_MENU, for a boot payload without the option. */
+const DEFAULT_ITEMS = ['edit-account', 'edit-address', 'payment-methods', LOGOUT];
+
+/**
+ * Items of the `user_menu` layout option (Navigation screen → Account menu) the customer can reach
+ * (only those in their navigation), in that order, then "Log out" after a separator.
+ */
 const menu = computed<DropdownItem[]>(() => {
-  const pick = (id: string, icon: string): DropdownItem[] => {
-    const item = items.value.find((entry) => entry.id === id);
+  const ids = session.layout.user_menu ?? DEFAULT_ITEMS;
+  const entry = (id: string): DropdownItem | null => {
+    const item = items.value.find((candidate) => candidate.id === id);
 
-    return item ? [{ id: item.id, label: item.label, icon, to: item.to, href: item.to ? undefined : item.href }] : [];
+    if (!item) {
+      return null;
+    }
+
+    return { id: item.id, label: item.label, icon: item.icon ?? 'extension', to: item.to, href: item.to ? undefined : item.href, newTab: item.newTab, count: item.count };
   };
-  const logout = pick('customer-logout', 'arrow-out-right-square-half').map((item) => ({ ...item, danger: true }));
-  const links = [...pick('edit-account', 'user'), ...pick('edit-address', 'map'), ...pick('payment-methods', 'credit-card')];
+  const links = ids.filter((id) => id !== LOGOUT).map(entry).filter((item): item is DropdownItem => item !== null);
+  const logout = ids.includes(LOGOUT) ? entry(LOGOUT) : null;
 
-  return logout.length && links.length ? [...links, { id: 'separator', label: '', separator: true }, ...logout] : [...links, ...logout];
+  if (!logout) {
+    return links;
+  }
+
+  const last = { ...logout, danger: true };
+
+  return links.length ? [...links, { id: 'separator', label: '', separator: true }, last] : [last];
 });
 </script>
 

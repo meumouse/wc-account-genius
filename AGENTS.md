@@ -67,6 +67,8 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Ui/                  Ui (factory), Node, Action, Catalog, Sanitizer: panel UI described in PHP
   src/Customer/            Orders, Downloads, Address, Account, Payment_Methods, Dashboard services
   src/Integrations/        Block (account-genius/panel), Theme_Compatibility, Cache, Multilingual
+  src/Site_Menu/           Account_Menu (shortcode [account_genius_menu], classic menu items), Elementor_Widget,
+                           Views/account-menu.php: the account menu of the site header
   src/Auth/                Auth_Service (login, register, lost/reset password, logout)
   src/Tools/               Tools_Service (export, import, reset, system status)
   src/Migration/           V2_Migrator, Legacy_Icon_Map
@@ -79,12 +81,13 @@ tests/                     PHP harnesses run inside the dev site (run.php + *-te
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
+  src/site-menu/           Site menu entry (no Vue): menu.ts, behavior of the PHP-rendered account menu
   src/plugin-row/          Plugins list entry (no Vue): update-check.ts, in-place "Check for updates"
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
   src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/,
                            composables/, commerce.ts
-  src/styles/              tailwind.css (shared), admin.css, customer.css
+  src/styles/              tailwind.css (shared), admin.css, customer.css, site-menu.css
 scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs, release-info.mjs, bridge-v2.mjs
 brand/                     Logo (SVG, white variant, 1080px PNG) for the admin and the MDS product page
 docs/                      Roadmap, spikes, API docs
@@ -344,6 +347,19 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   with `useFormattedPhone()` (`shared/phone.ts`). The account phone is `Customer\Phone`: user meta
   `user_phone`, never `billing_phone` (the address's), part of the WordPress personal data export and
   erasure.
+- **Account menu** (layout option `user_menu`: navigation item ids in order, "Log out" always last;
+  edited in `components/AccountMenuCard.vue` on the Navigation screen) feeds the avatar menu of the
+  Canvas top bar (`shell/UserMenu`) and the **site menu widget**: `Site_Menu\Account_Menu` renders it
+  in PHP for the site header (shortcode `[account_genius_menu]`, a classic menu item labelled with
+  the shortcode, the Elementor widget `Elementor_Widget`, same attributes), because it sits on every
+  page and must paint with it. Exception to "PHP renders mount points only": its markup lives in
+  `Site_Menu/Views/account-menu.php` with Tailwind utilities from `styles/site-menu.css` (which
+  scans that folder), scoped to `.ag-site-menu` (a third scope of the reset and of
+  `build/scope-css-globals.ts`), tokens from `Appearance_Service::scoped_css()`. `src/site-menu`
+  (~2 KB, no Vue, budget in `bundle-budget.test.ts`) opens it as a native popover anchored with CSS
+  anchor positioning (coordinates from the script elsewhere; a bottom sheet below 640px), adds the
+  menu keyboard and loads the counters from /customer/navigation/counts. Widgets rendered after
+  `wp_head()` print their stylesheets next to them. `SiteMenuCard.vue` documents the shortcode.
 - **Engagement**: `shell/NotificationBell` (`Customer\Notifications_Service`, user meta, 50 per
   customer), `shell/SearchPalette` (`AgCommandPalette`, Ctrl K / ⌘K: navigation in the browser,
   orders and downloads from `/customer/search`), the cart count in the top bar (`boot.cart`), the
@@ -420,7 +436,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   reset skips.
 - Utilities are emitted with `!important`: Tailwind 4 puts them in cascade layers, which always lose
   to unlayered theme CSS; important declarations reverse that.
-- No selector may reach outside `#ag-admin` / `#ag-customer`. The one global rule Tailwind emits (the
+- No selector may reach outside `#ag-admin` / `#ag-customer` (and `.ag-site-menu`, the site menu widget). The one global rule Tailwind emits (the
   `--tw-*` fallback of `@layer properties`) is scoped at build time by `build/scope-css-globals.ts`.
 - `prefers-reduced-motion` turns animations and transitions off inside the mount points (spinners keep
   turning).

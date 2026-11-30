@@ -10,13 +10,13 @@ import { useAppearanceStore } from '../stores/appearance';
 
 /**
  * Layout of the panel, by group (general, navigation, Canvas, Classic, lists, notices). Dashboard
- * widgets have their own screen.
+ * widgets and the account menu items have their own screens.
  */
 const store = useAppearanceStore();
 const errors = ref<Record<string, string>>({});
 
 const sections = computed(() => {
-  const options = (store.payload?.layout ?? []).filter((option) => option.type !== 'widgets' && option.type !== 'sizes');
+  const options = (store.payload?.layout ?? []).filter((option) => option.type !== 'widgets' && option.type !== 'sizes' && option.type !== 'menu_items');
   const labels = store.payload?.layout_groups ?? {};
   const order = [...Object.keys(labels), ...new Set(options.map((option) => option.group ?? 'general'))];
   const seen = new Set<string>();

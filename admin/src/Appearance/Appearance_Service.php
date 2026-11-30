@@ -102,6 +102,19 @@ class Appearance_Service {
 	}
 
 	/**
+	 * The customer stylesheet for another scope (the site menu widget, `.ag-site-menu`): the same
+	 * cached variables, under that selector.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $selector Scope selector.
+	 * @return string
+	 */
+	public function scoped_css( string $selector ): string {
+		return str_replace( self::CUSTOMER_SELECTOR, $selector, $this->customer_css() );
+	}
+
+	/**
 	 * Stylesheet of the admin panel: the fixed admin theme (Admin_Theme), never the merchant's appearance.
 	 *
 	 * @since 3.0.0

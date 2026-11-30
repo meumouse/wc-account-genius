@@ -80,18 +80,47 @@ class Vite_Manifest {
 	 * @return bool False when the entry was not built.
 	 */
 	public function enqueue( string $key, string $handle, array $deps = array() ): bool {
+		$styles = $this->register( $key, $handle, $deps );
+
+		if ( null === $styles ) {
+			return false;
+		}
+
+		wp_enqueue_script( $handle );
+
+		foreach ( $styles as $style ) {
+			wp_enqueue_style( $style );
+		}
+
+		return true;
+	}
+
+	/**
+	 * Register an entry script (as an ES module) and its stylesheets without enqueueing them.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $key Source path of the entry.
+	 * @param string $handle Script handle; stylesheets get "<handle>-<index>".
+	 * @param array  $deps Classic script dependencies (e.g. wp-i18n).
+	 * @return string[]|null Stylesheet handles; null when the entry was not built.
+	 */
+	public function register( string $key, string $handle, array $deps = array() ): ?array {
 		$entry = $this->entry( $key );
 
 		if ( null === $entry ) {
-			return false;
+			return null;
 		}
 
 		// No version query: the file name carries the build hash, and lazy chunks import the entry by
 		// its bare URL. With "?ver=" the browser would evaluate a second copy of the app on navigation.
-		wp_enqueue_script( $handle, $this->url . $entry['file'], $deps, null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- hashed file name.
+		wp_register_script( $handle, $this->url . $entry['file'], $deps, null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- hashed file name.
+
+		$styles = array();
 
 		foreach ( $this->stylesheets( $key ) as $index => $css ) {
-			wp_enqueue_style( $handle . '-' . $index, $this->url . $css, array(), (string) filemtime( $this->dir . $css ) );
+			$styles[] = $handle . '-' . $index;
+			wp_register_style( $handle . '-' . $index, $this->url . $css, array(), (string) filemtime( $this->dir . $css ) );
 		}
 
 		$this->module_handles[ $handle ] = true;
@@ -100,7 +129,7 @@ class Vite_Manifest {
 			add_filter( 'script_loader_tag', array( $this, 'module_type' ), 10, 2 );
 		}
 
-		return true;
+		return $styles;
 	}
 
 	/**
