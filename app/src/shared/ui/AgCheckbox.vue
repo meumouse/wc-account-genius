@@ -17,7 +17,7 @@ const id = `ag-checkbox-${useId()}`;
         v-model="model"
         type="checkbox"
         :disabled="disabled"
-        class="ag:peer ag:size-5 ag:cursor-pointer ag:rounded-[calc(var(--ag-input-radius)/2)] ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:transition-colors ag:checked:border-primary ag:checked:bg-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary"
+        class="ag:peer ag:m-0 ag:size-5 ag:cursor-pointer ag:appearance-none ag:shadow-none ag:before:hidden ag:rounded-[calc(var(--ag-input-radius)/2)] ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:transition-colors ag:checked:border-primary ag:checked:bg-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary"
       />
       <AgIcon icon="check" :size="16" class="ag:pointer-events-none ag:absolute ag:left-0.5 ag:top-0.5 ag:hidden ag:text-primary-contrast ag:peer-checked:block" />
     </span>

@@ -20,8 +20,8 @@ export function useFieldContext(): FieldContext | null {
 export const controlBase =
   'ag:block ag:w-full ag:rounded-(--ag-input-radius) ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:text-(--ag-input-text) ' +
   'ag:px-3 ag:text-sm ag:transition-colors ag:duration-(--ag-duration) ag:placeholder:text-(--ag-input-placeholder) ' +
-  'ag:focus:outline-none ag:focus:border-(--ag-input-focus-border) ag:focus:ring-3 ag:focus:ring-(--ag-input-focus-border)/15 ' +
-  'ag:disabled:cursor-not-allowed ag:disabled:opacity-60 ag:aria-invalid:border-danger ag:aria-invalid:ring-danger/15';
+  'ag:focus:outline-none ag:focus:border-2 ag:focus:border-(--ag-input-focus-border) ag:focus:shadow-none ' +
+  'ag:disabled:cursor-not-allowed ag:disabled:opacity-60 ag:aria-invalid:border-danger';
 
 export const controlSizes = {
   sm: 'ag:h-8',

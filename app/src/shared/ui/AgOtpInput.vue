@@ -65,7 +65,7 @@ defineExpose({ focus: () => input.value?.focus() });
           field?.invalid.value
             ? 'ag:border-danger'
             : focused && index - 1 === current
-              ? 'ag:border-(--ag-input-focus-border) ag:ring-3 ag:ring-(--ag-input-focus-border)/15'
+              ? 'ag:border-2 ag:border-(--ag-input-focus-border)'
               : 'ag:border-(--ag-input-border)',
           disabled ? 'ag:opacity-60' : '',
         ]"

@@ -29,7 +29,7 @@ const swatch = computed(() => (/^#[0-9a-f]{6}$/i.test(model.value) ? model.value
       :disabled="disabled"
       spellcheck="false"
       :aria-describedby="field?.describedBy.value"
-      class="ag:h-10 ag:w-32 ag:rounded-(--ag-input-radius) ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:px-3 ag:font-mono ag:text-xs ag:text-(--ag-input-text) ag:focus:outline-none ag:focus:border-(--ag-input-focus-border)"
+      class="ag:h-10 ag:w-32 ag:rounded-(--ag-input-radius) ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:px-3 ag:font-mono ag:text-xs ag:text-(--ag-input-text) ag:focus:outline-none ag:focus:border-2 ag:focus:border-(--ag-input-focus-border) ag:focus:shadow-none"
     />
   </div>
 </template>

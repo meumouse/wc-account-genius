@@ -27,7 +27,7 @@ const name = `ag-radio-${useId()}`;
         :name="name"
         :value="option.value"
         :disabled="disabled"
-        class="ag:mt-0.5 ag:size-5 ag:shrink-0 ag:cursor-pointer ag:rounded-full ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:transition-colors ag:checked:border-[6px] ag:checked:border-primary ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary"
+        class="ag:mt-0.5 ag:size-5 ag:shrink-0 ag:cursor-pointer ag:rounded-full ag:border ag:border-(--ag-input-border) ag:bg-(--ag-input-bg) ag:transition-colors ag:checked:border-[6px] ag:checked:border-primary ag:appearance-none ag:shadow-none ag:before:hidden ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary"
       />
       <span class="ag:flex ag:flex-col">
         <span class="ag:text-sm ag:text-text">{{ option.label }}</span>
