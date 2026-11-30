@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Changelog ==` section of
 `readme.txt` mirrors each entry and is published with the release on MDS.
 
+## [3.0.1] - 2026-11-30
+
+### Added
+
+- Phone number on registration (required, optional or not asked), without Joinotify.
+
+### Changed
+
+- Registration phones must include the country code.
+- The WhatsApp registration setting moved to General.
+
 ## [3.0.0] - 2026-11-30
 
 ### Changed
@@ -202,6 +213,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 
 - Initial release.
 
+[3.0.1]: https://github.com/meumouse/wc-account-genius/compare/v3.0.0...v3.0.1
 [3.0.0]: https://github.com/meumouse/wc-account-genius/compare/v2.1.3...v3
 [2.1.3]: https://github.com/meumouse/wc-account-genius/compare/v2.1.2...v2.1.3
 [2.1.2]: https://github.com/meumouse/wc-account-genius/compare/v2.1.1...v2.1.2

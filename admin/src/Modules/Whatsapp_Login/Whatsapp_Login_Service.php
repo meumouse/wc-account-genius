@@ -33,7 +33,7 @@ defined( 'ABSPATH' ) || exit;
  * number with a leading trunk zero. A number shared by several accounts signs none of them in.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Modules\Whatsapp_Login
  * @author MeuMouse.com
  */
@@ -86,7 +86,7 @@ class Whatsapp_Login_Service {
 	 * Constructor.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @param Logger     $logger Logger (delivery failures go to the WooCommerce log, never to the customer).
 	 * @param Repository              $settings Settings (`verify_register`).
 	 * @param Registration_Phone|null $phone The phone of the registration form (none: not asked).
@@ -98,7 +98,7 @@ class Whatsapp_Login_Service {
 	 * `register_phone`).
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return string
 	 */
 	public function register_phone(): string {
@@ -114,7 +114,7 @@ class Whatsapp_Login_Service {
 	 * dashboard asks for it afterwards.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @param WP_Error $errors Errors so far.
 	 * @param array    $input Submitted fields (`phone`, `phone_code`, `source`).
 	 * @return WP_Error
@@ -159,8 +159,8 @@ class Whatsapp_Login_Service {
 	/**
 	 * Whether an error of the registration already points at a field.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @param WP_Error $errors Errors so far.
 	 * @param string   $field Field name.
 	 * @return bool
@@ -240,7 +240,7 @@ class Whatsapp_Login_Service {
 	 * the phone itself).
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @param array $input Submitted fields (`phone`, already validated).
 	 * @return array
 	 */

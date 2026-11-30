@@ -6,7 +6,7 @@
  * Description:             Replaces the WooCommerce My Account page with a modern, fully customizable customer panel.
  * Author:                  MeuMouse.com
  * Author URI:              https://meumouse.com/
- * Version:                 3.0.0
+ * Version:                 3.0.1
  * Requires at least:       6.8
  * Requires PHP:            8.1
  * Requires Plugins:        woocommerce
@@ -29,7 +29,7 @@ use MeuMouse\Account_Genius\Core\Plugin;
 
 defined( 'ABSPATH' ) || exit;
 
-$account_genius_plugin_version = '3.0.0';
+$account_genius_plugin_version = '3.0.1';
 
 // The source uses PHP 8.1 syntax, so the version check must happen before any of it is loaded.
 if ( version_compare( PHP_VERSION, '8.1', '<' ) ) {

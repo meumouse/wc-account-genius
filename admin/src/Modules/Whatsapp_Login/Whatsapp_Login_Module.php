@@ -30,7 +30,7 @@ defined( 'ABSPATH' ) || exit;
  * records the answer.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Modules\Whatsapp_Login
  * @author MeuMouse.com
  */
@@ -127,7 +127,7 @@ class Whatsapp_Login_Module extends Abstract_Module {
 	 * Settings.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	public function settings(): array {
@@ -159,7 +159,7 @@ class Whatsapp_Login_Module extends Abstract_Module {
 	 * Register the service.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @param Container $container Service container.
 	 * @return void
 	 */
@@ -172,7 +172,7 @@ class Whatsapp_Login_Module extends Abstract_Module {
 	 * and its state to the account details.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return void
 	 */
 	public function boot(): void {

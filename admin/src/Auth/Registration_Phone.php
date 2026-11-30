@@ -18,8 +18,8 @@ defined( 'ABSPATH' ) || exit;
  * Accounts created by a sign in through another service (`source` other than `form`) have no number to
  * check. Sign in with WhatsApp adds its own checks on top (one account per number, the code).
  *
- * @since 3.0.0
- * @version 3.0.0
+ * @since 3.0.1
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Auth
  * @author MeuMouse.com
  */
@@ -28,7 +28,7 @@ class Registration_Phone {
 	/**
 	 * Values of the `register_phone` setting.
 	 *
-	 * @since 3.0.0
+	 * @since 3.0.1
 	 * @var string
 	 */
 	public const REQUIRED = 'required';
@@ -38,8 +38,8 @@ class Registration_Phone {
 	/**
 	 * Constructor.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @param Repository $settings Settings (`general.register_phone`).
 	 */
 	public function __construct( private Repository $settings ) {}
@@ -47,8 +47,8 @@ class Registration_Phone {
 	/**
 	 * Wire the registration hooks of Auth_Service::register().
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @return void
 	 */
 	public function register_hooks(): void {
@@ -60,8 +60,8 @@ class Registration_Phone {
 	/**
 	 * Whether the registration asks for the number: required, optional or hidden.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @return string
 	 */
 	public function mode(): string {
@@ -73,8 +73,8 @@ class Registration_Phone {
 	/**
 	 * Errors of the number of a registration: missing (when required) or not an international number.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @param WP_Error $errors Errors so far.
 	 * @param array    $input Submitted fields (`phone`, `source`).
 	 * @return WP_Error
@@ -99,8 +99,8 @@ class Registration_Phone {
 	/**
 	 * User meta of a registration: the account phone.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @param array $input Submitted fields (`phone`, already validated).
 	 * @return array
 	 */
@@ -114,8 +114,8 @@ class Registration_Phone {
 	 * The submitted number in international form (`+` and digits); empty when not asked, not sent or
 	 * not a number. Only numbers typed with their country count: the field sends them that way.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @param array $input Submitted fields (`phone`, `source`).
 	 * @return string
 	 */
@@ -134,8 +134,8 @@ class Registration_Phone {
 	 * the stored value, or "required" (its default) while that module is on. Runs once per upgrade and
 	 * never replaces a General value already saved.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @return void
 	 */
 	public static function migrate(): void {

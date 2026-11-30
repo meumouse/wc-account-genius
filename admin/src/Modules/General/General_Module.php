@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * "Accounts & Privacy" settings (`option` fields: the values stay in the WooCommerce options).
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Modules\General
  * @author MeuMouse.com
  */
@@ -120,7 +120,7 @@ class General_Module extends Abstract_Module {
 	 * the General settings form leaves it out.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	public function settings(): array {
@@ -214,7 +214,7 @@ class General_Module extends Abstract_Module {
 	 * checkout needs a block theme (WooCommerce hides it otherwise).
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	private function woocommerce_settings(): array {

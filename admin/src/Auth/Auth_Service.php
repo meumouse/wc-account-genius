@@ -21,7 +21,7 @@ defined( 'ABSPATH' ) || exit;
  * new REST nonce.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Auth
  * @author MeuMouse.com
  */
@@ -30,8 +30,8 @@ class Auth_Service {
 	/**
 	 * Constructor.
 	 *
-	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @since 3.0.1
+	 * @version 3.0.1
 	 * @param Registration_Phone|null $phone The phone of the registration form (none: not asked).
 	 */
 	public function __construct( private ?Registration_Phone $phone = null ) {}
@@ -43,7 +43,7 @@ class Auth_Service {
 	 * `register_phone`: whether the registration form asks for a phone (required, optional, hidden).
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	public function settings(): array {

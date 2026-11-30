@@ -5,7 +5,7 @@
  * without Joinotify, refused when missing or not international, saved as the account phone, and moved
  * from the 3.0.0 setting of Sign in with WhatsApp on upgrade.
  *
- * @since 3.0.0
+ * @since 3.0.1
  * @package MeuMouse\Account_Genius\Tests
  */
 

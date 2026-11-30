@@ -4,7 +4,7 @@ Tags: woocommerce, my account, customer panel, account page, dashboard
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,11 +110,20 @@ https://github.com/meumouse/wc-account-genius. To rebuild the assets: `npm insta
 
 == Upgrade Notice ==
 
+= 3.0.1 =
+The phone number on registration is now a General setting and works without Joinotify. The choice
+made in Sign in with WhatsApp is carried over.
+
 = 3.0.0 =
 A complete rebuild. Requires PHP 8.1 and WordPress 6.8. Your version 2 settings are migrated
 automatically and kept for rollback.
 
 == Changelog ==
+
+= 3.0.1 =
+* New: Phone number on registration (required, optional or not asked), without Joinotify.
+* Changed: Registration phones must include the country code.
+* Changed: The WhatsApp registration setting moved to General.
 
 = 3.0.0 =
 * Changed: Rebuilt on a REST API with Vue.js panels and Tailwind CSS 4.

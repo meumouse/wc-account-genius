@@ -67,7 +67,7 @@ defined( 'ABSPATH' ) || exit;
  * Plugin kernel: defines constants, builds the service container and wires the core services.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Core
  * @author MeuMouse.com
  */
@@ -188,7 +188,7 @@ final class Plugin {
 	 * Register the core services in the container.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return void
 	 */
 	private function register_services(): void {
@@ -260,7 +260,7 @@ final class Plugin {
 	 * Wire the core services to WordPress.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return void
 	 */
 	private function register_hooks(): void {
