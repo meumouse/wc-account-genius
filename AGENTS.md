@@ -34,9 +34,11 @@ the Vue frontend, REST routes as the only contract between them.
    messages, source strings). Users get pt_BR and es_ES through the i18n pipeline. The roadmaps in
    `docs/PLANO-V3.md`, `docs/PLANO-PAINEL-CLIENTE.md` (dashboard-style customer panel, phases
    PC1–PC8) and `docs/PLANO-EXTENSIBILIDADE.md` (inserting and modifying Vue panel components
-   through PHP hooks on the API, plus integration registries; phases EX1–EX7) and
+   through PHP hooks on the API, plus integration registries; phases EX1–EX7),
    `docs/PLANO-COFRE-CARTOES.md` (encrypted card vault with checkout autofill and the 3D card;
-   phases CV1–CV7) are the only Portuguese documents, written for the product owner.
+   phases CV1–CV7) and `docs/PLANO-MODERN-WEB.md` (Chrome's Modern Web Guidance applied to the
+   front end: forms, accessibility, native overlays, motion; waves MW1–MW3) are the only Portuguese
+   documents, written for the product owner.
 9. **No authorship or tool attribution** in commits, PRs, docblocks or changelogs.
 10. **Don't commit, push, publish or run destructive commands** without an explicit request.
 11. **`legacy/v2/` is read-only reference** for the migration (phase 1). It is never loaded or shipped.
