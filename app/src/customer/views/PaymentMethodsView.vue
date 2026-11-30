@@ -8,6 +8,8 @@ import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
 import AgPaymentMethodCard from '@/shared/ui/AgPaymentMethodCard.vue';
 import AgTooltip from '@/shared/ui/AgTooltip.vue';
 import ViewState from '../components/ViewState.vue';
+import CardVaultSection from '../components/vault/CardVaultSection.vue';
+import { useCardVaultEnabled } from '../composables/useCardVault';
 import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -17,12 +19,14 @@ import type { PaymentMethod, PaymentMethods } from '../types';
 /**
  * Saved payment methods. With the Subscriptions module each card says how many subscriptions renew
  * with it; deleting one explains what happens to them (or is refused when nothing else could renew
- * them), and a card made the default offers to renew the other cards' subscriptions with it.
+ * them), and a card made the default offers to renew the other cards' subscriptions with it. With
+ * the card vault module, the cards saved for checkout follow (CardVaultSection).
  */
 const toasts = useToasts();
 const removing = ref<PaymentMethod | null>(null);
 const moving = ref<PaymentMethod | null>(null);
 const busy = ref(0);
+const vaultEnabled = useCardVaultEnabled();
 
 const { data, loading, error, reload } = useResource(() => customerApi.paymentMethods());
 
@@ -127,6 +131,8 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
         </div>
       </div>
     </ViewState>
+
+    <CardVaultSection v-if="vaultEnabled" />
 
     <AgConfirmDialog
       :open="removing !== null"

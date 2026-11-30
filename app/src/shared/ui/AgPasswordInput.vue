@@ -7,7 +7,7 @@ import { __ } from '@/shared/i18n';
 const model = defineModel<string>({ default: '' });
 
 const props = withDefaults(
-  defineProps<{ autocomplete?: 'current-password' | 'new-password'; placeholder?: string; disabled?: boolean; showStrength?: boolean }>(),
+  defineProps<{ autocomplete?: 'current-password' | 'new-password' | 'off'; placeholder?: string; disabled?: boolean; showStrength?: boolean }>(),
   { autocomplete: 'current-password', placeholder: undefined, disabled: false, showStrength: false },
 );
 

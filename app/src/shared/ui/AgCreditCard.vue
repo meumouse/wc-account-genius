@@ -26,8 +26,10 @@ const props = withDefaults(
     masked?: boolean;
     /** Shows the back. */
     flipped?: boolean;
+    /** Caption over the holder line (lists put the card's nickname there). */
+    holderCaption?: string;
   }>(),
-  { number: '', holder: '', expiry: '', brand: '', last4: '', masked: false, flipped: false },
+  { number: '', holder: '', expiry: '', brand: '', last4: '', masked: false, flipped: false, holderCaption: '' },
 );
 
 /** Brand marks of Boxicons (brands pack); the other brands show their name. */
@@ -73,7 +75,7 @@ const caption = 'ag:block ag:text-[2.6cqw] ag:uppercase ag:tracking-widest ag:te
           </span>
           <div class="ag:mt-[4cqw] ag:flex ag:items-end ag:justify-between ag:gap-[4cqw]">
             <div class="ag:min-w-0">
-              <span :class="caption">{{ __('Card holder') }}</span>
+              <span :class="caption">{{ holderCaption || __('Card holder') }}</span>
               <span class="ag:block ag:truncate ag:text-[4cqw] ag:font-medium ag:uppercase ag:tracking-wider" data-ag-part="holder">{{ holder.trim() || __('Name on card') }}</span>
             </div>
             <div class="ag:shrink-0 ag:text-right">
