@@ -131,10 +131,7 @@ class Card_Vault_Module extends Abstract_Module {
 		}
 
 		if ( $service->key_in_config() ) {
-			return array(
-				'tone'    => 'info',
-				'message' => __( 'The vault key is in wp-config.php (ACCOUNT_GENIUS_VAULT_KEY). Never change or remove it: saved cards could no longer be opened.', 'wc-account-genius' ),
-			);
+			return array();
 		}
 
 		if ( defined( 'ACCOUNT_GENIUS_VAULT_KEY' ) ) {

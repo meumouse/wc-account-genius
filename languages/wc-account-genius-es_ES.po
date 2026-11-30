@@ -256,7 +256,7 @@ msgstr "Un buscador (Ctrl K) que encuentra páginas, pedidos y descargas."
 msgid "Above the form"
 msgstr "Encima del formulario"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:244
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:241
 msgid "Accepted brands"
 msgstr "Marcas aceptadas"
 
@@ -362,7 +362,7 @@ msgstr "Teléfono de la cuenta"
 msgid "Account security and privacy"
 msgstr "Seguridad y privacidad de la cuenta"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:143
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:140
 msgid ""
 "ACCOUNT_GENIUS_VAULT_KEY in wp-config.php is too short (it needs at least "
 "32 characters), so the vault keeps using the key in the database. Replace "
@@ -865,7 +865,7 @@ msgstr "Barras"
 msgid "Base font size"
 msgstr "Tamaño de fuente base"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:174
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:171
 msgid "Before you turn it on"
 msgstr "Antes de activarlo"
 
@@ -1155,17 +1155,17 @@ msgstr "Tarjetas"
 msgid "Cards for checkout"
 msgstr "Tarjetas para el pago"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:245
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:242
 msgid "Cards of other brands can't be saved. Leave empty to accept any brand."
 msgstr ""
 "No se pueden guardar tarjetas de otras marcas. Déjalo vacío para aceptar "
 "cualquier marca."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:224
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:221
 msgid "Cards per customer"
 msgstr "Tarjetas por cliente"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:321 admin/src/Modules/Card_Vault/Card_Vault_Module.php:330 admin/src/Modules/Card_Vault/Card_Vault_Service.php:560
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:318 admin/src/Modules/Card_Vault/Card_Vault_Module.php:327 admin/src/Modules/Card_Vault/Card_Vault_Service.php:560
 msgid "Cards saved for checkout"
 msgstr "Tarjetas guardadas para el pago"
 
@@ -1273,11 +1273,11 @@ msgstr "Revisa la reseña e inténtalo de nuevo."
 msgid "Checking for updates…"
 msgstr "Buscando actualizaciones…"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:186
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:183
 msgid "Checkout"
 msgstr "Pago"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:268
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:265
 msgid "Checkout block"
 msgstr "Bloque de pago"
 
@@ -1389,7 +1389,7 @@ msgstr "Texto de la opción elegida"
 msgid "Classic (inside the theme)"
 msgstr "Clásico (dentro del tema)"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:260
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:257
 msgid "Classic checkout"
 msgstr "Pago clásico"
 
@@ -1859,7 +1859,7 @@ msgstr ""
 "de bóveda, y el pago completa los campos de la tarjeta con ellas. Las "
 "tarjetas se cifran en el navegador; el código de seguridad nunca se guarda."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:206
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:203
 msgid "Customers see the vault only after this is on."
 msgstr "Los clientes solo ven la bóveda después de activar esto."
 
@@ -1891,7 +1891,7 @@ msgstr ""
 "Joinotify, sin contraseña. Los códigos usan el remitente y la plantilla de "
 "AUTENTICACIÓN configurados en Joinotify (Integraciones → Login OTP)."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:187
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:184
 msgid ""
 "Customers with a vault get a \"Fill with a saved card\" button next to the "
 "card fields of the payment method."
@@ -2189,7 +2189,7 @@ msgstr ""
 msgid "E-mail"
 msgstr "Correo electrónico"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:252
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:249
 msgid "E-mail the customer"
 msgstr "Avisar al cliente por correo"
 
@@ -2833,7 +2833,7 @@ msgstr "Historial"
 msgid "Hover me"
 msgstr "Pasa el ratón"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:235
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:232
 msgid "How long the vault stays open in the browser after the password is typed."
 msgstr ""
 "Cuánto tiempo la bóveda queda abierta en el navegador después de escribir "
@@ -2868,7 +2868,7 @@ msgstr "Se permiten HTML y shortcodes."
 msgid "I don't have a password: send a code by e-mail"
 msgstr "No tengo contraseña: enviar un código por correo"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:205
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:202
 msgid "I understand and want to offer the card vault"
 msgstr "Lo entiendo y quiero ofrecer la bóveda de tarjetas"
 
@@ -3270,7 +3270,7 @@ msgstr "Tema claro (cambiar a oscuro)"
 msgid "Line"
 msgstr "Línea"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:213
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:210
 msgid "Line for wp-config.php"
 msgstr "Línea para wp-config.php"
 
@@ -3362,7 +3362,7 @@ msgstr "Cargando la vista previa…"
 msgid "Lock"
 msgstr "Bloquear"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:234
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:231
 msgid "Lock after (minutes)"
 msgstr "Bloquear después de (minutos)"
 
@@ -3534,7 +3534,7 @@ msgstr ""
 "Más de una cuenta usa este número. Inicia sesión con tu correo electrónico "
 "y contraseña."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:225
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:222
 msgid "Most cards a customer can save."
 msgstr "Cantidad máxima de tarjetas que un cliente puede guardar."
 
@@ -4325,7 +4325,7 @@ msgstr "Texto de pendiente / en espera"
 msgid "Period"
 msgstr "Período"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:346 app/src/customer/components/vault/CardAddModal.vue:75
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:343 app/src/customer/components/vault/CardAddModal.vue:75
 msgid "Personal"
 msgstr "Personal"
 
@@ -5250,7 +5250,7 @@ msgstr ""
 "Se muestra en los formularios de registro. [privacy_policy] se convierte en "
 "un enlace a la página de la política de privacidad."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:214
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:211
 msgid ""
 "Shown while the key is only in the database. Add it above \"That's all, "
 "stop editing!\"."
@@ -5811,11 +5811,11 @@ msgstr "La bóveda de tarjetas no está disponible en esta tienda."
 msgid "The card vault needs the store to run over HTTPS."
 msgstr "La bóveda de tarjetas requiere que la tienda use HTTPS."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:261
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:258
 msgid "The checkout page made with the [woocommerce_checkout] shortcode."
 msgstr "La página de pago hecha con el shortcode [woocommerce_checkout]."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:269
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:266
 msgid "The checkout page made with the WooCommerce Checkout block."
 msgstr "La página de pago hecha con el bloque Checkout de WooCommerce."
 
@@ -5888,7 +5888,7 @@ msgstr ""
 "Las siguientes direcciones se usarán por defecto en la página de finalizar "
 "compra."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:179
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:176
 msgid ""
 "The key that protects the vaults on the server. Account Genius writes it "
 "into wp-config.php when the file is writable; otherwise add the line below "
@@ -6021,7 +6021,7 @@ msgstr "El slug de la URL \"%s\" ya lo usa otro endpoint o pestaña."
 msgid "The value does not have the expected format."
 msgstr "El valor no tiene el formato esperado."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:175
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:172
 msgid ""
 "The vault keeps the card number, the name on the card and the expiry, "
 "encrypted in the customer's browser with their vault password; the store "
@@ -6049,16 +6049,7 @@ msgstr ""
 msgid "The vault key has an unexpected format."
 msgstr "La clave de la bóveda tiene un formato inesperado."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:136
-msgid ""
-"The vault key is in wp-config.php (ACCOUNT_GENIUS_VAULT_KEY). Never change "
-"or remove it: saved cards could no longer be opened."
-msgstr ""
-"La clave de la bóveda está en wp-config.php (ACCOUNT_GENIUS_VAULT_KEY). "
-"Nunca la cambies ni la elimines: las tarjetas guardadas ya no podrían "
-"abrirse."
-
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:154
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:151
 #. translators: %s: why wp-config.php could not be changed.
 msgid ""
 "The vault key is still in the database: it could not be saved in "
@@ -6069,7 +6060,7 @@ msgstr ""
 "wp-config.php (%s). Abre \"Configurar\" y agrega la línea de \"Clave de la "
 "bóveda\" a wp-config.php, encima de \"That's all, stop editing!\"."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:160
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:157
 msgid ""
 "The vault key is still in the database. Account Genius saves it in "
 "wp-config.php the next time an administrator opens wp-admin, if the file is "
@@ -6674,11 +6665,11 @@ msgstr "Válida hasta %s"
 msgid "Value source"
 msgstr "Origen del valor"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:182
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:179
 msgid "Vault"
 msgstr "Bóveda"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:178
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:175
 msgid "Vault key"
 msgstr "Clave de la bóveda"
 
@@ -6944,7 +6935,7 @@ msgstr "Código por WhatsApp"
 msgid "WhatsApp on registration"
 msgstr "WhatsApp en el registro"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:253
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:250
 msgid ""
 "When a card is saved, the vault password changes, the vault is reset or "
 "locked after wrong passwords. The panel notifications always show these."
@@ -7070,7 +7061,7 @@ msgstr ""
 "WordPress reemplaza los archivos instalados de Account Genius por esta "
 "versión y mantiene el plugin activo. Los ajustes y los datos se conservan."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:347
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:344
 msgid "Work"
 msgstr "Trabajo"
 
