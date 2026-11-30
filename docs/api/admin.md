@@ -26,6 +26,7 @@ shop managers; filter `Account_Genius/Capability`) and the REST nonce. Responses
 | POST | `/admin/license/activate` | `{ key }`. 422 when refused, 502 when MDS is unreachable, 424 when licensing is not configured. |
 | POST | `/admin/license/deactivate` | Frees the activation. |
 | POST | `/admin/license/check` | Re-validates now. |
+| POST | `/admin/license/legacy` | Tries the version 2 license key on MDS again now. Returns the summary, whose `legacy` (`{ status: activated \| refused \| failed \| pending, message, attempted_at, retries }` or null) says what happened. 404 without a version 2 key. |
 | GET | `/admin/license/versions` | `refresh`. Needs download rights (403). |
 | POST | `/admin/license/rollback` | `{ version }`. Needs `update_plugins`. |
 | POST | `/admin/updates/check` | Asks MDS for a new version now. Needs `update_plugins`. Returns `{ current_version, latest_version, update_available, package_available, allows_updates, update_url, checked_at, notice, outcome }`; `outcome` is `{ result: available \| current \| unlicensed \| error, type, message, action }`, shown below the plugin row by its "Check for updates" link. |

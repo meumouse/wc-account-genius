@@ -96,7 +96,8 @@ acquirer or payment provider first, and prefer the gateway's own saved cards whe
 == External services ==
 
 This plugin connects to the MeuMouse licensing and distribution service (https://cloud.meumouse.com)
-only after a license key is entered, to validate the license and check for updates. It sends the
+only after a license key is entered, to validate the license and check for updates. A key that was
+active in version 2 counts as entered: it is activated on the first admin load after the update. It sends the
 license key, the site domain and URL, the environment type and the WordPress, PHP and plugin
 versions. Terms of use and privacy policy: https://meumouse.com/ (exact links to be confirmed before release).
 
@@ -124,6 +125,7 @@ automatically and kept for rollback.
 * Changed: Own admin menu with Settings, Tools and License screens.
 * Changed: Optional modules moved to a Features screen.
 * Changed: Updates delivered through MDS.
+* Changed: An active version 2 license is activated on MDS automatically.
 * Changed: Default primary color meets WCAG AA contrast.
 * Changed: Forms and accessibility follow Modern Web Guidance.
 * New: Canvas and Classic render modes.

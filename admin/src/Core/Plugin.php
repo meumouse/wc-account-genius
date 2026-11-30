@@ -284,6 +284,10 @@ final class Plugin {
 		// options are read when there is nothing to do).
 		add_action( 'admin_init', fn() => $c->get( 'migration.v2' )->maybe_run(), 20 );
 
+		// A site that had an active version 2 license activates that key on MDS on the next admin
+		// load, after the migration above queued it (or straight from the version 2 options).
+		add_action( 'admin_init', fn() => $c->get( 'license' )->maybe_activate_legacy_key(), 30 );
+
 		$c->get( 'rest' )->register_hooks();
 		$c->get( 'customer.dashboard' )->register_hooks();
 		$c->get( 'customer.notifications' )->register_hooks();

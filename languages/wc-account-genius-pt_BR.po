@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-30 22:02+0000\n"
+"PO-Revision-Date: 2026-11-30 22:27+0000\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -30,7 +30,7 @@ msgstr "Botão \"Carregar mais\""
 msgid "%1$d of %2$d characters"
 msgstr "%1$d de %2$d caracteres"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:90
+#: app/src/admin/pages/license/LicenseStatusCard.vue:126
 msgid "%1$d of %2$d sites"
 msgstr "%1$d de %2$d sites"
 
@@ -330,6 +330,10 @@ msgstr "Configurações do Account Genius"
 msgid "Account Genius tools"
 msgstr "Ferramentas do Account Genius"
 
+#: app/src/admin/pages/license/LicenseStatusCard.vue:93
+msgid "Account Genius tries again automatically."
+msgstr "O Account Genius tentará novamente de forma automática."
+
 #: admin/src/Appearance/Layout_Schema.php:125 admin/src/Site_Menu/Elementor_Widget.php:42 app/src/admin/components/AccountMenuCard.vue:118 app/src/admin/components/SiteMenuCard.vue:41 app/src/customer/components/MobileNav.vue:69 app/src/customer/components/MobileNav.vue:85 app/src/customer/components/MobileNav.vue:86 app/src/customer/components/shell/UserMenu.vue:47
 msgid "Account menu"
 msgstr "Menu da conta"
@@ -377,7 +381,7 @@ msgstr "Contas e finalização da compra"
 msgid "Actions"
 msgstr "Ações"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:180
+#: app/src/admin/pages/license/LicenseStatusCard.vue:241
 msgid "Activate"
 msgstr "Ativar"
 
@@ -385,7 +389,7 @@ msgstr "Ativar"
 msgid "Activate %s"
 msgstr "Ativar %s"
 
-#: admin/src/Core/License.php:666
+#: admin/src/Core/License.php:852
 msgid ""
 "Activate your license to receive updates and version downloads. Every "
 "feature keeps working without one."
@@ -393,7 +397,11 @@ msgstr ""
 "Ative sua licença para receber atualizações e downloads de versões. Todos "
 "os recursos continuam funcionando sem ela."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:89
+#: app/src/admin/pages/license/LicenseStatusCard.vue:97
+msgid "Activating the license key of version 2…"
+msgstr "Ativando a chave de licença da versão 2…"
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:125
 msgid "Activations"
 msgstr "Ativações"
 
@@ -551,7 +559,7 @@ msgstr "Todos"
 msgid "Allow removing personal data from orders in bulk"
 msgstr "Permitir remover dados pessoais dos pedidos em massa"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:188
+#: app/src/admin/pages/license/LicenseStatusCard.vue:249
 msgid "Allowed"
 msgstr "Permitidos"
 
@@ -1244,7 +1252,7 @@ msgstr "Verificar"
 msgid "Check for updates"
 msgstr "Verificar atualizações"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:167
+#: app/src/admin/pages/license/LicenseStatusCard.vue:220
 msgid "Check now"
 msgstr "Verificar agora"
 
@@ -1664,7 +1672,7 @@ msgstr "Não foi possível carregar a aparência"
 msgid "Could not load the settings"
 msgstr "Não foi possível carregar as configurações"
 
-#: admin/src/Core/License.php:589
+#: admin/src/Core/License.php:774
 msgid "Could not reach the licensing server. Please try again."
 msgstr "Não foi possível conectar ao servidor de licenças. Tente novamente."
 
@@ -1995,11 +2003,11 @@ msgstr "Dias de espera"
 msgid "Days until the next renewal"
 msgstr "Dias até a próxima renovação"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:168 app/src/admin/pages/license/LicenseStatusCard.vue:201
+#: app/src/admin/pages/license/LicenseStatusCard.vue:221 app/src/admin/pages/license/LicenseStatusCard.vue:262
 msgid "Deactivate"
 msgstr "Desativar"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:199
+#: app/src/admin/pages/license/LicenseStatusCard.vue:260
 msgid "Deactivate the license on this site?"
 msgstr "Desativar a licença neste site?"
 
@@ -2044,7 +2052,7 @@ msgstr "Excluir este método de pagamento?"
 msgid "Delete your data"
 msgstr "Apagar seus dados"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:185
+#: app/src/admin/pages/license/LicenseStatusCard.vue:246
 msgid "Delivered"
 msgstr "Entregues"
 
@@ -2114,7 +2122,7 @@ msgstr "Divisórias"
 msgid "Do not ask"
 msgstr "Não pedir"
 
-#: admin/src/Modules/Google_Login/Google_Login_Module.php:175 app/src/admin/pages/license/LicenseStatusCard.vue:79
+#: admin/src/Modules/Google_Login/Google_Login_Module.php:175 app/src/admin/pages/license/LicenseStatusCard.vue:115
 msgid "Domain"
 msgstr "Domínio"
 
@@ -2165,7 +2173,7 @@ msgstr ""
 "Baixe as configurações, recursos, navegação e aparência em JSON, para "
 "levá-los a outro site."
 
-#: admin/src/Core/License.php:571 app/src/admin/pages/license/LicenseVersionsCard.vue:130
+#: admin/src/Core/License.php:756 app/src/admin/pages/license/LicenseVersionsCard.vue:130
 msgid "Downloading versions needs an active license."
 msgstr "Baixar versões requer uma licença ativa."
 
@@ -2303,7 +2311,7 @@ msgstr "Digite uma cor hexadecimal, como #008aff."
 msgid "Enter a label for the tab."
 msgstr "Digite um rótulo para a aba."
 
-#: admin/src/Core/License.php:302 app/src/admin/pages/license/LicenseStatusCard.vue:109
+#: admin/src/Core/License.php:487 app/src/admin/pages/license/LicenseStatusCard.vue:145
 msgid "Enter a license key."
 msgstr "Digite uma chave de licença."
 
@@ -2373,6 +2381,10 @@ msgstr "Digite o código do e-mail."
 #: app/src/shared/cards/messages.ts:15
 msgid "Enter the expiry as MM/YY."
 msgstr "Informe a validade no formato MM/AA."
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:84
+msgid "Enter the key from your MeuMouse account below."
+msgstr "Informe abaixo a chave da sua conta MeuMouse."
 
 #: admin/src/Account/Tab_Repository.php:452
 msgid "Enter the link address."
@@ -2476,7 +2488,7 @@ msgstr "Expandida"
 msgid "Expired"
 msgstr "Expirada"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:83 app/src/shared/ui/AgCreditCard.vue:82
+#: app/src/admin/pages/license/LicenseStatusCard.vue:119 app/src/shared/ui/AgCreditCard.vue:82
 msgid "Expires"
 msgstr "Expira"
 
@@ -2561,7 +2573,7 @@ msgstr ""
 "imagem, o painel mostra o ícone, o título e a descrição do site sobre um "
 "padrão."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:176
+#: app/src/admin/pages/license/LicenseStatusCard.vue:237
 msgid "Find your key in your MeuMouse account."
 msgstr "Encontre sua chave na sua conta MeuMouse."
 
@@ -3150,7 +3162,7 @@ msgstr "Últimos 3 meses"
 msgid "Last 30 days"
 msgstr "Últimos 30 dias"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:97
+#: app/src/admin/pages/license/LicenseStatusCard.vue:133
 msgid "Last checked"
 msgstr "Última verificação"
 
@@ -3214,23 +3226,23 @@ msgstr "Permite que os clientes enviem sua própria foto de perfil."
 msgid "Letter case"
 msgstr "Maiúsculas e minúsculas"
 
-#: admin/src/Admin/Menu.php:72 app/src/admin/pages/license/LicenseStatusCard.vue:157 app/src/admin/router/index.ts:30
+#: admin/src/Admin/Menu.php:72 app/src/admin/pages/license/LicenseStatusCard.vue:210 app/src/admin/router/index.ts:30
 msgid "License"
 msgstr "Licença"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:119
+#: app/src/admin/pages/license/LicenseStatusCard.vue:155 app/src/admin/pages/license/LicenseStatusCard.vue:184
 msgid "License activated."
 msgstr "Licença ativada."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:132
+#: app/src/admin/pages/license/LicenseStatusCard.vue:168
 msgid "License checked."
 msgstr "Licença verificada."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:145
+#: app/src/admin/pages/license/LicenseStatusCard.vue:198
 msgid "License deactivated on this site."
 msgstr "Licença desativada neste site."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:72 app/src/admin/pages/license/LicenseStatusCard.vue:176
+#: app/src/admin/pages/license/LicenseStatusCard.vue:108 app/src/admin/pages/license/LicenseStatusCard.vue:237
 msgid "License key"
 msgstr "Chave de licença"
 
@@ -3238,7 +3250,7 @@ msgstr "Chave de licença"
 msgid "Licensing"
 msgstr "Licenciamento"
 
-#: admin/src/Core/License.php:663
+#: admin/src/Core/License.php:849
 msgid ""
 "Licensing is unavailable on this site, so updates are paused. Every feature "
 "keeps working."
@@ -3246,11 +3258,11 @@ msgstr ""
 "O licenciamento não está disponível neste site, por isso as atualizações "
 "estão pausadas. Todos os recursos continuam funcionando."
 
-#: admin/src/Core/License.php:560
+#: admin/src/Core/License.php:745 admin/src/Rest/Routes/Admin/License_Legacy.php:52
 msgid "Licensing is unavailable on this site."
 msgstr "O licenciamento não está disponível neste site."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:193
+#: app/src/admin/pages/license/LicenseStatusCard.vue:76 app/src/admin/pages/license/LicenseStatusCard.vue:254
 msgid "Licensing server: %s"
 msgstr "Servidor de licenças: %s"
 
@@ -3402,7 +3414,7 @@ msgstr "Tarja magnética"
 msgid "Make default"
 msgstr "Tornar padrão"
 
-#: admin/src/Admin/Plugin_Row.php:331 admin/src/Core/License.php:689
+#: admin/src/Admin/Plugin_Row.php:331 admin/src/Core/License.php:875
 msgid "Manage license"
 msgstr "Gerenciar licença"
 
@@ -3646,7 +3658,7 @@ msgstr "Fundo neutro"
 msgid "Neutral text"
 msgstr "Texto neutro"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:84
+#: app/src/admin/pages/license/LicenseStatusCard.vue:120
 msgid "Never (lifetime)"
 msgstr "Nunca (vitalícia)"
 
@@ -4234,7 +4246,7 @@ msgstr "As senhas não coincidem."
 msgid "Paste SVG"
 msgstr "Colar SVG"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:185 app/src/admin/pages/license/LicenseStatusCard.vue:188
+#: app/src/admin/pages/license/LicenseStatusCard.vue:246 app/src/admin/pages/license/LicenseStatusCard.vue:249
 msgid "Paused"
 msgstr "Pausados"
 
@@ -4373,7 +4385,7 @@ msgstr "Fundo do placeholder"
 msgid "Plain"
 msgstr "Simples"
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:197 app/src/admin/pages/license/LicenseStatusCard.vue:75
+#: app/src/admin/pages/ComponentCatalogPage.vue:197 app/src/admin/pages/license/LicenseStatusCard.vue:111
 msgid "Plan"
 msgstr "Plano"
 
@@ -4695,7 +4707,7 @@ msgstr "Renovar antecipadamente"
 msgid "Renew it to keep your benefits."
 msgstr "Renove para manter seus benefícios."
 
-#: admin/src/Core/License.php:689 app/src/admin/pages/license/LicenseStatusCard.vue:165
+#: admin/src/Core/License.php:875 app/src/admin/pages/license/LicenseStatusCard.vue:218
 msgid "Renew license"
 msgstr "Renovar licença"
 
@@ -5881,7 +5893,7 @@ msgstr ""
 "wp-config.php quando o arquivo tem permissão de escrita; se não tiver, "
 "adicione você mesmo a linha abaixo. Mantenha-a em segredo e nunca a altere."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:158
+#: app/src/admin/pages/license/LicenseStatusCard.vue:211
 msgid ""
 "The license keeps Account Genius updated and lets you install other "
 "versions. Every feature works with or without it."
@@ -5889,7 +5901,23 @@ msgstr ""
 "A licença mantém o Account Genius atualizado e permite instalar outras "
 "versões. Todos os recursos funcionam com ou sem ela."
 
-#: admin/src/Core/License.php:318
+#: app/src/admin/pages/license/LicenseStatusCard.vue:84
+msgid "The license key of version 2 could not be activated for this version."
+msgstr "Não foi possível ativar a chave de licença da versão 2 nesta versão."
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:91
+msgid ""
+"The license key of version 2 could not be activated: the licensing server "
+"did not answer."
+msgstr ""
+"Não foi possível ativar a chave de licença da versão 2: o servidor de "
+"licenças não respondeu."
+
+#: app/src/admin/pages/license/LicenseStatusCard.vue:80
+msgid "The license key of version 2 was activated for this version automatically."
+msgstr "A chave de licença da versão 2 foi ativada automaticamente nesta versão."
+
+#: admin/src/Core/License.php:503
 msgid "The license key was refused."
 msgstr "A chave de licença foi recusada."
 
@@ -6067,6 +6095,10 @@ msgstr ""
 "Não existe uma conta com este e-mail do Google, e novas contas não podem "
 "ser criadas desta forma."
 
+#: admin/src/Rest/Routes/Admin/License_Legacy.php:56
+msgid "There is no version 2 license key to activate."
+msgstr "Não há chave de licença da versão 2 para ativar."
+
 #: admin/src/Modules/Reviews/Reviews_Module.php:422
 msgid "There is nothing to review right now."
 msgstr "Não há nada para avaliar no momento."
@@ -6201,7 +6233,7 @@ msgstr "Esta tela não tem dados de exemplo na pré-visualização."
 msgid "This server can't create AVIF images, so WebP is used."
 msgstr "Este servidor não consegue criar imagens AVIF, então o WebP é usado."
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:200
+#: app/src/admin/pages/license/LicenseStatusCard.vue:261
 msgid ""
 "This site stops receiving updates and the activation is released, so the "
 "key can be used on another site. Every feature keeps working."
@@ -6346,7 +6378,7 @@ msgstr "Selos de tendência"
 msgid "Trial end date"
 msgstr "Fim do teste grátis"
 
-#: app/src/admin/appearance/AppearancePreview.vue:138 app/src/customer/components/ViewState.vue:19
+#: app/src/admin/appearance/AppearancePreview.vue:138 app/src/admin/pages/license/LicenseStatusCard.vue:229 app/src/customer/components/ViewState.vue:19
 msgid "Try again"
 msgstr "Tentar novamente"
 
@@ -6506,7 +6538,7 @@ msgstr "Atualizar para a versão %s"
 msgid "Update your subscriptions?"
 msgstr "Atualizar suas assinaturas?"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:95
+#: app/src/admin/pages/license/LicenseStatusCard.vue:131
 msgid "Updates"
 msgstr "Atualizações"
 
@@ -6670,7 +6702,7 @@ msgstr "A versão %s está disponível."
 msgid "Version 2 migration"
 msgstr "Migração da versão 2"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:96
+#: app/src/admin/pages/license/LicenseStatusCard.vue:132
 msgid "Version downloads"
 msgstr "Downloads de versões"
 
@@ -7297,7 +7329,7 @@ msgstr "Sua conta Google foi desvinculada."
 msgid "Your icons"
 msgstr "Seus ícones"
 
-#: admin/src/Core/License.php:678
+#: admin/src/Core/License.php:864
 msgid ""
 "Your license could not be verified. Updates are paused until the next "
 "successful check."
@@ -7305,7 +7337,7 @@ msgstr ""
 "Não foi possível verificar sua licença. As atualizações estão pausadas até "
 "a próxima verificação bem-sucedida."
 
-#: admin/src/Core/License.php:671
+#: admin/src/Core/License.php:857
 msgid ""
 "Your license has expired, but this site is still receiving updates. Renew "
 "it to keep them coming."
@@ -7313,7 +7345,7 @@ msgstr ""
 "Sua licença expirou, mas este site ainda está recebendo atualizações. "
 "Renove-a para continuar recebendo."
 
-#: admin/src/Core/License.php:672
+#: admin/src/Core/License.php:858
 msgid ""
 "Your license has expired. New versions are still announced here, but "
 "installing them needs an active license."
@@ -7321,7 +7353,7 @@ msgstr ""
 "Sua licença expirou. Novas versões ainda são anunciadas aqui, mas "
 "instalá-las requer uma licença ativa."
 
-#: admin/src/Core/License.php:675
+#: admin/src/Core/License.php:861
 msgid ""
 "Your license has expired. Renew it to receive updates again; every feature "
 "keeps working."
@@ -7329,7 +7361,7 @@ msgstr ""
 "Sua licença expirou. Renove-a para voltar a receber atualizações; todos os "
 "recursos continuam funcionando."
 
-#: admin/src/Core/License.php:681
+#: admin/src/Core/License.php:867
 msgid ""
 "Your license is not valid for this site. Check the key to receive updates "
 "again."

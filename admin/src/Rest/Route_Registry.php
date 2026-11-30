@@ -71,6 +71,7 @@ class Route_Registry {
 			Routes\Admin\License_Activate::class,
 			Routes\Admin\License_Deactivate::class,
 			Routes\Admin\License_Check::class,
+			Routes\Admin\License_Legacy::class,
 			Routes\Admin\License_Versions::class,
 			Routes\Admin\License_Rollback::class,
 			Routes\Admin\Updates_Check::class,

@@ -18,6 +18,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 - Own admin menu with Settings, Tools and License screens.
 - Optional modules moved to a Features screen.
 - Updates delivered through MDS.
+- An active version 2 license is activated on MDS automatically.
 - Default primary color meets WCAG AA contrast.
 - Forms and accessibility follow Modern Web Guidance.
 

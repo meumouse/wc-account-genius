@@ -156,8 +156,15 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   private post type `ag_icon`; `Icons\Icon_Resolver` turns references into payload data (Boxicons
   data cached in `account_genius_icon_cache`, so front-end requests never read the catalog).
 - **Version 2 migration** (`Migration\V2_Migrator`) runs once on `admin_init` when 2.x options exist,
-  writes the report to `account_genius_v2_migration`, queues the old license key for one MDS activation
+  writes the report to `account_genius_v2_migration`, queues the old license key for MDS activation
   and never deletes the 2.x options (rollback safety; removal planned for 3.1).
+- **Version 2 license** (`License::activate_legacy_key()`): when the 2.x options say the license is
+  active (`wc_account_genius_license_status` = `valid`, or the license file activation) or the
+  migrator queued a key, the next admin load of a license manager activates that key on MDS (also the
+  cron event and `POST /admin/license/legacy`, the License screen's "Try again"). The outcome is kept
+  per key hash in `account_genius_legacy_license`: activated, refused and skipped (a version 3 key
+  was already there) are final, so a later deactivation sticks; an unreachable server is retried
+  hourly, five times. `summary().legacy` feeds the License screen notice.
 
 ## 3. Backend conventions (PHP)
 

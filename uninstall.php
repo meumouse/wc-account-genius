@@ -45,6 +45,7 @@ function account_genius_uninstall_site(): void {
 		'account_genius_db_version',
 		'account_genius_v2_migration',
 		'account_genius_legacy_license_key',
+		'account_genius_legacy_license',
 		'account_genius_flush_rewrites',
 		'account_genius_vault_key',
 		'account_genius_vault_key_config',

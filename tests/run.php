@@ -148,6 +148,8 @@ $account_genius_test_options = array(
 	'account_genius_icon_cache',
 	'account_genius_v2_migration',
 	'account_genius_legacy_license_key',
+	'account_genius_legacy_license',
+	'account_genius_alternative_license',
 	'wc-account-genius-setting',
 	'account_genius_get_tabs_options',
 	'wc_account_genius_license_key',

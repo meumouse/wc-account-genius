@@ -1752,5 +1752,12 @@
 	"Copy %s": "Copiar %s",
 	"Could not copy. The text is selected: copy it with your keyboard.": "No se pudo copiar. El texto está seleccionado: cópialo con el teclado.",
 	"Empty: the site logo.": "Vacío: el logo del sitio.",
-	"Empty: the site icon and title. The site logo is used once you set one.": "Vacío: el icono y el título del sitio. El logo del sitio se usa en cuanto definas uno."
+	"Empty: the site icon and title. The site logo is used once you set one.": "Vacío: el icono y el título del sitio. El logo del sitio se usa en cuanto definas uno.",
+	"The license key of version 2 was activated for this version automatically.": "La clave de licencia de la versión 2 se activó automáticamente en esta versión.",
+	"The license key of version 2 could not be activated for this version.": "No se pudo activar la clave de licencia de la versión 2 en esta versión.",
+	"Enter the key from your MeuMouse account below.": "Introduce abajo la clave de tu cuenta de MeuMouse.",
+	"The license key of version 2 could not be activated: the licensing server did not answer.": "No se pudo activar la clave de licencia de la versión 2: el servidor de licencias no respondió.",
+	"Account Genius tries again automatically.": "Account Genius lo intentará de nuevo automáticamente.",
+	"Activating the license key of version 2…": "Activando la clave de licencia de la versión 2…",
+	"There is no version 2 license key to activate.": "No hay ninguna clave de licencia de la versión 2 para activar."
 }
