@@ -252,6 +252,51 @@ export interface WhatsappLoginConfig {
   resend_after?: number;
 }
 
+/** `boot.modules.reviews` (Modules\Reviews): review requests. */
+export interface ReviewsConfig {
+  /** Show the dashboard notice. */
+  dashboard_notice: boolean;
+  /** Products waiting for a review (0 when the notice is off). */
+  pending: number;
+  /** Newest order they come from: a new order shows a dismissed notice again. */
+  latest: number;
+}
+
+/** A product the customer can review (GET /customer/reviews). */
+export interface PendingReview {
+  product_id: number;
+  name: string;
+  image: string;
+  url: string;
+  order: { id: number; number: string };
+  /** When the order reached the status that asks for reviews. */
+  date: DateValue | null;
+}
+
+/** A review the customer wrote. */
+export interface CustomerReview {
+  id: number;
+  product: { id: number; name: string; image: string; url: string };
+  /** 1 to 5; 0 without stars. */
+  rating: number;
+  content: string;
+  date: DateValue | null;
+  /** "pending" while the store hasn't approved it. */
+  status: 'approved' | 'pending';
+  verified: boolean;
+  reply: { author: string; content: string; date: DateValue | null } | null;
+}
+
+/** GET /customer/reviews (and the answers of POST /customer/reviews and /customer/reviews/skip). */
+export interface ReviewsData {
+  pending: PendingReview[];
+  reviews: CustomerReview[];
+  /** WooCommerce's star rating options. */
+  rating: { enabled: boolean; required: boolean };
+  /** POST /customer/reviews: the new review. */
+  created?: CustomerReview | null;
+}
+
 /** Module google_login. */
 export interface GoogleLoginConfig {
   /** Client id and secret set, over HTTPS. */

@@ -87,7 +87,10 @@ account_genius_check_same( 'Account', $account_genius_items['customer-logout']['
 $account_genius_counts = account_genius_rest( 'GET', '/customer/navigation/counts', array(), $account_genius_customer->ID );
 
 account_genius_check_same( 200, $account_genius_counts->get_status(), 'customers read their navigation counters' );
-account_genius_check_same( array( 'orders' => 0 ), (array) ( $account_genius_counts->get_data()['counts'] ?? null ), 'only the sources the navigation uses are computed' );
+// Tabs of modules the site may have on bring their counters (reviews): left out.
+$account_genius_module_counts = array_flip( array_filter( array_column( MeuMouse\Account_Genius\Account\Tab_Repository::module_endpoints(), 'count' ) ) );
+
+account_genius_check_same( array( 'orders' => 0 ), array_diff_key( (array) ( $account_genius_counts->get_data()['counts'] ?? null ), $account_genius_module_counts ), 'only the sources the navigation uses are computed' );
 account_genius_check_same( 401, account_genius_rest( 'GET', '/customer/navigation/counts' )->get_status(), 'visitors get 401' );
 
 $account_genius_points = fn( $sources ) => array_merge( $sources, array( 'points' => array( 'label' => 'Points', 'callback' => fn() => 42 ) ) );

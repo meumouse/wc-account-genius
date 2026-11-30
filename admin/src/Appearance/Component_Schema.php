@@ -211,6 +211,14 @@ class Component_Schema {
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '6px' ),
 				),
 			),
+			'rating'       => array(
+				'label'      => __( 'Star ratings', 'wc-account-genius' ),
+				'targets'    => array( 'rating', 'rating-input' ),
+				'properties' => array(
+					$this->prop( 'color', 'color', __( 'Filled stars', 'wc-account-genius' ), '{color.warning}' ),
+					$this->prop( 'empty', 'color', __( 'Empty stars', 'wc-account-genius' ), '{color.border}' ),
+				),
+			),
 			'avatar'       => array(
 				'label'      => __( 'Avatar', 'wc-account-genius' ),
 				'targets'    => array( 'avatar', 'user-card' ),

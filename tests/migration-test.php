@@ -64,7 +64,8 @@ account_genius_check_same( 'plain', $account_genius_appearance['layout']['canvas
 
 // Tabs.
 $account_genius_tabs = $account_genius_container->get( 'tabs' )->all();
-$account_genius_ids  = array_column( $account_genius_tabs, 'id' );
+// Tabs of other modules the site may have on (reviews) are left out.
+$account_genius_ids  = array_column( array_filter( $account_genius_tabs, fn( $tab ) => in_array( $tab['module'], array( '', 'subscriptions' ), true ) ), 'id' );
 
 account_genius_check_same(
 	array( 'dashboard', 'downloads', 'orders', 'edit-address', 'edit-account', 'payment-methods', 'cursos', 'suporte', 'subscriptions', 'customer-logout' ),

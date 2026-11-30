@@ -402,4 +402,75 @@ class Schemas {
 			),
 		) );
 	}
+
+	/**
+	 * Reviews tab (Reviews module): products to review, the customer's reviews and the rating options.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array
+	 */
+	public static function reviews(): array {
+		$product = array(
+			'type'       => 'object',
+			'properties' => array(
+				'id'    => array( 'type' => 'integer' ),
+				'name'  => array( 'type' => 'string' ),
+				'image' => array( 'type' => 'string' ),
+				'url'   => array( 'type' => 'string' ),
+			),
+		);
+		$review  = array(
+			'type'       => array( 'object', 'null' ),
+			'properties' => array(
+				'id'       => array( 'type' => 'integer' ),
+				'product'  => $product,
+				'rating'   => array( 'type' => 'integer', 'minimum' => 0, 'maximum' => 5 ),
+				'content'  => array( 'type' => 'string' ),
+				'date'     => self::date(),
+				'status'   => array( 'type' => 'string', 'enum' => array( 'approved', 'pending' ) ),
+				'verified' => array( 'type' => 'boolean' ),
+				'reply'    => array(
+					'type'       => array( 'object', 'null' ),
+					'properties' => array(
+						'author'  => array( 'type' => 'string' ),
+						'content' => array( 'type' => 'string' ),
+						'date'    => self::date(),
+					),
+				),
+			),
+		);
+
+		return array(
+			'pending' => array(
+				'type'  => 'array',
+				'items' => array(
+					'type'       => 'object',
+					'properties' => array(
+						'product_id' => array( 'type' => 'integer' ),
+						'name'       => array( 'type' => 'string' ),
+						'image'      => array( 'type' => 'string' ),
+						'url'        => array( 'type' => 'string' ),
+						'order'      => array(
+							'type'       => 'object',
+							'properties' => array(
+								'id'     => array( 'type' => 'integer' ),
+								'number' => array( 'type' => 'string' ),
+							),
+						),
+						'date'       => self::date(),
+					),
+				),
+			),
+			'reviews' => array( 'type' => 'array', 'items' => $review ),
+			'rating'  => array(
+				'type'       => 'object',
+				'properties' => array(
+					'enabled'  => array( 'type' => 'boolean' ),
+					'required' => array( 'type' => 'boolean' ),
+				),
+			),
+			'created' => $review,
+		);
+	}
 }

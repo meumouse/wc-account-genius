@@ -57,7 +57,8 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
                            Compatibility, Dependencies, License (MDS), Logger, Vite_Manifest, Functions.php
   src/Settings/            Field, Field_Types, Schema_Registry, Repository (schema-driven settings)
   src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General,
-                           Dashboard, Avatar, Subscriptions, Whatsapp_Login, Google_Login)
+                           Dashboard, Avatar, Subscriptions, Whatsapp_Login, Google_Login,
+                           Order_Statuses, Reviews)
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
   src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
@@ -341,6 +342,20 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   another card or refused, POST /customer/payment-methods/{id}/subscriptions), order detail,
   notifications and search. Gift recipients reach their subscriptions through `view_order`.
   Links use the My Account page of the site, never `get_view_order_url()` (headless setups move it).
+- **Review requests** (module `reviews`, off by default, available while WooCommerce product reviews are
+  on): `Modules\Reviews\Reviews_Service` lists the products of the customer's orders that reached one
+  of the `statuses` (completed by default), after `delay_days` and within `max_age_days`, one entry per
+  product (a variation counts as its parent), without the reviewed ones or those skipped ("Not now",
+  user meta `account_genius_reviews_skipped`). `views/ReviewsView.vue` ("To review" / "My reviews",
+  `AgRatingInput` in an `AgModal`; stars drawn by `AgRating`, tokens `--ag-rating-*`) posts to POST
+  /customer/reviews, which creates a WooCommerce product review through `wp_new_comment()` (moderation,
+  flood and duplicate checks, store e-mails, "verified owner") with the `rating` meta, then recounts
+  the product rating (`WC_Comments::clear_transients()`). The endpoint `reviews` (slug option
+  `account_genius_reviews_endpoint`) is a module tab with the `reviews` counter (`count` of
+  `Account_Genius/Tabs/Module_Endpoints`); `ReviewRequestBanner` shows on the dashboard
+  (`dashboard_notice`, `boot.modules.reviews.pending`/`latest`) and the bell gets a `review_request`
+  notification when an order reaches a status (`notify`; delayed through Action Scheduler,
+  `account_genius_review_request`).
 - **Phone numbers** use `AgPhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
   formatting, validation (`v-model:valid`; mobile only unless `:mobile-only="false"`). The library, its
   stylesheet and libphonenumber load on demand (never on the first screen); the widget sits in `.ag-raw`

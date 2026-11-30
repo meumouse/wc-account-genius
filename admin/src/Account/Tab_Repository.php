@@ -93,16 +93,17 @@ class Tab_Repository {
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return array<string, array{label: string, icon: string, module: string, slug_option: string}>
+	 * @return array<string, array{label: string, icon: string, module: string, slug_option: string, count: string}>
 	 */
 	public static function module_endpoints(): array {
 		/**
 		 * Filter the endpoints the active modules bring to the navigation. Each one gets a tab of its
 		 * own (before "Log out") that the merchant edits on the Navigation screen like the WooCommerce
 		 * tabs: label, icon, URL slug (saved in `slug_option`), visibility, counter and position.
+		 * `count` is the counter source the new tab starts with (`Navigation_Counts`).
 		 *
 		 * @since 3.0.0
-		 * @param array $endpoints Menu key => array( label, icon (Boxicons name), module, slug_option ).
+		 * @param array $endpoints Menu key => array( label, icon (Boxicons name), module, slug_option, count ).
 		 */
 		$endpoints = (array) apply_filters( 'Account_Genius/Tabs/Module_Endpoints', array() );
 		$clean     = array();
@@ -120,6 +121,7 @@ class Tab_Repository {
 				'icon'        => (string) ( $endpoint['icon'] ?? '' ),
 				'module'      => sanitize_key( (string) ( $endpoint['module'] ?? $key ) ),
 				'slug_option' => (string) ( $endpoint['slug_option'] ?? '' ),
+				'count'       => sanitize_key( (string) ( $endpoint['count'] ?? '' ) ),
 			);
 		}
 
@@ -180,6 +182,7 @@ class Tab_Repository {
 				'endpoint' => $key,
 				'label'    => $endpoint['label'],
 				'icon'     => '' !== $endpoint['icon'] ? Icon_Ref::boxicons( $endpoint['icon'] ) : array(),
+				'count'    => $endpoint['count'],
 			) );
 		}
 

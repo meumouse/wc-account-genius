@@ -27,7 +27,8 @@ $account_genius_admin       = account_genius_test_user( 'administrator' );
 
 delete_option( 'account_genius_tabs' );
 
-$account_genius_tab_ids = array_column( account_genius()->container()->get( 'tabs' )->all(), 'id' );
+// Tabs of other modules the site may have on (reviews) are left out.
+$account_genius_tab_ids = array_column( array_filter( account_genius()->container()->get( 'tabs' )->all(), fn( $tab ) => in_array( $tab['module'], array( '', 'subscriptions' ), true ) ), 'id' );
 $account_genius_payload = account_genius_rest( 'GET', '/admin/tabs', array(), $account_genius_admin )->get_data();
 $account_genius_sub_tab = array_column( (array) ( $account_genius_payload['tabs'] ?? array() ), null, 'id' )['subscriptions'] ?? array();
 
