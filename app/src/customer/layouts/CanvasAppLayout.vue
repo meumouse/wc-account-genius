@@ -13,6 +13,7 @@ import { useTypingFocus } from '@/shared/composables/useTypingFocus';
 import { __ } from '@/shared/i18n';
 import { usePageTrail } from '../composables/usePageTrail';
 import { useTabBar } from '../composables/useTabBar';
+import { useViewTransitions } from '../composables/useViewTransitions';
 import { useSession } from '../stores/session';
 
 /**
@@ -52,6 +53,9 @@ const { visible: tabBar } = useTabBar();
  */
 const typing = useTypingFocus();
 const bottomBar = computed(() => (tabBar.value && !typing.value ? 'calc(4rem + 1px + env(safe-area-inset-bottom))' : '0px'));
+
+// Phone app layout: screens cross-fade like an app's.
+useViewTransitions(tabBar);
 
 // Phone app layout: the top bar shows the page title and "Back" (AgPageHeader hands them over).
 provide(pageBarKey, createPageBar(tabBar));

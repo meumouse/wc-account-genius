@@ -11,7 +11,8 @@ import { useSession } from '../../stores/session';
 /**
  * Tab bar of the Canvas dashboard on phones (app layout): the first four screens of the navigation
  * and "More", which opens the sheet with everything else. Entries with a submenu, external links and
- * "Log out" stay in the sheet: the merchant's menu order decides the tabs. It hides while a field has
+ * "Log out" stay in the sheet: the merchant's menu order decides the tabs. Tapping the current tab
+ * scrolls its screen back to the top. It hides while a field has
  * the keyboard. Height: 4rem, its 1px border and the home indicator (safe area); CanvasAppLayout
  * pads its column by as much.
  */
@@ -33,6 +34,13 @@ const tabs = computed<NavMenuItem[]>(() => {
 
 /** The current screen lives in the sheet: "More" is the active tab. */
 const moreActive = computed(() => Boolean(activeId.value) && !tabs.value.some((tab) => tab.id === activeId.value));
+
+/** The current tab again: back to the top of its screen (native tab bars do the same). */
+function onTab(item: NavMenuItem): void {
+  if (item.id === activeId.value) {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
 
 function countLabel(item: NavMenuItem): string {
   return item.count ? sprintf(_n('%1$s, %2$d new', '%1$s, %2$d new', item.count), item.label, item.count) : item.label;
@@ -67,6 +75,7 @@ const pillClass = 'ag:relative ag:flex ag:h-8 ag:w-14 ag:items-center ag:justify
             :aria-current="item.id === activeId ? 'page' : undefined"
             :aria-label="item.count ? countLabel(item) : undefined"
             :data-ag-tab="item.id"
+            @click="onTab(item)"
           >
             <span :class="[pillClass, item.id === activeId ? 'ag:bg-(--ag-nav-item-active-bg)' : 'ag:group-active:scale-95 ag:group-active:bg-(--ag-nav-item-hover-bg)']">
               <AgIcon :icon="item.icon ?? 'extension'" :size="22" />

@@ -101,6 +101,7 @@ automatically and kept for rollback.
 = 3.0.0 =
 * Rebuilt from the ground up: REST API, Vue.js admin and customer panels, Tailwind CSS 4 design tokens.
 * New: Canvas and Classic render modes for the customer panel.
+* New: on phones, the Canvas dashboard works like an app: tab bar with a "More" sheet, a navigation bar with Back, bottom sheets for menus and screen transitions.
 * New: visual customizer with presets, live preview, click-to-edit, undo/redo, import/export and saved versions.
 * New: login, registration and password recovery screens.
 * New: WooCommerce Subscriptions views.

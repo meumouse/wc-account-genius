@@ -39,7 +39,7 @@ const page = computed(() => pageBar?.state ?? { title: '', back: null, scrolled:
 <template>
   <header
     v-if="app"
-    class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:box-content ag:flex ag:h-14 ag:shrink-0 ag:items-center ag:gap-1 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:px-2 ag:pt-[env(safe-area-inset-top)] ag:text-(--ag-topbar-text)"
+    class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:box-content ag:flex ag:h-14 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:pl-2 ag:pr-3 ag:pt-[env(safe-area-inset-top)] ag:text-(--ag-topbar-text)"
     data-ag-component="topbar"
     data-ag-variant="app"
     data-ag-theme-color

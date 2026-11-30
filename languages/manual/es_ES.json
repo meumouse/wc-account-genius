@@ -4,6 +4,10 @@
 	"%1$d of %2$d sites": "%1$d de %2$d sitios",
 	"%1$s ending in %2$s": "%1$s terminada en %2$s",
 	"%1$s on %2$s": "%1$s en %2$s",
+	"%1$s, %2$d new": [
+		"%1$s, %2$d nuevo",
+		"%1$s, %2$d nuevos"
+	],
 	"%d changes": "%d cambios",
 	"%d days": "%d días",
 	"%d download left": [
@@ -101,6 +105,7 @@
 	"Any date": "Cualquier fecha",
 	"Apartment 4B": "Piso 4B",
 	"App build": "Compilación de la app",
+	"App: tab bar at the bottom": "App: barra de pestañas en la parte inferior",
 	"Appearance": "Apariencia",
 	"Appearance imported. Review it in the preview and save.": "Apariencia importada. Revísala en la vista previa y guarda.",
 	"Appearance saved.": "Apariencia guardada.",
@@ -183,6 +188,7 @@
 	"Care guide (e-book)": "Guía de cuidados (e-book)",
 	"Carrier": "Transportista",
 	"Cart": "Carrito",
+	"Cart (%d)": "Carrito (%d)",
 	"Cart: %d item": [
 		"Carrito: %d artículo",
 		"Carrito: %d artículos"
@@ -586,6 +592,7 @@
 	"Medium": "Mediano",
 	"Menu": "Menú",
 	"Menu button": "Botón de menú",
+	"Menu button in the top bar": "Botón de menú en la barra superior",
 	"Menus and popovers": "Menús y paneles flotantes",
 	"Metric cards": "Tarjetas de métricas",
 	"Midnight": "Medianoche",
@@ -615,6 +622,7 @@
 	"Navigation and tabs": "Navegación y pestañas",
 	"Navigation card width": "Ancho de la tarjeta de navegación",
 	"Navigation on phones": "Navegación en móviles",
+	"Navigation on phones (dashboard layout)": "Navegación en el móvil (diseño de panel)",
 	"Navigation position": "Posición de la navegación",
 	"Navigation saved.": "Navegación guardada.",
 	"Navigation style": "Estilo de la navegación",

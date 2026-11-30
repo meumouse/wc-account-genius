@@ -8,17 +8,17 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-30 02:18+0000\n"
+"PO-Revision-Date: 2026-11-30 02:50+0000\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin/src/Modules/Abstract_Module.php:81
+#: admin/src/Modules/Abstract_Module.php:92
 #. translators: separator between alternative plugin names, e.g. "WPML or Polylang".
 msgid " or "
 msgstr " o "
 
-#: admin/src/Appearance/Layout_Schema.php:160
+#: admin/src/Appearance/Layout_Schema.php:164
 msgid "\"Load more\" button"
 msgstr "Botón \"Cargar más\""
 
@@ -71,6 +71,12 @@ msgstr "%1$s terminada en %2$s"
 msgid "%1$s on %2$s"
 msgstr "%1$s en %2$s"
 
+#: app/src/customer/components/shell/AppTabBar.vue:46
+msgid "%1$s, %2$d new"
+msgid_plural "%1$s, %2$d new"
+msgstr[0] "%1$s, %2$d nuevo"
+msgstr[1] "%1$s, %2$d nuevos"
+
 #: app/src/admin/appearance/HistoryDialog.vue:65
 msgid "%d changes"
 msgstr "%d cambios"
@@ -122,6 +128,10 @@ msgstr "%s / mes"
 msgid "%s / year"
 msgstr "%s / año"
 
+#: app/src/admin/components/FeatureCard.vue:58
+msgid "%s activated."
+msgstr "%s activado."
+
 #: admin/src/Customer/Notifications_Service.php:143 admin/src/Frontend/Preview_Data.php:412
 #. translators: %s: time difference, e.g. "5 mins"
 msgid "%s ago"
@@ -134,6 +144,10 @@ msgstr "%s desactivado."
 #: app/src/admin/pages/FeaturesPage.vue:26
 msgid "%s enabled."
 msgstr "%s activado."
+
+#: app/src/admin/components/FeatureCard.vue:58
+msgid "%s installed and activated."
+msgstr "%s instalado y activado."
 
 #: admin/src/Customer/Account_Service.php:105 admin/src/Customer/Address_Service.php:174
 #. translators: %s: field label
@@ -149,15 +163,15 @@ msgstr "%s no es válido."
 msgid "%s, account menu"
 msgstr "%s, menú de la cuenta"
 
-#: admin/src/Appearance/Layout_Schema.php:178
+#: admin/src/Appearance/Layout_Schema.php:182
 msgid "3 seconds"
 msgstr "3 segundos"
 
-#: admin/src/Appearance/Layout_Schema.php:179
+#: admin/src/Appearance/Layout_Schema.php:183
 msgid "5 seconds"
 msgstr "5 segundos"
 
-#: admin/src/Appearance/Layout_Schema.php:180
+#: admin/src/Appearance/Layout_Schema.php:184
 msgid "8 seconds"
 msgstr "8 segundos"
 
@@ -209,7 +223,7 @@ msgstr "Encima del formulario"
 msgid "Accordion"
 msgstr "Acordeón"
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:213 app/src/customer/components/MobileNav.vue:50 app/src/customer/components/MobileNav.vue:63 app/src/customer/components/MobileNav.vue:94 app/src/customer/components/PanelShell.vue:63 app/src/customer/components/shell/AppSidebar.vue:79 app/src/customer/layouts/ClassicLayout.vue:74
+#: app/src/admin/pages/ComponentCatalogPage.vue:213 app/src/customer/components/MobileNav.vue:45 app/src/customer/components/MobileNav.vue:58 app/src/customer/components/MobileNav.vue:89 app/src/customer/components/PanelShell.vue:63 app/src/customer/components/shell/AppSidebar.vue:79 app/src/customer/components/shell/AppTabBar.vue:59 app/src/customer/components/shell/MoreSheet.vue:44 app/src/customer/layouts/ClassicLayout.vue:74
 msgid "Account"
 msgstr "Cuenta"
 
@@ -268,11 +282,11 @@ msgstr "Ajustes de Account Genius"
 msgid "Account Genius tools"
 msgstr "Herramientas de Account Genius"
 
-#: app/src/customer/components/MobileNav.vue:88 app/src/customer/components/shell/UserMenu.vue:29
+#: app/src/customer/components/MobileNav.vue:83 app/src/customer/components/shell/UserMenu.vue:29
 msgid "Account menu"
 msgstr "Menú de la cuenta"
 
-#: app/src/customer/layouts/CanvasAppLayout.vue:70 app/src/customer/layouts/CanvasAppLayout.vue:94 app/src/customer/layouts/ClassicLayout.vue:55
+#: app/src/customer/layouts/CanvasAppLayout.vue:97 app/src/customer/layouts/CanvasAppLayout.vue:122 app/src/customer/layouts/ClassicLayout.vue:55
 msgid "Account navigation"
 msgstr "Navegación de la cuenta"
 
@@ -295,6 +309,10 @@ msgstr "Acciones"
 #: app/src/admin/pages/license/LicenseStatusCard.vue:180
 msgid "Activate"
 msgstr "Activar"
+
+#: app/src/admin/components/FeatureCard.vue:119
+msgid "Activate %s"
+msgstr "Activar %s"
 
 #: admin/src/Core/License.php:666
 msgid ""
@@ -406,7 +424,7 @@ msgstr "Añadida por otro plugin"
 msgid "Address"
 msgstr "Dirección"
 
-#: app/src/customer/views/AddressFormView.vue:105
+#: app/src/customer/views/AddressFormView.vue:106
 msgid "Address changed successfully."
 msgstr "Dirección modificada correctamente."
 
@@ -511,6 +529,10 @@ msgstr "Piso 4B"
 msgid "App build"
 msgstr "Compilación de la app"
 
+#: admin/src/Appearance/Layout_Schema.php:114
+msgid "App: tab bar at the bottom"
+msgstr "App: barra de pestañas en la parte inferior"
+
 #: app/src/admin/pages/ToolsPage.vue:158 app/src/admin/router/index.ts:23
 msgid "Appearance"
 msgstr "Apariencia"
@@ -543,7 +565,7 @@ msgstr "¿Seguro que quieres quitar este artículo de tu suscripción?"
 msgid "As it appears on invoices."
 msgstr "Tal como aparece en las facturas."
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:126
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:150
 msgid ""
 "Ask for the WhatsApp number when a customer creates an account, so they can "
 "sign in with it and receive your Joinotify messages."
@@ -611,7 +633,7 @@ msgstr "Pendiente de pago"
 msgid "Axis labels"
 msgstr "Etiquetas de los ejes"
 
-#: app/src/shared/ui/AgPageHeader.vue:33
+#: app/src/customer/components/shell/AppTopbar.vue:47 app/src/shared/ui/AgPageHeader.vue:85
 msgid "Back"
 msgstr "Volver"
 
@@ -623,7 +645,7 @@ msgstr "Volver al escritorio"
 msgid "Back to login"
 msgstr "Volver al acceso"
 
-#: app/src/customer/components/shell/AppTopbar.vue:54 app/src/customer/components/shell/AppTopbar.vue:57 app/src/customer/layouts/CanvasLayout.vue:35 app/src/customer/layouts/GuestLayout.vue:49
+#: app/src/customer/components/shell/AppTopbar.vue:99 app/src/customer/components/shell/AppTopbar.vue:102 app/src/customer/components/shell/MoreSheet.vue:36 app/src/customer/layouts/CanvasLayout.vue:35 app/src/customer/layouts/GuestLayout.vue:49
 msgid "Back to store"
 msgstr "Volver a la tienda"
 
@@ -639,7 +661,7 @@ msgstr "Se han restaurado los valores por defecto. Guarda para mantenerlos o des
 msgid "Background"
 msgstr "Fondo"
 
-#: admin/src/Appearance/Layout_Schema.php:134
+#: admin/src/Appearance/Layout_Schema.php:138
 msgid "Background of the simple layout"
 msgstr "Fondo del diseño simple"
 
@@ -659,7 +681,7 @@ msgstr "Insignias y estados de pedido"
 msgid "Badges, avatars and loading"
 msgstr "Insignias, avatares y carga"
 
-#: admin/src/Appearance/Layout_Schema.php:145
+#: admin/src/Appearance/Layout_Schema.php:149
 msgid "Band behind the panel"
 msgstr "Franja detrás del panel"
 
@@ -667,7 +689,7 @@ msgstr "Franja detrás del panel"
 msgid "Band color"
 msgstr "Color de la franja"
 
-#: admin/src/Appearance/Layout_Schema.php:151
+#: admin/src/Appearance/Layout_Schema.php:155
 msgid "Band height"
 msgstr "Altura de la franja"
 
@@ -695,7 +717,7 @@ msgstr "Debajo del formulario"
 msgid "Billing"
 msgstr "Facturación"
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:242 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AccountView.vue:242 app/src/customer/views/AddressFormView.vue:47 app/src/customer/views/OrderView.vue:103 app/src/customer/views/SubscriptionView.vue:251
 msgid "Billing address"
 msgstr "Dirección de facturación"
 
@@ -759,15 +781,15 @@ msgstr ""
 msgid "Bottom bar"
 msgstr "Barra inferior"
 
-#: admin/src/Appearance/Layout_Schema.php:170
+#: admin/src/Appearance/Layout_Schema.php:174
 msgid "Bottom center"
 msgstr "Abajo en el centro"
 
-#: admin/src/Appearance/Layout_Schema.php:171
+#: admin/src/Appearance/Layout_Schema.php:175
 msgid "Bottom left"
 msgstr "Abajo a la izquierda"
 
-#: admin/src/Appearance/Layout_Schema.php:169
+#: admin/src/Appearance/Layout_Schema.php:173
 msgid "Bottom right"
 msgstr "Abajo a la derecha"
 
@@ -813,7 +835,7 @@ msgstr ""
 "Botones que se muestran en el widget de accesos directos. Vacío: las "
 "primeras pestañas de navegación."
 
-#: admin/src/Appearance/Layout_Schema.php:199 app/src/customer/views/DashboardView.vue:239
+#: admin/src/Appearance/Layout_Schema.php:203 app/src/customer/views/DashboardView.vue:239
 msgid "Buy again"
 msgstr "Comprar de nuevo"
 
@@ -833,7 +855,7 @@ msgstr ""
 msgid "Call to action"
 msgstr "Llamada a la acción"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:291 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:383 app/src/customer/views/AccountView.vue:402 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:291 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:383 app/src/customer/views/AccountView.vue:402 app/src/customer/views/AddressFormView.vue:153 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -869,7 +891,7 @@ msgstr "Cabecera del Canvas (diseño simple)"
 msgid "Canvas layout"
 msgstr "Diseño del Canvas"
 
-#: admin/src/Appearance/Layout_Schema.php:113
+#: admin/src/Appearance/Layout_Schema.php:117
 msgid "Canvas logo"
 msgstr "Logo del Canvas"
 
@@ -901,7 +923,7 @@ msgstr "Sombra de las tarjetas"
 msgid "Card title"
 msgstr "Título de la tarjeta"
 
-#: admin/src/Appearance/Component_Schema.php:73 admin/src/Appearance/Layout_Schema.php:157 app/src/admin/components/SectionsEditor.vue:22
+#: admin/src/Appearance/Component_Schema.php:73 admin/src/Appearance/Layout_Schema.php:161 app/src/admin/components/SectionsEditor.vue:22
 msgid "Cards"
 msgstr "Tarjetas"
 
@@ -909,7 +931,7 @@ msgstr "Tarjetas"
 msgid "Cards, FAQ, links, call to action"
 msgstr "Tarjetas, preguntas, enlaces, llamada a la acción"
 
-#: admin/src/Appearance/Layout_Schema.php:142
+#: admin/src/Appearance/Layout_Schema.php:146
 msgid "Cards: customer and navigation card next to the page card"
 msgstr ""
 "Tarjetas: tarjeta del cliente y de la navegación junto a la tarjeta de la "
@@ -923,17 +945,21 @@ msgstr "Guía de cuidados (e-book)"
 msgid "Carrier"
 msgstr "Transportista"
 
-#: app/src/customer/components/shell/AppTopbar.vue:61
+#: app/src/customer/components/shell/AppTopbar.vue:106 app/src/customer/components/shell/MoreSheet.vue:39
 msgid "Cart"
 msgstr "Carrito"
 
-#: app/src/customer/components/shell/AppTopbar.vue:61
+#: app/src/customer/components/shell/MoreSheet.vue:39
+msgid "Cart (%d)"
+msgstr "Carrito (%d)"
+
+#: app/src/customer/components/shell/AppTopbar.vue:106
 msgid "Cart: %d item"
 msgid_plural "Cart: %d items"
 msgstr[0] "Carrito: %d artículo"
 msgstr[1] "Carrito: %d artículos"
 
-#: admin/src/Appearance/Layout_Schema.php:129
+#: admin/src/Appearance/Layout_Schema.php:133
 msgid "Centered card"
 msgstr "Tarjeta centrada"
 
@@ -1069,7 +1095,7 @@ msgstr ""
 "Classic mantiene la cabecera y el pie de tu tema. Canvas muestra el panel "
 "en su propia pantalla."
 
-#: admin/src/Appearance/Layout_Schema.php:141
+#: admin/src/Appearance/Layout_Schema.php:145
 msgid "Classic layout"
 msgstr "Diseño del Clásico"
 
@@ -1093,7 +1119,7 @@ msgstr "ID de cliente"
 msgid "Client secret"
 msgstr "Secreto de cliente"
 
-#: app/src/admin/components/FeatureCard.vue:92 app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/shell/AppSidebar.vue:72 app/src/shared/ui/AgDrawer.vue:59 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
+#: app/src/admin/components/FeatureCard.vue:148 app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:87 app/src/customer/components/shell/AppSidebar.vue:72 app/src/customer/components/shell/MoreSheet.vue:31 app/src/shared/ui/AgDrawer.vue:60 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1105,7 +1131,7 @@ msgstr "Club del café"
 msgid "Collapse %s"
 msgstr "Contraer %s"
 
-#: admin/src/Appearance/Layout_Schema.php:116
+#: admin/src/Appearance/Layout_Schema.php:120
 msgid "Collapsed to icons"
 msgstr "Contraída en iconos"
 
@@ -1149,7 +1175,7 @@ msgstr "Color 6"
 msgid "Color scheme"
 msgstr "Esquema de color"
 
-#: admin/src/Appearance/Layout_Schema.php:174
+#: admin/src/Appearance/Layout_Schema.php:178
 msgid "Colored header"
 msgstr "Cabecera de color"
 
@@ -1197,7 +1223,7 @@ msgstr "Componentes"
 msgid "Conditional"
 msgstr "Condicional"
 
-#: app/src/admin/components/FeatureCard.vue:83
+#: app/src/admin/components/FeatureCard.vue:139
 msgid "Configure"
 msgstr "Configurar"
 
@@ -1234,7 +1260,7 @@ msgstr "Confirmar ahora"
 msgid "Confirm number"
 msgstr "Confirmar número"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:138
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:162
 msgid "Confirm the number on registration"
 msgstr "Confirmar el número en el registro"
 
@@ -1286,7 +1312,7 @@ msgstr "Copiado al portapapeles."
 msgid "Copy"
 msgstr "Copiar"
 
-#: admin/src/Modules/Module_Registry.php:295
+#: admin/src/Modules/Module_Registry.php:296
 msgid "Core modules cannot be disabled."
 msgstr "Los módulos principales no se pueden desactivar."
 
@@ -1538,7 +1564,7 @@ msgstr ""
 "Aspecto de panel: página gris claro, tarjetas con borde y sin sombra, tonos "
 "suaves."
 
-#: admin/src/Appearance/Layout_Schema.php:188
+#: admin/src/Appearance/Layout_Schema.php:192
 msgid "Dashboard widgets"
 msgstr "Widgets del escritorio"
 
@@ -1631,7 +1657,7 @@ msgstr "Diálogos"
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: app/src/admin/components/FeatureCard.vue:92 app/src/admin/components/ModuleSettingsCard.vue:32
+#: app/src/admin/components/FeatureCard.vue:148 app/src/admin/components/ModuleSettingsCard.vue:32
 msgid "Discard"
 msgstr "Descartar"
 
@@ -1665,7 +1691,7 @@ msgstr "Distancia desde arriba al desplazarse"
 msgid "Dividers"
 msgstr "Divisores"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:132
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:156
 msgid "Do not ask"
 msgstr "No pedir"
 
@@ -1770,7 +1796,7 @@ msgstr "Efectos"
 msgid "Email address"
 msgstr "Dirección de correo electrónico"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:119
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:143
 msgid "Email and password"
 msgstr "Correo electrónico y contraseña"
 
@@ -1893,7 +1919,7 @@ msgstr "Introduce tu nombre de usuario o correo electrónico y tu contraseña."
 msgid "Enter your WhatsApp number."
 msgstr "Introduce tu número de WhatsApp."
 
-#: app/src/admin/components/FeatureCard.vue:60 app/src/shared/ui/AgToastStack.vue:45
+#: app/src/admin/components/FeatureCard.vue:97 app/src/shared/ui/AgToastStack.vue:45
 msgid "Error"
 msgstr "Error"
 
@@ -1947,11 +1973,11 @@ msgstr "Cuenta existente con el mismo correo electrónico"
 msgid "Expand %s"
 msgstr "Expandir %s"
 
-#: admin/src/Appearance/Layout_Schema.php:118
+#: admin/src/Appearance/Layout_Schema.php:122
 msgid "Expand the collapsed sidebar on hover"
 msgstr "Expandir la barra lateral contraída al pasar el ratón"
 
-#: admin/src/Appearance/Layout_Schema.php:115
+#: admin/src/Appearance/Layout_Schema.php:119
 msgid "Expanded"
 msgstr "Expandida"
 
@@ -2019,11 +2045,11 @@ msgstr "Encuentra tu clave en tu cuenta de MeuMouse."
 msgid "First name"
 msgstr "Nombre"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:113
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:137
 msgid "First sign in option"
 msgstr "Primera opción de acceso"
 
-#: admin/src/Appearance/Layout_Schema.php:143
+#: admin/src/Appearance/Layout_Schema.php:147
 msgid "Flat: navigation and content straight on the theme page"
 msgstr "Plano: navegación y contenido directamente en la página del tema"
 
@@ -2043,7 +2069,7 @@ msgstr "Familia de fuentes"
 msgid "Font weight"
 msgstr "Grosor de la fuente"
 
-#: admin/src/Appearance/Layout_Schema.php:126
+#: admin/src/Appearance/Layout_Schema.php:130
 msgid "Footer text (empty: no footer)"
 msgstr "Texto del pie (vacío: sin pie)"
 
@@ -2082,11 +2108,11 @@ msgstr ""
 "gestionar tus direcciones y editar tu contraseña y los detalles de tu "
 "cuenta."
 
-#: admin/src/Appearance/Layout_Schema.php:210 admin/src/Modules/General/General_Module.php:135
+#: admin/src/Appearance/Layout_Schema.php:214 admin/src/Modules/General/General_Module.php:135
 msgid "Full width"
 msgstr "Ancho completo"
 
-#: admin/src/Appearance/Layout_Schema.php:62 admin/src/Modules/Abstract_Module.php:123 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:19
+#: admin/src/Appearance/Layout_Schema.php:62 admin/src/Modules/Abstract_Module.php:134 admin/src/Modules/General/General_Module.php:48 app/src/admin/router/index.ts:19
 msgid "General"
 msgstr "General"
 
@@ -2162,7 +2188,7 @@ msgstr ""
 "Google no ha verificado el correo electrónico de esta cuenta. Inicia sesión "
 "con tu correo electrónico y tu contraseña."
 
-#: admin/src/Appearance/Layout_Schema.php:137 admin/src/Appearance/Layout_Schema.php:148
+#: admin/src/Appearance/Layout_Schema.php:141 admin/src/Appearance/Layout_Schema.php:152
 msgid "Gradient"
 msgstr "Degradado"
 
@@ -2190,7 +2216,7 @@ msgstr "Fondo del título de grupo (filas con divisores)"
 msgid "Group titles"
 msgstr "Títulos de grupo"
 
-#: admin/src/Appearance/Layout_Schema.php:212
+#: admin/src/Appearance/Layout_Schema.php:216
 msgid "Half"
 msgstr "Mitad"
 
@@ -2382,6 +2408,10 @@ msgstr "Dentro de"
 msgid "Install"
 msgstr "Instalar"
 
+#: app/src/admin/components/FeatureCard.vue:119
+msgid "Install %s"
+msgstr "Instalar %s"
+
 #: app/src/admin/pages/license/LicenseVersionsCard.vue:166
 msgid "Install Account Genius %s?"
 msgstr "¿Instalar Account Genius %s?"
@@ -2449,6 +2479,16 @@ msgstr "Texto del elemento (al pasar el ratón)"
 #: app/src/customer/views/OrderView.vue:73 app/src/customer/views/SubscriptionView.vue:225
 msgid "Items"
 msgstr "Elementos"
+
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:104
+msgid ""
+"Joinotify is active but cannot send codes yet. Connect your Joinotify "
+"account and choose the sender and the AUTHENTICATION template in Joinotify "
+"(Integrations → OTP Login)."
+msgstr ""
+"Joinotify está activo, pero todavía no puede enviar códigos. Conecta tu "
+"cuenta de Joinotify y elige el remitente y la plantilla de AUTENTICACIÓN en "
+"Joinotify (Integraciones → Inicio de sesión OTP)."
 
 #: app/src/admin/schema/fields/SecretField.vue:29
 msgid "Keep it"
@@ -2526,7 +2566,7 @@ msgstr "Permitir que los clientes pidan una copia de sus datos"
 msgid "Let customers request the deletion of their data"
 msgstr "Permitir que los clientes pidan el borrado de sus datos"
 
-#: admin/src/Appearance/Layout_Schema.php:120
+#: admin/src/Appearance/Layout_Schema.php:124
 msgid "Let customers switch between light and dark"
 msgstr "Permitir que los clientes alternen entre claro y oscuro"
 
@@ -2690,7 +2730,7 @@ msgstr "Salir"
 msgid "Login and registration"
 msgstr "Acceso y registro"
 
-#: admin/src/Appearance/Layout_Schema.php:159
+#: admin/src/Appearance/Layout_Schema.php:163
 msgid "Long lists"
 msgstr "Listas largas"
 
@@ -2734,6 +2774,10 @@ msgstr "Menú"
 msgid "Menu button"
 msgstr "Botón de menú"
 
+#: admin/src/Appearance/Layout_Schema.php:115
+msgid "Menu button in the top bar"
+msgstr "Botón de menú en la barra superior"
+
 #: admin/src/Appearance/Component_Schema.php:233
 msgid "Menus and popovers"
 msgstr "Menús y paneles flotantes"
@@ -2746,7 +2790,7 @@ msgstr "Tarjetas de métricas"
 msgid "Midnight"
 msgstr "Medianoche"
 
-#: admin/src/Appearance/Layout_Schema.php:175 admin/src/Appearance/Preset_Registry.php:80
+#: admin/src/Appearance/Layout_Schema.php:179 admin/src/Appearance/Preset_Registry.php:80
 msgid "Minimal"
 msgstr "Minimalista"
 
@@ -2766,7 +2810,7 @@ msgstr "Título del modal"
 msgid "Modern"
 msgstr "Moderno"
 
-#: admin/src/Modules/Module_Registry.php:291
+#: admin/src/Modules/Module_Registry.php:292
 msgid "Module not found."
 msgstr "Módulo no encontrado."
 
@@ -2786,7 +2830,7 @@ msgstr "Mensual"
 msgid "Monthly coffee box"
 msgstr "Caja mensual de café"
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:174 app/src/customer/components/MobileNav.vue:79
+#: app/src/admin/pages/ComponentCatalogPage.vue:174 app/src/customer/components/MobileNav.vue:74 app/src/customer/components/shell/AppTabBar.vue:105 app/src/customer/components/shell/MoreSheet.vue:26
 msgid "More"
 msgstr "Más"
 
@@ -2818,7 +2862,7 @@ msgstr "Superficie atenuada"
 msgid "Muted text"
 msgstr "Texto atenuado"
 
-#: app/src/customer/components/MobileNav.vue:56
+#: app/src/customer/components/MobileNav.vue:51
 msgid "My account"
 msgstr "Mi cuenta"
 
@@ -2850,6 +2894,10 @@ msgstr "Ancho de la tarjeta de navegación"
 msgid "Navigation on phones"
 msgstr "Navegación en móviles"
 
+#: admin/src/Appearance/Layout_Schema.php:113
+msgid "Navigation on phones (dashboard layout)"
+msgstr "Navegación en el móvil (diseño de panel)"
+
 #: admin/src/Appearance/Layout_Schema.php:90
 msgid "Navigation position"
 msgstr "Posición de la navegación"
@@ -2866,7 +2914,7 @@ msgstr "Pestañas de navegación"
 msgid "Navy accent, square corners, strong headings."
 msgstr "Acento azul marino, esquinas rectas y encabezados marcados."
 
-#: admin/src/Appearance/Layout_Schema.php:194 app/src/customer/views/DashboardView.vue:180
+#: admin/src/Appearance/Layout_Schema.php:198 app/src/customer/views/DashboardView.vue:180
 msgid "Needs your attention"
 msgstr "Necesita tu atención"
 
@@ -2940,7 +2988,7 @@ msgstr "Próximo pago: %s"
 msgid "Next renewal"
 msgstr "Próxima renovación"
 
-#: admin/src/Appearance/Layout_Schema.php:198
+#: admin/src/Appearance/Layout_Schema.php:202
 msgid "Next renewal (subscriptions)"
 msgstr "Próxima renovación (suscripciones)"
 
@@ -3020,7 +3068,7 @@ msgstr "Aún no hay suscripciones"
 msgid "No uploaded icons"
 msgstr "No hay iconos subidos"
 
-#: admin/src/Appearance/Component_Schema.php:31 admin/src/Appearance/Layout_Schema.php:146 admin/src/Appearance/Token_Schema.php:169
+#: admin/src/Appearance/Component_Schema.php:31 admin/src/Appearance/Layout_Schema.php:150 admin/src/Appearance/Token_Schema.php:169
 msgid "None"
 msgstr "Ninguno"
 
@@ -3084,11 +3132,11 @@ msgstr "No se encontró nada."
 msgid "Nothing pending"
 msgstr "Nada pendiente"
 
-#: admin/src/Appearance/Layout_Schema.php:165
+#: admin/src/Appearance/Layout_Schema.php:169
 msgid "Notice position"
 msgstr "Posición de los avisos"
 
-#: admin/src/Appearance/Layout_Schema.php:173
+#: admin/src/Appearance/Layout_Schema.php:177
 msgid "Notice style"
 msgstr "Estilo de los avisos"
 
@@ -3096,7 +3144,7 @@ msgstr "Estilo de los avisos"
 msgid "Notices"
 msgstr "Avisos"
 
-#: admin/src/Appearance/Layout_Schema.php:177
+#: admin/src/Appearance/Layout_Schema.php:181
 msgid "Notices close after"
 msgstr "Los avisos se cierran tras"
 
@@ -3122,7 +3170,7 @@ msgstr "En espera"
 msgid "One e-mail a month."
 msgstr "Un correo al mes."
 
-#: admin/src/Appearance/Layout_Schema.php:213
+#: admin/src/Appearance/Layout_Schema.php:217
 msgid "One third"
 msgstr "Un tercio"
 
@@ -3140,7 +3188,7 @@ msgstr ""
 "Solo las cuentas de estos dominios (p. ej., example.com) pueden iniciar "
 "sesión con Google. Déjalo vacío para aceptar cualquier cuenta de Google."
 
-#: admin/src/Appearance/Layout_Schema.php:181
+#: admin/src/Appearance/Layout_Schema.php:185
 msgid "Only when closed"
 msgstr "Solo al cerrarlos"
 
@@ -3160,7 +3208,7 @@ msgstr "Abrir en una nueva pestaña"
 msgid "Open modal"
 msgstr "Abrir modal"
 
-#: app/src/customer/components/MobileNav.vue:58
+#: app/src/customer/components/MobileNav.vue:53
 msgid "Open the account menu"
 msgstr "Abrir el menú de la cuenta"
 
@@ -3172,7 +3220,7 @@ msgstr "Opción A"
 msgid "Option B"
 msgstr "Opción B"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:131 app/src/admin/pages/IconsPage.vue:86
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:155 app/src/admin/pages/IconsPage.vue:86
 msgid "Optional"
 msgstr "Opcional"
 
@@ -3258,11 +3306,11 @@ msgstr "Pedidos"
 msgid "Orders awaiting payment"
 msgstr "Pedidos pendientes de pago"
 
-#: admin/src/Appearance/Layout_Schema.php:196 app/src/customer/views/DashboardView.vue:203 app/src/customer/views/DashboardView.vue:206
+#: admin/src/Appearance/Layout_Schema.php:200 app/src/customer/views/DashboardView.vue:203 app/src/customer/views/DashboardView.vue:206
 msgid "Orders by status"
 msgstr "Pedidos por estado"
 
-#: admin/src/Appearance/Layout_Schema.php:154
+#: admin/src/Appearance/Layout_Schema.php:158
 msgid "Orders list"
 msgstr "Lista de pedidos"
 
@@ -3330,7 +3378,7 @@ msgstr "Página no encontrada"
 msgid "Page not found."
 msgstr "Página no encontrada."
 
-#: admin/src/Appearance/Layout_Schema.php:161
+#: admin/src/Appearance/Layout_Schema.php:165
 msgid "Page numbers"
 msgstr "Números de página"
 
@@ -3481,7 +3529,7 @@ msgstr "Marcador de posición"
 msgid "Placeholder background"
 msgstr "Fondo del marcador de posición"
 
-#: admin/src/Appearance/Layout_Schema.php:135
+#: admin/src/Appearance/Layout_Schema.php:139
 msgid "Plain"
 msgstr "Simple"
 
@@ -3637,7 +3685,7 @@ msgstr "Vuelve a introducir la nueva contraseña"
 msgid "Reading box"
 msgstr "Caja de lectura"
 
-#: admin/src/Appearance/Layout_Schema.php:197 app/src/customer/views/DashboardView.vue:209
+#: admin/src/Appearance/Layout_Schema.php:201 app/src/customer/views/DashboardView.vue:209
 msgid "Recent orders"
 msgstr "Pedidos recientes"
 
@@ -3775,7 +3823,7 @@ msgstr "Solicitud enviada. Confírmala con el enlace que te enviamos por correo.
 msgid "Request the deletion of your data?"
 msgstr "¿Pedir el borrado de tus datos?"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:130
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:154
 msgid "Required"
 msgstr "Obligatorio"
 
@@ -3783,7 +3831,7 @@ msgstr "Obligatorio"
 msgid "Requires"
 msgstr "Requiere"
 
-#: admin/src/Modules/Abstract_Module.php:88
+#: admin/src/Modules/Abstract_Module.php:99
 #. translators: %s: comma-separated list of required plugins.
 msgid "Requires: %s."
 msgstr "Requiere: %s."
@@ -3867,7 +3915,7 @@ msgstr "Fondo de la fila (al pasar el ratón)"
 msgid "Row border"
 msgstr "Borde de la fila"
 
-#: admin/src/Appearance/Layout_Schema.php:155
+#: admin/src/Appearance/Layout_Schema.php:159
 msgid "Rows"
 msgstr "Filas"
 
@@ -3883,11 +3931,11 @@ msgstr "Arena"
 msgid "Save"
 msgstr "Guardar"
 
-#: app/src/customer/views/AddressFormView.vue:153
+#: app/src/customer/views/AddressFormView.vue:154
 msgid "Save address"
 msgstr "Guardar dirección"
 
-#: app/src/admin/components/FeatureCard.vue:93 app/src/admin/components/ModuleSettingsCard.vue:33 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:384
+#: app/src/admin/components/FeatureCard.vue:149 app/src/admin/components/ModuleSettingsCard.vue:33 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:384
 msgid "Save changes"
 msgstr "Guardar los cambios"
 
@@ -3983,7 +4031,7 @@ msgstr "Seguridad"
 msgid "Segmented controls"
 msgstr "Controles segmentados"
 
-#: app/src/customer/views/AddressFormView.vue:134 app/src/shared/ui/AgSelect.vue:310
+#: app/src/customer/views/AddressFormView.vue:135 app/src/shared/ui/AgSelect.vue:310
 msgid "Select an option…"
 msgstr "Elige una opción…"
 
@@ -3996,7 +4044,7 @@ msgstr "Seleccionar en la vista previa"
 msgid "Selected %s"
 msgstr "Seleccionado: %s"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:139
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:163
 msgid ""
 "Send a code to the WhatsApp number before creating the account, so only "
 "numbers the customer owns are saved. Customers can always confirm their "
@@ -4050,7 +4098,7 @@ msgstr "Enviado el %s"
 msgid "Shipping"
 msgstr "Envío"
 
-#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AddressFormView.vue:46 app/src/customer/views/OrderView.vue:104 app/src/customer/views/SubscriptionView.vue:254
+#: admin/src/Customer/Address_Service.php:49 admin/src/Frontend/Preview_Data.php:546 app/src/customer/views/AddressFormView.vue:47 app/src/customer/views/OrderView.vue:104 app/src/customer/views/SubscriptionView.vue:254
 msgid "Shipping address"
 msgstr "Dirección de envío"
 
@@ -4066,11 +4114,11 @@ msgstr "Envío:"
 msgid "Shortcut"
 msgstr "Acceso directo"
 
-#: admin/src/Appearance/Layout_Schema.php:200 admin/src/Modules/Dashboard/Dashboard_Module.php:155 app/src/customer/views/DashboardView.vue:259
+#: admin/src/Appearance/Layout_Schema.php:204 admin/src/Modules/Dashboard/Dashboard_Module.php:155 app/src/customer/views/DashboardView.vue:259
 msgid "Shortcuts"
 msgstr "Accesos directos"
 
-#: admin/src/Appearance/Layout_Schema.php:119
+#: admin/src/Appearance/Layout_Schema.php:123
 msgid "Show a \"Back to store\" link"
 msgstr "Mostrar un enlace \"Volver a la tienda\""
 
@@ -4082,7 +4130,7 @@ msgstr "Mostrar dentro de"
 msgid "Show only to"
 msgstr "Mostrar solo a"
 
-#: app/src/customer/components/shell/AppTopbar.vue:39
+#: app/src/customer/components/shell/AppTopbar.vue:84
 msgid "Show or hide the navigation"
 msgstr "Mostrar u ocultar la navegación"
 
@@ -4098,7 +4146,7 @@ msgstr "Mostrar dispositivos conectados"
 msgid "Show the breadcrumb above the page titles"
 msgstr "Mostrar la ruta de navegación junto a los títulos de las páginas"
 
-#: admin/src/Appearance/Layout_Schema.php:121
+#: admin/src/Appearance/Layout_Schema.php:125
 msgid "Show the cart in the top bar"
 msgstr "Mostrar el carrito en la barra superior"
 
@@ -4136,23 +4184,23 @@ msgstr "Paneles laterales"
 msgid "Sidebar (Canvas dashboard)"
 msgstr "Barra lateral (panel del Canvas)"
 
-#: admin/src/Appearance/Layout_Schema.php:124
+#: admin/src/Appearance/Layout_Schema.php:128
 msgid "Sidebar card: button label"
 msgstr "Tarjeta de la barra lateral: texto del botón"
 
-#: admin/src/Appearance/Layout_Schema.php:125
+#: admin/src/Appearance/Layout_Schema.php:129
 msgid "Sidebar card: button link"
 msgstr "Tarjeta de la barra lateral: enlace del botón"
 
-#: admin/src/Appearance/Layout_Schema.php:123
+#: admin/src/Appearance/Layout_Schema.php:127
 msgid "Sidebar card: text"
 msgstr "Tarjeta de la barra lateral: texto"
 
-#: admin/src/Appearance/Layout_Schema.php:122
+#: admin/src/Appearance/Layout_Schema.php:126
 msgid "Sidebar card: title"
 msgstr "Tarjeta de la barra lateral: título"
 
-#: admin/src/Appearance/Layout_Schema.php:114
+#: admin/src/Appearance/Layout_Schema.php:118
 msgid "Sidebar on large screens"
 msgstr "Barra lateral en pantallas grandes"
 
@@ -4184,6 +4232,14 @@ msgstr "Se canceló el inicio de sesión con Google."
 msgid "Sign in with WhatsApp"
 msgstr "Iniciar sesión con WhatsApp"
 
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:110
+msgid ""
+"Sign in with WhatsApp depends on the Joinotify plugin and an active "
+"Joinotify account: Joinotify sends the codes to your customers."
+msgstr ""
+"El inicio de sesión con WhatsApp depende del plugin Joinotify y de una "
+"cuenta activa en Joinotify: Joinotify envía los códigos a tus clientes."
+
 #: app/src/customer/views/auth/LoginView.vue:64
 #. translators: %d: number of digits of the code
 msgid "Sign in with your WhatsApp: we send you a %d-digit code."
@@ -4209,19 +4265,19 @@ msgstr "Registrarse con Google"
 msgid "Sign-in brand panel"
 msgstr "Panel de marca del acceso"
 
-#: admin/src/Appearance/Layout_Schema.php:133
+#: admin/src/Appearance/Layout_Schema.php:137
 msgid "Sign-in brand panel: image"
 msgstr "Panel de marca del acceso: imagen"
 
-#: admin/src/Appearance/Layout_Schema.php:132
+#: admin/src/Appearance/Layout_Schema.php:136
 msgid "Sign-in brand panel: text"
 msgstr "Panel de marca del acceso: texto"
 
-#: admin/src/Appearance/Layout_Schema.php:131
+#: admin/src/Appearance/Layout_Schema.php:135
 msgid "Sign-in brand panel: title"
 msgstr "Panel de marca del acceso: título"
 
-#: admin/src/Appearance/Layout_Schema.php:127
+#: admin/src/Appearance/Layout_Schema.php:131
 msgid "Sign-in screen"
 msgstr "Pantalla de acceso"
 
@@ -4257,7 +4313,7 @@ msgstr "Tamaño"
 msgid "Skipped (invalid):"
 msgstr "Omitido (no válido):"
 
-#: admin/src/Appearance/Layout_Schema.php:136 admin/src/Appearance/Layout_Schema.php:147
+#: admin/src/Appearance/Layout_Schema.php:140 admin/src/Appearance/Layout_Schema.php:151
 msgid "Slanted band"
 msgstr "Banda inclinada"
 
@@ -4269,7 +4325,7 @@ msgstr "Pequeño"
 msgid "Soft"
 msgstr "Suave"
 
-#: admin/src/Appearance/Layout_Schema.php:149
+#: admin/src/Appearance/Layout_Schema.php:153
 msgid "Solid band"
 msgstr "Franja sólida"
 
@@ -4326,11 +4382,11 @@ msgstr "Escala de espaciado"
 msgid "Spending"
 msgstr "Gastos"
 
-#: admin/src/Appearance/Layout_Schema.php:195 app/src/customer/views/DashboardView.vue:198 app/src/customer/views/DashboardView.vue:199
+#: admin/src/Appearance/Layout_Schema.php:199 app/src/customer/views/DashboardView.vue:198 app/src/customer/views/DashboardView.vue:199
 msgid "Spending per month"
 msgstr "Gastos por mes"
 
-#: admin/src/Appearance/Layout_Schema.php:128
+#: admin/src/Appearance/Layout_Schema.php:132
 msgid "Split: form and a brand panel"
 msgstr "Dividida: formulario y panel de marca"
 
@@ -4354,7 +4410,7 @@ msgstr ""
 "Parte de un estilo y luego ajusta colores, formas y componentes. Aplicar un "
 "estilo predefinido sustituye tus cambios de estilo actuales."
 
-#: admin/src/Appearance/Layout_Schema.php:193
+#: admin/src/Appearance/Layout_Schema.php:197
 msgid "Statistics"
 msgstr "Estadísticas"
 
@@ -4486,7 +4542,7 @@ msgstr "Sans-serif del sistema"
 msgid "System status"
 msgstr "Estado del sistema"
 
-#: admin/src/Appearance/Layout_Schema.php:156
+#: admin/src/Appearance/Layout_Schema.php:160
 msgid "Table"
 msgstr "Tabla"
 
@@ -4821,6 +4877,10 @@ msgstr ""
 msgid "This payment method was successfully set as your default."
 msgstr "Este método de pago se ha establecido correctamente como predeterminado."
 
+#: admin/src/Core/Plugin_Installer.php:36
+msgid "This plugin cannot be installed from here."
+msgstr "Este plugin no se puede instalar desde aquí."
+
 #: app/src/customer/preview.ts:38
 msgid "This screen has no sample data in the preview."
 msgstr "Esta pantalla no tiene datos de ejemplo en la vista previa."
@@ -4902,15 +4962,15 @@ msgstr "Sugerencias flotantes"
 msgid "Top bar (Canvas dashboard)"
 msgstr "Barra superior (panel del Canvas)"
 
-#: admin/src/Appearance/Layout_Schema.php:167
+#: admin/src/Appearance/Layout_Schema.php:171
 msgid "Top center"
 msgstr "Arriba en el centro"
 
-#: admin/src/Appearance/Layout_Schema.php:168
+#: admin/src/Appearance/Layout_Schema.php:172
 msgid "Top left"
 msgstr "Arriba a la izquierda"
 
-#: admin/src/Appearance/Layout_Schema.php:166
+#: admin/src/Appearance/Layout_Schema.php:170
 msgid "Top right"
 msgstr "Arriba a la derecha"
 
@@ -4968,7 +5028,7 @@ msgstr "Prueba otros filtros."
 msgid "Turn optional features on or off and configure each one."
 msgstr "Activa o desactiva las funciones opcionales y configura cada una."
 
-#: app/src/admin/components/FeatureCard.vue:72
+#: app/src/admin/components/FeatureCard.vue:127
 msgid "Turn the feature on to change its settings."
 msgstr "Activa la función para cambiar sus ajustes."
 
@@ -4976,7 +5036,7 @@ msgstr "Activa la función para cambiar sus ajustes."
 msgid "Two months free"
 msgstr "Dos meses gratis"
 
-#: admin/src/Appearance/Layout_Schema.php:211
+#: admin/src/Appearance/Layout_Schema.php:215
 msgid "Two thirds"
 msgstr "Dos tercios"
 
@@ -4996,7 +5056,7 @@ msgstr "Escribe para buscar."
 msgid "Typography"
 msgstr "Tipografía"
 
-#: app/src/admin/components/FeatureCard.vue:59 app/src/admin/pages/license/LicenseStatusCard.vue:38 app/src/customer/views/DownloadsView.vue:76
+#: app/src/admin/components/FeatureCard.vue:96 app/src/admin/pages/license/LicenseStatusCard.vue:38 app/src/customer/views/DownloadsView.vue:76
 msgid "Unavailable"
 msgstr "No disponible"
 
@@ -5036,7 +5096,7 @@ msgstr "¿Desvincular tu cuenta de Google?"
 msgid "Unread dot"
 msgstr "Indicador de no leída"
 
-#: app/src/admin/components/FeatureCard.vue:61
+#: app/src/admin/components/FeatureCard.vue:98
 msgid "Unsaved changes"
 msgstr "Cambios sin guardar"
 
@@ -5255,6 +5315,10 @@ msgstr "Ver todos los pedidos"
 msgid "View customer panel"
 msgstr "Ver panel del cliente"
 
+#: app/src/admin/components/FeatureCard.vue:122
+msgid "View on WordPress.org"
+msgstr "Ver en WordPress.org"
+
 #: app/src/customer/views/DashboardView.vue:253
 msgid "View product"
 msgstr "Ver producto"
@@ -5369,7 +5433,7 @@ msgstr "Débil"
 msgid "Weight"
 msgstr "Grosor"
 
-#: admin/src/Appearance/Layout_Schema.php:192 admin/src/Modules/Dashboard/Dashboard_Module.php:104
+#: admin/src/Appearance/Layout_Schema.php:196 admin/src/Modules/Dashboard/Dashboard_Module.php:104
 msgid "Welcome message"
 msgstr "Mensaje de bienvenida"
 
@@ -5385,7 +5449,7 @@ msgstr "Qué pueden hacer los clientes desde su perfil."
 msgid "What customers see when they open their account."
 msgstr "Lo que ven los clientes cuando abren su cuenta."
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:114
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:138
 msgid "What the sign in screen shows first. The other option stays one click away."
 msgstr ""
 "Lo que muestra primero la pantalla de acceso. La otra opción queda a un "
@@ -5399,11 +5463,11 @@ msgstr "Qué restablecer"
 msgid "WhatsApp"
 msgstr "WhatsApp"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:118
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:142
 msgid "WhatsApp code"
 msgstr "Código por WhatsApp"
 
-#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:125
+#: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:149
 msgid "WhatsApp on registration"
 msgstr "WhatsApp en el registro"
 
@@ -5431,7 +5495,7 @@ msgstr ""
 msgid "Where your account is signed in right now."
 msgstr "Dónde está conectada tu cuenta ahora."
 
-#: admin/src/Appearance/Layout_Schema.php:206
+#: admin/src/Appearance/Layout_Schema.php:210
 msgid "Widget widths"
 msgstr "Anchos de los widgets"
 
@@ -5462,6 +5526,14 @@ msgstr "Bufanda de lana"
 #: admin/src/Tools/Tools_Service.php:178
 msgid "WordPress"
 msgstr "WordPress"
+
+#: admin/src/Core/Plugin_Installer.php:126
+msgid ""
+"WordPress could not write to the plugins folder. Install the plugin from "
+"Plugins → Add New."
+msgstr ""
+"WordPress no pudo escribir en la carpeta de plugins. Instala el plugin "
+"desde Plugins → Añadir nuevo."
 
 #: app/src/admin/pages/license/LicenseVersionsCard.vue:167
 msgid ""
@@ -5495,9 +5567,17 @@ msgstr "Puedes iniciar sesión con esta cuenta de Google."
 msgid "You can sign in with this Google account. Linked on %s."
 msgstr "Puedes iniciar sesión con esta cuenta de Google. Vinculada el %s."
 
+#: admin/src/Core/Plugin_Installer.php:40
+msgid "You cannot activate plugins."
+msgstr "No puedes activar plugins."
+
 #: admin/src/Rest/Routes/Admin/License_Rollback.php:66
 msgid "You cannot install plugin versions."
 msgstr "No puedes instalar versiones del plugin."
+
+#: admin/src/Core/Plugin_Installer.php:88
+msgid "You cannot install plugins."
+msgstr "No puedes instalar plugins."
 
 #: admin/src/Rest/Routes/Admin/Updates_Check.php:49
 msgid "You cannot update plugins."
@@ -5515,7 +5595,7 @@ msgstr "Tienes la última versión."
 msgid "You have unsaved appearance changes. Leave without saving?"
 msgstr "Tienes cambios de apariencia sin guardar. ¿Salir sin guardar?"
 
-#: app/src/admin/components/FeatureCard.vue:91 app/src/admin/components/ModuleSettingsCard.vue:31 app/src/admin/ui/SettingsActionBar.vue:30
+#: app/src/admin/components/FeatureCard.vue:147 app/src/admin/components/ModuleSettingsCard.vue:31 app/src/admin/ui/SettingsActionBar.vue:30
 msgid "You have unsaved changes."
 msgstr "Tienes cambios sin guardar."
 

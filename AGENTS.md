@@ -163,11 +163,14 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   viewport) read the viewport. Reference widths to test: 320, 390, 768, 1024, 1280 and 1536 px
   (docs/PLANO-PAINEL-CLIENTE.md §5). Touch targets ≥ 44 px, `dvh` instead of `vh`, safe-area
   insets on fixed bars, nothing that only works on hover, tables turn into cards when narrow, dialogs
-  become bottom sheets on phones (`AgModal`).
+  become bottom sheets on phones (`AgModal`; `AgPopover`/`AgDropdown` with `sheet`), the actions of a
+  page form go in `AgActionBar` (sticky at the bottom of a narrow panel, above the tab bar through
+  `--ag-bottom-bar`), and buttons show a pressed state (`ag:active:`).
 - **Overlays**: `AgModal` (dialog), `AgDrawer` (off-canvas side or bottom panel) and the command
   palette trap the focus through `composables/useFocusTrap.ts`; `AgPopover` (anchored panel) and
   `AgDropdown` (menu built on it: links, router links, separators, arrow keys) close on outside clicks
-  and Escape. Stacking order: popovers `z-[60]`, bottom bar `z-[9990]`, drawers `z-[99990]`, dialogs
+  and Escape; with `sheet` they open as a bottom sheet below 640px (in the portal, focus trapped).
+  Stacking order: popovers `z-[60]`, bottom bar and tab bar `z-[9990]`, drawers and sheets `z-[99990]`, dialogs
   `z-[99999]`, toasts `z-[100000]`, select lists `z-[100010]`, tooltips `z-[100020]`.
 - **Tooltips, never `title`**: wrap the control in `AgTooltip` (no extra markup: its attributes land on
   the control). It shows on hover and keyboard focus (not on touch taps), closes on Escape, flips when
@@ -396,6 +399,19 @@ would deactivate the plugin on every 2.x site that updates.
   "full width" setting lets block themes widen the panel through `alignfull`. Every
   shell calls `usePageTrail()`, which provides the breadcrumb `AgPageHeader` shows (`show_breadcrumb`).
   The content column of the Canvas dashboard is its own `@container`, so views size to it.
+- **Canvas on phones (app layout)**: below 768px the dashboard behaves like a native app unless
+  `canvas_mobile_nav` is `drawer` (`useTabBar()`). `shell/AppTabBar` (fixed, safe-area padded, hidden
+  while a field has the keyboard: `useTypingFocus()`) shows the first four screens of the navigation
+  (no submenus, external links or "Log out": the menu order decides) with counters, plus "More", which
+  opens `shell/MoreSheet` (customer, store, cart, light/dark switch, whole navigation); tapping the
+  current tab scrolls to the top. The top bar turns into a 56px navigation bar fed by the page bar
+  (`shared/ui/pageBar.ts`, provided by the layout): `AgPageHeader` hands it its title and "Back" and
+  drops its own back button and breadcrumb; the title shows in the bar once the page's h1 scrolls
+  under it. Screens cross-fade through the View Transitions API (`useViewTransitions`, off with
+  reduced motion). The Canvas document sets `viewport-fit=cover` (and removes the block theme's second
+  viewport tag) and `useThemeColor()` paints the browser bar with the element marked
+  `data-ag-theme-color` (top bar, simple header), following the light/dark switch. The simple layout
+  and Classic keep `mobile_nav` (`MobileNav`).
 - **Layout options** (`Appearance\Layout_Schema`) belong to a `group` (general, navigation, canvas,
   classic, lists, notices) that the layout editor uses as sections; types: select, toggle, length,
   media, text, url and widgets.

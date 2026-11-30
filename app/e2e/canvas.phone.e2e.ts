@@ -32,6 +32,22 @@ test.describe('Canvas dashboard on a phone', () => {
     expect(Math.round((content?.y ?? 0) + (content?.height ?? 0))).toBeLessThanOrEqual(Math.round(barTop) + 1);
   });
 
+  test('scrolls back to the top when the current tab is tapped again', async ({ page }) => {
+    // The dashboard is the first tab, and its widgets make it scroll.
+    await openPanel(page);
+
+    const current = page.locator('[data-ag-component="tab-bar"] [aria-current="page"]');
+
+    await expect(current).toHaveCount(1);
+    await expect(async () => {
+      await page.evaluate(() => window.scrollTo(0, 600));
+      expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+    }).toPass();
+
+    await current.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  });
+
   test('opens "More" as a bottom sheet, follows a link and closes it', async ({ page }) => {
     await openPanel(page);
     await page.locator('[data-ag-action="open-more"]').click();
