@@ -19,6 +19,8 @@ const props = withDefaults(
     max?: number | string;
     step?: number | string;
     maxlength?: number;
+    /** Virtual keyboard on phones (`numeric` for card numbers and codes). */
+    inputmode?: 'text' | 'numeric' | 'decimal' | 'tel' | 'email' | 'url' | 'search' | 'none';
     /** Id override when used outside AgFormField. */
     id?: string;
     /** Accessible name when there is no visible label (AgFormField). */
@@ -36,6 +38,7 @@ const props = withDefaults(
     max: undefined,
     step: undefined,
     maxlength: undefined,
+    inputmode: undefined,
     id: undefined,
     ariaLabel: undefined,
   },
@@ -60,6 +63,7 @@ const inputId = computed(() => props.id ?? field?.id);
       :max="max"
       :step="step"
       :maxlength="maxlength"
+      :inputmode="inputmode"
       :required="field?.required.value || undefined"
       :aria-invalid="field?.invalid.value || undefined"
       :aria-describedby="field?.describedBy.value"

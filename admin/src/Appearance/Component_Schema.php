@@ -229,6 +229,21 @@ class Component_Schema {
 					$this->prop( 'radius', 'length', __( 'Corners', 'wc-account-genius' ), '{radius.card}' ),
 				),
 			),
+			'credit-card'  => array(
+				'label'      => __( 'Credit card (3D)', 'wc-account-genius' ),
+				'targets'    => array( 'credit-card' ),
+				'properties' => array(
+					$this->prop( 'from', 'color', __( 'Gradient start', 'wc-account-genius' ), '{color.primary}' ),
+					$this->prop( 'to', 'color', __( 'Gradient end', 'wc-account-genius' ), 'color-mix(in srgb, var(--ag-color-primary) 45%, #0f172a)' ),
+					$this->prop( 'text', 'color', __( 'Text', 'wc-account-genius' ), '#ffffff' ),
+					$this->prop( 'label', 'color', __( 'Captions', 'wc-account-genius' ), 'rgb(255 255 255 / 0.7)' ),
+					$this->prop( 'chip', 'color', __( 'Chip', 'wc-account-genius' ), '#e3bb5f' ),
+					$this->prop( 'stripe', 'color', __( 'Magnetic stripe', 'wc-account-genius' ), 'rgb(23 23 23 / 0.9)' ),
+					$this->prop( 'panel', 'color', __( 'Signature panel', 'wc-account-genius' ), '#ffffff' ),
+					$this->prop( 'panel-text', 'color', __( 'Signature panel text', 'wc-account-genius' ), '#171717' ),
+					$this->prop( 'shadow', 'shadow', __( 'Shadow', 'wc-account-genius' ), 'lg' ),
+				),
+			),
 			'dropdown'     => array(
 				'label'      => __( 'Menus and popovers', 'wc-account-genius' ),
 				'targets'    => array( 'dropdown', 'popover' ),
