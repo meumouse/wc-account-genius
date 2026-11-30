@@ -356,6 +356,13 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   (`Modules\Card_Vault\Card_Vault_Service`, user meta `account_genius_card_vault`) never gets a
   number, a password or the security code (no field asks for it); its share is encrypted with
   `ACCOUNT_GENIUS_VAULT_KEY` (wp-config.php) or the generated `account_genius_vault_key` option.
+  `Card_Vault\Config_Writer` moves that generated key (the same bytes, so existing vaults keep
+  opening) into wp-config.php on `admin_init` for administrators, when the file and its folder are
+  writable: above WordPress's "stop editing" comment (or the wp-settings.php line), through a
+  temporary file renamed over the original; never twice, never on multisite or with
+  `DISALLOW_FILE_MODS`, off with `Account_Genius/Card_Vault/Write_Config`. Failures retry after a day
+  (`account_genius_vault_key_config`) and the "Configure" dialog shows the line to add by hand (a
+  `copy` field). Once the constant holds the stored key, the option is deleted.
   Unlock counts wrong passwords (15 minutes after five, a day after ten); writes need the vault
   `session` (HMAC, bound to the login session). Reset (forgotten password) deletes the cards and
   needs the account password or an e-mailed code. The 3D card is `AgCreditCard` (container units,

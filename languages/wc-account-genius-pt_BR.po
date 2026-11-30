@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-30 19:15+0000\n"
+"PO-Revision-Date: 2026-11-30 19:34+0000\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -256,7 +256,7 @@ msgstr "Uma busca (Ctrl K) que encontra páginas, pedidos e downloads."
 msgid "Above the form"
 msgstr "Acima do formulário"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:207
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:244
 msgid "Accepted brands"
 msgstr "Bandeiras aceitas"
 
@@ -264,7 +264,7 @@ msgstr "Bandeiras aceitas"
 msgid "Accordion"
 msgstr "Acordeão"
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:213 app/src/customer/components/MobileNav.vue:81 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/PanelShell.vue:75 app/src/customer/components/shell/AppSidebar.vue:79 app/src/customer/components/shell/AppTabBar.vue:64 app/src/customer/components/shell/MoreSheet.vue:52 app/src/customer/layouts/ClassicLayout.vue:80
+#: app/src/admin/pages/ComponentCatalogPage.vue:213 app/src/customer/components/MobileNav.vue:81 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/PanelShell.vue:75 app/src/customer/components/shell/AppSidebar.vue:79 app/src/customer/components/shell/AppTabBar.vue:64 app/src/customer/components/shell/MoreSheet.vue:52 app/src/customer/layouts/ClassicLayout.vue:87
 msgid "Account"
 msgstr "Conta"
 
@@ -357,6 +357,17 @@ msgstr "Telefone da conta"
 #: admin/src/Modules/General/General_Module.php:103
 msgid "Account security and privacy"
 msgstr "Segurança e privacidade da conta"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:143
+msgid ""
+"ACCOUNT_GENIUS_VAULT_KEY in wp-config.php is too short (it needs at least "
+"32 characters), so the vault keeps using the key in the database. Replace "
+"its value with the one under \"Vault key\" in \"Configure\"."
+msgstr ""
+"ACCOUNT_GENIUS_VAULT_KEY no wp-config.php é curta demais (precisa de pelo "
+"menos 32 caracteres), então o cofre continua usando a chave do banco de "
+"dados. Troque o valor pelo que aparece em \"Chave do cofre\", em "
+"\"Configurar\"."
 
 #: admin/src/Modules/General/General_Module.php:107
 msgid "Accounts and checkout"
@@ -803,7 +814,7 @@ msgstr "Fundo do layout simples"
 msgid "Badge color"
 msgstr "Cor do selo"
 
-#: admin/src/Appearance/Token_Schema.php:150
+#: admin/src/Appearance/Token_Schema.php:152
 msgid "Badge corners"
 msgstr "Cantos dos selos"
 
@@ -843,11 +854,11 @@ msgstr "Transferência bancária"
 msgid "Bars"
 msgstr "Barras"
 
-#: admin/src/Appearance/Token_Schema.php:117
+#: admin/src/Appearance/Token_Schema.php:119
 msgid "Base font size"
 msgstr "Tamanho base da fonte"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:153
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:174
 msgid "Before you turn it on"
 msgstr "Antes de ativar"
 
@@ -899,7 +910,7 @@ msgstr "Borda (ao passar o mouse, cards com link)"
 msgid "Border (hover)"
 msgstr "Borda (ao passar o mouse)"
 
-#: admin/src/Appearance/Token_Schema.php:88
+#: admin/src/Appearance/Token_Schema.php:90
 msgid "Borders"
 msgstr "Bordas"
 
@@ -1077,7 +1088,7 @@ msgstr "Cartão"
 msgid "Card background"
 msgstr "Fundo do card"
 
-#: admin/src/Appearance/Token_Schema.php:142
+#: admin/src/Appearance/Token_Schema.php:144
 msgid "Card corners"
 msgstr "Cantos dos cartões"
 
@@ -1113,7 +1124,7 @@ msgstr "Cartão salvo no seu cofre"
 msgid "Card saved in your vault."
 msgstr "Cartão salvo no seu cofre."
 
-#: admin/src/Appearance/Component_Schema.php:113 admin/src/Appearance/Token_Schema.php:166
+#: admin/src/Appearance/Component_Schema.php:113 admin/src/Appearance/Token_Schema.php:168
 msgid "Card shadow"
 msgstr "Sombra dos cartões"
 
@@ -1133,17 +1144,17 @@ msgstr "Cartões"
 msgid "Cards for checkout"
 msgstr "Cartões para o checkout"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:208
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:245
 msgid "Cards of other brands can't be saved. Leave empty to accept any brand."
 msgstr ""
 "Cartões de outras bandeiras não podem ser salvos. Deixe vazio para aceitar "
 "qualquer bandeira."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:187
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:224
 msgid "Cards per customer"
 msgstr "Cartões por cliente"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:278 admin/src/Modules/Card_Vault/Card_Vault_Module.php:287 admin/src/Modules/Card_Vault/Card_Vault_Service.php:560
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:321 admin/src/Modules/Card_Vault/Card_Vault_Module.php:330 admin/src/Modules/Card_Vault/Card_Vault_Service.php:560
 msgid "Cards saved for checkout"
 msgstr "Cartões salvos para o checkout"
 
@@ -1249,11 +1260,11 @@ msgstr "Confira a avaliação e tente novamente."
 msgid "Checking for updates…"
 msgstr "Verificando atualizações…"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:161
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:186
 msgid "Checkout"
 msgstr "Checkout"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:231
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:268
 msgid "Checkout block"
 msgstr "Bloco de checkout"
 
@@ -1365,7 +1376,7 @@ msgstr "Texto da opção escolhida"
 msgid "Classic (inside the theme)"
 msgstr "Clássico (dentro do tema)"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:223
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:260
 msgid "Classic checkout"
 msgstr "Checkout clássico"
 
@@ -1590,7 +1601,7 @@ msgstr "Conteúdo"
 msgid "Continue with Google"
 msgstr "Continuar com o Google"
 
-#: admin/src/Appearance/Token_Schema.php:134
+#: admin/src/Appearance/Token_Schema.php:136
 msgid "Control corners"
 msgstr "Cantos dos controles"
 
@@ -1833,7 +1844,7 @@ msgstr ""
 "checkout preenche os campos do cartão com eles. Os cartões são "
 "criptografados no navegador; o código de segurança nunca é salvo."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:181
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:206
 msgid "Customers see the vault only after this is on."
 msgstr "Os clientes só veem o cofre depois que isto estiver ativado."
 
@@ -1865,7 +1876,7 @@ msgstr ""
 "senha. Os códigos usam o remetente e o template de AUTENTICAÇÃO "
 "configurados no Joinotify (Integrações → Login OTP)."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:162
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:187
 msgid ""
 "Customers with a vault get a \"Fill with a saved card\" button next to the "
 "card fields of the payment method."
@@ -1889,11 +1900,11 @@ msgstr "Clientes com pedidos"
 msgid "Customers without orders"
 msgstr "Clientes sem pedidos"
 
-#: admin/src/Appearance/Token_Schema.php:91 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:109 app/src/admin/pages/ComponentCatalogPage.vue:165
+#: admin/src/Appearance/Token_Schema.php:93 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:109 app/src/admin/pages/ComponentCatalogPage.vue:165
 msgid "Danger"
 msgstr "Perigo"
 
-#: admin/src/Appearance/Component_Schema.php:55 admin/src/Appearance/Token_Schema.php:96
+#: admin/src/Appearance/Component_Schema.php:55 admin/src/Appearance/Token_Schema.php:98
 msgid "Danger background"
 msgstr "Fundo de perigo"
 
@@ -2163,7 +2174,7 @@ msgstr ""
 msgid "E-mail"
 msgstr "E-mail"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:215
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:252
 msgid "E-mail the customer"
 msgstr "Avisar o cliente por e-mail"
 
@@ -2492,6 +2503,10 @@ msgstr "Campo"
 msgid "Field row"
 msgstr "Linha de campo"
 
+#: admin/src/Modules/Card_Vault/Config_Writer.php:122
+msgid "File changes are disabled on this site (DISALLOW_FILE_MODS)."
+msgstr "Alterações de arquivos estão desativadas neste site (DISALLOW_FILE_MODS)."
+
 #: admin/src/Modules/Google_Login/Google_Login_Module.php:181
 msgid "Fill in the first and last name of accounts created with Google."
 msgstr "Preencher o nome e o sobrenome das contas criadas com o Google."
@@ -2544,7 +2559,7 @@ msgstr "Seguir o dispositivo"
 msgid "Follow the text color"
 msgstr "Seguir a cor do texto"
 
-#: admin/src/Appearance/Token_Schema.php:103
+#: admin/src/Appearance/Token_Schema.php:105
 msgid "Font family"
 msgstr "Família da fonte"
 
@@ -2744,7 +2759,7 @@ msgstr "Fundo do cabeçalho"
 msgid "Header text"
 msgstr "Texto do cabeçalho"
 
-#: admin/src/Appearance/Token_Schema.php:125
+#: admin/src/Appearance/Token_Schema.php:127
 msgid "Heading weight"
 msgstr "Peso dos títulos"
 
@@ -2796,7 +2811,7 @@ msgstr "Histórico"
 msgid "Hover me"
 msgstr "Passe o mouse"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:198
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:235
 msgid "How long the vault stays open in the browser after the password is typed."
 msgstr ""
 "Por quanto tempo o cofre fica aberto no navegador depois que a senha é "
@@ -2831,7 +2846,7 @@ msgstr "HTML e shortcodes são permitidos."
 msgid "I don't have a password: send a code by e-mail"
 msgstr "Não tenho senha: enviar um código por e-mail"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:180
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:205
 msgid "I understand and want to offer the card vault"
 msgstr "Entendo e quero oferecer o cofre de cartões"
 
@@ -2951,11 +2966,11 @@ msgstr ""
 msgid "In progress"
 msgstr "Em andamento"
 
-#: admin/src/Appearance/Token_Schema.php:92 admin/src/Modules/Dashboard/Dashboard_Module.php:133 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:106 app/src/shared/ui/AgToastStack.vue:51
+#: admin/src/Appearance/Token_Schema.php:94 admin/src/Modules/Dashboard/Dashboard_Module.php:133 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:106 app/src/shared/ui/AgToastStack.vue:51
 msgid "Information"
 msgstr "Informação"
 
-#: admin/src/Appearance/Component_Schema.php:183 admin/src/Appearance/Token_Schema.php:97
+#: admin/src/Appearance/Component_Schema.php:183 admin/src/Appearance/Token_Schema.php:99
 msgid "Information background"
 msgstr "Fundo de informação"
 
@@ -2971,7 +2986,7 @@ msgstr "Cor de informação"
 msgid "Information notice."
 msgstr "Aviso informativo."
 
-#: admin/src/Appearance/Token_Schema.php:106
+#: admin/src/Appearance/Token_Schema.php:108
 msgid "Inherit from the theme"
 msgstr "Herdar do tema"
 
@@ -3097,7 +3112,7 @@ msgstr "Texto do selo (\"Novo\")"
 msgid "Labels"
 msgstr "Rótulos"
 
-#: admin/src/Appearance/Token_Schema.php:172 app/src/admin/pages/ComponentCatalogPage.vue:169
+#: admin/src/Appearance/Token_Schema.php:174 app/src/admin/pages/ComponentCatalogPage.vue:169
 msgid "Large"
 msgstr "Grande"
 
@@ -3233,6 +3248,10 @@ msgstr "Tema claro (mudar para escuro)"
 msgid "Line"
 msgstr "Linha"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:213
+msgid "Line for wp-config.php"
+msgstr "Linha para o wp-config.php"
+
 #: admin/src/Frontend/Preview_Data.php:287
 msgid "Linen shirt"
 msgstr "Camisa de linho"
@@ -3321,7 +3340,7 @@ msgstr "Carregando a pré-visualização…"
 msgid "Lock"
 msgstr "Trancar"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:197
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:234
 msgid "Lock after (minutes)"
 msgstr "Trancar depois de (minutos)"
 
@@ -3365,7 +3384,7 @@ msgstr "Tornar padrão"
 msgid "Manage license"
 msgstr "Gerenciar licença"
 
-#: app/src/customer/components/shell/NotificationBell.vue:101
+#: app/src/customer/components/shell/NotificationBell.vue:104
 msgid "Mark all as read"
 msgstr "Marcar todas como lidas"
 
@@ -3373,7 +3392,7 @@ msgstr "Marcar todas como lidas"
 msgid "Maximum width"
 msgstr "Largura máxima"
 
-#: admin/src/Appearance/Token_Schema.php:171 admin/src/Modules/Subscriptions/Subscriptions_Service.php:415
+#: admin/src/Appearance/Token_Schema.php:173 admin/src/Modules/Subscriptions/Subscriptions_Service.php:415
 msgid "Medium"
 msgstr "Médio"
 
@@ -3463,7 +3482,7 @@ msgstr "Módulo não encontrado."
 msgid "Monochrome, flat cards and tight corners."
 msgstr "Monocromático, cartões planos e cantos retos."
 
-#: admin/src/Appearance/Token_Schema.php:109
+#: admin/src/Appearance/Token_Schema.php:111
 msgid "Monospace"
 msgstr "Monoespaçada"
 
@@ -3489,7 +3508,7 @@ msgid ""
 "password."
 msgstr "Mais de uma conta usa este número. Entre com seu e-mail e senha."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:188
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:225
 msgid "Most cards a customer can save."
 msgstr "Quantidade máxima de cartões que um cliente pode salvar."
 
@@ -3501,11 +3520,11 @@ msgstr "Mover para baixo"
 msgid "Move up"
 msgstr "Mover para cima"
 
-#: admin/src/Appearance/Token_Schema.php:85
+#: admin/src/Appearance/Token_Schema.php:87
 msgid "Muted surface"
 msgstr "Superfície suave"
 
-#: admin/src/Appearance/Token_Schema.php:87
+#: admin/src/Appearance/Token_Schema.php:89
 msgid "Muted text"
 msgstr "Texto suave"
 
@@ -3719,7 +3738,7 @@ msgstr "Nenhum ícone ainda"
 msgid "No image"
 msgstr "Nenhuma imagem"
 
-#: app/src/customer/components/shell/NotificationBell.vue:105
+#: app/src/customer/components/shell/NotificationBell.vue:108
 msgid "No notifications yet."
 msgstr "Nenhuma notificação ainda."
 
@@ -3777,7 +3796,7 @@ msgstr ""
 msgid "No uploaded icons"
 msgstr "Nenhum ícone enviado"
 
-#: admin/src/Appearance/Component_Schema.php:31 admin/src/Appearance/Layout_Schema.php:169 admin/src/Appearance/Token_Schema.php:169
+#: admin/src/Appearance/Component_Schema.php:31 admin/src/Appearance/Layout_Schema.php:169 admin/src/Appearance/Token_Schema.php:171
 msgid "None"
 msgstr "Nenhum"
 
@@ -3873,11 +3892,11 @@ msgstr "Os avisos fecham após"
 msgid "Notification"
 msgstr "Notificação"
 
-#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
+#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:88 app/src/customer/components/shell/NotificationBell.vue:93 app/src/customer/components/shell/NotificationBell.vue:103
 msgid "Notifications"
 msgstr "Notificações"
 
-#: app/src/customer/components/shell/NotificationBell.vue:90
+#: app/src/customer/components/shell/NotificationBell.vue:93
 msgid "Notifications: %d unread"
 msgid_plural "Notifications: %d unread"
 msgstr[0] "Notificações: %d não lida"
@@ -3902,6 +3921,14 @@ msgstr "Mais antigos primeiro"
 #: app/src/admin/pages/ComponentCatalogPage.vue:183
 msgid "On hold"
 msgstr "Aguardando"
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:118
+msgid ""
+"On multisite each site keeps its own vault key, so wp-config.php is not "
+"changed."
+msgstr ""
+"Em multisite cada site tem a própria chave do cofre, então o wp-config.php "
+"não é alterado."
 
 #: app/src/admin/pages/ComponentCatalogPage.vue:204
 msgid "One e-mail a month."
@@ -4121,7 +4148,7 @@ msgstr "Espaçamento interno"
 msgid "Page %d"
 msgstr "Página %d"
 
-#: admin/src/Appearance/Token_Schema.php:83
+#: admin/src/Appearance/Token_Schema.php:85
 msgid "Page background"
 msgstr "Fundo da página"
 
@@ -4268,7 +4295,7 @@ msgstr "Texto de pendente / aguardando"
 msgid "Period"
 msgstr "Período"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:303 app/src/customer/components/vault/CardAddModal.vue:75
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:346 app/src/customer/components/vault/CardAddModal.vue:75
 msgid "Personal"
 msgstr "Pessoal"
 
@@ -4392,11 +4419,11 @@ msgstr "Anterior"
 msgid "Previous page"
 msgstr "Página anterior"
 
-#: admin/src/Appearance/Token_Schema.php:77 app/src/admin/pages/ComponentCatalogPage.vue:161
+#: admin/src/Appearance/Token_Schema.php:79 app/src/admin/pages/ComponentCatalogPage.vue:161
 msgid "Primary"
 msgstr "Primário"
 
-#: admin/src/Appearance/Token_Schema.php:78
+#: admin/src/Appearance/Token_Schema.php:80
 msgid "Primary (hover)"
 msgstr "Primário (hover)"
 
@@ -4948,11 +4975,11 @@ msgstr "Buscar páginas, pedidos e downloads…"
 msgid "Search…"
 msgstr "Pesquisar…"
 
-#: admin/src/Appearance/Token_Schema.php:80 app/src/admin/pages/ComponentCatalogPage.vue:162
+#: admin/src/Appearance/Token_Schema.php:82 app/src/admin/pages/ComponentCatalogPage.vue:162
 msgid "Secondary"
 msgstr "Secundário"
 
-#: admin/src/Appearance/Token_Schema.php:81
+#: admin/src/Appearance/Token_Schema.php:83
 msgid "Secondary (hover)"
 msgstr "Secundário (hover)"
 
@@ -5015,7 +5042,7 @@ msgstr "Enviar código"
 msgid "Separators"
 msgstr "Separadores"
 
-#: admin/src/Appearance/Token_Schema.php:108
+#: admin/src/Appearance/Token_Schema.php:110
 msgid "Serif"
 msgstr "Serifada"
 
@@ -5191,6 +5218,14 @@ msgstr ""
 "Exibida nos formulários de cadastro. [privacy_policy] vira um link para a "
 "página da política de privacidade."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:214
+msgid ""
+"Shown while the key is only in the database. Add it above \"That's all, "
+"stop editing!\"."
+msgstr ""
+"Aparece enquanto a chave está só no banco de dados. Adicione-a acima de "
+"\"That's all, stop editing!\"."
+
 #: admin/src/Modules/General/General_Module.php:263
 msgid "Shows the registration form next to the sign-in form of the customer panel."
 msgstr ""
@@ -5358,7 +5393,7 @@ msgstr "Ignorado (inválido):"
 msgid "Slanted band"
 msgstr "Faixa inclinada"
 
-#: admin/src/Appearance/Token_Schema.php:170 app/src/admin/pages/ComponentCatalogPage.vue:168
+#: admin/src/Appearance/Token_Schema.php:172 app/src/admin/pages/ComponentCatalogPage.vue:168
 msgid "Small"
 msgstr "Pequeno"
 
@@ -5418,7 +5453,7 @@ msgstr "Ordenar"
 msgid "Spacing"
 msgstr "Espaçamento"
 
-#: admin/src/Appearance/Token_Schema.php:158
+#: admin/src/Appearance/Token_Schema.php:160
 msgid "Spacing scale"
 msgstr "Escala de espaçamento"
 
@@ -5542,11 +5577,11 @@ msgstr "As assinaturas que você comprar aparecem aqui."
 msgid "Subtotal:"
 msgstr "Subtotal:"
 
-#: admin/src/Appearance/Token_Schema.php:89 admin/src/Modules/Dashboard/Dashboard_Module.php:134 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:107 app/src/shared/ui/AgToastStack.vue:49
+#: admin/src/Appearance/Token_Schema.php:91 admin/src/Modules/Dashboard/Dashboard_Module.php:134 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:107 app/src/shared/ui/AgToastStack.vue:49
 msgid "Success"
 msgstr "Sucesso"
 
-#: admin/src/Appearance/Component_Schema.php:179 admin/src/Appearance/Token_Schema.php:94
+#: admin/src/Appearance/Component_Schema.php:179 admin/src/Appearance/Token_Schema.php:96
 msgid "Success background"
 msgstr "Fundo de sucesso"
 
@@ -5566,7 +5601,7 @@ msgstr "Toast de sucesso"
 msgid "Sunglasses"
 msgstr "Óculos de sol"
 
-#: admin/src/Appearance/Token_Schema.php:84
+#: admin/src/Appearance/Token_Schema.php:86
 msgid "Surface"
 msgstr "Superfície"
 
@@ -5594,7 +5629,7 @@ msgstr "Ícones SVG devem ter menos de 200 KB."
 msgid "SVG up to 200 KB, PNG or WebP up to 1 MB"
 msgstr "SVG até 200 KB, PNG ou WebP até 1 MB"
 
-#: admin/src/Appearance/Token_Schema.php:107
+#: admin/src/Appearance/Token_Schema.php:109
 msgid "System sans-serif"
 msgstr "Sans-serif do sistema"
 
@@ -5646,7 +5681,7 @@ msgstr "termos e condições"
 msgid "Terrible"
 msgstr "Péssimo"
 
-#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:211 admin/src/Appearance/Component_Schema.php:247 admin/src/Appearance/Component_Schema.php:361 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:28 app/src/admin/components/SectionsEditor.vue:114 app/src/admin/components/SectionsEditor.vue:149 app/src/admin/components/SignInScreenCard.vue:99
+#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:211 admin/src/Appearance/Component_Schema.php:247 admin/src/Appearance/Component_Schema.php:361 admin/src/Appearance/Token_Schema.php:88 app/src/admin/components/SectionsEditor.vue:28 app/src/admin/components/SectionsEditor.vue:114 app/src/admin/components/SectionsEditor.vue:149 app/src/admin/components/SignInScreenCard.vue:99
 msgid "Text"
 msgstr "Texto"
 
@@ -5654,11 +5689,11 @@ msgstr "Texto"
 msgid "Text color"
 msgstr "Cor do texto"
 
-#: admin/src/Appearance/Token_Schema.php:79
+#: admin/src/Appearance/Token_Schema.php:81
 msgid "Text on primary"
 msgstr "Texto sobre primário"
 
-#: admin/src/Appearance/Token_Schema.php:82
+#: admin/src/Appearance/Token_Schema.php:84
 msgid "Text on secondary"
 msgstr "Texto sobre secundário"
 
@@ -5737,11 +5772,11 @@ msgstr "O cofre de cartões não está disponível nesta loja."
 msgid "The card vault needs the store to run over HTTPS."
 msgstr "O cofre de cartões exige que a loja use HTTPS."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:224
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:261
 msgid "The checkout page made with the [woocommerce_checkout] shortcode."
 msgstr "A página de checkout feita com o shortcode [woocommerce_checkout]."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:232
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:269
 msgid "The checkout page made with the WooCommerce Checkout block."
 msgstr "A página de checkout feita com o bloco Checkout do WooCommerce."
 
@@ -5813,6 +5848,16 @@ msgid "The following addresses will be used on the checkout page by default."
 msgstr ""
 "Os endereços a seguir serão usados na página de finalização de compra por "
 "padrão."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:179
+msgid ""
+"The key that protects the vaults on the server. Account Genius writes it "
+"into wp-config.php when the file is writable; otherwise add the line below "
+"yourself. Keep it secret and never change it."
+msgstr ""
+"A chave que protege os cofres no servidor. O Account Genius a grava no "
+"wp-config.php quando o arquivo tem permissão de escrita; se não tiver, "
+"adicione você mesmo a linha abaixo. Mantenha-a em segredo e nunca a altere."
 
 #: app/src/admin/pages/license/LicenseStatusCard.vue:158
 msgid ""
@@ -5936,7 +5981,7 @@ msgstr "O slug da URL \"%s\" já é usado por outro endpoint ou aba."
 msgid "The value does not have the expected format."
 msgstr "O valor não está no formato esperado."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:154
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:175
 msgid ""
 "The vault keeps the card number, the name on the card and the expiry, "
 "encrypted in the customer's browser with their vault password; the store "
@@ -5959,16 +6004,38 @@ msgstr ""
 "(Stripe, Mercado Pago e semelhantes) não podem ser preenchidos. Prefira os "
 "cartões salvos do próprio gateway (tokens) quando ele oferecer."
 
+#: admin/src/Modules/Card_Vault/Config_Writer.php:167
+msgid "The vault key has an unexpected format."
+msgstr "A chave do cofre tem um formato inesperado."
+
 #: admin/src/Modules/Card_Vault/Card_Vault_Module.php:136
 msgid ""
-"The vault key is stored in the database. For stronger protection, define "
-"ACCOUNT_GENIUS_VAULT_KEY in wp-config.php before customers save cards "
-"(changing it later makes existing vaults unusable)."
+"The vault key is in wp-config.php (ACCOUNT_GENIUS_VAULT_KEY). Never change "
+"or remove it: saved cards could no longer be opened."
 msgstr ""
-"A chave do cofre está guardada no banco de dados. Para uma proteção mais "
-"forte, defina ACCOUNT_GENIUS_VAULT_KEY no wp-config.php antes que os "
-"clientes salvem cartões (alterá-la depois torna os cofres existentes "
-"inutilizáveis)."
+"A chave do cofre está no wp-config.php (ACCOUNT_GENIUS_VAULT_KEY). Nunca a "
+"altere nem a remova: os cartões salvos não poderiam mais ser abertos."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:154
+#. translators: %s: why wp-config.php could not be changed.
+msgid ""
+"The vault key is still in the database: it could not be saved in "
+"wp-config.php (%s). Open \"Configure\" and add the line under \"Vault key\" "
+"to wp-config.php, above \"That's all, stop editing!\"."
+msgstr ""
+"A chave do cofre ainda está no banco de dados: não foi possível salvá-la no "
+"wp-config.php (%s). Abra \"Configurar\" e adicione a linha de \"Chave do "
+"cofre\" ao wp-config.php, acima de \"That's all, stop editing!\"."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:160
+msgid ""
+"The vault key is still in the database. Account Genius saves it in "
+"wp-config.php the next time an administrator opens wp-admin, if the file is "
+"writable."
+msgstr ""
+"A chave do cofre ainda está no banco de dados. O Account Genius a salva no "
+"wp-config.php na próxima vez que um administrador abrir o wp-admin, se o "
+"arquivo tiver permissão de escrita."
 
 #: app/src/admin/components/TabEditor.vue:192
 msgid "The version 2 icon of this tab had no match in the new library:"
@@ -6253,7 +6320,7 @@ msgstr ""
 "Acompanhe seus pedidos, baixe seus arquivos e gerencie sua conta em um só "
 "lugar."
 
-#: admin/src/Appearance/Token_Schema.php:180
+#: admin/src/Appearance/Token_Schema.php:182
 msgid "Transition duration"
 msgstr "Duração da transição"
 
@@ -6557,9 +6624,13 @@ msgstr "Válido até %s"
 msgid "Value source"
 msgstr "Origem do valor"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:157
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:182
 msgid "Vault"
 msgstr "Cofre"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:178
+msgid "Vault key"
+msgstr "Chave do cofre"
 
 #: app/src/customer/components/vault/VaultSetupDialog.vue:86 app/src/shared/cards/VaultUnlockDialog.vue:57
 msgid "Vault password"
@@ -6613,7 +6684,7 @@ msgstr "Muito bom"
 msgid "Very weak"
 msgstr "Muito fraca"
 
-#: app/src/customer/components/shell/NotificationBell.vue:69 app/src/customer/views/OrdersView.vue:266 app/src/customer/views/OrderView.vue:181 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/AgOrderCard.vue:26 app/src/shared/ui/AgOrderRow.vue:38
+#: app/src/customer/components/shell/NotificationBell.vue:72 app/src/customer/views/OrdersView.vue:266 app/src/customer/views/OrderView.vue:181 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/AgOrderCard.vue:26 app/src/shared/ui/AgOrderRow.vue:38
 msgid "View"
 msgstr "Ver"
 
@@ -6669,11 +6740,11 @@ msgstr "vs. 30 dias anteriores"
 msgid "Warm tones, serif type and uppercase buttons."
 msgstr "Tons quentes, fonte serifada e botões em maiúsculas."
 
-#: admin/src/Appearance/Token_Schema.php:90 admin/src/Modules/Dashboard/Dashboard_Module.php:135 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:108 app/src/shared/ui/AgToastStack.vue:52
+#: admin/src/Appearance/Token_Schema.php:92 admin/src/Modules/Dashboard/Dashboard_Module.php:135 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:108 app/src/shared/ui/AgToastStack.vue:52
 msgid "Warning"
 msgstr "Alerta"
 
-#: admin/src/Appearance/Component_Schema.php:185 admin/src/Appearance/Token_Schema.php:95
+#: admin/src/Appearance/Component_Schema.php:185 admin/src/Appearance/Token_Schema.php:97
 msgid "Warning background"
 msgstr "Fundo de alerta"
 
@@ -6821,7 +6892,7 @@ msgstr "Código pelo WhatsApp"
 msgid "WhatsApp on registration"
 msgstr "WhatsApp no cadastro"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:216
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:253
 msgid ""
 "When a card is saved, the vault password changes, the vault is reset or "
 "locked after wrong passwords. The panel notifications always show these."
@@ -6947,13 +7018,37 @@ msgstr ""
 "O WordPress substitui os arquivos instalados do Account Genius por esta "
 "versão e mantém o plugin ativo. As configurações e os dados são mantidos."
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:304
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:347
 msgid "Work"
 msgstr "Trabalho"
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:175
+msgid "wp-config.php (or its folder) is not writable."
+msgstr "O wp-config.php (ou a pasta dele) não tem permissão de escrita."
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:181
+msgid "wp-config.php already defines ACCOUNT_GENIUS_VAULT_KEY."
+msgstr "O wp-config.php já define ACCOUNT_GENIUS_VAULT_KEY."
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:208 admin/src/Modules/Card_Vault/Config_Writer.php:220 admin/src/Modules/Card_Vault/Config_Writer.php:232
+msgid "wp-config.php could not be written."
+msgstr "Não foi possível gravar o wp-config.php."
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:197
+msgid "wp-config.php has no standard place to add the constant."
+msgstr "O wp-config.php não tem o ponto padrão para adicionar a constante."
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:171
+msgid "wp-config.php was not found."
+msgstr "O wp-config.php não foi encontrado."
 
 #: admin/src/Modules/Reviews/Reviews_Service.php:341 app/src/customer/views/ReviewsView.vue:104
 msgid "Write a few words about the product."
 msgstr "Escreva algumas palavras sobre o produto."
+
+#: admin/src/Modules/Card_Vault/Config_Writer.php:132
+msgid "Writing wp-config.php was turned off by a filter."
+msgstr "A escrita no wp-config.php foi desativada por um filtro."
 
 #: admin/src/Modules/Card_Vault/Card_Vault_Service.php:786
 #. translators: %d: attempts left before the vault locks.

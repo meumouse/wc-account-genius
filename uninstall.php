@@ -47,6 +47,7 @@ function account_genius_uninstall_site(): void {
 		'account_genius_legacy_license_key',
 		'account_genius_flush_rewrites',
 		'account_genius_vault_key',
+		'account_genius_vault_key_config',
 		'account_genius_screen_endpoints',
 		'mds_account_genius_license_key',
 		'mds_account_genius_license_state',

@@ -68,9 +68,14 @@ DEK (AES-256-GCM aleatória) ─────────────── cifra
 | Metadados | user meta, em claro | `id` (uuid), `brand`, `last4`, `exp_month`, `exp_year`, `nickname`, `created`, `last_used`. Bastam para listar sem desbloquear. |
 
 **Chave do cofre no servidor**: constante `ACCOUNT_GENIUS_VAULT_KEY` no `wp-config.php` (32 bytes em
-base64). Sem ela, uma chave gerada fica na option `account_genius_vault_key` e o card do módulo em
-Recursos mostra um aviso (banco e chave no mesmo lugar enfraquecem o pepper). Rotação: um comando de
-ferramenta recifra todos os `server_share` com a chave nova.
+base64). O plugin gera a chave na option `account_genius_vault_key` e, quando um administrador abre o
+wp-admin com o módulo ligado, grava essa mesma chave no `wp-config.php` se o arquivo e a pasta tiverem
+permissão de escrita (`Config_Writer`): acima do comentário "That's all, stop editing!" (ou da linha do
+`wp-settings.php`), por um arquivo temporário renomeado por cima, sem nunca duplicar a linha. Não grava
+em multisite (cada site tem a própria chave), com `DISALLOW_FILE_MODS` ou com o filtro
+`Account_Genius/Card_Vault/Write_Config` desligado. Se falhar, tenta de novo no dia seguinte e o diálogo
+"Configurar" mostra a linha pronta para copiar. Quando a constante carrega a mesma chave, a option é
+apagada. Uma constante curta (menos de 32 caracteres) é ignorada e o aviso explica.
 
 **Sessão de desbloqueio**: a DEK vira um `CryptoKey` **não exportável** guardado só na memória (store
 Pinia), nunca em `localStorage`/`sessionStorage`. O cofre trava sozinho depois de N minutos

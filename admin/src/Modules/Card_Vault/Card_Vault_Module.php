@@ -130,14 +130,35 @@ class Card_Vault_Module extends Abstract_Module {
 			return array( 'tone' => 'warning', 'message' => $service->unavailable_reason() );
 		}
 
-		if ( ! $service->key_in_config() ) {
+		if ( $service->key_in_config() ) {
 			return array(
-				'tone'    => 'warning',
-				'message' => __( 'The vault key is stored in the database. For stronger protection, define ACCOUNT_GENIUS_VAULT_KEY in wp-config.php before customers save cards (changing it later makes existing vaults unusable).', 'wc-account-genius' ),
+				'tone'    => 'info',
+				'message' => __( 'The vault key is in wp-config.php (ACCOUNT_GENIUS_VAULT_KEY). Never change or remove it: saved cards could no longer be opened.', 'wc-account-genius' ),
 			);
 		}
 
-		return array();
+		if ( defined( 'ACCOUNT_GENIUS_VAULT_KEY' ) ) {
+			return array(
+				'tone'    => 'warning',
+				'message' => __( 'ACCOUNT_GENIUS_VAULT_KEY in wp-config.php is too short (it needs at least 32 characters), so the vault keeps using the key in the database. Replace its value with the one under "Vault key" in "Configure".', 'wc-account-genius' ),
+			);
+		}
+
+		$writer = account_genius()?->container()->get( 'card_vault.config' );
+		$state  = $writer instanceof Config_Writer ? $writer->state() : null;
+
+		if ( 'failed' === ( $state['status'] ?? '' ) ) {
+			return array(
+				'tone'    => 'warning',
+				/* translators: %s: why wp-config.php could not be changed. */
+				'message' => sprintf( __( 'The vault key is still in the database: it could not be saved in wp-config.php (%s). Open "Configure" and add the line under "Vault key" to wp-config.php, above "That\'s all, stop editing!".', 'wc-account-genius' ), $state['reason'] ),
+			);
+		}
+
+		return array(
+			'tone'    => 'warning',
+			'message' => __( 'The vault key is still in the database. Account Genius saves it in wp-config.php the next time an administrator opens wp-admin, if the file is writable.', 'wc-account-genius' ),
+		);
 	}
 
 	/**
@@ -152,6 +173,10 @@ class Card_Vault_Module extends Abstract_Module {
 			'terms'    => array(
 				'label'       => __( 'Before you turn it on', 'wc-account-genius' ),
 				'description' => __( 'The vault keeps the card number, the name on the card and the expiry, encrypted in the customer\'s browser with their vault password; the store can\'t read them and never keeps the security code. Even so, saving card numbers on the store may affect your PCI DSS obligations: ask your acquirer or payment provider. Any script running on the checkout (a compromised plugin, for example) can read the fields it fills, just as it could read a card typed by hand, so keep the site updated. Gateways whose card fields live in an iframe (Stripe, Mercado Pago and similar) can\'t be filled. Prefer the gateway\'s own saved cards (tokens) when it offers them.', 'wc-account-genius' ),
+			),
+			'key'      => array(
+				'label'       => __( 'Vault key', 'wc-account-genius' ),
+				'description' => __( 'The key that protects the vaults on the server. Account Genius writes it into wp-config.php when the file is writable; otherwise add the line below yourself. Keep it secret and never change it.', 'wc-account-genius' ),
 			),
 			'general'  => array(
 				'label'       => __( 'Vault', 'wc-account-genius' ),
@@ -180,6 +205,18 @@ class Card_Vault_Module extends Abstract_Module {
 				'label'       => __( 'I understand and want to offer the card vault', 'wc-account-genius' ),
 				'description' => __( 'Customers see the vault only after this is on.', 'wc-account-genius' ),
 				'default'     => false,
+			),
+			array(
+				'key'            => 'config_line',
+				'type'           => 'copy',
+				'section'        => 'key',
+				'label'          => __( 'Line for wp-config.php', 'wc-account-genius' ),
+				'description'    => __( 'Shown while the key is only in the database. Add it above "That\'s all, stop editing!".', 'wc-account-genius' ),
+				'value_callback' => function() {
+					$crypto = account_genius()?->container()->get( 'card_vault.crypto' );
+
+					return $crypto instanceof Vault_Crypto && $crypto->is_supported() && ! $crypto->key_in_config() ? Config_Writer::line( $crypto->config_value() ) : '';
+				},
 			),
 			array(
 				'key'         => 'max_cards',
@@ -253,6 +290,7 @@ class Card_Vault_Module extends Abstract_Module {
 			$c->get( 'customer.notifications' ),
 			$c->get( 'logger' )
 		) );
+		$container->set( 'card_vault.config', fn( Container $c ) => new Config_Writer( $c->get( 'card_vault.crypto' ) ) );
 		$container->set( 'card_vault.checkout', fn( Container $c ) => new Checkout_Integration(
 			$c->get( 'card_vault' ),
 			$c->get( 'card_vault.repository' ),
@@ -262,7 +300,8 @@ class Card_Vault_Module extends Abstract_Module {
 	}
 
 	/**
-	 * The checkout button, personal data tools and the preview's sample vault.
+	 * The checkout button, the vault key's move to wp-config.php (wp-admin), personal data tools and
+	 * the preview's sample vault.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -272,6 +311,10 @@ class Card_Vault_Module extends Abstract_Module {
 		$service = fn() => account_genius()?->container()->get( 'card_vault' );
 
 		account_genius()?->container()->get( 'card_vault.checkout' )->register_hooks();
+
+		if ( is_admin() ) {
+			account_genius()?->container()->get( 'card_vault.config' )->register_hooks();
+		}
 
 		add_filter( 'wp_privacy_personal_data_exporters', function( $exporters ) use ( $service ) {
 			$exporters['account-genius-card-vault'] = array(
