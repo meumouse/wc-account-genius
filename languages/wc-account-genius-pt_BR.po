@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-30 18:38+0000\n"
+"PO-Revision-Date: 2026-11-30 19:15+0000\n"
 "Language-Team: Portuguese (Brazil)\n"
 "Language: pt_BR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
@@ -41,7 +41,7 @@ msgid_plural "%1$d subscriptions now renew with your %2$s."
 msgstr[0] "%1$d assinatura agora renova com seu %2$s."
 msgstr[1] "%1$d assinaturas agora renovam com seu %2$s."
 
-#: app/src/customer/views/PaymentMethodsView.vue:202
+#: app/src/customer/views/PaymentMethodsView.vue:208
 msgid ""
 "%1$d subscription renews with another saved card. Renew it with your %2$s "
 "from now on?"
@@ -256,6 +256,10 @@ msgstr "Uma busca (Ctrl K) que encontra páginas, pedidos e downloads."
 msgid "Above the form"
 msgstr "Acima do formulário"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:207
+msgid "Accepted brands"
+msgstr "Bandeiras aceitas"
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:243
 msgid "Accordion"
 msgstr "Acordeão"
@@ -342,6 +346,10 @@ msgstr "Navegação da conta"
 msgid "Account not found."
 msgstr "Conta não encontrada."
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:82
+msgid "Account password"
+msgstr "Senha da conta"
+
 #: admin/src/Customer/Phone.php:81 admin/src/Customer/Phone.php:90
 msgid "Account phone"
 msgstr "Telefone da conta"
@@ -407,6 +415,10 @@ msgstr "Adicionar"
 msgid "Add %s"
 msgstr "Adicionar %s"
 
+#: app/src/customer/components/vault/CardAddModal.vue:71
+msgid "Add a card"
+msgstr "Adicionar um cartão"
+
 #: admin/src/Modules/Reviews/Reviews_Module.php:202
 msgid ""
 "Add a notification to the bell of the panel when the products of an order "
@@ -432,6 +444,10 @@ msgstr "Adicione no máximo %d itens."
 msgid "Add block"
 msgstr "Adicionar bloco"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:139 app/src/customer/components/vault/CardVaultSection.vue:159
+msgid "Add card"
+msgstr "Adicionar cartão"
+
 #: app/src/admin/components/TabEditor.vue:189 app/src/admin/components/TabEditor.vue:296 app/src/admin/pages/NavigationPage.vue:158
 msgid "Add group title"
 msgstr "Adicionar título de grupo"
@@ -448,7 +464,7 @@ msgstr "Adicionar item"
 msgid "Add number"
 msgstr "Adicionar número"
 
-#: app/src/customer/views/PaymentMethodsView.vue:140 app/src/customer/views/PaymentMethodsView.vue:141 app/src/customer/views/PaymentMethodsView.vue:143 app/src/customer/views/PaymentMethodsView.vue:145 app/src/customer/views/PaymentMethodsView.vue:183
+#: app/src/customer/views/PaymentMethodsView.vue:144 app/src/customer/views/PaymentMethodsView.vue:145 app/src/customer/views/PaymentMethodsView.vue:147 app/src/customer/views/PaymentMethodsView.vue:149 app/src/customer/views/PaymentMethodsView.vue:187
 msgid "Add payment method"
 msgstr "Adicionar método de pagamento"
 
@@ -747,7 +763,7 @@ msgstr "Aguardando aprovação"
 msgid "Awaiting payment"
 msgstr "Aguardando pagamento"
 
-#: admin/src/Appearance/Component_Schema.php:320
+#: admin/src/Appearance/Component_Schema.php:335
 msgid "Axis labels"
 msgstr "Rótulos dos eixos"
 
@@ -775,7 +791,7 @@ msgstr "Voltar ao padrão"
 msgid "Back to the defaults. Save to keep it, or undo."
 msgstr "Padrões restaurados. Salve para manter ou desfaça."
 
-#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:121 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:210 admin/src/Appearance/Component_Schema.php:236 admin/src/Appearance/Component_Schema.php:245 admin/src/Appearance/Component_Schema.php:257 admin/src/Appearance/Component_Schema.php:275 admin/src/Appearance/Component_Schema.php:336 admin/src/Appearance/Component_Schema.php:345
+#: admin/src/Appearance/Component_Schema.php:63 admin/src/Appearance/Component_Schema.php:76 admin/src/Appearance/Component_Schema.php:88 admin/src/Appearance/Component_Schema.php:121 admin/src/Appearance/Component_Schema.php:133 admin/src/Appearance/Component_Schema.php:142 admin/src/Appearance/Component_Schema.php:193 admin/src/Appearance/Component_Schema.php:210 admin/src/Appearance/Component_Schema.php:236 admin/src/Appearance/Component_Schema.php:260 admin/src/Appearance/Component_Schema.php:272 admin/src/Appearance/Component_Schema.php:290 admin/src/Appearance/Component_Schema.php:351 admin/src/Appearance/Component_Schema.php:360
 msgid "Background"
 msgstr "Fundo"
 
@@ -831,6 +847,10 @@ msgstr "Barras"
 msgid "Base font size"
 msgstr "Tamanho base da fonte"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:153
+msgid "Before you turn it on"
+msgstr "Antes de ativar"
+
 #: admin/src/Customer/Orders_Service.php:306 admin/src/Frontend/Preview_Data.php:461
 msgid "Being prepared"
 msgstr "Em preparação"
@@ -863,7 +883,7 @@ msgstr "Tipo de bloco"
 msgid "Blocks"
 msgstr "Blocos"
 
-#: admin/src/Appearance/Component_Schema.php:65 admin/src/Appearance/Component_Schema.php:77 admin/src/Appearance/Component_Schema.php:122 admin/src/Appearance/Component_Schema.php:135 admin/src/Appearance/Component_Schema.php:144 admin/src/Appearance/Component_Schema.php:246 admin/src/Appearance/Component_Schema.php:276
+#: admin/src/Appearance/Component_Schema.php:65 admin/src/Appearance/Component_Schema.php:77 admin/src/Appearance/Component_Schema.php:122 admin/src/Appearance/Component_Schema.php:135 admin/src/Appearance/Component_Schema.php:144 admin/src/Appearance/Component_Schema.php:261 admin/src/Appearance/Component_Schema.php:291
 msgid "Border"
 msgstr "Borda"
 
@@ -871,11 +891,11 @@ msgstr "Borda"
 msgid "Border (focus)"
 msgstr "Borda (foco)"
 
-#: admin/src/Appearance/Component_Schema.php:296
+#: admin/src/Appearance/Component_Schema.php:311
 msgid "Border (hover, linked cards)"
 msgstr "Borda (ao passar o mouse, cards com link)"
 
-#: admin/src/Appearance/Component_Schema.php:277
+#: admin/src/Appearance/Component_Schema.php:292
 msgid "Border (hover)"
 msgstr "Borda (ao passar o mouse)"
 
@@ -925,11 +945,15 @@ msgstr "Boutique"
 msgid "Boxicons"
 msgstr "Boxicons"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:563
+msgid "Brand"
+msgstr "Bandeira"
+
 #: app/src/admin/icons/IconPicker.vue:79
 msgid "Brands"
 msgstr "Marcas"
 
-#: admin/src/Appearance/Component_Schema.php:262 app/src/shared/ui/AgBreadcrumb.vue:21
+#: admin/src/Appearance/Component_Schema.php:277 app/src/shared/ui/AgBreadcrumb.vue:21
 msgid "Breadcrumb"
 msgstr "Trilha de navegação"
 
@@ -981,7 +1005,7 @@ msgstr ""
 msgid "Call to action"
 msgstr "Chamada para ação"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:295 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:415 app/src/customer/views/AccountView.vue:434 app/src/customer/views/AddressFormView.vue:153 app/src/customer/views/LogoutView.vue:33 app/src/customer/views/ReviewsView.vue:226 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:295 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardAddModal.vue:81 app/src/customer/components/vault/CardVaultSection.vue:207 app/src/customer/components/vault/VaultPasswordDialog.vue:78 app/src/customer/components/vault/VaultResetDialog.vue:94 app/src/customer/components/vault/VaultSetupDialog.vue:98 app/src/customer/views/AccountView.vue:415 app/src/customer/views/AccountView.vue:434 app/src/customer/views/AddressFormView.vue:153 app/src/customer/views/LogoutView.vue:33 app/src/customer/views/ReviewsView.vue:226 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1041,7 +1065,11 @@ msgstr "Bolsa de lona"
 msgid "Capitalize"
 msgstr "Iniciais maiúsculas"
 
-#: admin/src/Payments/Method_Types.php:50
+#: admin/src/Appearance/Component_Schema.php:248
+msgid "Captions"
+msgstr "Legendas"
+
+#: admin/src/Payments/Method_Types.php:50 app/src/checkout/CheckoutApp.vue:37 app/src/customer/components/vault/CardVaultSection.vue:126 app/src/customer/components/vault/CardVaultSection.vue:172
 msgid "Card"
 msgstr "Cartão"
 
@@ -1053,6 +1081,38 @@ msgstr "Fundo do card"
 msgid "Card corners"
 msgstr "Cantos dos cartões"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:122
+msgid "Card deleted from your vault."
+msgstr "Cartão excluído do seu cofre."
+
+#: app/src/customer/components/vault/CardRevealModal.vue:64
+msgid "Card details"
+msgstr "Dados do cartão"
+
+#: app/src/shared/ui/AgCreditCard.vue:78
+msgid "Card holder"
+msgstr "Titular"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:1021
+msgid "Card not found."
+msgstr "Cartão não encontrado."
+
+#: app/src/customer/components/vault/CardRevealModal.vue:69 app/src/shared/ui/AgCardForm.vue:51
+msgid "Card number"
+msgstr "Número do cartão"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:112
+msgid "Card renamed."
+msgstr "Cartão renomeado."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:897
+msgid "Card saved in your vault"
+msgstr "Cartão salvo no seu cofre"
+
+#: app/src/customer/components/vault/CardAddModal.vue:61
+msgid "Card saved in your vault."
+msgstr "Cartão salvo no seu cofre."
+
 #: admin/src/Appearance/Component_Schema.php:113 admin/src/Appearance/Token_Schema.php:166
 msgid "Card shadow"
 msgstr "Sombra dos cartões"
@@ -1061,9 +1121,31 @@ msgstr "Sombra dos cartões"
 msgid "Card title"
 msgstr "Título do card"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:90
+msgid "Card vault"
+msgstr "Cofre de cartões"
+
 #: admin/src/Appearance/Component_Schema.php:73 admin/src/Appearance/Layout_Schema.php:180 app/src/admin/components/SectionsEditor.vue:29
 msgid "Cards"
 msgstr "Cartões"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:132
+msgid "Cards for checkout"
+msgstr "Cartões para o checkout"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:208
+msgid "Cards of other brands can't be saved. Leave empty to accept any brand."
+msgstr ""
+"Cartões de outras bandeiras não podem ser salvos. Deixe vazio para aceitar "
+"qualquer bandeira."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:187
+msgid "Cards per customer"
+msgstr "Cartões por cliente"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:278 admin/src/Modules/Card_Vault/Card_Vault_Module.php:287 admin/src/Modules/Card_Vault/Card_Vault_Service.php:560
+msgid "Cards saved for checkout"
+msgstr "Cartões salvos para o checkout"
 
 #: app/src/admin/components/TabEditor.vue:205
 msgid "Cards, FAQ, links, call to action"
@@ -1111,13 +1193,21 @@ msgstr "Alterar"
 msgid "Change number"
 msgstr "Trocar número"
 
-#: app/src/customer/views/AccountView.vue:350 app/src/customer/views/AccountView.vue:420 app/src/customer/views/AccountView.vue:435
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:79 app/src/customer/views/AccountView.vue:350 app/src/customer/views/AccountView.vue:420 app/src/customer/views/AccountView.vue:435
 msgid "Change password"
 msgstr "Alterar senha"
 
 #: app/src/customer/components/shell/ProfileSummary.vue:47
 msgid "Change picture"
 msgstr "Trocar foto"
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:65
+msgid "Change the vault password"
+msgstr "Alterar a senha do cofre"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:187
+msgid "Change vault password"
+msgstr "Alterar senha do cofre"
 
 #: app/src/admin/appearance/TokenControl.vue:104 app/src/admin/appearance/TokenControl.vue:105
 msgid "Changed"
@@ -1131,7 +1221,7 @@ msgstr "Alterações estão desativadas na pré-visualização."
 msgid "Chart type"
 msgstr "Tipo de gráfico"
 
-#: admin/src/Appearance/Component_Schema.php:310
+#: admin/src/Appearance/Component_Schema.php:325
 msgid "Charts"
 msgstr "Gráficos"
 
@@ -1147,6 +1237,10 @@ msgstr "Verificar atualizações"
 msgid "Check now"
 msgstr "Verificar agora"
 
+#: app/src/shared/cards/messages.ts:9
+msgid "Check the card number."
+msgstr "Confira o número do cartão."
+
 #: admin/src/Modules/Reviews/Reviews_Service.php:348
 msgid "Check the review and try again."
 msgstr "Confira a avaliação e tente novamente."
@@ -1155,6 +1249,14 @@ msgstr "Confira a avaliação e tente novamente."
 msgid "Checking for updates…"
 msgstr "Verificando atualizações…"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:161
+msgid "Checkout"
+msgstr "Checkout"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:231
+msgid "Checkout block"
+msgstr "Bloco de checkout"
+
 #: admin/src/Customer/Dashboard_Service.php:417
 msgid "Checkout gets faster when your address is saved."
 msgstr "O checkout fica mais rápido com seu endereço salvo."
@@ -1162,6 +1264,10 @@ msgstr "O checkout fica mais rápido com seu endereço salvo."
 #: admin/src/Modules/General/General_Module.php:326
 msgid "Checkout privacy policy"
 msgstr "Política de privacidade na finalização da compra"
+
+#: admin/src/Appearance/Component_Schema.php:249
+msgid "Chip"
+msgstr "Chip"
 
 #: app/src/admin/appearance/MediaControl.vue:102
 msgid "Choose"
@@ -1178,6 +1284,10 @@ msgstr "Escolha um arquivo ou arraste-o aqui"
 #: admin/src/Modules/Reviews/Reviews_Service.php:337 app/src/customer/views/ReviewsView.vue:100
 msgid "Choose a rating from 1 to 5 stars."
 msgstr "Escolha uma nota de 1 a 5 estrelas."
+
+#: app/src/checkout/CheckoutApp.vue:185
+msgid "Choose a saved card"
+msgstr "Escolha um cartão salvo"
 
 #: admin/src/Account/Tab_Repository.php:425
 msgid "Choose a tab of the menu as the parent."
@@ -1243,17 +1353,21 @@ msgstr ""
 "arraste-os (ou use as setas) para mudar a ordem. As larguras valem em telas "
 "grandes; celulares mostram um bloco por linha."
 
-#: admin/src/Appearance/Component_Schema.php:337
+#: admin/src/Appearance/Component_Schema.php:352
 msgid "Chosen background"
 msgstr "Fundo da opção escolhida"
 
-#: admin/src/Appearance/Component_Schema.php:338
+#: admin/src/Appearance/Component_Schema.php:353
 msgid "Chosen text"
 msgstr "Texto da opção escolhida"
 
 #: admin/src/Modules/General/General_Module.php:137
 msgid "Classic (inside the theme)"
 msgstr "Clássico (dentro do tema)"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:223
+msgid "Classic checkout"
+msgstr "Checkout clássico"
 
 #: admin/src/Appearance/Layout_Schema.php:164
 msgid "Classic layout"
@@ -1287,6 +1401,14 @@ msgstr "Chave secreta do cliente"
 msgid "Close"
 msgstr "Fechar"
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:89
+msgid "Code"
+msgstr "Código"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:488
+msgid "Code to reset your card vault"
+msgstr "Código para redefinir seu cofre de cartões"
+
 #: admin/src/Modules/Subscriptions/Subscriptions_Service.php:350 admin/src/Modules/Subscriptions/Subscriptions_Service.php:409
 msgid "Coffee club"
 msgstr "Clube do café"
@@ -1303,35 +1425,35 @@ msgstr "Recolhida em ícones"
 msgid "Collapsible content"
 msgstr "Conteúdo recolhível"
 
-#: admin/src/Appearance/Component_Schema.php:360 admin/src/Appearance/Component_Schema.php:368 admin/src/Frontend/Preview_Data.php:283 app/src/admin/pages/ComponentCatalogPage.vue:206
+#: admin/src/Appearance/Component_Schema.php:375 admin/src/Appearance/Component_Schema.php:383 admin/src/Frontend/Preview_Data.php:283 app/src/admin/pages/ComponentCatalogPage.vue:206
 msgid "Color"
 msgstr "Cor"
 
-#: admin/src/Appearance/Component_Schema.php:361
+#: admin/src/Appearance/Component_Schema.php:376
 msgid "Color (hover)"
 msgstr "Cor (hover)"
 
-#: admin/src/Appearance/Component_Schema.php:313
+#: admin/src/Appearance/Component_Schema.php:328
 msgid "Color 1"
 msgstr "Cor 1"
 
-#: admin/src/Appearance/Component_Schema.php:314
+#: admin/src/Appearance/Component_Schema.php:329
 msgid "Color 2"
 msgstr "Cor 2"
 
-#: admin/src/Appearance/Component_Schema.php:315
+#: admin/src/Appearance/Component_Schema.php:330
 msgid "Color 3"
 msgstr "Cor 3"
 
-#: admin/src/Appearance/Component_Schema.php:316
+#: admin/src/Appearance/Component_Schema.php:331
 msgid "Color 4"
 msgstr "Cor 4"
 
-#: admin/src/Appearance/Component_Schema.php:317
+#: admin/src/Appearance/Component_Schema.php:332
 msgid "Color 5"
 msgstr "Cor 5"
 
-#: admin/src/Appearance/Component_Schema.php:318
+#: admin/src/Appearance/Component_Schema.php:333
 msgid "Color 6"
 msgstr "Cor 6"
 
@@ -1424,6 +1546,10 @@ msgstr "Confirmar agora"
 msgid "Confirm number"
 msgstr "Confirmar número"
 
+#: app/src/customer/components/vault/VaultSetupDialog.vue:54
+msgid "Confirm that you understand."
+msgstr "Confirme que você entendeu."
+
 #: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:162
 msgid "Confirm the number on registration"
 msgstr "Confirmar o número no cadastro"
@@ -1480,15 +1606,15 @@ msgstr "Copiado para a área de transferência."
 msgid "Copy"
 msgstr "Copiar"
 
-#: admin/src/Modules/Module_Registry.php:300
+#: admin/src/Modules/Module_Registry.php:302
 msgid "Core modules cannot be disabled."
 msgstr "Módulos principais não podem ser desativados."
 
-#: admin/src/Appearance/Component_Schema.php:41 admin/src/Appearance/Component_Schema.php:69 admin/src/Appearance/Component_Schema.php:79 admin/src/Appearance/Component_Schema.php:161 admin/src/Appearance/Component_Schema.php:178 admin/src/Appearance/Component_Schema.php:197 admin/src/Appearance/Component_Schema.php:212 admin/src/Appearance/Component_Schema.php:227 admin/src/Appearance/Component_Schema.php:238 admin/src/Appearance/Component_Schema.php:247 admin/src/Appearance/Component_Schema.php:278
+#: admin/src/Appearance/Component_Schema.php:41 admin/src/Appearance/Component_Schema.php:69 admin/src/Appearance/Component_Schema.php:79 admin/src/Appearance/Component_Schema.php:161 admin/src/Appearance/Component_Schema.php:178 admin/src/Appearance/Component_Schema.php:197 admin/src/Appearance/Component_Schema.php:212 admin/src/Appearance/Component_Schema.php:227 admin/src/Appearance/Component_Schema.php:238 admin/src/Appearance/Component_Schema.php:262 admin/src/Appearance/Component_Schema.php:293
 msgid "Corners"
 msgstr "Cantos"
 
-#: admin/src/Appearance/Component_Schema.php:258
+#: admin/src/Appearance/Component_Schema.php:273
 msgid "Corners (bottom panels)"
 msgstr "Cantos (painéis inferiores)"
 
@@ -1548,6 +1674,14 @@ msgstr "Texto do contador"
 msgid "Counters (orders, downloads…)"
 msgstr "Contadores (pedidos, downloads…)"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:148
+msgid ""
+"Create a vault protected by a password only you know, and the checkout "
+"fills in your card for you."
+msgstr ""
+"Crie um cofre protegido por uma senha que só você sabe, e o checkout "
+"preenche o cartão para você."
+
 #: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:290
 msgid "Create account"
 msgstr "Criar conta"
@@ -1592,9 +1726,21 @@ msgstr ""
 "serviços → Credenciais), adicione a ele o URI de redirecionamento abaixo e "
 "cole aqui o ID e a chave secreta do cliente."
 
+#: app/src/customer/components/vault/CardVaultSection.vue:150
+msgid "Create my card vault"
+msgstr "Criar meu cofre de cartões"
+
 #: admin/src/Modules/General/General_Module.php:281
 msgid "Create the username from the e-mail address instead of asking for one."
 msgstr "Cria o nome de usuário a partir do e-mail em vez de pedir um."
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:99
+msgid "Create vault"
+msgstr "Criar cofre"
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:78
+msgid "Create your card vault"
+msgstr "Crie seu cofre de cartões"
 
 #: admin/src/Modules/General/General_Module.php:194
 msgid ""
@@ -1612,9 +1758,18 @@ msgstr ""
 "Cria uma solicitação em Ferramentas → Exportar dados pessoais depois que o "
 "cliente confirma por e-mail."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:899
+#. translators: 1: card brand, 2: last digits.
+msgid "credit"
+msgstr "de crédito"
+
 #: admin/src/Frontend/Preview_Data.php:281 admin/src/Frontend/Preview_Data.php:497
 msgid "Credit card"
 msgstr "Cartão de crédito"
+
+#: admin/src/Appearance/Component_Schema.php:242
+msgid "Credit card (3D)"
+msgstr "Cartão de crédito (3D)"
 
 #: app/src/admin/components/TabEditor.vue:286
 msgid "CSS class"
@@ -1624,13 +1779,17 @@ msgstr "Classe CSS"
 msgid "Current"
 msgstr "Atual"
 
-#: admin/src/Appearance/Component_Schema.php:267
+#: admin/src/Appearance/Component_Schema.php:282
 msgid "Current page"
 msgstr "Página atual"
 
 #: app/src/customer/views/AccountView.vue:423
 msgid "Current password"
 msgstr "Senha atual"
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:67
+msgid "Current vault password"
+msgstr "Senha atual do cofre"
 
 #: admin/src/Rest/Routes/Admin/Icons_Create.php:70
 msgid "Custom icon"
@@ -1664,6 +1823,20 @@ msgstr "O cliente desativou a renovação automática pela página Minha conta."
 msgid "Customer turned on automatic renewals via their My Account page."
 msgstr "O cliente ativou a renovação automática pela página Minha conta."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:101
+msgid ""
+"Customers save cards in their account, protected by a vault password, and "
+"the checkout fills in the card fields with them. Cards are encrypted in the "
+"browser; the security code is never saved."
+msgstr ""
+"Os clientes salvam cartões na conta, protegidos por uma senha do cofre, e o "
+"checkout preenche os campos do cartão com eles. Os cartões são "
+"criptografados no navegador; o código de segurança nunca é salvo."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:181
+msgid "Customers see the vault only after this is on."
+msgstr "Os clientes só veem o cofre depois que isto estiver ativado."
+
 #: admin/src/Modules/General/General_Module.php:176
 msgid ""
 "Customers see where their account is signed in and can sign out of the "
@@ -1691,6 +1864,14 @@ msgstr ""
 "Os clientes entram com um código enviado ao WhatsApp pelo Joinotify, sem "
 "senha. Os códigos usam o remetente e o template de AUTENTICAÇÃO "
 "configurados no Joinotify (Integrações → Login OTP)."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:162
+msgid ""
+"Customers with a vault get a \"Fill with a saved card\" button next to the "
+"card fields of the payment method."
+msgstr ""
+"Clientes com cofre veem um botão \"Preencher com cartão salvo\" junto aos "
+"campos de cartão da forma de pagamento."
 
 #: admin/src/Account/Navigation_Counts.php:97
 msgid "Customers with an active subscription"
@@ -1811,13 +1992,21 @@ msgstr "Padrão"
 msgid "Defined in wp-config.php (%s): this field is ignored."
 msgstr "Definido no wp-config.php (%s): este campo é ignorado."
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/views/PaymentMethodsView.vue:168 app/src/customer/views/PaymentMethodsView.vue:192
+#: app/src/admin/pages/ComponentCatalogPage.vue:80 app/src/admin/pages/ComponentCatalogPage.vue:171 app/src/admin/pages/ComponentCatalogPage.vue:266 app/src/admin/pages/IconsPage.vue:103 app/src/admin/pages/IconsPage.vue:113 app/src/customer/components/vault/CardVaultSection.vue:178 app/src/customer/components/vault/CardVaultSection.vue:217 app/src/customer/views/PaymentMethodsView.vue:172 app/src/customer/views/PaymentMethodsView.vue:198
 msgid "Delete"
 msgstr "Excluir"
+
+#: app/src/customer/components/vault/VaultResetDialog.vue:95
+msgid "Delete cards and reset"
+msgstr "Excluir cartões e redefinir"
 
 #: admin/src/Modules/General/General_Module.php:203
 msgid "Delete data on uninstall"
 msgstr "Excluir dados ao desinstalar"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:214
+msgid "Delete this card from your vault?"
+msgstr "Excluir este cartão do seu cofre?"
 
 #: app/src/admin/pages/IconsPage.vue:110
 msgid "Delete this icon?"
@@ -1827,7 +2016,7 @@ msgstr "Excluir este ícone?"
 msgid "Delete this item?"
 msgstr "Excluir este item?"
 
-#: app/src/customer/views/PaymentMethodsView.vue:189
+#: app/src/customer/views/PaymentMethodsView.vue:195
 msgid "Delete this payment method?"
 msgstr "Excluir este método de pagamento?"
 
@@ -1922,11 +2111,11 @@ msgstr "Concluído em %s"
 msgid "Down %s"
 msgstr "Queda de %s"
 
-#: admin/src/Appearance/Component_Schema.php:305
+#: admin/src/Appearance/Component_Schema.php:320
 msgid "Down background"
 msgstr "Fundo de queda"
 
-#: admin/src/Appearance/Component_Schema.php:306
+#: admin/src/Appearance/Component_Schema.php:321
 msgid "Down text"
 msgstr "Texto de queda"
 
@@ -1973,6 +2162,10 @@ msgstr ""
 #: app/src/admin/pages/ComponentCatalogPage.vue:195
 msgid "E-mail"
 msgstr "E-mail"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:215
+msgid "E-mail the customer"
+msgstr "Avisar o cliente por e-mail"
 
 #: admin/src/Settings/Field_Types.php:336
 msgid "Each item must be an object."
@@ -2033,6 +2226,10 @@ msgstr "Ative o JavaScript para usar sua conta."
 #: app/src/admin/pages/ComponentCatalogPage.vue:205
 msgid "Enabled"
 msgstr "Ativado"
+
+#: app/src/customer/components/vault/CardAddModal.vue:71
+msgid "Encrypted on this device before it is saved."
+msgstr "Criptografado neste dispositivo antes de ser salvo."
 
 #: admin/src/Modules/Subscriptions/Subscriptions_Service.php:531
 msgid "End date"
@@ -2133,17 +2330,37 @@ msgstr "Digite um texto."
 msgid "Enter the %1$d-digit code we sent to the WhatsApp %2$s."
 msgstr "Digite o código de %1$d dígitos que enviamos para o WhatsApp %2$s."
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:57
+msgid "Enter the code from the e-mail."
+msgstr "Digite o código do e-mail."
+
+#: app/src/shared/cards/messages.ts:15
+msgid "Enter the expiry as MM/YY."
+msgstr "Informe a validade no formato MM/AA."
+
 #: admin/src/Account/Tab_Repository.php:452
 msgid "Enter the link address."
 msgstr "Digite o endereço do link."
+
+#: app/src/shared/cards/messages.ts:13
+msgid "Enter the name as printed on the card."
+msgstr "Informe o nome como está impresso no cartão."
 
 #: admin/src/Settings/Field_Types.php:54
 msgid "Enter true or false."
 msgstr "Digite true ou false."
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:57
+msgid "Enter your account password."
+msgstr "Digite a senha da sua conta."
+
 #: app/src/customer/views/auth/LoginView.vue:84
 msgid "Enter your username or email and your password."
 msgstr "Informe seu nome de usuário ou e-mail e sua senha."
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:37 app/src/shared/cards/VaultUnlockDialog.vue:33
+msgid "Enter your vault password."
+msgstr "Digite a senha do cofre."
 
 #: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:129 app/src/customer/views/auth/LoginView.vue:169
 msgid "Enter your WhatsApp number."
@@ -2219,21 +2436,25 @@ msgstr "Expandir a barra lateral recolhida ao passar o mouse"
 msgid "Expanded"
 msgstr "Expandida"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:43
+#: app/src/admin/pages/license/LicenseStatusCard.vue:43 app/src/checkout/CheckoutApp.vue:191 app/src/customer/components/vault/CardVaultSection.vue:169
 msgid "Expired"
 msgstr "Expirada"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:83
+#: app/src/admin/pages/license/LicenseStatusCard.vue:83 app/src/shared/ui/AgCreditCard.vue:82
 msgid "Expires"
 msgstr "Expira"
 
-#: app/src/shared/ui/AgPaymentMethodCard.vue:55
+#: app/src/customer/components/vault/CardVaultSection.vue:172 app/src/shared/ui/AgPaymentMethodCard.vue:55
 msgid "Expires %s"
 msgstr "Expira %s"
 
 #: app/src/customer/views/DownloadsView.vue:82 app/src/shared/ui/AgDownloadItem.vue:20
 msgid "Expires on %s"
 msgstr "Expira em %s"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:565 app/src/customer/components/vault/CardRevealModal.vue:72 app/src/shared/ui/AgCardForm.vue:62
+msgid "Expiry"
+msgstr "Validade"
 
 #: app/src/admin/pages/AppearancePage.vue:72
 msgid "Export appearance"
@@ -2275,6 +2496,10 @@ msgstr "Linha de campo"
 msgid "Fill in the first and last name of accounts created with Google."
 msgstr "Preencher o nome e o sobrenome das contas criadas com o Google."
 
+#: app/src/checkout/CheckoutApp.vue:179
+msgid "Fill with a saved card"
+msgstr "Preencher com cartão salvo"
+
 #: app/src/admin/icons/IconPicker.vue:78
 msgid "Filled"
 msgstr "Preenchido"
@@ -2282,6 +2507,10 @@ msgstr "Preenchido"
 #: admin/src/Appearance/Component_Schema.php:219
 msgid "Filled stars"
 msgstr "Estrelas preenchidas"
+
+#: app/src/checkout/CheckoutApp.vue:156
+msgid "Filled with %1$s •••• %2$s. Type the security code to finish."
+msgstr "Preenchido com %1$s •••• %2$s. Digite o código de segurança para concluir."
 
 #: app/src/admin/components/SignInScreenCard.vue:93
 msgid ""
@@ -2344,6 +2573,10 @@ msgid ""
 msgstr ""
 "Para visitantes: menu (entrar e criar conta, padrão), link (direto para a "
 "página de login) ou hidden (oculto)."
+
+#: app/src/customer/components/vault/CardVaultSection.vue:188 app/src/shared/cards/VaultUnlockDialog.vue:61
+msgid "Forgot the vault password?"
+msgstr "Esqueceu a senha do cofre?"
 
 #: admin/src/Appearance/Component_Schema.php:60 app/src/admin/pages/ComponentCatalogPage.vue:192
 msgid "Form fields"
@@ -2463,6 +2696,14 @@ msgstr ""
 msgid "Gradient"
 msgstr "Gradiente"
 
+#: admin/src/Appearance/Component_Schema.php:246
+msgid "Gradient end"
+msgstr "Fim do degradê"
+
+#: admin/src/Appearance/Component_Schema.php:245
+msgid "Gradient start"
+msgstr "Início do degradê"
+
 #: admin/src/Frontend/Preview_Data.php:294
 msgid "Gray"
 msgstr "Cinza"
@@ -2471,7 +2712,7 @@ msgstr "Cinza"
 msgid "Green accent on a light mint background."
 msgstr "Destaque verde sobre um fundo verde-menta claro."
 
-#: admin/src/Appearance/Component_Schema.php:319
+#: admin/src/Appearance/Component_Schema.php:334
 msgid "Grid lines"
 msgstr "Linhas de grade"
 
@@ -2507,7 +2748,7 @@ msgstr "Texto do cabeçalho"
 msgid "Heading weight"
 msgstr "Peso dos títulos"
 
-#: admin/src/Appearance/Component_Schema.php:365
+#: admin/src/Appearance/Component_Schema.php:380
 msgid "Headings"
 msgstr "Títulos"
 
@@ -2535,6 +2776,10 @@ msgstr "Oculta na navegação"
 msgid "Hide password"
 msgstr "Ocultar senha"
 
+#: app/src/customer/components/vault/CardRevealModal.vue:74
+msgid "Hides in %d seconds"
+msgstr "Some em %d segundos"
+
 #: admin/src/Tools/Tools_Service.php:184
 msgid "High-performance order storage"
 msgstr "Armazenamento de pedidos de alto desempenho"
@@ -2550,6 +2795,12 @@ msgstr "Histórico"
 #: app/src/admin/pages/ComponentCatalogPage.vue:173
 msgid "Hover me"
 msgstr "Passe o mouse"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:198
+msgid "How long the vault stays open in the browser after the password is typed."
+msgstr ""
+"Por quanto tempo o cofre fica aberto no navegador depois que a senha é "
+"digitada."
 
 #: app/src/admin/pages/GeneralPage.vue:22
 msgid "How the customer panel looks and what it offers."
@@ -2576,6 +2827,22 @@ msgstr "Como seu nome aparece nas avaliações e na sua conta."
 msgid "HTML and shortcodes are allowed."
 msgstr "HTML e shortcodes são permitidos."
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:86
+msgid "I don't have a password: send a code by e-mail"
+msgstr "Não tenho senha: enviar um código por e-mail"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:180
+msgid "I understand and want to offer the card vault"
+msgstr "Entendo e quero oferecer o cofre de cartões"
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:93
+msgid ""
+"I understand that if I forget this password, the vault is reset and my "
+"saved cards are deleted."
+msgstr ""
+"Entendo que, se eu esquecer esta senha, o cofre será redefinido e meus "
+"cartões salvos serão excluídos."
+
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:176 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:128 app/src/admin/components/SectionsEditor.vue:152 app/src/admin/components/TabEditor.vue:230
 msgid "Icon"
 msgstr "Ícone"
@@ -2584,15 +2851,15 @@ msgstr "Ícone"
 msgid "Icon added."
 msgstr "Ícone adicionado."
 
-#: admin/src/Appearance/Component_Schema.php:293
+#: admin/src/Appearance/Component_Schema.php:308
 msgid "Icon background"
 msgstr "Fundo do ícone"
 
-#: admin/src/Appearance/Component_Schema.php:294
+#: admin/src/Appearance/Component_Schema.php:309
 msgid "Icon color"
 msgstr "Cor do ícone"
 
-#: admin/src/Appearance/Component_Schema.php:295
+#: admin/src/Appearance/Component_Schema.php:310
 msgid "Icon corners"
 msgstr "Cantos do ícone"
 
@@ -2772,7 +3039,7 @@ msgstr "item"
 msgid "Item"
 msgstr "Item"
 
-#: admin/src/Appearance/Component_Schema.php:91 admin/src/Appearance/Component_Schema.php:250
+#: admin/src/Appearance/Component_Schema.php:91 admin/src/Appearance/Component_Schema.php:265
 msgid "Item background (hover)"
 msgstr "Fundo do item (hover)"
 
@@ -2784,7 +3051,7 @@ msgstr "Cantos dos itens"
 msgid "Item icons"
 msgstr "Ícones dos itens"
 
-#: admin/src/Appearance/Component_Schema.php:89 admin/src/Appearance/Component_Schema.php:249
+#: admin/src/Appearance/Component_Schema.php:89 admin/src/Appearance/Component_Schema.php:264
 msgid "Item text"
 msgstr "Texto do item"
 
@@ -2849,6 +3116,10 @@ msgstr "Últimos 30 dias"
 #: app/src/admin/pages/license/LicenseStatusCard.vue:97
 msgid "Last checked"
 msgstr "Última verificação"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:564
+msgid "Last digits"
+msgstr "Últimos dígitos"
 
 #: admin/src/Customer/Account_Service.php:90 app/src/customer/views/AccountView.vue:306 app/src/customer/views/AccountView.vue:401
 msgid "Last name"
@@ -2998,11 +3269,11 @@ msgstr "Vinculada"
 msgid "Linked Google account"
 msgstr "Conta Google vinculada"
 
-#: admin/src/Appearance/Component_Schema.php:265 admin/src/Appearance/Component_Schema.php:357 app/src/admin/components/SectionsEditor.vue:32
+#: admin/src/Appearance/Component_Schema.php:280 admin/src/Appearance/Component_Schema.php:372 app/src/admin/components/SectionsEditor.vue:32
 msgid "Links"
 msgstr "Links"
 
-#: admin/src/Appearance/Component_Schema.php:266
+#: admin/src/Appearance/Component_Schema.php:281
 msgid "Links (hover)"
 msgstr "Links (ao passar o mouse)"
 
@@ -3046,6 +3317,14 @@ msgstr "Carregando o Account Genius…"
 msgid "Loading the preview…"
 msgstr "Carregando a pré-visualização…"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:137
+msgid "Lock"
+msgstr "Trancar"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:197
+msgid "Lock after (minutes)"
+msgstr "Trancar depois de (minutos)"
+
 #: app/src/customer/views/auth/LoginView.vue:246 app/src/customer/views/auth/LoginView.vue:278 app/src/customer/views/auth/LoginView.vue:347
 msgid "Log in"
 msgstr "Entrar"
@@ -3074,7 +3353,11 @@ msgstr "Esqueci a senha"
 msgid "Lost your password?"
 msgstr "Esqueceu sua senha?"
 
-#: app/src/customer/views/PaymentMethodsView.vue:157
+#: admin/src/Appearance/Component_Schema.php:250
+msgid "Magnetic stripe"
+msgstr "Tarja magnética"
+
+#: app/src/customer/views/PaymentMethodsView.vue:161
 msgid "Make default"
 msgstr "Tornar padrão"
 
@@ -3128,11 +3411,11 @@ msgstr "Borda do menu alinhada ao botão: end (final, padrão) ou start (início
 msgid "Menu: sign in and create account"
 msgstr "Menu: entrar e criar conta"
 
-#: admin/src/Appearance/Component_Schema.php:242
+#: admin/src/Appearance/Component_Schema.php:257
 msgid "Menus and popovers"
 msgstr "Menus e painéis flutuantes"
 
-#: admin/src/Appearance/Component_Schema.php:290
+#: admin/src/Appearance/Component_Schema.php:305
 msgid "Metric cards"
 msgstr "Cards de métricas"
 
@@ -3152,6 +3435,10 @@ msgstr "Ausente"
 msgid "Missing: %s"
 msgstr "Falta: %s"
 
+#: app/src/shared/ui/AgCardForm.vue:63 app/src/shared/ui/AgCreditCard.vue:83
+msgid "MM/YY"
+msgstr "MM/AA"
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:262
 msgid "Modal title"
 msgstr "Título do modal"
@@ -3168,7 +3455,7 @@ msgstr ""
 msgid "Modern"
 msgstr "Moderno"
 
-#: admin/src/Modules/Module_Registry.php:296
+#: admin/src/Modules/Module_Registry.php:298
 msgid "Module not found."
 msgstr "Módulo não encontrado."
 
@@ -3201,6 +3488,10 @@ msgid ""
 "More than one account uses this number. Please sign in with your email and "
 "password."
 msgstr "Mais de uma conta usa este número. Entre com seu e-mail e senha."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:188
+msgid "Most cards a customer can save."
+msgstr "Quantidade máxima de cartões que um cliente pode salvar."
 
 #: app/src/admin/components/AccountMenuCard.vue:149 app/src/admin/components/SectionsEditor.vue:101 app/src/admin/pages/DashboardPage.vue:138 app/src/admin/pages/NavigationPage.vue:203 app/src/admin/schema/fields/RepeaterField.vue:40
 msgid "Move down"
@@ -3249,6 +3540,10 @@ msgid ""
 msgstr ""
 "Nome e e-mail no topo do menu, ícones dos itens e contadores: yes (padrão) "
 "ou no."
+
+#: app/src/customer/components/vault/CardRevealModal.vue:71 app/src/shared/ui/AgCardForm.vue:58 app/src/shared/ui/AgCreditCard.vue:79
+msgid "Name on card"
+msgstr "Nome impresso no cartão"
 
 #: admin/src/Appearance/Component_Schema.php:85 admin/src/Appearance/Layout_Schema.php:80 app/src/admin/pages/ToolsPage.vue:157 app/src/admin/router/index.ts:21
 msgid "Navigation"
@@ -3348,6 +3643,10 @@ msgstr "Nova atualização no pedido #1042"
 msgid "New update on subscription #%s"
 msgstr "Nova atualização na assinatura #%s"
 
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:70
+msgid "New vault password"
+msgstr "Nova senha do cofre"
+
 #: app/src/customer/views/OrdersView.vue:219
 msgid "Newest first"
 msgstr "Mais recentes primeiro"
@@ -3380,9 +3679,21 @@ msgstr "Próxima renovação (assinaturas)"
 msgid "Next renewal: %s"
 msgstr "Próxima renovação: %s"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:566 app/src/customer/components/vault/CardVaultSection.vue:202
+msgid "Nickname"
+msgstr "Apelido"
+
+#: app/src/customer/components/vault/CardAddModal.vue:74
+msgid "Nickname (optional)"
+msgstr "Apelido (opcional)"
+
 #: app/src/admin/components/SectionsEditor.vue:94
 msgid "No blocks yet. Add the first one below."
 msgstr "Nenhum bloco ainda. Adicione o primeiro abaixo."
+
+#: app/src/customer/components/vault/CardVaultSection.vue:158
+msgid "No cards in your vault yet."
+msgstr "Ainda não há cartões no seu cofre."
 
 #: app/src/admin/components/TabEditor.vue:82
 msgid "No counter"
@@ -3444,7 +3755,7 @@ msgstr "Nenhuma avaliação ainda"
 msgid "No role selected: every customer sees the tab."
 msgstr "Nenhuma função selecionada: todos os clientes veem a aba."
 
-#: app/src/customer/views/PaymentMethodsView.vue:151
+#: app/src/customer/views/PaymentMethodsView.vue:155
 msgid "No saved methods found."
 msgstr "Nenhum método salvo encontrado."
 
@@ -3562,7 +3873,7 @@ msgstr "Os avisos fecham após"
 msgid "Notification"
 msgstr "Notificação"
 
-#: admin/src/Appearance/Component_Schema.php:350 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
+#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:157 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
 msgid "Notifications"
 msgstr "Notificações"
 
@@ -3612,6 +3923,10 @@ msgstr ""
 "Apenas contas destes domínios (ex.: example.com) podem entrar com o Google. "
 "Deixe vazio para aceitar qualquer conta Google."
 
+#: app/src/customer/components/vault/CardRevealModal.vue:64
+msgid "Only on this screen, for a few seconds. Never share these numbers."
+msgstr "Só nesta tela, por alguns segundos. Nunca compartilhe estes números."
+
 #: admin/src/Modules/Reviews/Reviews_Service.php:325
 msgid "Only products you bought can be reviewed here."
 msgstr "Aqui só é possível avaliar produtos que você comprou."
@@ -3623,6 +3938,14 @@ msgstr "Somente ao fechar"
 #: app/src/shared/ui/AgInvoiceItem.vue:43
 msgid "Open"
 msgstr "Abrir"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:104
+msgid ""
+"Open \"Configure\" and accept the terms of the card vault to offer it to "
+"your customers."
+msgstr ""
+"Abra \"Configurar\" e aceite os termos do cofre de cartões para oferecê-lo "
+"aos seus clientes."
 
 #: app/src/admin/components/TabEditor.vue:266
 msgid "Open in a new browser tab"
@@ -3706,11 +4029,11 @@ msgstr "Pedido não encontrado."
 msgid "Order placed"
 msgstr "Pedido feito"
 
-#: admin/src/Appearance/Component_Schema.php:282 app/src/shared/ui/AgOrderTracker.vue:20
+#: admin/src/Appearance/Component_Schema.php:297 app/src/shared/ui/AgOrderTracker.vue:20
 msgid "Order progress"
 msgstr "Andamento do pedido"
 
-#: admin/src/Appearance/Component_Schema.php:272
+#: admin/src/Appearance/Component_Schema.php:287
 msgid "Order rows"
 msgstr "Linhas de pedidos"
 
@@ -3866,6 +4189,10 @@ msgstr "Colar SVG"
 msgid "Paused"
 msgstr "Pausados"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:147
+msgid "Pay faster with saved cards"
+msgstr "Pague mais rápido com cartões salvos"
+
 #: admin/src/Customer/Dashboard_Service.php:223 admin/src/Frontend/Preview_Data.php:251 app/src/customer/views/SubscriptionView.vue:337
 msgid "Pay now"
 msgstr "Pagar agora"
@@ -3890,7 +4217,7 @@ msgstr "Pagamento confirmado"
 msgid "Payment method"
 msgstr "Método de pagamento"
 
-#: app/src/customer/views/PaymentMethodsView.vue:116
+#: app/src/customer/views/PaymentMethodsView.vue:120
 msgid "Payment method deleted."
 msgstr "Método de pagamento excluído."
 
@@ -3921,7 +4248,7 @@ msgstr "Método de pagamento não encontrado."
 msgid "Payment method:"
 msgstr "Método de pagamento:"
 
-#: admin/src/Account/Tab_Repository.php:84 admin/src/Customer/Dashboard_Service.php:389 app/src/admin/pages/AppearancePage.vue:59 app/src/customer/views/PaymentMethodsView.vue:127
+#: admin/src/Account/Tab_Repository.php:84 admin/src/Customer/Dashboard_Service.php:389 app/src/admin/pages/AppearancePage.vue:59 app/src/customer/views/PaymentMethodsView.vue:131
 msgid "Payment methods"
 msgstr "Métodos de pagamento"
 
@@ -3940,6 +4267,10 @@ msgstr "Texto de pendente / aguardando"
 #: app/src/customer/views/OrdersView.vue:206
 msgid "Period"
 msgstr "Período"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:303 app/src/customer/components/vault/CardAddModal.vue:75
+msgid "Personal"
+msgstr "Pessoal"
 
 #: admin/src/Modules/General/General_Module.php:111
 msgid "Personal data"
@@ -4143,7 +4474,7 @@ msgstr "Foto de perfil atualizada."
 msgid "Profile pictures are disabled."
 msgstr "As fotos de perfil estão desativadas."
 
-#: admin/src/Appearance/Component_Schema.php:326
+#: admin/src/Appearance/Component_Schema.php:341
 msgid "Progress"
 msgstr "Progresso"
 
@@ -4295,6 +4626,14 @@ msgstr "Remover esta aba?"
 msgid "Remove your profile picture?"
 msgstr "Remover sua foto de perfil?"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:177
+msgid "Rename"
+msgstr "Renomear"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:200
+msgid "Rename card"
+msgstr "Renomear cartão"
+
 #: admin/src/Modules/General/General_Module.php:131
 msgid "Render mode"
 msgstr "Modo de exibição"
@@ -4323,11 +4662,19 @@ msgstr "Renovar pelo checkout"
 msgid "Renewal"
 msgstr "Renovação"
 
-#: app/src/customer/views/PaymentMethodsView.vue:174
+#: app/src/customer/views/PaymentMethodsView.vue:178
 msgid "Renews %d subscription automatically."
 msgid_plural "Renews %d subscriptions automatically."
 msgstr[0] "Renova %d assinatura automaticamente."
 msgstr[1] "Renova %d assinaturas automaticamente."
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:73
+msgid "Repeat the new vault password"
+msgstr "Repita a nova senha do cofre"
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:89
+msgid "Repeat the vault password"
+msgstr "Repita a senha do cofre"
 
 #: app/src/admin/appearance/MediaControl.vue:102
 msgid "Replace"
@@ -4390,6 +4737,10 @@ msgstr "Redefinir senha"
 #: app/src/admin/pages/ToolsPage.vue:144
 msgid "Reset settings"
 msgstr "Redefinir configurações"
+
+#: app/src/customer/components/vault/VaultResetDialog.vue:78
+msgid "Reset the card vault"
+msgstr "Redefinir o cofre de cartões"
 
 #: app/src/admin/pages/ToolsPage.vue:191
 msgid "Reset the configuration?"
@@ -4493,13 +4844,21 @@ msgstr "Linhas com divisórias"
 msgid "Sand"
 msgstr "Sand"
 
-#: app/src/admin/pages/AppearancePage.vue:228 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/auth/LostPasswordView.vue:86
+#: app/src/admin/pages/AppearancePage.vue:228 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardVaultSection.vue:208 app/src/customer/views/auth/LostPasswordView.vue:86
 msgid "Save"
 msgstr "Salvar"
 
 #: app/src/customer/views/AddressFormView.vue:154
 msgid "Save address"
 msgstr "Salvar endereço"
+
+#: app/src/customer/components/vault/CardAddModal.vue:82
+msgid "Save card"
+msgstr "Salvar cartão"
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:78
+msgid "Save cards in your account and fill them in at checkout."
+msgstr "Salve cartões na sua conta e preencha-os no checkout."
 
 #: app/src/admin/components/FeatureCard.vue:149 app/src/admin/components/ModuleSettingsCard.vue:33 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:416
 msgid "Save changes"
@@ -4508,6 +4867,18 @@ msgstr "Salvar alterações"
 #: app/src/admin/pages/AppearancePage.vue:228 app/src/admin/pages/ComponentCatalogPage.vue:249
 msgid "Saved"
 msgstr "Salvo"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:164
+msgid "Saved as"
+msgstr "Salvo como"
+
+#: app/src/customer/components/vault/CardVaultSection.vue:133
+msgid ""
+"Saved in a vault only you can open. At checkout, fill in the card fields "
+"with them and type just the security code."
+msgstr ""
+"Salvos em um cofre que só você abre. No checkout, preencha os campos do "
+"cartão com eles e digite apenas o código de segurança."
 
 #: app/src/admin/components/TabEditor.vue:219
 msgid ""
@@ -4601,7 +4972,11 @@ msgstr "Texto secundário"
 msgid "Security"
 msgstr "Segurança"
 
-#: admin/src/Appearance/Component_Schema.php:333
+#: app/src/shared/ui/AgCreditCard.vue:97
+msgid "Security code"
+msgstr "Código de segurança"
+
+#: admin/src/Appearance/Component_Schema.php:348
 msgid "Segmented controls"
 msgstr "Controles segmentados"
 
@@ -4636,7 +5011,7 @@ msgstr "Enviar link para definir a senha"
 msgid "Send code"
 msgstr "Enviar código"
 
-#: admin/src/Appearance/Component_Schema.php:268
+#: admin/src/Appearance/Component_Schema.php:283
 msgid "Separators"
 msgstr "Separadores"
 
@@ -4656,7 +5031,7 @@ msgstr "Configurações"
 msgid "Settings saved."
 msgstr "Configurações salvas."
 
-#: admin/src/Appearance/Component_Schema.php:80 admin/src/Appearance/Component_Schema.php:198 admin/src/Appearance/Component_Schema.php:248
+#: admin/src/Appearance/Component_Schema.php:80 admin/src/Appearance/Component_Schema.php:198 admin/src/Appearance/Component_Schema.php:253 admin/src/Appearance/Component_Schema.php:263
 msgid "Shadow"
 msgstr "Sombra"
 
@@ -4734,6 +5109,10 @@ msgstr ""
 msgid "Show as a step of the order progress"
 msgstr "Mostrar como etapa do progresso do pedido"
 
+#: app/src/customer/components/vault/CardVaultSection.vue:176
+msgid "Show card"
+msgstr "Mostrar cartão"
+
 #: app/src/admin/components/TabEditor.vue:236
 msgid "Show inside"
 msgstr "Mostrar dentro de"
@@ -4754,6 +5133,10 @@ msgstr "Mostrar senha"
 msgid "Show signed-in devices"
 msgstr "Mostrar dispositivos conectados"
 
+#: app/src/shared/ui/AgCardForm.vue:46
+msgid "Show the back"
+msgstr "Ver o verso"
+
 #: admin/src/Appearance/Layout_Schema.php:104
 msgid "Show the breadcrumb above the page titles"
 msgstr "Mostrar a trilha de navegação junto aos títulos das páginas"
@@ -4765,6 +5148,10 @@ msgstr "Mostrar o carrinho na barra superior"
 #: admin/src/Appearance/Layout_Schema.php:123
 msgid "Show the customer card in the navigation"
 msgstr "Exibir o cartão do cliente na navegação"
+
+#: app/src/shared/ui/AgCardForm.vue:46
+msgid "Show the front"
+msgstr "Ver a frente"
 
 #: admin/src/Modules/Subscriptions/Subscriptions_Module.php:76
 msgid ""
@@ -4810,7 +5197,7 @@ msgstr ""
 "Mostra o formulário de cadastro junto ao formulário de login do painel do "
 "cliente."
 
-#: admin/src/Appearance/Component_Schema.php:254
+#: admin/src/Appearance/Component_Schema.php:269
 msgid "Side panels"
 msgstr "Painéis laterais"
 
@@ -4907,7 +5294,7 @@ msgstr "Sair dos outros dispositivos?"
 msgid "Sign up with Google"
 msgstr "Cadastrar com o Google"
 
-#: admin/src/Appearance/Component_Schema.php:342
+#: admin/src/Appearance/Component_Schema.php:357
 msgid "Sign-in brand panel"
 msgstr "Painel da marca no login"
 
@@ -4926,6 +5313,14 @@ msgstr "Painel da marca no login: título"
 #: admin/src/Appearance/Layout_Schema.php:150 app/src/admin/components/SignInScreenCard.vue:82
 msgid "Sign-in screen"
 msgstr "Tela de login"
+
+#: admin/src/Appearance/Component_Schema.php:251
+msgid "Signature panel"
+msgstr "Painel de assinatura"
+
+#: admin/src/Appearance/Component_Schema.php:252
+msgid "Signature panel text"
+msgstr "Texto do painel de assinatura"
 
 #: app/src/shared/ui/AgSessionItem.vue:27
 msgid "Signed in on %s"
@@ -5085,11 +5480,11 @@ msgstr ""
 msgid "Step name"
 msgstr "Nome da etapa"
 
-#: admin/src/Appearance/Component_Schema.php:286
+#: admin/src/Appearance/Component_Schema.php:301
 msgid "Steps ahead"
 msgstr "Etapas seguintes"
 
-#: admin/src/Appearance/Component_Schema.php:285
+#: admin/src/Appearance/Component_Schema.php:300
 msgid "Steps done"
 msgstr "Etapas concluídas"
 
@@ -5251,7 +5646,7 @@ msgstr "termos e condições"
 msgid "Terrible"
 msgstr "Péssimo"
 
-#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:211 admin/src/Appearance/Component_Schema.php:346 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:28 app/src/admin/components/SectionsEditor.vue:114 app/src/admin/components/SectionsEditor.vue:149 app/src/admin/components/SignInScreenCard.vue:99
+#: admin/src/Appearance/Component_Schema.php:64 admin/src/Appearance/Component_Schema.php:134 admin/src/Appearance/Component_Schema.php:143 admin/src/Appearance/Component_Schema.php:194 admin/src/Appearance/Component_Schema.php:211 admin/src/Appearance/Component_Schema.php:247 admin/src/Appearance/Component_Schema.php:361 admin/src/Appearance/Token_Schema.php:86 app/src/admin/components/SectionsEditor.vue:28 app/src/admin/components/SectionsEditor.vue:114 app/src/admin/components/SectionsEditor.vue:149 app/src/admin/components/SignInScreenCard.vue:99
 msgid "Text"
 msgstr "Texto"
 
@@ -5316,6 +5711,44 @@ msgstr ""
 msgid "The browser did not allow copying. Select the rows and copy them by hand."
 msgstr "O navegador não permitiu copiar. Selecione as linhas e copie manualmente."
 
+#: app/src/checkout/CheckoutApp.vue:185
+msgid "The card fields are filled in on this device. You type the security code."
+msgstr ""
+"Os campos do cartão são preenchidos neste dispositivo. Você digita o código "
+"de segurança."
+
+#: app/src/checkout/CheckoutApp.vue:151
+msgid "The card fields of this payment method could not be filled."
+msgstr "Não foi possível preencher os campos de cartão desta forma de pagamento."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:1032
+msgid ""
+"The card vault could not process this request. Reload the page and try "
+"again."
+msgstr ""
+"O cofre de cartões não conseguiu processar esta solicitação. Recarregue a "
+"página e tente de novo."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:982
+msgid "The card vault is not available in this store."
+msgstr "O cofre de cartões não está disponível nesta loja."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:100
+msgid "The card vault needs the store to run over HTTPS."
+msgstr "O cofre de cartões exige que a loja use HTTPS."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:224
+msgid "The checkout page made with the [woocommerce_checkout] shortcode."
+msgstr "A página de checkout feita com o shortcode [woocommerce_checkout]."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:232
+msgid "The checkout page made with the WooCommerce Checkout block."
+msgstr "A página de checkout feita com o bloco Checkout do WooCommerce."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:526
+msgid "The code is invalid or has expired."
+msgstr "O código é inválido ou expirou."
+
 #: admin/src/Integrations/Block.php:117
 msgid "The customer panel appears here on the My Account page."
 msgstr "O painel do cliente aparece aqui, na página Minha conta."
@@ -5350,6 +5783,10 @@ msgid ""
 msgstr ""
 "O método de pagamento excluído era usado nas renovações automáticas das "
 "assinaturas. Agora suas assinaturas renovam com seu %s."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:494
+msgid "The e-mail could not be sent. Try again later."
+msgstr "Não foi possível enviar o e-mail. Tente mais tarde."
 
 #: app/src/admin/pages/ToolsPage.vue:172
 msgid "The environment Account Genius runs in."
@@ -5396,6 +5833,22 @@ msgid ""
 msgstr ""
 "Não foi possível exibir a página Minha conta aqui. Um plugin de segurança, "
 "um redirecionamento ou um cache de página pode estar bloqueando-a."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:904
+msgid ""
+"The password of your card vault was changed. If it was not you, reset the "
+"vault and change your account password."
+msgstr ""
+"A senha do seu cofre de cartões foi alterada. Se não foi você, redefina o "
+"cofre e altere a senha da sua conta."
+
+#: app/src/customer/components/vault/VaultResetDialog.vue:82
+msgid "The password you use to sign in to the store."
+msgstr "A senha que você usa para entrar na loja."
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:43 app/src/customer/components/vault/VaultSetupDialog.vue:50
+msgid "The passwords do not match."
+msgstr "As senhas não conferem."
 
 #: admin/src/Modules/Avatar/Avatar_Service.php:251
 msgid "The picture could not be processed. Try another image."
@@ -5444,6 +5897,16 @@ msgstr "A solicitação falhou."
 msgid "The saved value will be removed when you save."
 msgstr "O valor salvo será removido quando você salvar."
 
+#: app/src/customer/components/vault/VaultSetupDialog.vue:40 app/src/shared/ui/AgCardForm.vue:43
+msgid "The security code is never saved: you type it at checkout."
+msgstr "O código de segurança nunca é salvo: você o digita no checkout."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:96
+msgid "The server has no libsodium, which the card vault needs to protect its keys."
+msgstr ""
+"O servidor não tem a libsodium, que o cofre de cartões precisa para "
+"proteger suas chaves."
+
 #: admin/src/Modules/Google_Login/Google_Login_Service.php:690
 msgid ""
 "The sign in with Google took too long or was opened in another browser. "
@@ -5451,6 +5914,14 @@ msgid ""
 msgstr ""
 "O login com Google demorou demais ou foi aberto em outro navegador. Tente "
 "novamente."
+
+#: app/src/shared/cards/messages.ts:11
+msgid "The store does not accept %s cards."
+msgstr "A loja não aceita cartões %s."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:675
+msgid "The store does not accept cards of this brand."
+msgstr "A loja não aceita cartões desta bandeira."
 
 #: app/src/admin/pages/NavigationPage.vue:198
 msgid "The tabs below, up to the next group title, form this group."
@@ -5464,6 +5935,40 @@ msgstr "O slug da URL \"%s\" já é usado por outro endpoint ou aba."
 #: admin/src/Settings/Field_Types.php:72
 msgid "The value does not have the expected format."
 msgstr "O valor não está no formato esperado."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:154
+msgid ""
+"The vault keeps the card number, the name on the card and the expiry, "
+"encrypted in the customer's browser with their vault password; the store "
+"can't read them and never keeps the security code. Even so, saving card "
+"numbers on the store may affect your PCI DSS obligations: ask your acquirer "
+"or payment provider. Any script running on the checkout (a compromised "
+"plugin, for example) can read the fields it fills, just as it could read a "
+"card typed by hand, so keep the site updated. Gateways whose card fields "
+"live in an iframe (Stripe, Mercado Pago and similar) can't be filled. "
+"Prefer the gateway's own saved cards (tokens) when it offers them."
+msgstr ""
+"O cofre guarda o número do cartão, o nome impresso e a validade, "
+"criptografados no navegador do cliente com a senha do cofre; a loja não "
+"consegue lê-los e nunca guarda o código de segurança. Mesmo assim, salvar "
+"números de cartão na loja pode afetar suas obrigações de PCI DSS: consulte "
+"seu adquirente ou provedor de pagamento. Qualquer script que rode no "
+"checkout (um plugin comprometido, por exemplo) pode ler os campos "
+"preenchidos, assim como leria um cartão digitado à mão; por isso, mantenha "
+"o site atualizado. Gateways cujos campos de cartão ficam em um iframe "
+"(Stripe, Mercado Pago e semelhantes) não podem ser preenchidos. Prefira os "
+"cartões salvos do próprio gateway (tokens) quando ele oferecer."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:136
+msgid ""
+"The vault key is stored in the database. For stronger protection, define "
+"ACCOUNT_GENIUS_VAULT_KEY in wp-config.php before customers save cards "
+"(changing it later makes existing vaults unusable)."
+msgstr ""
+"A chave do cofre está guardada no banco de dados. Para uma proteção mais "
+"forte, defina ACCOUNT_GENIUS_VAULT_KEY no wp-config.php antes que os "
+"clientes salvem cartões (alterá-la depois torna os cofres existentes "
+"inutilizáveis)."
 
 #: app/src/admin/components/TabEditor.vue:192
 msgid "The version 2 icon of this tab had no match in the new library:"
@@ -5485,6 +5990,10 @@ msgstr ""
 msgid "There is nothing to review right now."
 msgstr "Não há nada para avaliar no momento."
 
+#: app/src/shared/cards/messages.ts:11
+msgid "these"
+msgstr "destes"
+
 #: admin/src/Modules/Google_Login/Google_Login_Service.php:195
 msgid "This account cannot sign in with Google."
 msgstr "Esta conta não pode entrar com o Google."
@@ -5499,6 +6008,14 @@ msgid ""
 "password."
 msgstr "Esta conta não pode entrar pelo WhatsApp. Use seu e-mail e senha."
 
+#: app/src/customer/components/vault/CardVaultSection.vue:142 app/src/shared/cards/messages.ts:36
+msgid ""
+"This browser can't open the card vault. Use an up-to-date browser on a "
+"secure (https) page."
+msgstr ""
+"Este navegador não consegue abrir o cofre de cartões. Use um navegador "
+"atualizado em uma página segura (https)."
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:266
 msgid "This cannot be undone."
 msgstr "Esta ação não pode ser desfeita."
@@ -5508,6 +6025,10 @@ msgid "This cannot be undone. Export your settings first if you may need them."
 msgstr ""
 "Isso não pode ser desfeito. Exporte suas configurações antes, caso precise "
 "delas."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:679 app/src/shared/cards/messages.ts:17
+msgid "This card has expired."
+msgstr "Este cartão está vencido."
 
 #: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Service.php:631
 msgid "This code is wrong or has expired. Check the message or ask for a new code."
@@ -5579,7 +6100,7 @@ msgstr ""
 "Este método de pagamento não pode ser excluído porque renova uma assinatura "
 "automaticamente. Defina outro método de pagamento como padrão antes."
 
-#: app/src/customer/views/PaymentMethodsView.vue:92
+#: app/src/customer/views/PaymentMethodsView.vue:96
 msgid "This payment method was successfully set as your default."
 msgstr "Este método de pagamento foi definido como padrão com sucesso."
 
@@ -5660,15 +6181,25 @@ msgstr "Avisos flutuantes"
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr "Muitas tentativas. Aguarde um momento e tente novamente."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:914
+msgid ""
+"Too many wrong vault passwords were typed in the last 24 hours, so your "
+"card vault is locked for a day. If it was not you, change your account "
+"password."
+msgstr ""
+"Muitas senhas erradas do cofre foram digitadas nas últimas 24 horas, então "
+"seu cofre de cartões ficará trancado por um dia. Se não foi você, altere a "
+"senha da sua conta."
+
 #: admin/src/Admin/Menu.php:67 app/src/admin/router/index.ts:29
 msgid "Tools"
 msgstr "Ferramentas"
 
-#: admin/src/Appearance/Component_Schema.php:321
+#: admin/src/Appearance/Component_Schema.php:336
 msgid "Tooltip background"
 msgstr "Fundo da dica"
 
-#: admin/src/Appearance/Component_Schema.php:322 app/src/admin/pages/ComponentCatalogPage.vue:173
+#: admin/src/Appearance/Component_Schema.php:337 app/src/admin/pages/ComponentCatalogPage.vue:173
 msgid "Tooltip text"
 msgstr "Texto da dica"
 
@@ -5708,7 +6239,7 @@ msgstr "Total gasto"
 msgid "Total:"
 msgstr "Total:"
 
-#: admin/src/Appearance/Component_Schema.php:329
+#: admin/src/Appearance/Component_Schema.php:344
 msgid "Track"
 msgstr "Trilha"
 
@@ -5726,7 +6257,7 @@ msgstr ""
 msgid "Transition duration"
 msgstr "Duração da transição"
 
-#: admin/src/Appearance/Component_Schema.php:300
+#: admin/src/Appearance/Component_Schema.php:315
 msgid "Trend badges"
 msgstr "Selos de tendência"
 
@@ -5770,9 +6301,23 @@ msgstr "Tipo"
 msgid "Type at least two characters."
 msgstr "Digite pelo menos dois caracteres."
 
+#: app/src/shared/cards/VaultUnlockDialog.vue:55
+msgid ""
+"Type the password you created for your card vault. It is not your account "
+"password."
+msgstr ""
+"Digite a senha que você criou para o cofre de cartões. Não é a senha da sua "
+"conta."
+
 #: app/src/shared/ui/AgCommandPalette.vue:147
 msgid "Type to search."
 msgstr "Digite para buscar."
+
+#: app/src/checkout/CheckoutApp.vue:198
+msgid ""
+"Type your vault password to fill in the card. It is not your account "
+"password."
+msgstr "Digite a senha do cofre para preencher o cartão. Não é a senha da sua conta."
 
 #: admin/src/Appearance/Token_Schema.php:61
 msgid "Typography"
@@ -5818,7 +6363,15 @@ msgstr "Desvincular esta conta?"
 msgid "Unlink your Google account?"
 msgstr "Desvincular sua conta Google?"
 
-#: admin/src/Appearance/Component_Schema.php:353
+#: app/src/customer/components/vault/CardVaultSection.vue:138 app/src/shared/cards/VaultUnlockDialog.vue:60
+msgid "Unlock"
+msgstr "Destrancar"
+
+#: app/src/shared/cards/VaultUnlockDialog.vue:55
+msgid "Unlock your card vault"
+msgstr "Destranque seu cofre de cartões"
+
+#: admin/src/Appearance/Component_Schema.php:368
 msgid "Unread dot"
 msgstr "Indicador de não lida"
 
@@ -5830,11 +6383,11 @@ msgstr "Alterações não salvas"
 msgid "Up %s"
 msgstr "Alta de %s"
 
-#: admin/src/Appearance/Component_Schema.php:303
+#: admin/src/Appearance/Component_Schema.php:318
 msgid "Up background"
 msgstr "Fundo de alta"
 
-#: admin/src/Appearance/Component_Schema.php:304
+#: admin/src/Appearance/Component_Schema.php:319
 msgid "Up text"
 msgstr "Texto de alta"
 
@@ -5843,7 +6396,7 @@ msgstr "Texto de alta"
 msgid "Update now"
 msgstr "Atualizar agora"
 
-#: app/src/customer/views/PaymentMethodsView.vue:203
+#: app/src/customer/views/PaymentMethodsView.vue:209
 msgid "Update subscriptions"
 msgstr "Atualizar assinaturas"
 
@@ -5868,7 +6421,7 @@ msgstr ""
 msgid "Update to version %s"
 msgstr "Atualizar para a versão %s"
 
-#: app/src/customer/views/PaymentMethodsView.vue:201
+#: app/src/customer/views/PaymentMethodsView.vue:207
 msgid "Update your subscriptions?"
 msgstr "Atualizar suas assinaturas?"
 
@@ -5938,6 +6491,18 @@ msgstr "Use uma cor hexadecimal (#1f2937), rgb() ou transparent."
 msgid "Use a long password you do not use anywhere else."
 msgstr "Use uma senha longa que você não usa em nenhum outro lugar."
 
+#: app/src/customer/components/vault/VaultSetupDialog.vue:41
+msgid ""
+"Use a password different from your account password. Nobody can recover it "
+"for you."
+msgstr ""
+"Use uma senha diferente da senha da sua conta. Ninguém consegue recuperá-la "
+"para você."
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:41 app/src/customer/components/vault/VaultSetupDialog.vue:48
+msgid "Use at least 8 characters."
+msgstr "Use pelo menos 8 caracteres."
+
 #: admin/src/Modules/Reviews/Reviews_Service.php:344
 #. translators: %d: maximum number of characters
 msgid "Use at most %d characters."
@@ -5991,6 +6556,14 @@ msgstr "Válido até %s"
 #: app/src/admin/appearance/TokenControl.vue:113
 msgid "Value source"
 msgstr "Origem do valor"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:157
+msgid "Vault"
+msgstr "Cofre"
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:86 app/src/shared/cards/VaultUnlockDialog.vue:57
+msgid "Vault password"
+msgstr "Senha do cofre"
 
 #: app/src/customer/components/auth/WhatsappCodeForm.vue:77
 msgid "Verification code"
@@ -6178,6 +6751,10 @@ msgstr "Acabamos de enviar um código. Aguarde um pouco antes de pedir outro."
 msgid "We send a code to the number to confirm it is yours."
 msgstr "Enviamos um código para o número para confirmar que ele é seu."
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:89
+msgid "We sent a code to %s."
+msgstr "Enviamos um código para %s."
+
 #: app/src/customer/views/ReviewsView.vue:139
 msgid "We won’t ask about %s again."
 msgstr "Não vamos mais pedir avaliação de %s."
@@ -6190,7 +6767,7 @@ msgstr "Fraca"
 msgid "WebP"
 msgstr "WebP"
 
-#: admin/src/Appearance/Component_Schema.php:369
+#: admin/src/Appearance/Component_Schema.php:384
 msgid "Weight"
 msgstr "Peso"
 
@@ -6243,6 +6820,15 @@ msgstr "Código pelo WhatsApp"
 #: admin/src/Modules/Whatsapp_Login/Whatsapp_Login_Module.php:149
 msgid "WhatsApp on registration"
 msgstr "WhatsApp no cadastro"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:216
+msgid ""
+"When a card is saved, the vault password changes, the vault is reset or "
+"locked after wrong passwords. The panel notifications always show these."
+msgstr ""
+"Quando um cartão é salvo, a senha do cofre muda, o cofre é redefinido ou "
+"trancado após senhas erradas. As notificações do painel sempre mostram "
+"esses eventos."
 
 #: admin/src/Modules/General/General_Module.php:290
 msgid ""
@@ -6308,6 +6894,14 @@ msgstr "Largura recolhida"
 msgid "With an error"
 msgstr "Com um erro"
 
+#: app/src/customer/components/vault/VaultResetDialog.vue:80
+msgid ""
+"Without the vault password nobody can open your saved cards, so resetting "
+"deletes them. You can save them again afterwards."
+msgstr ""
+"Sem a senha do cofre ninguém consegue abrir seus cartões salvos, por isso "
+"redefinir os exclui. Você pode salvá-los de novo depois."
+
 #: admin/src/Tools/Tools_Service.php:179
 msgid "WooCommerce"
 msgstr "WooCommerce"
@@ -6353,13 +6947,32 @@ msgstr ""
 "O WordPress substitui os arquivos instalados do Account Genius por esta "
 "versão e mantém o plugin ativo. As configurações e os dados são mantidos."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Module.php:304
+msgid "Work"
+msgstr "Trabalho"
+
 #: admin/src/Modules/Reviews/Reviews_Service.php:341 app/src/customer/views/ReviewsView.vue:104
 msgid "Write a few words about the product."
 msgstr "Escreva algumas palavras sobre o produto."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:786
+#. translators: %d: attempts left before the vault locks.
+msgid "Wrong vault password. %d attempt left before the vault locks for a while."
+msgid_plural "Wrong vault password. %d attempts left before the vault locks for a while."
+msgstr[0] ""
+"Senha do cofre errada. Resta %d tentativa antes de o cofre trancar por um "
+"tempo."
+msgstr[1] ""
+"Senha do cofre errada. Restam %d tentativas antes de o cofre trancar por um "
+"tempo."
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:90
 msgid "Yearly"
 msgstr "Anual"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:168 admin/src/Modules/Card_Vault/Card_Vault_Service.php:206
+msgid "You already have a card vault."
+msgstr "Você já tem um cofre de cartões."
 
 #: admin/src/Customer/Security_Service.php:139
 msgid "You already have a request like this waiting. Check your e-mail."
@@ -6376,6 +6989,13 @@ msgstr "Você já está conectado."
 #: admin/src/Rest/Middleware/Capability.php:37
 msgid "You are not allowed to manage Account Genius."
 msgstr "Você não tem permissão para gerenciar o Account Genius."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:287
+#. translators: %d: maximum number of cards.
+msgid "You can save up to %d card."
+msgid_plural "You can save up to %d cards."
+msgstr[0] "Você pode salvar até %d cartão."
+msgstr[1] "Você pode salvar até %d cartões."
 
 #: app/src/customer/components/GoogleAccountCard.vue:71
 msgid "You can sign in with this Google account."
@@ -6406,6 +7026,10 @@ msgid "You have %d product to review. Tell us how it went!"
 msgid_plural "You have %d products to review. Tell us how they went!"
 msgstr[0] "Você tem %d produto para avaliar. Conte o que achou!"
 msgstr[1] "Você tem %d produtos para avaliar. Conte o que achou!"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:1010
+msgid "You have no card vault yet."
+msgstr "Você ainda não tem um cofre de cartões."
 
 #: app/src/shared/ui/AgAddressCard.vue:23
 msgid "You have not set up this address yet."
@@ -6451,6 +7075,15 @@ msgstr ""
 msgid "You will no longer be able to sign in with it."
 msgstr "Você não poderá mais entrar com ela."
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:899
+#. translators: 1: card brand, 2: last digits.
+msgid ""
+"Your %1$s card ending in %2$s was saved in your card vault. If it was not "
+"you, reset the vault and change your password."
+msgstr ""
+"Seu cartão %1$s terminado em %2$s foi salvo no seu cofre de cartões. Se não "
+"foi você, redefina o cofre e altere sua senha."
+
 #: admin/src/Customer/Dashboard_Service.php:386
 #. translators: 1: card brand, 2: last 4 digits
 msgid "Your %1$s ending in %2$s expires soon"
@@ -6461,9 +7094,79 @@ msgstr "Seu %1$s final %2$s vence em breve"
 msgid "Your %1$s ending in %2$s has expired"
 msgstr "Seu %1$s final %2$s venceu"
 
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:526
+msgid "Your account password is incorrect."
+msgstr "A senha da sua conta está incorreta."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:909
+msgid ""
+"Your card vault and the cards saved in it were deleted. If it was not you, "
+"change your account password."
+msgstr ""
+"Seu cofre de cartões e os cartões salvos nele foram excluídos. Se não foi "
+"você, altere a senha da sua conta."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:258
+msgid ""
+"Your card vault can no longer be opened on this store. Reset it to start "
+"again."
+msgstr ""
+"Seu cofre de cartões não pode mais ser aberto nesta loja. Redefina-o para "
+"começar de novo."
+
+#: app/src/shared/cards/messages.ts:40
+msgid "Your card vault could not be opened. Try again."
+msgstr "Não foi possível abrir seu cofre de cartões. Tente de novo."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:997 app/src/customer/components/vault/CardVaultSection.vue:155
+#. translators: %s: date and time.
+msgid ""
+"Your card vault is locked after too many wrong passwords. Try again after "
+"%s."
+msgstr ""
+"Seu cofre de cartões está trancado após muitas senhas erradas. Tente de "
+"novo depois de %s."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:913
+msgid "Your card vault was locked"
+msgstr "Seu cofre de cartões foi trancado"
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:828 app/src/shared/cards/messages.ts:27
+msgid "Your card vault was locked. Unlock it again to continue."
+msgstr "Seu cofre de cartões foi trancado. Destranque-o de novo para continuar."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:908
+msgid "Your card vault was reset"
+msgstr "Seu cofre de cartões foi redefinido"
+
+#: app/src/customer/components/vault/VaultResetDialog.vue:68
+msgid "Your card vault was reset. Create a new one to save cards again."
+msgstr ""
+"Seu cofre de cartões foi redefinido. Crie um novo para salvar cartões de "
+"novo."
+
+#: app/src/customer/components/vault/VaultSetupDialog.vue:39
+msgid ""
+"Your cards are encrypted on this device with your vault password. The store "
+"can't read them."
+msgstr ""
+"Seus cartões são criptografados neste dispositivo com a senha do cofre. A "
+"loja não consegue lê-los."
+
 #: app/src/admin/pages/ComponentCatalogPage.vue:249
 msgid "Your changes were saved."
 msgstr "Suas alterações foram salvas."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:490
+#. translators: %s: six-digit code.
+msgid ""
+"Your code to reset the card vault is %s. It expires in 15 minutes. "
+"Resetting deletes the saved cards. If you did not ask for it, ignore this "
+"e-mail."
+msgstr ""
+"Seu código para redefinir o cofre de cartões é %s. Ele expira em 15 "
+"minutos. Redefinir exclui os cartões salvos. Se você não pediu, ignore este "
+"e-mail."
 
 #: admin/src/Customer/Account_Service.php:127
 msgid "Your current password is incorrect."
@@ -6597,9 +7300,21 @@ msgstr ""
 "Sua assinatura deixará de ser renovada. Dependendo da loja, você mantém o "
 "acesso até o fim do período atual."
 
-#: app/src/customer/views/PaymentMethodsView.vue:106
+#: app/src/customer/views/PaymentMethodsView.vue:110
 msgid "Your subscriptions were updated."
 msgstr "Suas assinaturas foram atualizadas."
+
+#: app/src/customer/components/vault/CardVaultSection.vue:184
+msgid "Your vault is full (%d cards). Delete one to save another."
+msgstr "Seu cofre está cheio (%d cartões). Exclua um para salvar outro."
+
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:903
+msgid "Your vault password was changed"
+msgstr "A senha do seu cofre foi alterada"
+
+#: app/src/customer/components/vault/VaultPasswordDialog.vue:55
+msgid "Your vault password was changed."
+msgstr "A senha do seu cofre foi alterada."
 
 #: app/src/admin/pages/GeneralPage.vue:15
 msgid "Your version 2 settings were imported"
