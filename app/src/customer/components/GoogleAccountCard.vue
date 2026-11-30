@@ -4,7 +4,7 @@ import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
 import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import GoogleMark from './auth/GoogleMark.vue';
+import GoogleMark from '@/shared/icons/GoogleMark.vue';
 import { customerApi } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';

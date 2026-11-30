@@ -7,6 +7,7 @@ import AgModal from '@/shared/ui/AgModal.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import SchemaForm from '../schema/SchemaForm.vue';
 import { useModuleSettings } from '../composables/useModuleSettings';
+import { featureMarks } from './featureMarks';
 import { __ } from '@/shared/i18n';
 import type { ModuleInfo } from '../types';
 
@@ -26,6 +27,7 @@ const { schema, values, errors, saving, dirty, save, discard } = useModuleSettin
 const unavailable = computed(() => props.module.status === 'unavailable');
 const failed = computed(() => props.module.status === 'error');
 const notice = computed(() => (unavailable.value ? props.module.unavailable_reason : failed.value ? props.module.error : '') || '');
+const mark = computed(() => featureMarks[props.module.id] ?? null);
 const configurable = computed(() => props.module.has_settings && !!schema.value);
 const canConfigure = computed(() => configurable.value && props.module.status === 'active');
 
@@ -48,7 +50,10 @@ function discardAndClose(): void {
     :data-ag-feature="module.id"
   >
     <div class="ag:flex ag:min-h-36 ag:items-center ag:justify-center ag:border-b ag:border-slate-200 ag:px-6 ag:py-8">
-      <span class="ag:flex ag:size-20 ag:items-center ag:justify-center ag:rounded-2xl ag:bg-primary-50 ag:text-primary-700">
+      <span v-if="mark" class="ag:flex ag:size-20 ag:items-center ag:justify-center ag:rounded-2xl ag:border ag:border-slate-200 ag:bg-white">
+        <component :is="mark" :size="44" />
+      </span>
+      <span v-else class="ag:flex ag:size-20 ag:items-center ag:justify-center ag:rounded-2xl ag:bg-primary-50 ag:text-primary-700">
         <AgIcon :icon="module.icon" :size="40" />
       </span>
     </div>

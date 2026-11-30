@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
-import GoogleMark from './GoogleMark.vue';
+import GoogleMark from '@/shared/icons/GoogleMark.vue';
 import type { ButtonSize } from '@/shared/ui/button';
 
 /**
