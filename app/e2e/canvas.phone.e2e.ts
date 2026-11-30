@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { expectNoHorizontalScroll, openPanel } from './support/panel';
-import { setMode } from './support/wp';
+import { fixture, setMode } from './support/wp';
 
 /** Canvas mode on a phone, app layout (the default): a tab bar at the bottom and a "More" sheet. */
 test.describe('Canvas dashboard on a phone', () => {
@@ -67,6 +67,45 @@ test.describe('Canvas dashboard on a phone', () => {
     await expect(bar).toHaveAttribute('aria-hidden', 'true');
     await page.locator('[data-ag-view] input[type="text"]').first().blur();
     await expect(bar).not.toHaveAttribute('aria-hidden', 'true');
+  });
+
+  test('keeps the top bar for the page: brand, search and notifications', async ({ page }) => {
+    await openPanel(page);
+
+    const topbar = page.locator('[data-ag-component="topbar"]');
+
+    await expect(topbar).toHaveAttribute('data-ag-variant', 'app');
+    await expect(topbar.locator('[data-ag-component="brand"]')).toBeVisible();
+    await expect(topbar.locator('[data-ag-action="toggle-navigation"]')).toHaveCount(0);
+    await expect(topbar.locator('[data-ag-component="user-menu"]')).toHaveCount(0);
+  });
+
+  test('puts "Back" in the top bar on deeper pages', async ({ page }) => {
+    await openPanel(page, `view-order/${fixture().orders.completed.id}/`);
+
+    const back = page.locator('[data-ag-component="topbar"] [data-ag-action="back"]');
+
+    await expect(page.locator('[data-ag-view="order"]')).toBeVisible();
+    await expect(back).toBeVisible();
+    // The page header leaves its own back button and breadcrumb to the top bar.
+    await expect(page.locator('[data-ag-component="page-header"] button')).toHaveCount(0);
+    await expect(page.locator('[data-ag-component="page-header"] nav')).toHaveCount(0);
+
+    await back.click();
+    await expect(page.locator('[data-ag-view="orders"]')).toBeVisible();
+    await expect(page.locator('[data-ag-component="topbar"] [data-ag-action="back"]')).toHaveCount(0);
+  });
+
+  test('shows the page title in the top bar once it scrolls away', async ({ page }) => {
+    await openPanel(page, 'edit-account/');
+
+    const title = page.locator('[data-ag-component="topbar-title"]');
+
+    await expect(title).toHaveCSS('opacity', '0');
+    await page.evaluate(() => window.scrollTo(0, 600));
+    await expect(title).toHaveCSS('opacity', '1');
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await expect(title).toHaveCSS('opacity', '0');
   });
 
   for (const path of ['', 'orders/', 'edit-account/', 'downloads/', 'edit-address/', 'payment-methods/']) {

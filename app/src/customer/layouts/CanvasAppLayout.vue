@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, provide, ref, watch } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
 import AgDrawer from '@/shared/ui/AgDrawer.vue';
+import { createPageBar, pageBarKey } from '@/shared/ui/pageBar';
 import AppSidebar from '../components/shell/AppSidebar.vue';
 import AppTopbar from '../components/shell/AppTopbar.vue';
 import AnnouncementBanner from '../components/AnnouncementBanner.vue';
@@ -44,15 +45,12 @@ const drawerOpen = ref(false);
 const moreOpen = ref(false);
 const { visible: tabBar } = useTabBar();
 
-const navigationOpen = computed(() => (large.value ? !collapsed.value : tabBar.value ? moreOpen.value : drawerOpen.value));
+// Phone app layout: the top bar shows the page title and "Back" (AgPageHeader hands them over).
+provide(pageBarKey, createPageBar(tabBar));
+
+const navigationOpen = computed(() => (large.value ? !collapsed.value : drawerOpen.value));
 
 function toggleNavigation(): void {
-  if (tabBar.value) {
-    moreOpen.value = !moreOpen.value;
-
-    return;
-  }
-
   if (!large.value) {
     drawerOpen.value = !drawerOpen.value;
 
