@@ -652,10 +652,10 @@ class Card_Vault_Service {
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @param array $input Request fields.
-	 * @param bool  $new Whether this is a new ciphertext (refuses expired cards).
+	 * @param bool  $fresh Whether this is a new ciphertext (refuses expired cards).
 	 * @return array|WP_Error
 	 */
-	private function card_fields( array $input, bool $new ): array|WP_Error {
+	private function card_fields( array $input, bool $fresh ): array|WP_Error {
 		$sealed = $this->sealed( $input['sealed'] ?? null, 17, 4096 );
 		$brand  = strtolower( (string) ( $input['brand'] ?? '' ) );
 		$last4  = (string) ( $input['last4'] ?? '' );
@@ -675,7 +675,7 @@ class Card_Vault_Service {
 			return new WP_Error( 'account_genius_vault_brand', __( 'The store does not accept cards of this brand.', 'wc-account-genius' ), array( 'status' => 422 ) );
 		}
 
-		if ( $new && $this->expired( $month, $year ) ) {
+		if ( $fresh && $this->expired( $month, $year ) ) {
 			return new WP_Error( 'account_genius_vault_card_expired', __( 'This card has expired.', 'wc-account-genius' ), array( 'status' => 422 ) );
 		}
 
@@ -858,7 +858,7 @@ class Card_Vault_Service {
 			return null;
 		}
 
-		$bytes = base64_decode( $value, true );
+		$bytes = base64_decode( $value, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- key material sent by the browser, not code.
 
 		return false !== $bytes && strlen( $bytes ) >= $min && strlen( $bytes ) <= $max ? $bytes : null;
 	}

@@ -27,6 +27,8 @@ theme header and footer (Canvas), and restyle every component visually to match 
 * WooCommerce messages shown as toasts, with the position, style and duration you choose.
 * WooCommerce Subscriptions in the same design, with every action the customer can take.
 * Endpoints of other plugins keep working inside the panel.
+* Optional card vault: customers save cards protected by a vault password and fill in the checkout with
+  them. Cards are encrypted in the customer's browser and the security code is never saved.
 
 = Visual customizer =
 
@@ -83,6 +85,14 @@ translated with WPML or Polylang.
 No. The My Account page is excluded from page caching and the panel scripts are excluded from
 JavaScript optimizations in the most common cache plugins.
 
+= Does the card vault store card numbers? =
+
+Only encrypted, and only when you turn the Card vault feature on and accept its terms. The number,
+the name on the card and the expiry are encrypted in the customer's browser with a key that needs
+their vault password and a share the store keeps encrypted; the store can't read them and never
+saves the security code. Saving card numbers may still affect your PCI DSS obligations, so ask your
+acquirer or payment provider first, and prefer the gateway's own saved cards when it offers them.
+
 == External services ==
 
 This plugin connects to the MeuMouse licensing and distribution service (https://cloud.meumouse.com)
@@ -108,6 +118,7 @@ automatically and kept for rollback.
 * New: WooCommerce Subscriptions views.
 * New: custom icon uploads (SVG sanitized) next to the Boxicons library.
 * New: Account Genius block for block themes.
+* New: card vault (optional): cards saved in an encrypted vault fill in the checkout card fields.
 * New: WPML and Polylang support for tab texts; cache plugin compatibility.
 * New: extension APIs for add-ons (PHP hooks and JavaScript).
 * New: distribution through the Modular Distribution Service (MDS).

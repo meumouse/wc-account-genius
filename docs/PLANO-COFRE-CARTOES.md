@@ -19,7 +19,7 @@ Documento para o dono do produto. O código, os hooks e a documentação técnic
 | Criptografia | **No navegador, com pepper no servidor**. O servidor guarda só texto cifrado e não consegue abri-lo sozinho; parte da chave fica no servidor e só é liberada depois de conferir a senha, com limite de tentativas. |
 | CVV | **Nunca é salvo** (proibido pelo PCI DSS, mesmo criptografado). O cliente sempre digita o CVV no checkout; o cadastro não tem campo de CVV. |
 | Primeira entrega | Preenchimento no **checkout clássico** (shortcode) e no **checkout em blocos**. |
-| Adaptadores | **Genérico** (por `autocomplete="cc-*"`) e **Cielo**. |
+| Adaptadores | **Genérico** (por `autocomplete="cc-*"`) e **Cielo** (ver 6: o plugin da Cielo não tem campos no checkout do WooCommerce). |
 | Headless | Fica para depois (fase CV7). A lógica de bandeiras e criptografia já nasce sem dependência de framework para ser reaproveitada. |
 
 ### 1.1 Por que não criptografar só no servidor
@@ -127,8 +127,9 @@ cliente, então não há tabela própria nem migração.
 | POST | `/customer/card-vault/password` | troca a senha do cofre (`auth_hash` atual e novo, `salt`, `wrapped_dek`) | 5 / hora |
 | DELETE | `/customer/card-vault` | restaura o cofre (reautenticação) | 3 / hora |
 
-- O **token de sessão do cofre** (HMAC do usuário, da sessão WordPress e da validade, 15 minutos)
-  vai no cabeçalho `X-AG-Vault-Session` e é exigido pelas rotas de escrita.
+- O **token de sessão do cofre** (HMAC do usuário, da sessão WordPress e da validade, pelo tempo de
+  `lock_minutes`) vai no corpo da requisição (`session`) e é exigido pelas rotas de escrita. Também
+  existe POST `/customer/card-vault/reset/code`, que envia por e-mail o código da restauração.
 - O servidor valida só o **formato** do que recebe (base64, tamanhos de IV e tag, metadados: bandeira
   conhecida, `last4` com 4 dígitos, validade futura). Nunca recebe nem registra o número em claro.
 - Erros: `account_genius_vault_locked` (423), `account_genius_vault_wrong_password` (403),
@@ -165,25 +166,27 @@ funciona dentro do `AgModal` teleportado, onde as variantes de container do pain
 app/src/shared/cards/            TypeScript sem framework (reaproveitável no headless)
   brands.ts                      detecção de bandeira, Luhn, máscaras, tamanho do CVV, grupos de dígitos
   vault-crypto.ts                PBKDF2, HKDF, AES-GCM (WebCrypto), embrulhar/desembrulhar a DEK
-  marks/*.svg                    marcas monocromáticas, importadas com ?raw, pintadas por mask + currentColor
+  vault-client.ts                createCardVault(): o cofre no navegador (painel e checkout)
+  messages.ts, VaultUnlockDialog.vue  textos de erro e o diálogo de senha (painel e checkout)
 app/src/shared/ui/
   AgCreditCard.vue               o cartão 3D (frente, verso, chip, número, titular, validade, marca)
   AgCardForm.vue                 número, titular e validade com máscaras e autocomplete="cc-*"
-  creditCard.ts                  mapa de faces por bandeira (classes estáticas, como button.ts)
 ```
 
 - `AgCreditCard` props: `number`, `holder`, `expiry`, `brand`, `flipped`, `masked` (mostra só o
-  final), `placeholder-holder`. Fica em `aria-hidden`: os campos ao lado já dizem o mesmo.
+  final), `last4`, `holder-caption`. Fica em `aria-hidden`: os campos ao lado já dizem o mesmo.
 - **Tokens, não valores** (regra 3): nova entrada `credit-card` em `Appearance\Component_Schema`
-  (`--ag-credit-card-from`, `-to`, `-text`, `-radius`, `-shadow`), com faces por bandeira opcionais como
-  as do `AgPaymentMethodCard`. Alvo `credit-card` no editor de aparência e amostras em `Preview_Data`.
+  (`--ag-credit-card-from`, `-to`, `-text`, `-label`, `-chip`, `-stripe`, `-panel`, `-panel-text`,
+  `-shadow`). Sem faces por bandeira (todas as cores vêm dos tokens) e sem token de cantos (o validador
+  de comprimentos não aceita `cqw`). Alvo `credit-card` no editor de aparência.
+- **Marcas das bandeiras**: as do Boxicons (MIT, já distribuído no plugin) para Visa, Mastercard,
+  Amex, Discover e UnionPay; as outras (Elo, Hipercard, Diners, JCB) aparecem pelo nome. Os SVGs do
+  storefront não foram usados, então a dúvida de licença deixou de existir.
 - `brands.ts` generaliza `lib/cielo/card.ts` do storefront (Visa, Mastercard, Elo, Hipercard, Hiper,
   Amex, Diners, Discover, JCB), sem a parte da Cielo.
 - `AgCardForm` usa `AgInput` com `inputmode="numeric"` e `autocomplete` (estender o `AgInput` se não
   repassar esses atributos). **Sem campo de CVV**: tocar no cartão gira para o verso, que mostra "O
   código de segurança nunca é salvo".
-- **Pendente**: confirmar a origem e a licença dos SVGs de `public/credit-card/mono` do storefront.
-  Precisam ser compatíveis com GPL para irem no pacote; senão, usamos outro conjunto livre.
 
 ---
 
@@ -225,11 +228,16 @@ app/src/shared/ui/
   1. **Genérico**: acha os campos por `autocomplete="cc-number"`, `cc-name`, `cc-exp` ou
      `cc-exp-month` + `cc-exp-year`, e, sem eles, por nomes e ids comuns (`card_number`,
      `cardNumber`, `*-card-number`…). Detecta validade em um campo (MM/AA ou MM/AAAA) ou em dois.
-  2. **Cielo**: adaptador próprio para os dois checkouts. Primeiro passo: instalar o plugin da Cielo
-     usado pela loja no site de desenvolvimento e mapear seletores e máscaras (o plugin não está
-     nesta instalação).
+  2. **Cielo**: o plugin da loja (`wc-cielo-store-api`, Cielo para WooCommerce via Store API) declara
+     `has_fields = false`: no checkout clássico e no de blocos ele não desenha campos de cartão, porque
+     os campos ficam no storefront headless (`CieloCardFields`, com Silent Order Post). Não há o que
+     preencher no WooCommerce, então não existe adaptador Cielo nesta entrega; o preenchimento da
+     Cielo é a fase CV7. O plugin já oferece cartões salvos do próprio gateway (`tokenization`).
   - Extensão: filtro PHP `Account_Genius/Card_Vault/Checkout_Adapters` (só seletores) ou
-    `window.accountGenius.registerCardFiller( gatewayId, fill )` (casos complexos).
+    `window.accountGeniusCardFillers[gatewayId] = fn` (casos complexos).
+- **Raiz do app no checkout**: um elemento `#ag-customer` no fim da página (os diálogos recebem o reset
+  e os tokens do painel sem mudar o CSS compartilhado); o botão é teleportado para a caixa do gateway,
+  que recebe os tokens pela classe `.ag-vault-fill`. A entrada não monta se a página já tiver o painel.
 - **Limite**: gateways com campos em iframe (Stripe Elements, campos seguros do Mercado Pago e afins)
   não podem ser preenchidos por nenhum script; para eles o botão não aparece.
 
@@ -257,7 +265,7 @@ app/src/shared/ui/
 | **CV2** Backend | módulo `card_vault`, repositório, rotas, limites, token de sessão, privacidade, desinstalação | `tests/card-vault-test.php`: verificador, bloqueio, posse do cartão, sessão expirada, apagador |
 | **CV3** Painel | seção do cofre, criar, desbloquear, adicionar, revelar, apagar, trocar senha, restaurar | e2e `card-vault.e2e.ts` e `.phone.e2e.ts` com axe; larguras 320 a 1536 px |
 | **CV4** Checkout | entry `src/checkout`, clássico e blocos, adaptadores genérico e Cielo | e2e com um gateway de teste de campos simples nos dois checkouts |
-| **CV5** Cielo | ajuste fino do adaptador Cielo em sandbox | compra de teste preenchida pelo cofre |
+| **CV5** Cielo | não se aplica ao WooCommerce (o plugin não tem campos no checkout); vai para a CV7 | — |
 | **CV6** Documentação | `AGENTS.md`, `docs/api/customer.md`, `docs/extending.md`, `readme.txt` (privacidade), i18n pt_BR e es_ES, texto do aceite | `npm run typecheck`, `test:app`, `test`, `lint:php`, `lint:phpcs` |
 | **CV7** Headless (depois) | rotas expostas pelo Headpress e seletor de cartões salvos no `CieloCardFields` do storefront | a definir |
 
@@ -265,6 +273,26 @@ app/src/shared/ui/
 
 ## 9. Pendências
 
-1. Origem e licença dos SVGs de bandeira do storefront (`public/credit-card/mono`).
-2. Qual plugin da Cielo a loja usa no WooCommerce (ou um zip dele) para mapear os campos.
-3. Texto final do aceite do lojista sobre PCI DSS (revisão jurídica recomendada).
+1. Texto final do aceite do lojista sobre PCI DSS (revisão jurídica recomendada).
+2. Testes e2e (Playwright) do painel e do checkout: não foram rodados porque o site de
+   desenvolvimento é compartilhado por várias sessões e as execuções simultâneas sobrescreviam as
+   configurações da loja. O fluxo do checkout foi conferido numa página de teste com o formulário de
+   cartão padrão do WooCommerce.
+3. Regenerar `languages/wc-account-genius.pot` e compilar as traduções (`npm run pot`,
+   `npm run translate:file`, `npm run i18n:compile`) depois do merge: as traduções manuais pt_BR e
+   es_ES já têm os textos do cofre.
+4. CV7 (headless) quando for a hora.
+
+---
+
+## 10. Estado da implementação (branch `feature/card-vault`)
+
+| Fase | Estado |
+|------|--------|
+| CV1 | Feita: `shared/cards` (bandeiras, criptografia), `AgCreditCard`, `AgCardForm`, tokens `credit-card`. |
+| CV2 | Feita: módulo `card_vault`, 11 rotas, limites, sessão, privacidade, desinstalação; `tests/card-vault-test.php` (46 verificações). |
+| CV3 | Feita: seção "Cartões para o checkout" em Métodos de pagamento e os diálogos. |
+| CV4 | Feita: `src/checkout`, adaptador genérico, filtro de adaptadores e `accountGeniusCardFillers`. |
+| CV5 | Não se aplica (ver 6). |
+| CV6 | Feita: AGENTS.md, `docs/api/customer.md`, `docs/extending.md`, traduções manuais. |
+| CV7 | Não iniciada (fica para depois, como decidido). |

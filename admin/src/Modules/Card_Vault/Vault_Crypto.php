@@ -111,7 +111,7 @@ class Vault_Crypto {
 	 * @return string|null
 	 */
 	public function open_share( string $sealed ): ?string {
-		$bytes = base64_decode( $sealed, true );
+		$bytes = base64_decode( $sealed, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- binary key material, not code.
 
 		if ( false === $bytes || strlen( $bytes ) <= SODIUM_CRYPTO_SECRETBOX_NONCEBYTES ) {
 			return null;
@@ -217,7 +217,7 @@ class Vault_Crypto {
 
 		if ( $this->key_in_config() ) {
 			$value   = (string) ACCOUNT_GENIUS_VAULT_KEY;
-			$decoded = base64_decode( $value, true );
+			$decoded = base64_decode( $value, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- binary key material, not code.
 
 			$this->key = false !== $decoded && 32 === strlen( $decoded ) ? $decoded : hash( 'sha256', $value, true );
 
@@ -225,7 +225,7 @@ class Vault_Crypto {
 		}
 
 		$stored  = (string) get_option( self::KEY_OPTION, '' );
-		$decoded = '' !== $stored ? base64_decode( $stored, true ) : false;
+		$decoded = '' !== $stored ? base64_decode( $stored, true ) : false; // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- binary key material, not code.
 
 		if ( false === $decoded || 32 !== strlen( $decoded ) ) {
 			$decoded = random_bytes( 32 );

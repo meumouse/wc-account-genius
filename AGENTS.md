@@ -58,7 +58,7 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
                            Compatibility, Dependencies, License (MDS), Logger, Vite_Manifest, Functions.php
   src/Settings/            Field, Field_Types, Schema_Registry, Repository (schema-driven settings)
   src/Modules/             Module_Interface, Abstract_Module, Module_Registry + modules (General,
-                           Dashboard, Avatar, Subscriptions, Whatsapp_Login, Google_Login)
+                           Dashboard, Avatar, Subscriptions, Whatsapp_Login, Google_Login, Card_Vault)
   src/Rest/                Abstract_Route, Route_Registry, Middleware/, Routes/{Admin,Customer,Auth}/
   src/Security/            Rate_Limiter
   src/Account/             Tab_Repository (navigation tabs), Tab_Endpoints (rewrite endpoints, menu)
@@ -81,7 +81,8 @@ app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm works
   src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
-  src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/,
+  src/checkout/            Checkout entry of the card vault: "Fill with a saved card" (fill.ts)
+  src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/, cards/,
                            composables/, commerce.ts
   src/styles/              tailwind.css (shared), admin.css, customer.css
 scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs, release-info.mjs, bridge-v2.mjs
@@ -158,8 +159,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 
 - `<script setup lang="ts">`, Composition API, Pinia for shared state, native `fetch` through
   `shared/api/client.ts` (`createApiClient(config)`), no axios.
-- **Two entries, one build.** `src/admin/main.ts` and `src/customer/main.ts` share the chunks of
-  `src/shared`. PHP enqueues them through `Core\Vite_Manifest` as ES modules, **without** a `?ver=`
+- **Entries of one build.** `src/admin/main.ts`, `src/customer/main.ts` and `src/checkout/main.ts`
+  (card vault, checkout pages only) share the chunks of `src/shared`. PHP enqueues them through `Core\Vite_Manifest` as ES modules, **without** a `?ver=`
   query (the file name carries the hash; a query would make lazy chunks load a second app copy).
 - Mount points: `#ag-admin` (admin), `#ag-customer.ag-root` (customer). Each entry refuses to mount
   twice. Each `App.vue` wraps the UI in an `ag:@container` element followed by `<div data-ag-portal />`.
@@ -303,6 +304,31 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   another card or refused, POST /customer/payment-methods/{id}/subscriptions), order detail,
   notifications and search. Gift recipients reach their subscriptions through `view_order`.
   Links use the My Account page of the site, never `get_view_order_url()` (headless setups move it).
+- **Card vault** (module `card_vault`, off by default; customers get it only after the merchant turns
+  on `acknowledged`, over HTTPS, with libsodium): cards saved for the checkout to fill in, apart from
+  the gateway's tokens (`components/vault/CardVaultSection` on the payment methods screen). The
+  browser does the cryptography (`shared/cards/vault-crypto.ts`, WebCrypto only): PBKDF2-SHA256
+  (600,000 iterations) of the vault password → HKDF `auth` hash (the server keeps an HMAC of it) and,
+  with the per-customer server share released on unlock, the KEK that wraps the AES-GCM vault key;
+  cards are sealed with AAD `account-genius:card:<user>:<uuid>`. The vault key lives in memory as a
+  non-extractable `CryptoKey` until the vault locks itself (`lock_minutes`); `createCardVault()`
+  (`shared/cards/vault-client.ts`) runs it for the panel and the checkout. The server
+  (`Modules\Card_Vault\Card_Vault_Service`, user meta `account_genius_card_vault`) never gets a
+  number, a password or the security code (no field asks for it); its share is encrypted with
+  `ACCOUNT_GENIUS_VAULT_KEY` (wp-config.php) or the generated `account_genius_vault_key` option.
+  Unlock counts wrong passwords (15 minutes after five, a day after ten); writes need the vault
+  `session` (HMAC, bound to the login session). Reset (forgotten password) deletes the cards and
+  needs the account password or an e-mailed code. The 3D card is `AgCreditCard` (container units,
+  `--ag-credit-card-*` tokens, Boxicons brand marks; other brands show their name) and
+  `AgCardForm` types into it. On the checkout, `Checkout_Integration` loads `src/checkout` for
+  customers with cards (classic, order-pay or Checkout block; `checkout_classic` /
+  `checkout_blocks`); its root is an `#ag-customer` element at the end of the page (dialogs get the
+  panel's reset and tokens) and the button is teleported into the chosen gateway's fields box
+  (`.ag-vault-fill`, tokens copied to that class). `fill.ts` finds fields by
+  `Account_Genius/Card_Vault/Checkout_Adapters` selectors or `autocomplete="cc-*"` and common names,
+  sets values through the native setter plus input/change events (React-controlled inputs of the
+  block notice them) and focuses the security code; `window.accountGeniusCardFillers[gateway]` fills
+  forms selectors can't describe. Fields in iframes can't be filled: no button there.
 - **Phone numbers** use `AgPhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
   formatting, validation (`v-model:valid`; mobile only unless `:mobile-only="false"`). The library, its
   stylesheet and libphonenumber load on demand (never on the first screen); the widget sits in `.ag-raw`

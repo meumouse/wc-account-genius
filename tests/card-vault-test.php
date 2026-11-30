@@ -23,7 +23,7 @@ account_genius_check_same( true, $account_genius_container->get( 'modules' )->se
 $account_genius_container->get( 'modules' )->all()[ Card_Vault_Module::ID ]->boot();
 
 // Rebuild the REST server so the routes of the module (on only now) are registered.
-$GLOBALS['wp_rest_server'] = null;
+$GLOBALS['wp_rest_server'] = null; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound, WordPress.WP.GlobalVariablesOverride.Prohibited -- WordPress's REST server, rebuilt on purpose.
 
 $account_genius_vault    = $account_genius_container->get( 'card_vault' );
 $account_genius_customer = account_genius_test_user( 'customer' );
@@ -67,7 +67,9 @@ $account_genius_setup = account_genius_rest( 'POST', '/customer/card-vault/setup
 $account_genius_share = (string) ( $account_genius_setup->get_data()['server_share'] ?? '' );
 
 account_genius_check_same( 200, $account_genius_setup->get_status(), 'setup works', $account_genius_setup->get_data() );
-account_genius_check_same( 32, strlen( (string) base64_decode( $account_genius_share, true ) ), 'the server share has 32 bytes' );
+$account_genius_share_raw = (string) base64_decode( $account_genius_share, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- test key material.
+
+account_genius_check_same( 32, strlen( $account_genius_share_raw ), 'the server share has 32 bytes' );
 
 $account_genius_stored = get_user_meta( $account_genius_customer, Vault_Repository::META, true );
 

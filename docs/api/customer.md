@@ -80,6 +80,30 @@ GET `/customer/account` carries `google`: `{ email, linked_at }` (a date) or `nu
 
 GET `/customer/account` carries the same `whatsapp` state. The number is the account phone: a new phone saved with PUT `/customer/account` updates Joinotify's copy and needs a new confirmation (a confirmation counts while the number is still the confirmed one); signing in with a WhatsApp code also confirms the number.
 
+### Card vault (module `card_vault`)
+
+Cards saved for the checkout to fill in. The browser derives keys from the vault password
+(PBKDF2-SHA256 + HKDF), encrypts the cards (AES-GCM) and sends ciphertexts plus metadata; the
+server never gets a card number nor the password, only an auth hash it keeps as an HMAC. See
+`app/src/shared/cards/vault-crypto.ts` and `docs/PLANO-COFRE-CARTOES.md`. Every route answers 503
+`account_genius_vault_unavailable` until the merchant accepts the terms (and outside HTTPS).
+Writes need `session`: the vault session returned by commit, unlock and password change (an HMAC
+token bound to the login session, valid while the vault stays open, `lock_minutes`).
+
+| Method | Route | Body | Notes |
+|---|---|---|---|
+| GET | `/customer/card-vault` | — | `{ ready, configured, kdf: { salt, iterations } \| null, cards: [{ id, brand, last4, exp_month, exp_year, expires, expired, nickname, created, last_used, sealed: { iv, data } }], locked_until, max_cards }`. Cards used last come first. |
+| POST | `/customer/card-vault/setup` | `auth_hash`, `salt`, `iterations` | Starts a vault (base64: 32-byte auth hash, 16–64-byte salt; at least 100,000 iterations). Returns `{ server_share }`. 409 when a vault exists. 5 / hour. |
+| POST | `/customer/card-vault/setup/commit` | `auth_hash`, `wrapped_dek` | Confirms it with the vault key wrapped by the KEK. Returns the vault and `session`. |
+| POST | `/customer/card-vault/unlock` | `auth_hash` | Returns the vault, `server_share`, `wrapped_dek` and `session`. 403 `account_genius_vault_wrong_password` with `data.remaining`; five in a row lock it for 15 minutes and ten in 24 hours for a day (423 `account_genius_vault_locked` with `data.locked_until`; e-mail and notification). 10 / 15 min per IP. |
+| POST | `/customer/card-vault/cards` | `session`, `id` (UUID v4, part of the AAD), `sealed`, `brand`, `last4`, `exp_month`, `exp_year`, `nickname` | Saves a card. 422 for an expired card, a brand the store refuses or a full vault (`max_cards`). 20 / 10 min. |
+| PATCH | `/customer/card-vault/cards/{id}` | `session` and `nickname`, or a new `sealed` with its metadata | |
+| DELETE | `/customer/card-vault/cards/{id}` | `session` | |
+| POST | `/customer/card-vault/cards/{id}/used` | `session` | Marks the card used at checkout. |
+| POST | `/customer/card-vault/password` | `session`, `auth_hash` (current), `new_auth_hash`, `salt`, `iterations`, `wrapped_dek` | The same vault key wrapped under the new password; wrong current passwords count like unlock. 5 / hour. |
+| POST | `/customer/card-vault/reset/code` | — | E-mails a six-digit code (15 minutes) for customers without a known account password. Returns `{ sent, email }` (masked). 3 / hour. |
+| DELETE | `/customer/card-vault` | `password` (account) or `code` | Deletes the vault and every card. 403 on a wrong proof. |
+
 ## Authentication
 
 Auth routes require the REST nonce even for visitors (login CSRF), are never cached and are rate

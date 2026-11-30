@@ -52,7 +52,7 @@ class Card_Vault_Commit extends Abstract_Route {
 	 */
 	public function args(): array {
 		return array(
-			'auth_hash' => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
+			'auth_hash'   => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
 			'wrapped_dek' => array_merge( Vault_Schema::sealed(), array( 'required' => true ) ),
 		);
 	}

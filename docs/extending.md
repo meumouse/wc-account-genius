@@ -51,6 +51,24 @@ and the CSS variables (`var(--ag-color-primary)`, `var(--ag-card-radius)`…), w
 appearance. Your own variables come from `Account_Genius/Appearance/Components` (see below). Give
 your root elements `data-ag-component="<target>"` so click-to-edit finds them.
 
+## JavaScript API — checkout card fillers
+
+The card vault fills the card fields of the chosen payment method on the checkout. When CSS
+selectors (`Account_Genius/Card_Vault/Checkout_Adapters`) can't describe a gateway's form, fill it
+yourself: assign a function to `window.accountGeniusCardFillers[gatewayId]` from a script loaded on
+the checkout. It gets `{ container, card }` (`card`: `number`, `holder`, `exp_month`, `exp_year`;
+never a security code) and returns `true` (or a promise of it) when it filled the fields.
+
+```js
+( window.accountGeniusCardFillers = window.accountGeniusCardFillers || {} ).my_gateway = function ( { container, card } ) {
+	myGatewayForm.setCard( card.number, card.holder, card.exp_month, card.exp_year );
+	return true;
+};
+```
+
+Fields inside an iframe (hosted fields) can't be filled by any script; the button doesn't show for
+them.
+
 ## Building panel UI from PHP
 
 The panel stays a Vue app, but PHP can describe what it shows: a tree of **nodes** (a catalog name,
@@ -185,6 +203,8 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Address/Response` | `$address`, `$user_id`, `$type`, `$context` | An address form: prefill `fields[].value`, explain what saving does (`notice`), add checkboxes (`options`: key, label, default) and send the customer elsewhere on leaving or after saving (`return_to`: `endpoint`, `value`). `$context` is the query of the page the form was opened on; after a save it has `saved`. |
 | `Account_Genius/Payment_Methods/Method` | `$method`, `$token` | A saved payment method in the panel (add fields; the Subscriptions module adds `subscriptions`, `subscriptions_elsewhere`, `can_delete`, `delete_warning`). |
 | `Account_Genius/Payment_Methods/Can_Delete` | `$allowed`, `$token`, `$user_id` | Refuse deleting a saved payment method: return a `WP_Error` (with a status). |
+| `Account_Genius/Card_Vault/Brands` | `$brands` | Card brands of the card vault (`id => label`; ids follow `app/src/shared/cards/brands.ts`). |
+| `Account_Genius/Card_Vault/Checkout_Adapters` | `$adapters` | How the checkout finds a gateway's card fields: `gateway_id => array( 'number' => '#my-number', 'holder' => …, 'expiry' => … or 'month' and 'year' => …, 'cvv' => …, 'expiry_format' => 'MM/YY' \| 'MM / YY' \| 'MM/YYYY' )`, CSS selectors inside the gateway's fields box. Missing keys fall back to the generic detection (`autocomplete="cc-*"`, common names). |
 | `Account_Genius/Notifications/Customer_Note` | `$notification`, `$order` | Notification of a note the store sent; `$order` may be another order type (a subscription). |
 | `Account_Genius/Search/Results` | `$results`, `$term`, `$user_id` | Groups of the panel search (add yours). |
 | `Account_Genius/Subscriptions/Detail` | `$detail`, `$subscription` | Detail of GET /customer/subscriptions/{id}. |
@@ -232,6 +252,10 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Appearance/Saved` | `$appearance` | Appearance saved. |
 | `Account_Genius/Address/Saved` | `$user_id`, `$type`, `$values`, `$context`, `$options` | An address was saved from the panel (act on the form's context and checked options). |
 | `Account_Genius/Payment_Methods/Deleted` | `$token`, `$user_id` | A saved payment method was deleted from the panel; WooCommerce notices added here reach the response. |
+| `Account_Genius/Card_Vault/Created` | `$user_id` | A customer created a card vault. |
+| `Account_Genius/Card_Vault/Card_Added` | `$card`, `$user_id` | A card was saved in a vault (metadata only: brand, last digits, expiry, nickname). |
+| `Account_Genius/Card_Vault/Unlock_Failed` | `$user_id`, `$failures` | A wrong vault password was typed (`$failures` in the last 24 hours). |
+| `Account_Genius/Card_Vault/Reset` | `$user_id` | A customer reset their card vault (every card deleted). |
 | `Account_Genius/Subscriptions/Auto_Renew_Changed` | `$subscription`, `$enabled`, `$user_id` | Automatic renewal of a subscription was turned on or off from the panel. |
 | `Account_Genius/Frontend/Enqueue_Scripts` | `$handle` | Customer panel enqueued: enqueue add-on scripts. |
 | `Account_Genius/Admin/Enqueue_Scripts` | `$handle` | Admin panel enqueued. |

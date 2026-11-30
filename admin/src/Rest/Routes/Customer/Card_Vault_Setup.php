@@ -53,7 +53,7 @@ class Card_Vault_Setup extends Abstract_Route {
 	 */
 	public function args(): array {
 		return array(
-			'auth_hash' => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
+			'auth_hash'  => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
 			'salt'       => array( 'type' => 'string', 'required' => true, 'maxLength' => 128 ),
 			'iterations' => array( 'type' => 'integer', 'required' => true ),
 		);

@@ -53,8 +53,8 @@ class Card_Vault_Password extends Abstract_Route {
 	 */
 	public function args(): array {
 		return array(
-			'session' => array( 'type' => 'string', 'required' => true, 'maxLength' => 200 ),
-			'auth_hash' => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
+			'session'       => array( 'type' => 'string', 'required' => true, 'maxLength' => 200 ),
+			'auth_hash'     => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
 			'new_auth_hash' => array( 'type' => 'string', 'required' => true, 'maxLength' => 64 ),
 			'salt'          => array( 'type' => 'string', 'required' => true, 'maxLength' => 128 ),
 			'iterations'    => array( 'type' => 'integer', 'required' => true ),
