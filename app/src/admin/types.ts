@@ -11,7 +11,7 @@ export interface FieldDefinition {
   required: boolean;
   pattern: string;
   placeholder: string;
-  options: { value: string; label: string }[];
+  options: { value: string; label: string; badge?: string }[];
   fields: FieldDefinition[];
   section: string;
   depends_on: Record<string, unknown>;

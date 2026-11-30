@@ -418,9 +418,10 @@ would deactivate the plugin on every 2.x site that updates.
 
 - The panel always replaces My Account; the filter `Account_Genius/Frontend/Panel_Enabled` (false) brings the
   WooCommerce templates back.
-- `general.render_mode`: `classic` (default, the panel replaces the `woocommerce_my_account`
-  shortcode output inside the theme) or `canvas` (own document through `template_include`, with
-  `wp_head()` / `wp_footer()` but no theme header or footer). Filter: `Account_Genius/Frontend/Render_Mode`.
+- `general.render_mode`: `canvas` (default, listed first with a "Recommended" badge: own document through
+  `template_include`, with `wp_head()` / `wp_footer()` but no theme header or footer) or `classic` (the
+  panel replaces the `woocommerce_my_account` shortcode output inside the theme). Settings fields can tag
+  options with `option_badges` (value => text), sent to the admin as `options[].badge`. Filter: `Account_Genius/Frontend/Render_Mode`.
 - **Shells** (`customer/layouts`, picked in `App.vue`): Canvas uses `CanvasAppLayout` (layout option
   `canvas_shell: app`, the default: `shell/AppSidebar` expanded, as a rail that widens on hover, or in a
   drawer below 1024px; sticky `shell/AppTopbar` with the store link, the light/dark switch
