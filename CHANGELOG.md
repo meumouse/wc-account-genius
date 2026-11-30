@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Changelog ==` section of
 `readme.txt` mirrors each entry and is published with the release on MDS.
 
-## [3.0.0] - Unreleased
+## [3.0.0] - 2026-11-30
 
 ### Changed
 
