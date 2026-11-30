@@ -274,12 +274,9 @@ app/src/shared/ui/
 ## 9. Pendências
 
 1. Texto final do aceite do lojista sobre PCI DSS (revisão jurídica recomendada).
-2. Contraste da cor primária padrão (`#008aff` com texto branco dá 3,45:1, abaixo de 4,5:1): derruba
-   `accessibility.e2e.ts` em todas as telas do painel. É do token global, não do cofre; o teste do
-   cofre deixa essa regra para o teste de acessibilidade.
-3. E2E do checkout em blocos: o gateway de teste não tem integração com blocos, então o preenchimento
+2. E2E do checkout em blocos: o gateway de teste não tem integração com blocos, então o preenchimento
    no bloco é coberto só pelos testes unitários de `fill.ts`.
-4. CV7 (headless) quando for a hora.
+3. CV7 (headless) quando for a hora.
 
 ---
 
