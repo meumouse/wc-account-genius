@@ -90,16 +90,36 @@ class Avatar_Module extends Abstract_Module {
 	public function settings(): array {
 		return array(
 			array(
-				'key'        => 'max_file_size',
-				'type'       => 'number',
-				'label'      => __( 'Maximum file size (KB)', 'wc-account-genius' ),
-				'visibility' => 'public',
-				'default'    => 2048,
-				'min'        => 100,
-				'max'        => 10240,
-				'integer'    => true,
+				'key'           => 'output_format',
+				'type'          => 'select',
+				'label'         => __( 'Image format', 'wc-account-genius' ),
+				'description'   => $this->format_description(),
+				'default'       => 'avif',
+				'options'       => array(
+					'avif' => __( 'AVIF (smallest files)', 'wc-account-genius' ),
+					'webp' => __( 'WebP', 'wc-account-genius' ),
+				),
+				'option_badges' => array(
+					'avif' => __( 'Recommended', 'wc-account-genius' ),
+				),
 			),
 		);
+	}
+
+	/**
+	 * Description of the format field, with a warning when the server can't write AVIF.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	private function format_description(): string {
+		static $avif = null;
+
+		$avif ??= wp_image_editor_supports( array( 'mime_type' => 'image/avif' ) );
+		$text   = __( 'Pictures are reduced to 512 × 512 px and converted to this format, so any file size is accepted.', 'wc-account-genius' );
+
+		return $avif ? $text : $text . ' ' . __( 'This server can\'t create AVIF images, so WebP is used.', 'wc-account-genius' );
 	}
 
 	/**

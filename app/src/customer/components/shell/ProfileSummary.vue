@@ -43,7 +43,6 @@ const action = 'ag:absolute ag:flex ag:size-8 ag:items-center ag:justify-center 
       <AgFileUpload
         variant="bare"
         :accept="avatar.accept"
-        :max-bytes="avatar.maxBytes.value"
         :disabled="avatar.busy.value"
         :label="__('Change picture')"
         :class="[action, 'ag:-right-1 ag:bottom-0 ag:bg-primary ag:text-primary-contrast']"

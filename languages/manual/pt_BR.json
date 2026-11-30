@@ -587,7 +587,6 @@
 	"Make default": "Tornar padrão",
 	"Manage license": "Gerenciar licença",
 	"Mark all as read": "Marcar todas como lidas",
-	"Maximum file size (KB)": "Tamanho máximo do arquivo (KB)",
 	"Maximum width": "Largura máxima",
 	"Medium": "Médio",
 	"Menu": "Menu",
@@ -1021,7 +1020,6 @@
 	"The license keeps Account Genius updated and lets you install other versions. Every feature works with or without it.": "A licença mantém o Account Genius atualizado e permite instalar outras versões. Todos os recursos funcionam com ou sem ela.",
 	"The license key was refused.": "A chave de licença foi recusada.",
 	"The My Account page could not be shown here. A security plugin, a redirect or a page cache may block it.": "Não foi possível exibir a página Minha conta aqui. Um plugin de segurança, um redirecionamento ou um cache de página pode estar bloqueando-a.",
-	"The picture must be smaller than %d KB.": "A imagem deve ter menos de %d KB.",
 	"The plugin files are replaced by this version. Settings are kept.": "Os arquivos do plugin são substituídos por esta versão. As configurações são mantidas.",
 	"The preview did not load": "A pré-visualização não carregou",
 	"The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working.": "As chaves de produto do serviço de distribuição não estão presentes nesta build. As atualizações estão pausadas; todos os recursos continuam funcionando.",
@@ -1100,7 +1098,7 @@
 	"Updates": "Atualizações",
 	"Updates about your orders go to this number, and you can sign in with a code sent to it.": "As atualizações dos seus pedidos vão para este número, e você pode entrar com um código enviado a ele.",
 	"Updates and version downloads for Account Genius, delivered by MeuMouse.": "Atualizações e downloads de versões do Account Genius, entregues pela MeuMouse.",
-	"Upload a JPG, PNG, GIF or WebP image.": "Envie uma imagem JPG, PNG, GIF ou WebP.",
+	"Upload a JPG, PNG, GIF, WebP or AVIF image.": "Envie uma imagem JPG, PNG, GIF, WebP ou AVIF.",
 	"Upload an icon file or paste SVG code.": "Envie um arquivo de ícone ou cole um código SVG.",
 	"Upload file": "Enviar arquivo",
 	"Upload your own icons on the Icons screen.": "Envie seus próprios ícones na tela Ícones.",
@@ -1438,5 +1436,12 @@
 	"A new version of Account Genius is available, but installing it needs an active license.": "Uma nova versão do Account Genius está disponível, mas instalá-la exige uma licença ativa.",
 	"Account Genius is already on the latest version.": "O Account Genius já está na versão mais recente.",
 	"No update was found: Account Genius updates need an active license.": "Nenhuma atualização foi encontrada: as atualizações do Account Genius exigem uma licença ativa.",
-	"Could not check for updates right now. Please try again in a moment.": "Não foi possível verificar as atualizações agora. Tente novamente em instantes."
+	"Could not check for updates right now. Please try again in a moment.": "Não foi possível verificar as atualizações agora. Tente novamente em instantes.",
+	"The picture is too large to be processed. Use a smaller image.": "A imagem é grande demais para ser processada. Use uma imagem menor.",
+	"The picture could not be processed. Try another image.": "Não foi possível processar a imagem. Tente outra imagem.",
+	"Image format": "Formato da imagem",
+	"AVIF (smallest files)": "AVIF (arquivos menores)",
+	"WebP": "WebP",
+	"Pictures are reduced to 512 × 512 px and converted to this format, so any file size is accepted.": "As fotos são reduzidas para 512 × 512 px e convertidas para este formato, por isso qualquer tamanho de arquivo é aceito.",
+	"This server can't create AVIF images, so WebP is used.": "Este servidor não consegue criar imagens AVIF, então o WebP é usado."
 }

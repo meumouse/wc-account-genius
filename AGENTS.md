@@ -253,7 +253,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
 - **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
-  completeness ring), personal information (with the account phone) and password in `AgModal`
+  completeness ring; pictures of any size: the browser shrinks them to 1024 px with `shared/image.ts`
+  and `Avatar_Service` stores a 512 px square in the `output_format` setting, AVIF by default, WebP
+  when chosen or when the server can't write AVIF; filter `Account_Genius/Avatar/Image_Options`), personal information (with the account phone) and password in `AgModal`
   dialogs, addresses, signed-in devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get

@@ -11,8 +11,9 @@ use WP_User;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Reads and resolves customer profile pictures. The attachment id lives in the `profile_pic` user
- * meta, the same key version 2 used, so existing pictures keep working.
+ * Stores, reads and resolves customer profile pictures. Uploads are shrunk to a 512 px square and
+ * saved as AVIF (or WebP), whatever their original size. The attachment id lives in the
+ * `profile_pic` user meta, the same key version 2 used, so existing pictures keep working.
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -28,6 +29,23 @@ class Avatar_Service {
 	 * @var string
 	 */
 	public const META_KEY = 'profile_pic';
+
+	/**
+	 * Largest side of the stored picture, in pixels (the panel shows it at 192 px at most, so this
+	 * covers screens of 2x and more).
+	 *
+	 * @since 3.0.0
+	 * @var int
+	 */
+	public const SIZE = 512;
+
+	/**
+	 * Largest upload the server decodes, in pixels (about 160 MB of memory once decoded).
+	 *
+	 * @since 3.0.0
+	 * @var int
+	 */
+	public const MAX_PIXELS = 40000000;
 
 	/**
 	 * Constructor.
@@ -74,21 +92,34 @@ class Avatar_Service {
 	}
 
 	/**
-	 * Maximum upload size in bytes.
+	 * Format the picture is saved in: the `output_format` setting when the server can write it, the
+	 * other modern format otherwise, and an empty string (keep the uploaded format) when it can write
+	 * neither.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
-	 * @return int
+	 * @return string MIME type, or '' to keep the uploaded one.
 	 */
-	public function max_bytes(): int {
-		return (int) $this->settings->get( Avatar_Module::ID, 'max_file_size', 2048 ) * 1024;
+	public function output_mime(): string {
+		$order = 'webp' === $this->settings->get( Avatar_Module::ID, 'output_format', 'avif' )
+			? array( 'image/webp', 'image/avif' )
+			: array( 'image/avif', 'image/webp' );
+
+		foreach ( $order as $mime ) {
+			if ( wp_image_editor_supports( array( 'mime_type' => $mime ) ) ) {
+				return $mime;
+			}
+		}
+
+		return '';
 	}
 
 	/**
 	 * Store an uploaded picture for the user and replace the previous one. Customers have no
 	 * `upload_files` capability, so the file goes through wp_handle_upload() with an image-only
-	 * MIME list and a size limit instead of the media REST routes. A file the server downloaded itself
-	 * (the picture of a Google account) goes through wp_handle_sideload() with the same checks.
+	 * MIME list instead of the media REST routes. A file the server downloaded itself (the picture of
+	 * a Google account) goes through wp_handle_sideload() with the same checks. The stored file is
+	 * then processed (see process()): there is no size limit beyond the server's own upload limit.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -103,21 +134,25 @@ class Avatar_Service {
 			'png'          => 'image/png',
 			'gif'          => 'image/gif',
 			'webp'         => 'image/webp',
+			'avif'         => 'image/avif',
 		);
 
 		if ( UPLOAD_ERR_OK !== (int) ( $file['error'] ?? UPLOAD_ERR_NO_FILE ) ) {
 			return new WP_Error( 'account_genius_invalid_file', __( 'The file could not be uploaded.', 'wc-account-genius' ), array( 'status' => 422 ) );
 		}
 
-		if ( (int) ( $file['size'] ?? 0 ) > $this->max_bytes() ) {
-			/* translators: %d: size limit in KB */
-			return new WP_Error( 'account_genius_invalid_file', sprintf( __( 'The picture must be smaller than %d KB.', 'wc-account-genius' ), (int) ( $this->max_bytes() / 1024 ) ), array( 'status' => 422 ) );
-		}
-
-		$check = wp_check_filetype_and_ext( (string) ( $file['tmp_name'] ?? '' ), (string) ( $file['name'] ?? '' ), $mimes );
+		$tmp_name = (string) ( $file['tmp_name'] ?? '' );
+		$check    = wp_check_filetype_and_ext( $tmp_name, (string) ( $file['name'] ?? '' ), $mimes );
 
 		if ( empty( $check['type'] ) || ! in_array( $check['type'], $mimes, true ) ) {
-			return new WP_Error( 'account_genius_invalid_file', __( 'Upload a JPG, PNG, GIF or WebP image.', 'wc-account-genius' ), array( 'status' => 422 ) );
+			return new WP_Error( 'account_genius_invalid_file', __( 'Upload a JPG, PNG, GIF, WebP or AVIF image.', 'wc-account-genius' ), array( 'status' => 422 ) );
+		}
+
+		// Decoding needs about 4 bytes a pixel: refuse what would exhaust the memory before opening it.
+		$dimensions = wp_getimagesize( $tmp_name );
+
+		if ( ! is_array( $dimensions ) || (int) $dimensions[0] * (int) $dimensions[1] > self::MAX_PIXELS ) {
+			return new WP_Error( 'account_genius_invalid_file', __( 'The picture is too large to be processed. Use a smaller image.', 'wc-account-genius' ), array( 'status' => 422 ) );
 		}
 
 		require_once ABSPATH . 'wp-admin/includes/file.php';
@@ -131,23 +166,142 @@ class Avatar_Service {
 			return new WP_Error( 'account_genius_invalid_file', (string) $upload['error'], array( 'status' => 422 ) );
 		}
 
+		$image = $this->process( $user_id, (string) $upload['file'], (string) $upload['type'] );
+
+		if ( is_wp_error( $image ) ) {
+			return $image;
+		}
+
 		$attachment_id = wp_insert_attachment( array(
-			'post_mime_type' => (string) $upload['type'],
-			'post_title'     => sanitize_file_name( pathinfo( (string) $upload['file'], PATHINFO_FILENAME ) ),
+			'post_mime_type' => $image['type'],
+			'post_title'     => sanitize_file_name( pathinfo( $image['file'], PATHINFO_FILENAME ) ),
 			'post_status'    => 'inherit',
 			'post_author'    => $user_id,
-		), (string) $upload['file'], 0, true );
+		), $image['file'], 0, true );
 
 		if ( is_wp_error( $attachment_id ) ) {
+			wp_delete_file( $image['file'] );
+
 			return new WP_Error( 'account_genius_invalid_file', $attachment_id->get_error_message(), array( 'status' => 422 ) );
 		}
 
-		wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, (string) $upload['file'] ) );
+		// Only the avatar sizes, not every size the theme and WooCommerce register.
+		$sizes = static function() use ( $image ): array {
+			$list = array();
+
+			foreach ( $image['sizes'] as $side ) {
+				$list[ 'account-genius-avatar-' . $side ] = array( 'width' => $side, 'height' => $side, 'crop' => true );
+			}
+
+			return $list;
+		};
+
+		add_filter( 'intermediate_image_sizes_advanced', $sizes, PHP_INT_MAX );
+		wp_update_attachment_metadata( $attachment_id, wp_generate_attachment_metadata( $attachment_id, $image['file'] ) );
+		remove_filter( 'intermediate_image_sizes_advanced', $sizes, PHP_INT_MAX );
 
 		$this->delete( $user_id );
 		update_user_meta( $user_id, self::META_KEY, $attachment_id );
 
 		return array( 'url' => $this->url( $user_id, 192 ) );
+	}
+
+	/**
+	 * Turn a stored upload into the profile picture file: rotated as the camera recorded it, cropped
+	 * to a centered square no larger than `size`, saved in the output format (AVIF by default) at
+	 * `quality`, without its metadata (re-encoding drops EXIF, GPS position included). The uploaded
+	 * file is removed.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param int    $user_id User id.
+	 * @param string $path Stored upload.
+	 * @param string $mime Its MIME type.
+	 * @return array|WP_Error `{ file, type, sizes }`, or 422 when the image can't be read.
+	 */
+	private function process( int $user_id, string $path, string $mime ): array|WP_Error {
+		$output = $this->output_mime();
+
+		/**
+		 * Filters how profile pictures are processed.
+		 *
+		 * @since 3.0.0
+		 * @param array $options {
+		 *     @type int    $size    Largest side of the stored square, in pixels.
+		 *     @type string $mime    Output MIME type (image/avif or image/webp; '' keeps the uploaded format).
+		 *     @type int    $quality Compression quality, 1 to 100.
+		 *     @type int[]  $sizes   Smaller squares generated next to it, in pixels.
+		 * }
+		 * @param int   $user_id User id.
+		 */
+		$options = (array) apply_filters( 'Account_Genius/Avatar/Image_Options', array(
+			'size'    => self::SIZE,
+			'mime'    => $output,
+			'quality' => 'image/webp' === $output ? 80 : 64,
+			'sizes'   => array( 96, 192 ),
+		), $user_id );
+
+		$size    = max( 32, (int) ( $options['size'] ?? self::SIZE ) );
+		$output  = (string) ( $options['mime'] ?? '' );
+		$quality = min( 100, max( 1, (int) ( $options['quality'] ?? 64 ) ) );
+		$target  = '' !== $output ? $output : $mime;
+		$fail    = function() use ( $path ): WP_Error {
+			wp_delete_file( $path );
+
+			return new WP_Error( 'account_genius_invalid_file', __( 'The picture could not be processed. Try another image.', 'wc-account-genius' ), array( 'status' => 422 ) );
+		};
+
+		$editor = wp_get_image_editor( $path, array( 'mime_type' => $mime, 'output_mime_type' => $target ) );
+
+		if ( is_wp_error( $editor ) ) {
+			return $fail();
+		}
+
+		$editor->maybe_exif_rotate();
+
+		$current = $editor->get_size();
+		$width   = (int) ( $current['width'] ?? 0 );
+		$height  = (int) ( $current['height'] ?? 0 );
+		$side    = min( $width, $height );
+
+		if ( $side <= 0 ) {
+			return $fail();
+		}
+
+		// resize() refuses to enlarge, so a small picture is only cropped to a square.
+		$result = $side > $size
+			? $editor->resize( $size, $size, true )
+			: ( $width !== $height ? $editor->crop( (int) floor( ( $width - $side ) / 2 ), (int) floor( ( $height - $side ) / 2 ), $side, $side ) : true );
+
+		if ( is_wp_error( $result ) ) {
+			return $fail();
+		}
+
+		// Changing the format resets the quality to the default of the new one; the filter wins over it.
+		$set_quality = static fn( $value, $type ) => $type === $target ? $quality : $value;
+
+		add_filter( 'wp_editor_set_quality', $set_quality, PHP_INT_MAX, 2 );
+		$editor->set_quality( $quality );
+
+		$extension = (string) ( wp_get_default_extension_for_mime_type( $target ) ?: pathinfo( $path, PATHINFO_EXTENSION ) );
+		$directory = dirname( $path );
+		$saved     = $editor->save( $directory . '/' . wp_unique_filename( $directory, pathinfo( $path, PATHINFO_FILENAME ) . '.' . $extension ), $target );
+
+		remove_filter( 'wp_editor_set_quality', $set_quality, PHP_INT_MAX );
+
+		if ( is_wp_error( $saved ) || empty( $saved['path'] ) ) {
+			return $fail();
+		}
+
+		if ( $saved['path'] !== $path ) {
+			wp_delete_file( $path );
+		}
+
+		return array(
+			'file'  => (string) $saved['path'],
+			'type'  => (string) ( $saved['mime-type'] ?? $target ),
+			'sizes' => array_values( array_filter( array_map( 'intval', (array) ( $options['sizes'] ?? array() ) ), fn( int $value ) => $value > 0 && $value < $size ) ),
+		);
 	}
 
 	/**

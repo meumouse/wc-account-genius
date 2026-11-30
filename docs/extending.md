@@ -328,6 +328,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Appearance/Presets` | `$presets` | Ready-made looks. |
 | `Account_Genius/Preview/Data` | `$data` | Sample answers of the appearance preview, keyed by route path. |
 | `Account_Genius/Security/Client_IP` | `$ip` | Client IP for rate limits (behind proxies). |
+| `Account_Genius/Avatar/Image_Options` | `$options`, `$user_id` | How an uploaded profile picture is processed: `size` (side of the stored square, default 512), `mime` (`image/avif`, `image/webp`; `''` keeps the uploaded format), `quality` (1–100: 64 for AVIF, 80 for WebP) and `sizes` (smaller squares generated with it, default `96`, `192`). |
 | `Account_Genius/Account/Details` | `$details`, `$user_id` | Account details GET /customer/account answers (add yours). |
 | `Account_Genius/Account/Save_Errors` | `$errors`, `$input`, `$user_id` | Refuse account details: field => message. `$input['phone']` is the number normalized (`+` and digits), absent when not sent. |
 | `Account_Genius/Auth/Register_Args` | `$args` | Extra fields POST /auth/register accepts (REST argument schema). |
