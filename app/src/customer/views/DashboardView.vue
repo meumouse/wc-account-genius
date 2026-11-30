@@ -152,14 +152,7 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
         <template v-if="loading || !data"><AgSkeleton v-for="n in 4" :key="n" height="8.5rem" rounded="card" /></template>
         <template v-else>
           <AgMetricCard :label="__('Orders')" :value="data.stats.orders" icon="cart" :trend="data.stats.trends.orders.change" :trend-label="trendLabel" :to="pathOf('orders')" />
-          <AgMetricCard
-            :label="__('Total spent')"
-            :value="data.stats.total_spent.formatted"
-            icon="wallet"
-            :trend="data.stats.trends.spent.change"
-            :trend-label="trendLabel"
-            :sparkline="data.spending.map((month) => month.total)"
-          />
+          <AgMetricCard :label="__('Total spent')" :value="data.stats.total_spent.formatted" icon="wallet" :trend="data.stats.trends.spent.change" :trend-label="trendLabel" />
           <AgMetricCard
             v-if="data.stats.subscriptions !== undefined"
             :label="__('Active subscriptions')"
