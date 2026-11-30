@@ -151,6 +151,7 @@ classes registered while the module is on; `boot()` runs only when it is availab
 | `Account_Genius/Settings/Saved` | `$module`, `$new`, `$old`, `$changed` | Module settings changed. |
 | `Account_Genius/Settings/Reset` | `$module` | Settings reset. |
 | `Account_Genius/Tabs/Saved` | `$tabs` | Navigation saved. |
+| `Account_Genius/Endpoints/Slug_Changed` | `$key`, `$slug` | The URL slug of a WooCommerce tab changed (saved in the WooCommerce settings). |
 | `Account_Genius/Appearance/Saved` | `$appearance` | Appearance saved. |
 | `Account_Genius/Address/Saved` | `$user_id`, `$type`, `$values`, `$context`, `$options` | An address was saved from the panel (act on the form's context and checked options). |
 | `Account_Genius/Payment_Methods/Deleted` | `$token`, `$user_id` | A saved payment method was deleted from the panel; WooCommerce notices added here reach the response. |

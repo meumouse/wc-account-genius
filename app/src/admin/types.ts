@@ -126,6 +126,8 @@ export interface Tab {
   /** Extra visibility rule. */
   condition: string;
   highlight: boolean;
+  /** URL slug of a WooCommerce tab, saved in the WooCommerce settings (absent for the dashboard and other tabs). */
+  slug?: string;
   legacy_icon?: string;
 }
 

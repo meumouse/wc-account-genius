@@ -190,7 +190,7 @@ final class Plugin {
 		$c->set( 'vite', fn() => new Vite_Manifest( ACCOUNT_GENIUS_DIR . 'app/dist/', ACCOUNT_GENIUS_URL . 'app/dist/' ) );
 		$c->set( 'icons.catalog', fn() => new Icon_Catalog( ACCOUNT_GENIUS_DIR . 'app/dist/icons/boxicons.json' ) );
 		$c->set( 'tabs', fn() => new Tab_Repository() );
-		$c->set( 'endpoints', fn() => new Endpoints() );
+		$c->set( 'endpoints', fn( Container $c ) => new Endpoints( $c->get( 'tabs' ) ) );
 		$c->set( 'navigation.counts', fn() => new Navigation_Counts() );
 		$c->set( 'customer.orders', fn() => new Orders_Service() );
 		$c->set( 'customer.downloads', fn() => new Downloads_Service() );

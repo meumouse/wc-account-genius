@@ -54,6 +54,48 @@ $account_genius_duplicate   = $account_genius_list;
 $account_genius_duplicate[] = array( 'id' => 'courses', 'type' => 'content', 'label' => 'Again' );
 account_genius_check_same( 422, account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_duplicate ), $account_genius_admin )->get_status(), 'duplicate tab ids are refused' );
 
+// URL slugs of the WooCommerce tabs, saved in the WooCommerce settings.
+$account_genius_slug_backup = get_option( 'woocommerce_myaccount_orders_endpoint', false );
+$account_genius_slug_tabs   = array_column( $account_genius_tabs['tabs'], null, 'id' );
+
+account_genius_check_same( WC()->query->query_vars['orders'], $account_genius_slug_tabs['orders']['slug'] ?? null, 'WooCommerce tabs carry their current slug' );
+account_genius_check( ! isset( $account_genius_slug_tabs['dashboard']['slug'] ), 'the dashboard has no slug' );
+
+$account_genius_with_slug = function( string $slug, array $extra = array() ) use ( $account_genius_list ): array {
+	$tabs = array_map( fn( $tab ) => 'orders' === $tab['id'] ? array_merge( $tab, array( 'slug' => $slug ) ) : $tab, $account_genius_list );
+
+	return array_merge( $tabs, $extra );
+};
+
+delete_option( Tab_Endpoints::FLUSH_OPTION );
+
+$account_genius_renamed = account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_with_slug( 'Meus Pedidos' ) ), $account_genius_admin );
+$account_genius_renamed_tabs = array_column( $account_genius_renamed->get_data()['tabs'] ?? array(), null, 'id' );
+
+account_genius_check_same( 200, $account_genius_renamed->get_status(), 'a WooCommerce tab slug saves', $account_genius_renamed->get_data() );
+account_genius_check_same( 'meus-pedidos', get_option( 'woocommerce_myaccount_orders_endpoint' ), 'the slug is sanitized and saved in the WooCommerce settings' );
+account_genius_check_same( 'meus-pedidos', $account_genius_renamed_tabs['orders']['slug'] ?? null, 'the response carries the new slug' );
+account_genius_check( ! isset( get_option( 'account_genius_tabs' )[1]['slug'] ), 'slugs are not stored with the tabs' );
+account_genius_check( 1 === (int) get_option( Tab_Endpoints::FLUSH_OPTION ), 'a new slug schedules a rewrite flush' );
+
+$account_genius_taken = account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_with_slug( (string) WC()->query->query_vars['downloads'] ) ), $account_genius_admin );
+
+account_genius_check_same( 422, $account_genius_taken->get_status(), 'a slug another endpoint uses is refused' );
+account_genius_check( isset( $account_genius_taken->get_data()['data']['fields']['tabs.1'] ), 'the error points at the tab', $account_genius_taken->get_data() );
+account_genius_check_same( 'meus-pedidos', get_option( 'woocommerce_myaccount_orders_endpoint' ), 'nothing is saved when a slug is refused' );
+
+account_genius_check_same( 422, account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_with_slug( '' ) ), $account_genius_admin )->get_status(), 'an empty slug is refused' );
+account_genius_check_same( 422, account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_with_slug( 'pedidos', array( array( 'id' => 'pedidos', 'type' => 'content', 'label' => 'Pedidos' ) ) ) ), $account_genius_admin )->get_status(), 'a slug a content tab uses is refused' );
+account_genius_check_same( 200, account_genius_rest( 'PUT', '/admin/tabs', array( 'tabs' => $account_genius_with_slug( 'meus-pedidos' ) ), $account_genius_admin )->get_status(), 'an unchanged slug saves' );
+
+if ( false === $account_genius_slug_backup ) {
+	delete_option( 'woocommerce_myaccount_orders_endpoint' );
+} else {
+	update_option( 'woocommerce_myaccount_orders_endpoint', $account_genius_slug_backup );
+}
+
+WC()->query->query_vars['orders'] = get_option( 'woocommerce_myaccount_orders_endpoint', 'orders' );
+
 // WooCommerce integration of the tabs.
 $account_genius_endpoints = new Tab_Endpoints( account_genius()->container()->get( 'tabs' ) );
 $account_genius_menu      = $account_genius_endpoints->menu_items( array( 'dashboard' => 'Dashboard', 'orders' => 'Orders', 'third-party' => 'Third party' ) );

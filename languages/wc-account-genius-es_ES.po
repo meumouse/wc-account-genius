@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: wc-account-genius\n"
-"PO-Revision-Date: 2026-11-28 20:17+0000\n"
+"PO-Revision-Date: 2026-11-30 02:18+0000\n"
 "Language-Team: Spanish (Spain)\n"
 "Language: es_ES\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
@@ -127,11 +127,11 @@ msgstr "%s / año"
 msgid "%s ago"
 msgstr "hace %s"
 
-#: app/src/admin/pages/GeneralPage.vue:27
+#: app/src/admin/pages/FeaturesPage.vue:26
 msgid "%s disabled."
 msgstr "%s desactivado."
 
-#: app/src/admin/pages/GeneralPage.vue:27
+#: app/src/admin/pages/FeaturesPage.vue:26
 msgid "%s enabled."
 msgstr "%s activado."
 
@@ -169,7 +169,7 @@ msgstr "Un regalo para %s."
 msgid "A gift from %s."
 msgstr "Un regalo de %s."
 
-#: app/src/admin/components/TabEditor.vue:149
+#: app/src/admin/components/TabEditor.vue:192
 msgid ""
 "A group title starts a section of the menu: the tabs below it, up to the "
 "next group title, are listed under it."
@@ -193,11 +193,11 @@ msgstr ""
 "retrasos de entrega, novedades). Los clientes pueden descartarlo; cambiar "
 "el texto lo muestra de nuevo. Vacío: sin aviso."
 
-#: app/src/admin/components/TabEditor.vue:185
+#: app/src/admin/components/TabEditor.vue:237
 msgid "A number next to the label, such as the order count."
 msgstr "Un número junto a la etiqueta, como la cantidad de pedidos."
 
-#: admin/src/Modules/General/General_Module.php:164
+#: admin/src/Modules/General/General_Module.php:155
 msgid "A search box (Ctrl K) that finds pages, orders and downloads."
 msgstr "Un buscador (Ctrl K) que encuentra páginas, pedidos y descargas."
 
@@ -354,7 +354,7 @@ msgstr "Añade como máximo %d elementos."
 msgid "Add block"
 msgstr "Añadir bloque"
 
-#: app/src/admin/components/TabEditor.vue:142 app/src/admin/components/TabEditor.vue:240 app/src/admin/pages/NavigationPage.vue:136
+#: app/src/admin/components/TabEditor.vue:185 app/src/admin/components/TabEditor.vue:292 app/src/admin/pages/NavigationPage.vue:153
 msgid "Add group title"
 msgstr "Añadir título de grupo"
 
@@ -374,7 +374,7 @@ msgstr "Añadir número"
 msgid "Add payment method"
 msgstr "Añadir método de pago"
 
-#: app/src/admin/components/TabEditor.vue:142 app/src/admin/components/TabEditor.vue:240 app/src/admin/pages/NavigationPage.vue:137
+#: app/src/admin/components/TabEditor.vue:185 app/src/admin/components/TabEditor.vue:292 app/src/admin/pages/NavigationPage.vue:154
 msgid "Add tab"
 msgstr "Añadir pestaña"
 
@@ -398,11 +398,11 @@ msgstr "Añade tu dirección de facturación"
 msgid "Add your WhatsApp number to receive updates about your orders."
 msgstr "Añade tu WhatsApp para recibir novedades de tus pedidos."
 
-#: app/src/admin/components/TabEditor.vue:160
+#: app/src/admin/components/TabEditor.vue:203
 msgid "Added by another plugin"
 msgstr "Añadida por otro plugin"
 
-#: app/src/admin/components/TabEditor.vue:207
+#: app/src/admin/components/TabEditor.vue:259
 msgid "Address"
 msgstr "Dirección"
 
@@ -483,15 +483,19 @@ msgstr "Enlace del aviso"
 msgid "Another account already uses this number."
 msgstr "Otra cuenta ya usa este número."
 
-#: admin/src/Account/Tab_Repository.php:229 app/src/admin/components/TabEditor.vue:123
+#: admin/src/Account/Tab_Repository.php:229 app/src/admin/components/TabEditor.vue:156
 msgid "Another tab already uses this id."
 msgstr "Otra pestaña ya usa este id."
+
+#: app/src/admin/components/TabEditor.vue:165
+msgid "Another tab already uses this URL slug."
+msgstr "Otra pestaña ya usa este slug de la URL."
 
 #: app/src/admin/components/SectionsEditor.vue:119
 msgid "Answer"
 msgstr "Respuesta"
 
-#: app/src/admin/components/TabEditor.vue:159
+#: app/src/admin/components/TabEditor.vue:202
 msgid "Any address"
 msgstr "Cualquier dirección"
 
@@ -507,7 +511,7 @@ msgstr "Piso 4B"
 msgid "App build"
 msgstr "Compilación de la app"
 
-#: app/src/admin/pages/ToolsPage.vue:158 app/src/admin/router/index.ts:22
+#: app/src/admin/pages/ToolsPage.vue:158 app/src/admin/router/index.ts:23
 msgid "Appearance"
 msgstr "Apariencia"
 
@@ -523,7 +527,7 @@ msgstr "Apariencia guardada."
 msgid "Appearance settings"
 msgstr "Ajustes de apariencia"
 
-#: app/src/admin/components/TabEditor.vue:240
+#: app/src/admin/components/TabEditor.vue:292
 msgid "Apply"
 msgstr "Aplicar"
 
@@ -643,7 +647,7 @@ msgstr "Fondo del diseño simple"
 msgid "Badge corners"
 msgstr "Esquinas de las insignias"
 
-#: app/src/admin/components/TabEditor.vue:188
+#: app/src/admin/components/TabEditor.vue:240
 msgid "Badge text"
 msgstr "Texto de la insignia"
 
@@ -709,7 +713,7 @@ msgstr "tema de bloques"
 msgid "Block type"
 msgstr "Tipo de bloque"
 
-#: app/src/admin/components/TabEditor.vue:198 app/src/admin/pages/NavigationPage.vue:39
+#: app/src/admin/components/TabEditor.vue:250 app/src/admin/pages/NavigationPage.vue:39
 msgid "Blocks"
 msgstr "Bloques"
 
@@ -829,7 +833,7 @@ msgstr ""
 msgid "Call to action"
 msgstr "Llamada a la acción"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:239 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:383 app/src/customer/views/AccountView.vue:402 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:291 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/views/AccountView.vue:383 app/src/customer/views/AccountView.vue:402 app/src/customer/views/AddressFormView.vue:152 app/src/customer/views/LogoutView.vue:33 app/src/shared/ui/AgConfirmDialog.vue:21
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -853,7 +857,7 @@ msgstr "Fondo de cancelado / fallido"
 msgid "Cancelled / failed text"
 msgstr "Texto de cancelado / fallido"
 
-#: admin/src/Modules/General/General_Module.php:136
+#: admin/src/Modules/General/General_Module.php:128
 msgid "Canvas (without theme header and footer)"
 msgstr "Canvas (sin la cabecera ni el pie del tema)"
 
@@ -901,7 +905,7 @@ msgstr "Título de la tarjeta"
 msgid "Cards"
 msgstr "Tarjetas"
 
-#: app/src/admin/components/TabEditor.vue:158
+#: app/src/admin/components/TabEditor.vue:201
 msgid "Cards, FAQ, links, call to action"
 msgstr "Tarjetas, preguntas, enlaces, llamada a la acción"
 
@@ -1005,7 +1009,7 @@ msgstr "Elige una pestaña del menú como superior."
 msgid "Choose a valid icon."
 msgstr "Elige un icono válido."
 
-#: app/src/admin/components/TabEditor.vue:214
+#: app/src/admin/components/TabEditor.vue:266
 msgid "Choose an endpoint"
 msgstr "Elige un endpoint"
 
@@ -1033,7 +1037,7 @@ msgstr "Elegir icono"
 msgid "Choose one of the available options."
 msgstr "Elige una de las opciones disponibles."
 
-#: admin/src/Account/Tab_Repository.php:361 app/src/admin/components/TabEditor.vue:131
+#: admin/src/Account/Tab_Repository.php:361 app/src/admin/components/TabEditor.vue:174
 msgid "Choose the endpoint the tab opens."
 msgstr "Elige el endpoint que abre la pestaña."
 
@@ -1053,11 +1057,11 @@ msgstr "Fondo de la opción elegida"
 msgid "Chosen text"
 msgstr "Texto de la opción elegida"
 
-#: admin/src/Modules/General/General_Module.php:135
+#: admin/src/Modules/General/General_Module.php:127
 msgid "Classic (inside the theme)"
 msgstr "Classic (dentro del tema)"
 
-#: admin/src/Modules/General/General_Module.php:131
+#: admin/src/Modules/General/General_Module.php:123
 msgid ""
 "Classic keeps your theme header and footer. Canvas shows the panel on its "
 "own screen."
@@ -1089,7 +1093,7 @@ msgstr "ID de cliente"
 msgid "Client secret"
 msgstr "Secreto de cliente"
 
-#: app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/shell/AppSidebar.vue:72 app/src/shared/ui/AgDrawer.vue:59 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
+#: app/src/admin/components/FeatureCard.vue:92 app/src/admin/ui/ToastStack.vue:64 app/src/customer/components/MobileNav.vue:92 app/src/customer/components/shell/AppSidebar.vue:72 app/src/shared/ui/AgDrawer.vue:59 app/src/shared/ui/AgModal.vue:56 app/src/shared/ui/AgToastStack.vue:89 app/src/shared/ui/AgToastStack.vue:100
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1189,9 +1193,13 @@ msgstr "Catálogo de componentes"
 msgid "Components"
 msgstr "Componentes"
 
-#: app/src/admin/pages/NavigationPage.vue:170
+#: app/src/admin/pages/NavigationPage.vue:187
 msgid "Conditional"
 msgstr "Condicional"
+
+#: app/src/admin/components/FeatureCard.vue:83
+msgid "Configure"
+msgstr "Configurar"
 
 #: app/src/admin/App.vue:32
 msgid ""
@@ -1254,7 +1262,7 @@ msgstr "Confirma tu WhatsApp con el código que te enviamos."
 msgid "Confirmed"
 msgstr "Confirmado"
 
-#: app/src/admin/components/SectionsEditor.vue:95 app/src/admin/components/TabEditor.vue:202 app/src/admin/pages/DashboardPage.vue:96 app/src/admin/pages/NavigationPage.vue:36
+#: app/src/admin/components/SectionsEditor.vue:95 app/src/admin/components/TabEditor.vue:254 app/src/admin/pages/DashboardPage.vue:96 app/src/admin/pages/NavigationPage.vue:36
 msgid "Content"
 msgstr "Contenido"
 
@@ -1320,7 +1328,7 @@ msgstr ""
 msgid "Could not save."
 msgstr "No se pudo guardar."
 
-#: app/src/admin/components/TabEditor.vue:185 app/src/admin/pages/NavigationPage.vue:169
+#: app/src/admin/components/TabEditor.vue:237 app/src/admin/pages/NavigationPage.vue:186
 msgid "Counter"
 msgstr "Contador"
 
@@ -1364,7 +1372,7 @@ msgstr ""
 "servicios → Credenciales), añádele el URI de redireccionamiento de abajo y "
 "pega aquí su ID y su secreto de cliente."
 
-#: admin/src/Modules/General/General_Module.php:191
+#: admin/src/Modules/General/General_Module.php:182
 msgid ""
 "Creates an erasure request in Tools → Erase Personal Data. Nothing is "
 "deleted until you complete it."
@@ -1372,7 +1380,7 @@ msgstr ""
 "Crea una solicitud en Herramientas → Borrar datos personales. No se borra "
 "nada hasta que la completes."
 
-#: admin/src/Modules/General/General_Module.php:182
+#: admin/src/Modules/General/General_Module.php:173
 msgid ""
 "Creates an export request in Tools → Export Personal Data after the "
 "customer confirms by e-mail."
@@ -1384,7 +1392,7 @@ msgstr ""
 msgid "Credit card"
 msgstr "Tarjeta de crédito"
 
-#: app/src/admin/components/TabEditor.vue:230
+#: app/src/admin/components/TabEditor.vue:282
 msgid "CSS class"
 msgstr "Clase CSS"
 
@@ -1412,7 +1420,7 @@ msgstr "Valor personalizado"
 msgid "Customer area"
 msgstr "Área de cliente"
 
-#: admin/src/Tools/Tools_Service.php:182 app/src/admin/pages/GeneralPage.vue:42
+#: admin/src/Tools/Tools_Service.php:182 app/src/admin/pages/GeneralPage.vue:20
 msgid "Customer panel"
 msgstr "Panel del cliente"
 
@@ -1432,7 +1440,7 @@ msgstr "El cliente desactivó la renovación automática desde Mi cuenta."
 msgid "Customer turned on automatic renewals via their My Account page."
 msgstr "El cliente activó la renovación automática desde Mi cuenta."
 
-#: admin/src/Modules/General/General_Module.php:173
+#: admin/src/Modules/General/General_Module.php:164
 msgid ""
 "Customers see where their account is signed in and can sign out of the "
 "other devices."
@@ -1512,7 +1520,7 @@ msgstr ""
 msgid "Dark theme (switch to automatic)"
 msgstr "Tema oscuro (cambiar a automático)"
 
-#: admin/src/Account/Tab_Repository.php:77 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:50 app/src/admin/pages/ComponentCatalogPage.vue:94 app/src/admin/router/index.ts:21 app/src/customer/composables/usePageTrail.ts:25
+#: admin/src/Account/Tab_Repository.php:77 admin/src/Modules/Dashboard/Dashboard_Module.php:47 app/src/admin/pages/AppearancePage.vue:50 app/src/admin/pages/ComponentCatalogPage.vue:94 app/src/admin/router/index.ts:22 app/src/customer/composables/usePageTrail.ts:25
 msgid "Dashboard"
 msgstr "Escritorio"
 
@@ -1571,7 +1579,7 @@ msgstr "Definido en wp-config.php (%s): este campo se ignora."
 msgid "Delete"
 msgstr "Eliminar"
 
-#: admin/src/Modules/General/General_Module.php:199
+#: admin/src/Modules/General/General_Module.php:190
 msgid "Delete data on uninstall"
 msgstr "Eliminar los datos al desinstalar"
 
@@ -1623,7 +1631,7 @@ msgstr "Diálogos"
 msgid "Disabled"
 msgstr "Desactivado"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:92
+#: app/src/admin/components/FeatureCard.vue:92 app/src/admin/components/ModuleSettingsCard.vue:32
 msgid "Discard"
 msgstr "Descartar"
 
@@ -1720,7 +1728,7 @@ msgstr "Descargar versiones requiere una licencia activa."
 msgid "Downloads"
 msgstr "Descargas"
 
-#: app/src/admin/pages/NavigationPage.vue:133
+#: app/src/admin/pages/NavigationPage.vue:150
 msgid "Drag to reorder. WooCommerce tabs can be hidden but not removed."
 msgstr ""
 "Arrastra para reordenar. Las pestañas de WooCommerce se pueden ocultar, "
@@ -1742,15 +1750,15 @@ msgstr "Cada renovación se cobra a tu método de pago."
 msgid "Early renewal"
 msgstr "Renovación anticipada"
 
-#: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:182 app/src/customer/views/AccountView.vue:282 app/src/customer/views/AccountView.vue:307 app/src/customer/views/AddressesView.vue:23
+#: app/src/admin/pages/ComponentCatalogPage.vue:79 app/src/admin/pages/ComponentCatalogPage.vue:170 app/src/admin/pages/NavigationPage.vue:199 app/src/customer/views/AccountView.vue:282 app/src/customer/views/AccountView.vue:307 app/src/customer/views/AddressesView.vue:23
 msgid "Edit"
 msgstr "Editar"
 
-#: app/src/admin/components/TabEditor.vue:142
+#: app/src/admin/components/TabEditor.vue:185
 msgid "Edit group title"
 msgstr "Editar título de grupo"
 
-#: app/src/admin/components/TabEditor.vue:142
+#: app/src/admin/components/TabEditor.vue:185
 msgid "Edit tab"
 msgstr "Editar pestaña"
 
@@ -1786,7 +1794,7 @@ msgstr "Finalizadas"
 msgid "Ended on %s"
 msgstr "Finalizada el %s"
 
-#: app/src/admin/components/TabEditor.vue:160 app/src/admin/components/TabEditor.vue:213 app/src/admin/pages/NavigationPage.vue:35
+#: app/src/admin/components/TabEditor.vue:203 app/src/admin/components/TabEditor.vue:265 app/src/admin/pages/NavigationPage.vue:35
 msgid "Endpoint"
 msgstr "Endpoint"
 
@@ -1802,7 +1810,7 @@ msgstr "Finaliza el %s"
 msgid "Enter a hex color such as #008aff."
 msgstr "Introduce un color hexadecimal, como #008aff."
 
-#: admin/src/Account/Tab_Repository.php:353 app/src/admin/components/TabEditor.vue:117
+#: admin/src/Account/Tab_Repository.php:353 app/src/admin/components/TabEditor.vue:150
 msgid "Enter a label for the tab."
 msgstr "Introduce una etiqueta para la pestaña."
 
@@ -1832,6 +1840,10 @@ msgstr "Introduce un número menor o igual que %s."
 msgid "Enter a number."
 msgstr "Introduce un número."
 
+#: admin/src/Account/Endpoints.php:132 app/src/admin/components/TabEditor.vue:163
+msgid "Enter a URL slug."
+msgstr "Introduce el slug de la URL."
+
 #: admin/src/Settings/Field_Types.php:59 app/src/admin/pages/ComponentCatalogPage.vue:195
 msgid "Enter a valid email address."
 msgstr "Introduce una dirección de correo electrónico válida."
@@ -1840,7 +1852,7 @@ msgstr "Introduce una dirección de correo electrónico válida."
 msgid "Enter a valid phone number, with the country code."
 msgstr "Introduce un teléfono válido, con el código del país."
 
-#: admin/src/Settings/Field_Types.php:58 app/src/admin/appearance/LayoutPanel.vue:45 app/src/admin/components/TabEditor.vue:127
+#: admin/src/Settings/Field_Types.php:58 app/src/admin/appearance/LayoutPanel.vue:45 app/src/admin/components/TabEditor.vue:170
 msgid "Enter a valid URL, including https://."
 msgstr "Introduce una URL válida, incluido https://."
 
@@ -1848,7 +1860,7 @@ msgstr "Introduce una URL válida, incluido https://."
 msgid "Enter a valid WhatsApp number."
 msgstr "Introduce un número de WhatsApp válido."
 
-#: admin/src/Account/Tab_Repository.php:349 app/src/admin/components/TabEditor.vue:121
+#: admin/src/Account/Tab_Repository.php:349 app/src/admin/components/TabEditor.vue:154
 msgid "Enter an id for the tab."
 msgstr "Introduce un id para la pestaña."
 
@@ -1881,7 +1893,7 @@ msgstr "Introduce tu nombre de usuario o correo electrónico y tu contraseña."
 msgid "Enter your WhatsApp number."
 msgstr "Introduce tu número de WhatsApp."
 
-#: app/src/admin/pages/GeneralPage.vue:54 app/src/shared/ui/AgToastStack.vue:45
+#: app/src/admin/components/FeatureCard.vue:60 app/src/shared/ui/AgToastStack.vue:45
 msgid "Error"
 msgstr "Error"
 
@@ -1967,7 +1979,7 @@ msgstr "Exportar apariencia"
 msgid "Export settings"
 msgstr "Exportar ajustes"
 
-#: app/src/admin/router/index.ts:28
+#: app/src/admin/router/index.ts:29
 msgid "Export, import or reset the settings and review the system status."
 msgstr "Exporta, importa o restablece los ajustes y revisa el estado del sistema."
 
@@ -1975,7 +1987,7 @@ msgstr "Exporta, importa o restablece los ajustes y revisa el estado del sistema
 msgid "Fair"
 msgstr "Aceptable"
 
-#: app/src/admin/pages/GeneralPage.vue:44 app/src/admin/pages/ToolsPage.vue:156
+#: app/src/admin/pages/FeaturesPage.vue:36 app/src/admin/pages/ToolsPage.vue:156 app/src/admin/router/index.ts:20
 msgid "Features"
 msgstr "Funciones"
 
@@ -2070,7 +2082,7 @@ msgstr ""
 "gestionar tus direcciones y editar tu contraseña y los detalles de tu "
 "cuenta."
 
-#: admin/src/Appearance/Layout_Schema.php:210 admin/src/Modules/General/General_Module.php:144
+#: admin/src/Appearance/Layout_Schema.php:210 admin/src/Modules/General/General_Module.php:135
 msgid "Full width"
 msgstr "Ancho completo"
 
@@ -2214,7 +2226,7 @@ msgstr "Ocultar contraseña"
 msgid "High-performance order storage"
 msgstr "Almacenamiento de pedidos de alto rendimiento"
 
-#: app/src/admin/components/TabEditor.vue:196
+#: app/src/admin/components/TabEditor.vue:248
 msgid "Highlight this tab in the menu"
 msgstr "Destacar esta pestaña en el menú"
 
@@ -2226,6 +2238,10 @@ msgstr "Historial"
 msgid "Hover me"
 msgstr "Pasa el ratón"
 
+#: app/src/admin/pages/GeneralPage.vue:20
+msgid "How the customer panel looks and what it offers."
+msgstr "Cómo se muestra el panel del cliente y qué ofrece."
+
 #: admin/src/Modules/General/General_Module.php:59
 msgid "How the customer panel replaces the My Account page."
 msgstr "Cómo sustituye el panel del cliente a la página Mi cuenta."
@@ -2234,11 +2250,11 @@ msgstr "Cómo sustituye el panel del cliente a la página Mi cuenta."
 msgid "How your name appears in reviews and in your account."
 msgstr "Cómo aparece tu nombre en las valoraciones y en tu cuenta."
 
-#: app/src/admin/components/SectionsEditor.vue:95 app/src/admin/components/TabEditor.vue:202
+#: app/src/admin/components/SectionsEditor.vue:95 app/src/admin/components/TabEditor.vue:254
 msgid "HTML and shortcodes are allowed."
 msgstr "Se permiten HTML y shortcodes."
 
-#: admin/src/Modules/Dashboard/Dashboard_Module.php:176 app/src/admin/components/SectionsEditor.vue:136 app/src/admin/components/TabEditor.vue:174
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:176 app/src/admin/components/SectionsEditor.vue:136 app/src/admin/components/TabEditor.vue:226
 msgid "Icon"
 msgstr "Icono"
 
@@ -2266,7 +2282,7 @@ msgstr "Icono eliminado."
 msgid "Icon not found."
 msgstr "Icono no encontrado."
 
-#: app/src/admin/router/index.ts:23
+#: app/src/admin/router/index.ts:24
 msgid "Icons"
 msgstr "Iconos"
 
@@ -2282,7 +2298,7 @@ msgstr "Solo iconos"
 msgid "Icons you upload appear here."
 msgstr "Los iconos que subas aparecen aquí."
 
-#: app/src/admin/components/TabEditor.vue:169
+#: app/src/admin/components/TabEditor.vue:221
 msgid "Id (URL slug)"
 msgstr "Id (slug de la URL)"
 
@@ -2314,7 +2330,7 @@ msgstr "Importar ajustes"
 msgid "Imported:"
 msgstr "Importado:"
 
-#: admin/src/Modules/General/General_Module.php:145
+#: admin/src/Modules/General/General_Module.php:136
 msgid ""
 "In Classic mode, let the panel use the full width of the page instead of "
 "the theme content column."
@@ -2358,7 +2374,7 @@ msgstr "Pedido inicial"
 msgid "Initials"
 msgstr "Iniciales"
 
-#: app/src/admin/pages/NavigationPage.vue:167
+#: app/src/admin/pages/NavigationPage.vue:184
 msgid "Inside"
 msgstr "Dentro de"
 
@@ -2442,7 +2458,7 @@ msgstr "Mantener"
 msgid "Kept on the server: it is never shown again nor exported."
 msgstr "Se guarda en el servidor: nunca se vuelve a mostrar ni se exporta."
 
-#: admin/src/Modules/Dashboard/Dashboard_Module.php:164 app/src/admin/components/SectionsEditor.vue:125 app/src/admin/components/TabEditor.vue:166
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:164 app/src/admin/components/SectionsEditor.vue:125 app/src/admin/components/TabEditor.vue:209
 msgid "Label"
 msgstr "Etiqueta"
 
@@ -2502,11 +2518,11 @@ msgstr "Cartera de piel"
 msgid "Left sidebar"
 msgstr "Barra lateral izquierda"
 
-#: admin/src/Modules/General/General_Module.php:181
+#: admin/src/Modules/General/General_Module.php:172
 msgid "Let customers request a copy of their data"
 msgstr "Permitir que los clientes pidan una copia de sus datos"
 
-#: admin/src/Modules/General/General_Module.php:190
+#: admin/src/Modules/General/General_Module.php:181
 msgid "Let customers request the deletion of their data"
 msgstr "Permitir que los clientes pidan el borrado de sus datos"
 
@@ -2522,7 +2538,7 @@ msgstr "Permite que los clientes suban su propia foto de perfil."
 msgid "Letter case"
 msgstr "Mayúsculas y minúsculas"
 
-#: admin/src/Admin/Menu.php:72 app/src/admin/pages/license/LicenseStatusCard.vue:157 app/src/admin/router/index.ts:29
+#: admin/src/Admin/Menu.php:72 app/src/admin/pages/license/LicenseStatusCard.vue:157 app/src/admin/router/index.ts:30
 msgid "License"
 msgstr "Licencia"
 
@@ -2586,7 +2602,7 @@ msgstr "Camisa de lino"
 msgid "Linen tote bag"
 msgstr "Bolsa de lino"
 
-#: admin/src/Modules/Dashboard/Dashboard_Module.php:170 app/src/admin/components/SectionsEditor.vue:129 app/src/admin/components/TabEditor.vue:159 app/src/admin/pages/ComponentCatalogPage.vue:172 app/src/admin/pages/NavigationPage.vue:37
+#: admin/src/Modules/Dashboard/Dashboard_Module.php:170 app/src/admin/components/SectionsEditor.vue:129 app/src/admin/components/TabEditor.vue:202 app/src/admin/pages/ComponentCatalogPage.vue:172 app/src/admin/pages/NavigationPage.vue:37
 msgid "Link"
 msgstr "Enlace"
 
@@ -2786,11 +2802,11 @@ msgstr ""
 "Más de una cuenta usa este número. Inicia sesión con tu correo electrónico "
 "y contraseña."
 
-#: app/src/admin/components/SectionsEditor.vue:87 app/src/admin/pages/DashboardPage.vue:91 app/src/admin/pages/NavigationPage.vue:180 app/src/admin/schema/fields/RepeaterField.vue:40
+#: app/src/admin/components/SectionsEditor.vue:87 app/src/admin/pages/DashboardPage.vue:91 app/src/admin/pages/NavigationPage.vue:197 app/src/admin/schema/fields/RepeaterField.vue:40
 msgid "Move down"
 msgstr "Bajar"
 
-#: app/src/admin/components/SectionsEditor.vue:86 app/src/admin/pages/DashboardPage.vue:90 app/src/admin/pages/NavigationPage.vue:179 app/src/admin/schema/fields/RepeaterField.vue:39
+#: app/src/admin/components/SectionsEditor.vue:86 app/src/admin/pages/DashboardPage.vue:90 app/src/admin/pages/NavigationPage.vue:196 app/src/admin/schema/fields/RepeaterField.vue:39
 msgid "Move up"
 msgstr "Subir"
 
@@ -2818,7 +2834,7 @@ msgstr "Mis iconos"
 msgid "Name"
 msgstr "Nombre"
 
-#: admin/src/Appearance/Component_Schema.php:85 admin/src/Appearance/Layout_Schema.php:63 app/src/admin/pages/ToolsPage.vue:157 app/src/admin/router/index.ts:20
+#: admin/src/Appearance/Component_Schema.php:85 admin/src/Appearance/Layout_Schema.php:63 app/src/admin/pages/ToolsPage.vue:157 app/src/admin/router/index.ts:21
 msgid "Navigation"
 msgstr "Navegación"
 
@@ -2842,7 +2858,7 @@ msgstr "Posición de la navegación"
 msgid "Navigation style"
 msgstr "Estilo de la navegación"
 
-#: app/src/admin/pages/NavigationPage.vue:133
+#: app/src/admin/pages/NavigationPage.vue:150
 msgid "Navigation tabs"
 msgstr "Pestañas de navegación"
 
@@ -2854,7 +2870,7 @@ msgstr "Acento azul marino, esquinas rectas y encabezados marcados."
 msgid "Needs your attention"
 msgstr "Necesita tu atención"
 
-#: app/src/admin/components/TabEditor.vue:181
+#: app/src/admin/components/TabEditor.vue:233
 msgid "Nest the tab in the submenu of another tab."
 msgstr "Coloca la pestaña en el submenú de otra pestaña."
 
@@ -2964,6 +2980,10 @@ msgstr "Aún no hay notificaciones."
 msgid "No number yet."
 msgstr "Aún no hay número."
 
+#: app/src/admin/pages/FeaturesPage.vue:42
+msgid "No optional features"
+msgstr "No hay funciones opcionales"
+
 #: app/src/shared/ui/AgSelect.vue:346
 msgid "No options found"
 msgstr "No se encontraron opciones"
@@ -2980,7 +3000,7 @@ msgstr "Aún no hay pedidos"
 msgid "No published version is available for this license."
 msgstr "No hay ninguna versión publicada disponible para esta licencia."
 
-#: app/src/admin/components/TabEditor.vue:217
+#: app/src/admin/components/TabEditor.vue:269
 msgid "No role selected: every customer sees the tab."
 msgstr "Ningún perfil seleccionado: todos los clientes ven la pestaña."
 
@@ -3080,7 +3100,7 @@ msgstr "Avisos"
 msgid "Notices close after"
 msgstr "Los avisos se cierran tras"
 
-#: admin/src/Appearance/Component_Schema.php:341 admin/src/Modules/General/General_Module.php:154 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
+#: admin/src/Appearance/Component_Schema.php:341 admin/src/Modules/General/General_Module.php:145 app/src/customer/components/shell/NotificationBell.vue:85 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:100
 msgid "Notifications"
 msgstr "Notificaciones"
 
@@ -3128,7 +3148,7 @@ msgstr "Solo al cerrarlos"
 msgid "Open"
 msgstr "Abrir"
 
-#: app/src/admin/components/TabEditor.vue:210
+#: app/src/admin/components/TabEditor.vue:262
 msgid "Open in a new browser tab"
 msgstr "Abrir en una nueva pestaña del navegador"
 
@@ -3160,7 +3180,7 @@ msgstr "Opcional"
 msgid "Optional description."
 msgstr "Descripción opcional."
 
-#: app/src/admin/components/TabEditor.vue:188
+#: app/src/admin/components/TabEditor.vue:240
 msgid "Optional short text next to the tab, such as “New”."
 msgstr "Texto corto opcional junto a la pestaña, como “Nuevo”."
 
@@ -3298,7 +3318,7 @@ msgstr "Fondo de la tarjeta de la página"
 msgid "Page card padding"
 msgstr "Relleno de la tarjeta de la página"
 
-#: app/src/admin/components/TabEditor.vue:157
+#: app/src/admin/components/TabEditor.vue:200
 msgid "Page content"
 msgstr "Contenido de la página"
 
@@ -3314,7 +3334,7 @@ msgstr "Página no encontrada."
 msgid "Page numbers"
 msgstr "Números de página"
 
-#: app/src/admin/components/TabEditor.vue:158
+#: app/src/admin/components/TabEditor.vue:201
 msgid "Page with blocks"
 msgstr "Página con bloques"
 
@@ -3665,11 +3685,11 @@ msgstr "Suscripciones relacionadas"
 msgid "Remember me"
 msgstr "Recuérdame"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:586 app/src/admin/appearance/MediaControl.vue:78 app/src/admin/components/SectionsEditor.vue:88 app/src/admin/pages/NavigationPage.vue:183 app/src/admin/pages/NavigationPage.vue:206 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:586 app/src/admin/appearance/MediaControl.vue:78 app/src/admin/components/SectionsEditor.vue:88 app/src/admin/pages/NavigationPage.vue:200 app/src/admin/pages/NavigationPage.vue:223 app/src/admin/schema/fields/ListField.vue:30 app/src/admin/schema/fields/RepeaterField.vue:41
 msgid "Remove"
 msgstr "Quitar"
 
-#: admin/src/Modules/General/General_Module.php:200
+#: admin/src/Modules/General/General_Module.php:191
 msgid ""
 "Remove every Account Genius setting, tab and uploaded icon when the plugin "
 "is deleted."
@@ -3693,7 +3713,7 @@ msgstr "Eliminar el valor guardado"
 msgid "Remove this item?"
 msgstr "¿Quitar este artículo?"
 
-#: app/src/admin/pages/NavigationPage.vue:203
+#: app/src/admin/pages/NavigationPage.vue:220
 msgid "Remove this tab?"
 msgstr "¿Quitar esta pestaña?"
 
@@ -3701,7 +3721,7 @@ msgstr "¿Quitar esta pestaña?"
 msgid "Remove your profile picture?"
 msgstr "¿Quitar tu foto de perfil?"
 
-#: admin/src/Modules/General/General_Module.php:130
+#: admin/src/Modules/General/General_Module.php:122
 msgid "Render mode"
 msgstr "Modo de visualización"
 
@@ -3738,10 +3758,6 @@ msgstr[1] "Renueva %d suscripciones automáticamente."
 #: app/src/admin/appearance/MediaControl.vue:77
 msgid "Replace"
 msgstr "Sustituir"
-
-#: admin/src/Modules/General/General_Module.php:122
-msgid "Replace the My Account page"
-msgstr "Sustituir la página Mi cuenta"
 
 #: app/src/customer/views/AccountView.vue:349
 msgid "Request a copy"
@@ -3823,7 +3839,7 @@ msgstr "Volver a suscribirse"
 msgid "Resubscription"
 msgstr "Nueva suscripción"
 
-#: app/src/admin/pages/NavigationPage.vue:172
+#: app/src/admin/pages/NavigationPage.vue:189
 msgid "Review icon"
 msgstr "Revisar icono"
 
@@ -3835,7 +3851,7 @@ msgstr "Barra lateral derecha"
 msgid "Roast"
 msgstr "Tueste"
 
-#: app/src/admin/pages/NavigationPage.vue:173
+#: app/src/admin/pages/NavigationPage.vue:190
 msgid "roles"
 msgstr "perfiles"
 
@@ -3871,13 +3887,21 @@ msgstr "Guardar"
 msgid "Save address"
 msgstr "Guardar dirección"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:93 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:384
+#: app/src/admin/components/FeatureCard.vue:93 app/src/admin/components/ModuleSettingsCard.vue:33 app/src/admin/ui/SettingsActionBar.vue:27 app/src/customer/views/AccountView.vue:384
 msgid "Save changes"
 msgstr "Guardar los cambios"
 
 #: app/src/admin/pages/AppearancePage.vue:218 app/src/admin/pages/ComponentCatalogPage.vue:249
 msgid "Saved"
 msgstr "Guardado"
+
+#: app/src/admin/components/TabEditor.vue:215
+msgid ""
+"Saved in the WooCommerce settings (Advanced → Account endpoints). Links to "
+"the old address stop working."
+msgstr ""
+"Se guarda en los ajustes de WooCommerce (Avanzado → Endpoints de la "
+"cuenta). Los enlaces a la dirección anterior dejan de funcionar."
 
 #: app/src/admin/pages/ComponentCatalogPage.vue:254
 msgid "Saved successfully."
@@ -3899,7 +3923,7 @@ msgstr "Pantalla mostrada en la vista previa"
 msgid "Scrolling tabs"
 msgstr "Pestañas desplazables"
 
-#: admin/src/Modules/General/General_Module.php:163 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:104
+#: admin/src/Modules/General/General_Module.php:154 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:104
 msgid "Search"
 msgstr "Buscar"
 
@@ -4002,7 +4026,7 @@ msgstr "Establece una nueva contraseña"
 msgid "Settings"
 msgstr "Ajustes"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:65 app/src/admin/composables/useSettingsScreen.ts:64
+#: app/src/admin/composables/useModuleSettings.ts:72 app/src/admin/composables/useSettingsScreen.ts:64
 msgid "Settings saved."
 msgstr "Ajustes guardados."
 
@@ -4050,11 +4074,11 @@ msgstr "Accesos directos"
 msgid "Show a \"Back to store\" link"
 msgstr "Mostrar un enlace \"Volver a la tienda\""
 
-#: app/src/admin/components/TabEditor.vue:180
+#: app/src/admin/components/TabEditor.vue:232
 msgid "Show inside"
 msgstr "Mostrar dentro de"
 
-#: app/src/admin/components/TabEditor.vue:191
+#: app/src/admin/components/TabEditor.vue:243
 msgid "Show only to"
 msgstr "Mostrar solo a"
 
@@ -4066,15 +4090,9 @@ msgstr "Mostrar u ocultar la navegación"
 msgid "Show password"
 msgstr "Mostrar contraseña"
 
-#: admin/src/Modules/General/General_Module.php:172
+#: admin/src/Modules/General/General_Module.php:163
 msgid "Show signed-in devices"
 msgstr "Mostrar dispositivos conectados"
-
-#: admin/src/Modules/General/General_Module.php:123
-msgid "Show the Account Genius panel instead of the WooCommerce templates."
-msgstr ""
-"Muestra el panel de Account Genius en lugar de las plantillas de "
-"WooCommerce."
 
 #: admin/src/Appearance/Layout_Schema.php:87
 msgid "Show the breadcrumb above the page titles"
@@ -4267,7 +4285,7 @@ msgstr "Algunos campos no son válidos."
 msgid "Some settings are invalid."
 msgstr "Algunos ajustes no son válidos."
 
-#: app/src/admin/pages/GeneralPage.vue:39
+#: app/src/admin/pages/GeneralPage.vue:15
 msgid ""
 "Some tab icons had no match in the new icon library and now use a "
 "placeholder. Review them on the Navigation screen."
@@ -4276,7 +4294,7 @@ msgstr ""
 "iconos y ahora usan un icono provisional. Revísalos en la pantalla "
 "Navegación."
 
-#: admin/src/Account/Tab_Repository.php:251
+#: admin/src/Account/Tab_Repository.php:251 admin/src/Rest/Routes/Admin/Tabs_Update.php:91
 msgid "Some tabs are invalid."
 msgstr "Algunas pestañas no son válidas."
 
@@ -4484,7 +4502,7 @@ msgstr "Tableta"
 msgid "Tabs that use it will show a placeholder icon."
 msgstr "Las pestañas que lo usen mostrarán un icono provisional."
 
-#: admin/src/Modules/General/General_Module.php:155
+#: admin/src/Modules/General/General_Module.php:146
 msgid ""
 "Tell customers when an order changes status or the store adds a note to it "
 "(the bell in the top bar)."
@@ -4504,7 +4522,7 @@ msgstr "Texto sobre principal"
 msgid "Text on secondary"
 msgstr "Texto sobre secundario"
 
-#: app/src/admin/components/TabEditor.vue:157
+#: app/src/admin/components/TabEditor.vue:200
 msgid "Text, HTML or shortcodes"
 msgstr "Texto, HTML o shortcodes"
 
@@ -4668,17 +4686,22 @@ msgstr ""
 "El inicio de sesión con Google tardó demasiado o se abrió en otro "
 "navegador. Inténtalo de nuevo."
 
-#: app/src/admin/pages/NavigationPage.vue:175
+#: app/src/admin/pages/NavigationPage.vue:192
 msgid "The tabs below, up to the next group title, form this group."
 msgstr ""
 "Las pestañas de abajo, hasta el siguiente título de grupo, forman este "
 "grupo."
 
+#: admin/src/Account/Endpoints.php:143
+#. translators: %s: URL slug
+msgid "The URL slug \"%s\" is already used by another endpoint or tab."
+msgstr "El slug de la URL \"%s\" ya lo usa otro endpoint o pestaña."
+
 #: admin/src/Settings/Field_Types.php:72
 msgid "The value does not have the expected format."
 msgstr "El valor no tiene el formato esperado."
 
-#: app/src/admin/components/TabEditor.vue:145
+#: app/src/admin/components/TabEditor.vue:188
 msgid "The version 2 icon of this tab had no match in the new library:"
 msgstr ""
 "El icono de la versión 2 de esta pestaña no tenía equivalente en la nueva "
@@ -4831,7 +4854,7 @@ msgstr ""
 "Esta suscripción está en espera: no se cobra ningún pago y sus beneficios "
 "quedan en pausa hasta que se reactive."
 
-#: app/src/admin/components/TabEditor.vue:181
+#: app/src/admin/components/TabEditor.vue:233
 msgid "This tab has its own submenu, so it stays at the top level."
 msgstr "Esta pestaña tiene su propio submenú, así que queda en el nivel principal."
 
@@ -4859,7 +4882,7 @@ msgstr "Avisos flotantes"
 msgid "Too many attempts. Please wait a moment and try again."
 msgstr "Demasiados intentos. Espera un momento e inténtalo de nuevo."
 
-#: admin/src/Admin/Menu.php:67 app/src/admin/router/index.ts:28
+#: admin/src/Admin/Menu.php:67 app/src/admin/router/index.ts:29
 msgid "Tools"
 msgstr "Herramientas"
 
@@ -4941,9 +4964,13 @@ msgstr "Reintentar"
 msgid "Try other filters."
 msgstr "Prueba otros filtros."
 
-#: app/src/admin/pages/GeneralPage.vue:44
-msgid "Turn optional features on or off."
-msgstr "Activa o desactiva las funciones opcionales."
+#: app/src/admin/pages/FeaturesPage.vue:36
+msgid "Turn optional features on or off and configure each one."
+msgstr "Activa o desactiva las funciones opcionales y configura cada una."
+
+#: app/src/admin/components/FeatureCard.vue:72
+msgid "Turn the feature on to change its settings."
+msgstr "Activa la función para cambiar sus ajustes."
 
 #: app/src/admin/pages/ComponentCatalogPage.vue:90
 msgid "Two months free"
@@ -4953,7 +4980,7 @@ msgstr "Dos meses gratis"
 msgid "Two thirds"
 msgstr "Dos tercios"
 
-#: app/src/admin/components/TabEditor.vue:152
+#: app/src/admin/components/TabEditor.vue:195
 msgid "Type"
 msgstr "Tipo"
 
@@ -4969,7 +4996,7 @@ msgstr "Escribe para buscar."
 msgid "Typography"
 msgstr "Tipografía"
 
-#: app/src/admin/pages/GeneralPage.vue:53 app/src/admin/pages/license/LicenseStatusCard.vue:38 app/src/customer/views/DownloadsView.vue:76
+#: app/src/admin/components/FeatureCard.vue:59 app/src/admin/pages/license/LicenseStatusCard.vue:38 app/src/customer/views/DownloadsView.vue:76
 msgid "Unavailable"
 msgstr "No disponible"
 
@@ -5008,6 +5035,10 @@ msgstr "¿Desvincular tu cuenta de Google?"
 #: admin/src/Appearance/Component_Schema.php:344
 msgid "Unread dot"
 msgstr "Indicador de no leída"
+
+#: app/src/admin/components/FeatureCard.vue:61
+msgid "Unsaved changes"
+msgstr "Cambios sin guardar"
 
 #: app/src/shared/ui/AgTrendBadge.vue:28
 msgid "Up %s"
@@ -5061,7 +5092,7 @@ msgstr ""
 "Las novedades de tus pedidos llegan a este número, y puedes iniciar sesión "
 "con un código enviado a él."
 
-#: app/src/admin/router/index.ts:29
+#: app/src/admin/router/index.ts:30
 msgid "Updates and version downloads for Account Genius, delivered by MeuMouse."
 msgstr ""
 "Actualizaciones y descargas de versiones de Account Genius, entregadas por "
@@ -5090,6 +5121,10 @@ msgstr "Sube tus propios iconos en la pantalla Iconos."
 #: admin/src/Appearance/Component_Schema.php:32
 msgid "Uppercase"
 msgstr "Mayúsculas"
+
+#: app/src/admin/components/TabEditor.vue:214
+msgid "URL slug"
+msgstr "Slug de la URL"
 
 #: admin/src/Modules/Dashboard/Dashboard_Module.php:96
 msgid "Use {name} for the customer first name. Empty: \"Hello, {name}\"."
@@ -5232,11 +5267,11 @@ msgstr "Ver suscripción"
 msgid "Visa ending in 4242"
 msgstr "Visa terminada en 4242"
 
-#: app/src/admin/components/TabEditor.vue:233 app/src/admin/pages/NavigationPage.vue:181
+#: app/src/admin/components/TabEditor.vue:285 app/src/admin/pages/NavigationPage.vue:198
 msgid "Visible"
 msgstr "Visible"
 
-#: app/src/admin/components/TabEditor.vue:217
+#: app/src/admin/components/TabEditor.vue:269
 msgid "Visible to"
 msgstr "Visible para"
 
@@ -5384,10 +5419,6 @@ msgstr ""
 msgid "Where and how the customer panel appears."
 msgstr "Dónde y cómo aparece el panel del cliente."
 
-#: app/src/admin/pages/GeneralPage.vue:42
-msgid "Where and how the panel replaces the My Account page."
-msgstr "Dónde y cómo sustituye el panel a la página Mi cuenta."
-
 #: admin/src/Modules/Google_Login/Google_Login_Module.php:144
 msgid ""
 "Where the \"Continue with Google\" button shows on the sign in and "
@@ -5423,12 +5454,6 @@ msgstr "Con un error"
 #: admin/src/Tools/Tools_Service.php:179
 msgid "WooCommerce"
 msgstr "WooCommerce"
-
-#: app/src/admin/components/TabEditor.vue:169
-msgid "WooCommerce endpoints keep their slug from the WooCommerce settings."
-msgstr ""
-"Los endpoints de WooCommerce mantienen el slug definido en los ajustes de "
-"WooCommerce."
 
 #: admin/src/Frontend/Preview_Data.php:270
 msgid "Wool scarf"
@@ -5490,7 +5515,7 @@ msgstr "Tienes la última versión."
 msgid "You have unsaved appearance changes. Leave without saving?"
 msgstr "Tienes cambios de apariencia sin guardar. ¿Salir sin guardar?"
 
-#: app/src/admin/components/ModuleSettingsCard.vue:91 app/src/admin/ui/SettingsActionBar.vue:30
+#: app/src/admin/components/FeatureCard.vue:91 app/src/admin/components/ModuleSettingsCard.vue:31 app/src/admin/ui/SettingsActionBar.vue:30
 msgid "You have unsaved changes."
 msgstr "Tienes cambios sin guardar."
 
@@ -5641,7 +5666,7 @@ msgstr ""
 msgid "Your subscriptions were updated."
 msgstr "Tus suscripciones se actualizaron."
 
-#: app/src/admin/pages/GeneralPage.vue:38
+#: app/src/admin/pages/GeneralPage.vue:14
 msgid "Your version 2 settings were imported"
 msgstr "Se han importado tus ajustes de la versión 2"
 

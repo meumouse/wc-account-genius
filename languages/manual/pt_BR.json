@@ -1166,7 +1166,6 @@
 	"Width when collapsed": "Largura recolhida",
 	"With an error": "Com um erro",
 	"WooCommerce": "WooCommerce",
-	"WooCommerce endpoints keep their slug from the WooCommerce settings.": "Os endpoints do WooCommerce mantêm o slug definido nas configurações do WooCommerce.",
 	"Wool scarf": "Cachecol de lã",
 	"WordPress": "WordPress",
 	"WordPress replaces the installed Account Genius files with this version and keeps the plugin active. Settings and data are kept.": "O WordPress substitui os arquivos instalados do Account Genius por esta versão e mantém o plugin ativo. As configurações e os dados são mantidos.",
@@ -1363,5 +1362,10 @@
 	"Turn the feature on to change its settings.": "Ative o recurso para alterar as configurações.",
 	"Turn optional features on or off and configure each one.": "Ative ou desative recursos opcionais e configure cada um.",
 	"No optional features": "Nenhum recurso opcional",
-	"How the customer panel looks and what it offers.": "Como o painel do cliente é exibido e o que ele oferece."
+	"How the customer panel looks and what it offers.": "Como o painel do cliente é exibido e o que ele oferece.",
+	"URL slug": "Slug da URL",
+	"Enter a URL slug.": "Informe o slug da URL.",
+	"Another tab already uses this URL slug.": "Outra aba já usa este slug da URL.",
+	"The URL slug \"%s\" is already used by another endpoint or tab.": "O slug da URL \"%s\" já é usado por outro endpoint ou aba.",
+	"Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.": "Salvo nas configurações do WooCommerce (Avançado → Endpoints da conta). Links para o endereço antigo deixam de funcionar."
 }

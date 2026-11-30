@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
  * - native:    WooCommerce core endpoints, which can be hidden but never deleted.
  *
  * Endpoint slugs are resolved from the WooCommerce settings at runtime, so renaming an endpoint in
- * WooCommerce keeps working.
+ * WooCommerce keeps working; the admin edits them through `Endpoints::save_slugs()`, never here.
  *
  * @since 3.0.0
  * @version 3.0.0

@@ -85,6 +85,16 @@ watch(open, (value) => {
   }
 });
 
+/** Lowercase letters, numbers and hyphens, accents dropped. */
+function slugify(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
 /** New tabs derive their id (URL slug) from the label until the id is edited. */
 const idTouched = ref(false);
 
@@ -92,15 +102,38 @@ watch(
   () => draft.value.label,
   (label) => {
     if (isNew.value && !idTouched.value) {
-      draft.value.id = label
-        .normalize('NFD')
-        .replace(/[̀-ͯ]/g, '')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '');
+      draft.value.id = slugify(label);
     }
   },
 );
+
+/** WooCommerce tabs with a slug edit it here; it is saved in the WooCommerce settings. */
+const editsSlug = computed(() => draft.value.native && draft.value.slug !== undefined);
+
+/** Slugs in use by the other tabs and endpoints (the address of each one inside My Account). */
+const usedSlugs = computed(() => {
+  const used = new Set<string>();
+
+  for (const tab of props.tabs) {
+    if (tab.id === draft.value.id) {
+      continue;
+    }
+
+    if (tab.slug !== undefined) {
+      used.add(tab.slug);
+    } else if (tab.type === 'content' || tab.type === 'sections') {
+      used.add(tab.id);
+    }
+  }
+
+  for (const endpoint of props.endpoints) {
+    if (!endpoint.native && endpoint.key !== draft.value.endpoint && endpoint.slug) {
+      used.add(endpoint.slug);
+    }
+  }
+
+  return used;
+});
 
 const endpointOptions = computed(() =>
   props.endpoints.filter((endpoint) => !endpoint.native || endpoint.key === draft.value.endpoint).map((endpoint) => ({ value: endpoint.key, label: `${endpoint.label} (${endpoint.key})` })),
@@ -121,6 +154,16 @@ function submit(): void {
     errors.value.id = __('Enter an id for the tab.');
   } else if (isNew.value && props.tabs.some((tab) => tab.id === draft.value.id)) {
     errors.value.id = __('Another tab already uses this id.');
+  }
+
+  if (editsSlug.value) {
+    draft.value.slug = slugify(draft.value.slug ?? '');
+
+    if (!draft.value.slug) {
+      errors.value.slug = __('Enter a URL slug.');
+    } else if (usedSlugs.value.has(draft.value.slug)) {
+      errors.value.slug = __('Another tab already uses this URL slug.');
+    }
   }
 
   if (draft.value.type === 'link' && !/^https?:\/\//.test(draft.value.url)) {
@@ -166,7 +209,16 @@ function submit(): void {
         <AgFormField :label="__('Label')" :error="errors.label" required>
           <AgInput v-model="draft.label" />
         </AgFormField>
-        <AgFormField :label="__('Id (URL slug)')" :hint="draft.native ? __('WooCommerce endpoints keep their slug from the WooCommerce settings.') : ''" :error="errors.id" required>
+        <AgFormField
+          v-if="editsSlug"
+          :label="__('URL slug')"
+          :hint="__('Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.')"
+          :error="errors.slug"
+          required
+        >
+          <AgInput v-model="draft.slug" data-ag-action="tab-slug" />
+        </AgFormField>
+        <AgFormField v-else :label="__('Id (URL slug)')" :error="errors.id" required>
           <AgInput v-model="draft.id" :disabled="!isNew" @input="idTouched = true" />
         </AgFormField>
       </div>

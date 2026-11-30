@@ -42,6 +42,23 @@ const typeLabels = computed(() => ({
 const labelOf = (id: string) => tabs.value.find((tab) => tab.id === id)?.label ?? id;
 const sourceLabel = (key: string) => countSources.value.find((source) => source.value === key)?.label ?? key;
 
+/** Address of a tab inside My Account: WooCommerce and third-party endpoints use their current slug. */
+function pathOf(tab: Tab): string {
+  if (tab.type === 'link') {
+    return tab.url;
+  }
+
+  if (tab.endpoint === 'dashboard') {
+    return '/';
+  }
+
+  if (tab.type !== 'endpoint') {
+    return `/${tab.id}`;
+  }
+
+  return `/${tab.slug ?? endpoints.value.find((endpoint) => endpoint.key === tab.endpoint)?.slug ?? tab.endpoint}`;
+}
+
 function apply(payload: TabsPayload): void {
   registerIconData(payload.icons);
   tabs.value = payload.tabs;
@@ -173,7 +190,7 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
               <AgBadge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles') }}</AgBadge>
             </p>
             <p v-if="tab.type === 'heading'" class="ag:truncate ag:text-xs ag:text-muted">{{ __('The tabs below, up to the next group title, form this group.') }}</p>
-            <p v-else class="ag:truncate ag:text-xs ag:text-muted">{{ tab.type === 'link' ? tab.url : tab.endpoint === 'dashboard' ? '/' : `/${tab.type === 'endpoint' ? tab.endpoint : tab.id}` }}</p>
+            <p v-else class="ag:truncate ag:text-xs ag:text-muted">{{ pathOf(tab) }}</p>
           </div>
           <div class="ag:flex ag:items-center ag:gap-1">
             <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />

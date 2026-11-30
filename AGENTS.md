@@ -185,7 +185,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `ModuleSettingsCard` (save, discard, 422 field errors): adding a setting needs no Vue code. Field
   types map to components in `schema/registry.ts`. Optional modules (core and add-on) live on the
   Features screen (`#/features`, `pages/FeaturesPage.vue`): one `FeatureCard` each (switch, then a
-  "Configure" dialog with the module's schema, like the Joinotify integrations); the draft lives in
+  "Configure" dialog with the module's schema, like the Joinotify integrations; brand logos such as
+  `GoogleMark` and `WhatsappMark` replace the icon through `featureMarks.ts`); the draft lives in
   the card (`composables/useModuleSettings.ts`, shared with `ModuleSettingsCard`), so the save bar sees it
   after the dialog closes.
 - **Customer panel** (`src/customer`): the boot payload (`window.accountGeniusCustomer.boot`, built by
@@ -205,6 +206,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   up in the navigation before "Log out" (`server` renderer unless listed in
   `Account_Genius/Customer/Vue_Endpoints`). Tabs reach customers through `Tab_Repository::display()`
   (`Account_Genius/Tabs/Localize`, where WPML/Polylang translate them); `all()` is the raw list.
+  The URL slugs of the WooCommerce tabs are edited in the tab editor and saved in the WooCommerce
+  settings (`Account\Endpoints::save_slugs()`, options `woocommerce_myaccount_*_endpoint`), never in
+  `account_genius_tabs`: GET /admin/tabs adds `slug` to those tabs.
 - **Navigation model**: the tab list is ordered and flat. A `heading` tab is a group title: the tabs
   after it, up to the next heading, belong to that group (`group` on each navigation item). A tab may
   nest under another (`parent`, one level), show a `badge` ("New"), a counter (`count`: a source of
@@ -251,7 +255,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   messages are unchanged. Every code step uses `components/auth/WhatsappCodeForm.vue` and
   `composables/useWhatsappCode.ts`.
 - **Sign in with Google** (module `google_login`, no plugin needed): `components/auth/GoogleButton.vue` (with
-  `GoogleMark`, Google's own colored G: the one brand mark outside the tokens) above or below the sign in
+  `shared/icons/GoogleMark`, Google's own colored G: the one brand mark outside the tokens) above or below the sign in
   and registration forms (`button_position`) → POST /auth/google/start → Google → GET
   /auth/google/callback, which redirects to My Account with `?ag_notice=<code>` (`Customer\Notices::url()`,
   messages from `Account_Genius/Customer/Url_Notices`; `App.vue` drops the argument once shown).

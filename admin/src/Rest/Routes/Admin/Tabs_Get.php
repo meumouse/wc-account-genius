@@ -9,6 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * GET /admin/tabs — the navigation tabs, the available endpoints and the render data of their icons.
+ * WooCommerce tabs with a URL slug carry it (`slug`, read from the WooCommerce settings).
  *
  * @since 3.0.0
  * @version 3.0.0
@@ -47,9 +48,17 @@ class Tabs_Get extends Abstract_Route {
 	 * @return array
 	 */
 	public static function payload( array $tabs, $container ): array {
+		$endpoints = $container->get( 'endpoints' );
+
+		foreach ( $tabs as $index => $tab ) {
+			if ( $tab['native'] && $endpoints->editable( $tab['endpoint'] ) ) {
+				$tabs[ $index ]['slug'] = $endpoints->slug( $tab['endpoint'] );
+			}
+		}
+
 		return array(
 			'tabs'      => $tabs,
-			'endpoints' => array_values( $container->get( 'endpoints' )->all() ),
+			'endpoints' => array_values( $endpoints->all() ),
 			'icons'     => (object) $container->get( 'icons.resolver' )->resolve( array_column( $tabs, 'icon' ) ),
 		) + $container->get( 'navigation.counts' )->options();
 	}
