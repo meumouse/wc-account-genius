@@ -310,6 +310,8 @@ export interface BootPayload {
   urls: { home: string; shop: string; cart: string; account: string };
   /** Manifests of the views drawn from the boot payload (shell, dashboard, orders, downloads, addresses, login). */
   ui?: {
+  /** Tabs of the order list after "All" (Customer\Order_Statuses::groups()); core tabs have no label. */
+  order_groups?: { id: string; label: string; statuses: string[] }[];
     version: number;
     views: Partial<Record<string, ViewManifest>>;
     /** Screens add-ons describe in PHP (Ui\Screens): routed to ScreenView. */

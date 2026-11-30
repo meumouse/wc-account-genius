@@ -252,6 +252,15 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   numbers (`AgCopyField`), invoices (`AgInvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
   in the brand's colors (`AgPaymentMethodCard`).
+- **Order statuses** (`Customer\Order_Statuses`, service `customer.statuses`): every status of
+  `wc_get_order_statuses()` (plugins' included) gets a tone, icon, list tab (`group`), optional progress
+  step (`step.after`, `step.label`, dates from `_account_genius_status_dates`) and `stopped`. Defaults,
+  then the merchant's choices (module `order_statuses` on the Features screen: one object field per
+  status, keys through `Order_Statuses::field_key()` since settings keys can't hold "-"), then
+  `Account_Genius/Orders/Statuses`. `Formatter::status()` adds `icon`; `Orders_Service::tracker()`
+  inserts the steps; `boot.order_groups` drives the tabs of `OrdersView`. Order actions take
+  `icon`/`variant`/`confirm` and API requests (`Account_Genius/Orders/Actions`, `Action_Meta`), sent as
+  a button node.
 - **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
   completeness ring; pictures of any size: the browser shrinks them to 1024 px with `shared/image.ts`
   and `Avatar_Service` stores a 512 px square in the `output_format` setting, AVIF by default, WebP

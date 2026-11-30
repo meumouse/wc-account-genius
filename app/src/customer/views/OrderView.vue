@@ -16,6 +16,8 @@ import AgTimeline from '@/shared/ui/AgTimeline.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
 import { sectionTitle } from '../components/viewSections';
+import ItemNodes from '../components/ItemNodes.vue';
+import { statusIcon } from '@/shared/commerce';
 import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
 import { __, sprintf } from '@/shared/i18n';
@@ -70,7 +72,7 @@ const stopped = computed(() => {
       </template>
 
       <template #status>
-        <AgBadge v-if="order" :tone="order.status.tone">{{ order.status.label }}</AgBadge>
+        <AgBadge v-if="order" :tone="order.status.tone" :icon="statusIcon(order.status)">{{ order.status.label }}</AgBadge>
       </template>
 
       <template #tracker>
@@ -81,15 +83,19 @@ const stopped = computed(() => {
 
       <template #actions>
         <div v-if="order && (order.actions.length || order.documents.length)" class="ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton
-            v-for="action in order.actions"
-            :key="action.id"
-            :href="action.url"
-            :variant="action.id === 'pay' ? 'primary' : action.id === 'cancel' ? 'danger' : 'outline'"
-            size="sm"
-          >
-            {{ action.label }}
-          </AgButton>
+          <template v-for="action in order.actions" :key="action.id">
+            <!-- Actions through the API (Account_Genius/Orders/Action_Meta): a button node that reloads the order. -->
+            <ItemNodes v-if="action.node" :payload="action.node" @reload="reload" />
+            <AgButton
+              v-else
+              :href="action.url"
+              :variant="action.variant ?? (action.id === 'pay' ? 'primary' : action.id === 'cancel' ? 'danger' : 'outline')"
+              :icon="action.icon"
+              size="sm"
+            >
+              {{ action.label }}
+            </AgButton>
+          </template>
           <AgButton v-for="document in order.documents" :key="document.url" :href="document.url" variant="outline" size="sm" icon="file-detail">{{ document.label }}</AgButton>
         </div>
       </template>

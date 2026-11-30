@@ -29,7 +29,7 @@ class Payment_Methods_Service {
 	public function list( int $user_id ): array {
 		$methods = array();
 
-		$views   = function_exists( 'account_genius' ) && account_genius() ? account_genius()->container()->get( 'ui.views' ) : null;
+		$views = function_exists( 'account_genius' ) && account_genius() ? account_genius()->container()->get( 'ui.views' ) : null;
 
 		foreach ( WC_Payment_Tokens::get_customer_tokens( $user_id ) as $token ) {
 			$method  = $this->shape( $token );

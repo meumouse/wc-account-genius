@@ -63,6 +63,13 @@ class Boot_Payload {
 			$icon_refs[] = $shortcut['icon'] ?? array();
 		}
 
+		// Icons of the order statuses (badges of the order list and view).
+		$statuses = $logged_in ? $this->container->get( 'customer.statuses' ) : null;
+
+		foreach ( $statuses ? $statuses->all() : array() as $status ) {
+			$icon_refs[] = $status['icon'];
+		}
+
 		/**
 		 * Filter the icons sent with the panel (runtime icons are never bundled: brand logos, icons a
 		 * module shows). Each is an icon reference, e.g. `array( 'source' => 'boxicons', 'name' =>
@@ -78,25 +85,27 @@ class Boot_Payload {
 		$layout  = $this->container->get( 'appearance' )->layout();
 
 		$payload = array(
-			'user'       => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
-			'navigation' => $navigation,
-			'endpoints'  => $this->endpoints(),
-			'modules'    => (object) $modules,
-			'layout'     => $layout,
-			'icons'      => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
+			'user'         => $logged_in ? ( $preview ? $this->container->get( 'preview.data' )->get()['user'] : $this->user( $user ) ) : null,
+			'navigation'   => $navigation,
+			'endpoints'    => $this->endpoints(),
+			'modules'      => (object) $modules,
+			'layout'       => $layout,
+			'icons'        => (object) $this->container->get( 'icons.resolver' )->resolve( array_filter( $icon_refs ) ),
 			// The preview may switch to the guest screens.
-			'auth'       => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
-			'reset'      => $logged_in ? null : $this->reset_link(),
-			'notices'    => $preview ? array() : array_merge( Notices::from_url(), Notices::take_all() ),
-			'store'      => array(
+			'auth'         => $logged_in && ! $preview ? null : $this->container->get( 'auth' )->settings(),
+			'reset'        => $logged_in ? null : $this->reset_link(),
+			'notices'      => $preview ? array() : array_merge( Notices::from_url(), Notices::take_all() ),
+			'store'        => array(
 				'name'       => wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ),
 				'logo'       => $this->logo(),
 				'auth_image' => $this->auth_image(),
 				'country'    => Phone::store_country(),
 			),
-			'cart'       => $this->cart(),
-			'ui'         => $this->ui( $logged_in ? $user->ID : 0, $layout, $preview ),
-			'urls'       => array(
+			'cart'         => $this->cart(),
+			'ui'           => $this->ui( $logged_in ? $user->ID : 0, $layout, $preview ),
+			// Tabs of the order list (statuses grouped by Customer\Order_Statuses).
+			'order_groups' => $statuses ? $statuses->groups() : array(),
+			'urls'         => array(
 				'home'    => home_url( '/' ),
 				'shop'    => function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/' ),
 				'cart'    => function_exists( 'wc_get_cart_url' ) ? (string) wc_get_cart_url() : '',

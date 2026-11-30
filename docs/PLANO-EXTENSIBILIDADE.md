@@ -404,6 +404,16 @@ no cadastro e em "Contas conectadas" sem tocar no core.
 mapeamento no admin, `Action_Meta` com ações `request`.
 **Aceite:** com um status "wc-shipped" registrado por outro plugin, a aba "Em andamento" o conta, o
 tracker mostra a etapa "Enviado" e o lojista muda grupo e tom sem código.
+**Status (30/11/2026): implementada.** O registro é `Customer\Order_Statuses` (serviço
+`customer.statuses`). A tela do admin é o módulo **Order statuses** no Features (ligado por padrão;
+um grupo de campos por status: aba, cor, ícone e, para status de plugins, "etapa do progresso",
+posição, nome e "encerra o progresso") — sem Vue novo, pelo `SchemaForm`. Os badges de status
+ganharam o ícone escolhido. A data de cada etapa é o momento em que o pedido entrou no status
+(guardado na hora da mudança: pedidos antigos ficam sem data). Ações do pedido via API vêm por
+`Account_Genius/Orders/Actions` (ação nova) e `Action_Meta` (ícone, variante, confirmação, request).
+Testes: `tests/order-statuses-test.php` (inclui o critério de aceite com "wc-shipped"). O site de
+desenvolvimento já tem um status de plugin, "Pedido enviado" (`shipped-order`), que agora aparece em
+"Em andamento" e no Features. O diálogo de configuração do Features não foi verificado no navegador.
 
 ### EX6 — Métodos de pagamento
 `Method_Type_Registry`, bandeiras em tokens (fim do hexadecimal), modos de adicionar, ações por

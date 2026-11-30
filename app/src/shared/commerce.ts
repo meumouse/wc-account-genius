@@ -1,4 +1,6 @@
-import type { ItemUi, ViewManifest } from '@/shared/nodes/types';
+import type { IconRef } from '@/shared/icons/types';
+import type { ItemUi, UiPayload, ViewManifest } from '@/shared/nodes/types';
+import type { ButtonVariant } from '@/shared/ui/button';
 import type { BadgeTone } from '@/shared/ui/AgBadge.vue';
 
 /**
@@ -19,12 +21,24 @@ export interface OrderStatus {
   key: string;
   label: string;
   tone: BadgeTone;
+  /** Icon of the status (Features → Order statuses); empty when none. */
+  icon?: IconRef | [];
+}
+
+/** Icon of an order status for AgBadge, or undefined. */
+export function statusIcon(status: OrderStatus): IconRef | undefined {
+  return status.icon && !Array.isArray(status.icon) ? status.icon : undefined;
 }
 
 export interface OrderAction {
   id: string;
   label: string;
   url: string;
+  /** Set by plugins (`Account_Genius/Orders/Action_Meta`). */
+  icon?: string;
+  variant?: ButtonVariant;
+  /** An action through the API: a button node with its request (reloads the order). */
+  node?: UiPayload;
 }
 
 export interface OrderSummary {

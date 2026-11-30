@@ -22,6 +22,7 @@ use MeuMouse\Account_Genius\Customer\Account_Service;
 use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Dashboard_Service;
 use MeuMouse\Account_Genius\Customer\Downloads_Service;
+use MeuMouse\Account_Genius\Customer\Order_Statuses;
 use MeuMouse\Account_Genius\Customer\Orders_Service;
 use MeuMouse\Account_Genius\Customer\Payment_Methods_Service;
 use MeuMouse\Account_Genius\Customer\Notifications_Service;
@@ -202,6 +203,7 @@ final class Plugin {
 		$c->set( 'navigation.counts', fn() => new Navigation_Counts() );
 		$c->set( 'customer.orders', fn() => new Orders_Service() );
 		$c->set( 'customer.downloads', fn() => new Downloads_Service() );
+		$c->set( 'customer.statuses', fn( Container $c ) => new Order_Statuses( $c->get( 'settings' ) ) );
 		$c->set( 'customer.addresses', fn() => new Address_Service() );
 		$c->set( 'customer.account', fn() => new Account_Service() );
 		$c->set( 'customer.security', fn() => new Security_Service() );
@@ -278,6 +280,7 @@ final class Plugin {
 		$c->get( 'customer.notifications' )->register_hooks();
 		Phone::register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
+		$c->get( 'customer.statuses' )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 
 		add_action( 'init', array( Custom_Icon_Repository::class, 'register_post_type' ) );

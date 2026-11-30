@@ -305,7 +305,11 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Navigation/Count_Sources` | `$sources` | Counters a tab can show: `key => array( 'label', 'callback' => fn( int $user_id ): int )`. |
 | `Account_Genius/Navigation/Conditions` | `$conditions` | Visibility rules a tab can require: `key => array( 'label', 'callback' => fn( WP_User $user ): bool )`. |
 | `Account_Genius/Customer/Endpoint_Keys` | `$keys` | Endpoints whose slug the panel needs. |
-| `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status. |
+| `Account_Genius/Customer/Status_Tone` | `$tone`, `$status`, `$order` | Badge tone of an order status (applied after `Account_Genius/Orders/Statuses`). |
+| `Account_Genius/Orders/Statuses` | `$statuses` | How each order status shows in the panel, WooCommerce's and those of plugins (key without "wc-" => `label`, `tone`, `icon`, `group`: tab of the order list, `step`: null or `array( 'after' => 'processing', 'label' => 'Shipped' )` to make it a step of the order progress, `stopped`: ends the progress). The merchant sets the same in Features → Order statuses; this filter runs after. When an order enters a status the time is kept (`_account_genius_status_dates`) and becomes the date of its step. |
+| `Account_Genius/Orders/Status_Groups` | `$groups` | Tabs of the order list after "All": id => label (`open`, `completed`, `closed` have an empty label: the panel translates them). Statuses join a tab through their `group`. |
+| `Account_Genius/Orders/Actions` | `$actions`, `$order` | Actions of an order in the panel, after WooCommerce's (`woocommerce_my_account_my_orders_actions`): `id`, `label` and `url`, or `request` (`method`, `path` under the REST root, `body`) for an action that calls a route without leaving the page (e.g. "Confirm receipt"). |
+| `Account_Genius/Orders/Action_Meta` | `$meta`, `$id`, `$order` | How an order action looks and works: `icon`, `variant` (primary, secondary, outline, ghost, danger), `confirm` (question asked first) and `request` (turns a link action into an API one). Actions with a request reach the panel as a button node and reload the order afterwards. |
 | `Account_Genius/Customer/Dashboard` | `$data`, `$user_id` | Data of GET /customer/dashboard (add the data your widget reads). |
 | `Account_Genius/Orders/Tracker` | `$tracker`, `$order` | Steps at the top of an order (add shipped, delivered…). |
 | `Account_Genius/Orders/Tracking` | `$tracking`, `$order` | Tracking numbers of an order: carrier, number, url, date. |

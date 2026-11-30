@@ -15,6 +15,7 @@ import AgPagination from '@/shared/ui/AgPagination.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgTable from '@/shared/ui/AgTable.vue';
 import AgTabs from '@/shared/ui/AgTabs.vue';
+import { statusIcon } from '@/shared/commerce';
 import type { TableColumn } from '@/shared/ui/AgTable.vue';
 import ItemNodes from '../components/ItemNodes.vue';
 import ViewSections from '../components/ViewSections.vue';
@@ -35,13 +36,21 @@ const router = useRouter();
 
 const PER_PAGE = 10;
 
-/** Tabs group the WooCommerce statuses. */
-const groups: Record<string, string> = {
-  '': '',
-  open: 'pending,failed,on-hold,processing',
-  completed: 'completed',
-  closed: 'cancelled,refunded',
-};
+/**
+ * Tabs after "All": the groups of statuses the server sends (Features → Order statuses, filter
+ * `Account_Genius/Orders/Status_Groups`), so statuses of plugins ("Shipped") land in a tab. Core tabs
+ * come without a label and are translated here.
+ */
+const groupLabels = computed<Record<string, string>>(() => ({ open: __('In progress'), completed: __('Completed'), closed: __('Cancelled') }));
+const statusGroups = computed(
+  () =>
+    session.boot.order_groups ?? [
+      { id: 'open', label: '', statuses: ['pending', 'failed', 'on-hold', 'processing'] },
+      { id: 'completed', label: '', statuses: ['completed'] },
+      { id: 'closed', label: '', statuses: ['cancelled', 'refunded'] },
+    ],
+);
+const groups = computed<Record<string, string>>(() => ({ '': '', ...Object.fromEntries(statusGroups.value.map((group) => [group.id, group.statuses.join(',')])) }));
 
 const query = computed(() => ({
   tab: String(route.query.tab ?? ''),
@@ -80,7 +89,7 @@ const error = ref('');
 let loaded = 1;
 
 async function fetchPage(target: number): Promise<{ items: OrderSummary[]; total: number; totalPages: number }> {
-  const result = await customerApi.orders(target, groups[query.value.tab] ?? '', PER_PAGE, { search: query.value.search, period: query.value.period, order: query.value.order });
+  const result = await customerApi.orders(target, groups.value[query.value.tab] ?? '', PER_PAGE, { search: query.value.search, period: query.value.period, order: query.value.order });
 
   return result;
 }
@@ -133,7 +142,7 @@ customerApi
     const byKey = Object.fromEntries(result.statuses.map((status) => [status.key, status.count]));
     const sum = (keys: string) => keys.split(',').reduce((carry, key) => carry + (byKey[key] ?? 0), 0);
 
-    counts.value = { '': result.total, open: sum(groups.open), completed: sum(groups.completed), closed: sum(groups.closed) };
+    counts.value = { '': result.total, ...Object.fromEntries(statusGroups.value.map((group) => [group.id, sum(group.statuses.join(','))])) };
   })
   .catch(() => {
     // The tabs work without their counts.
@@ -141,9 +150,7 @@ customerApi
 
 const tabs = computed(() => [
   { value: '', label: __('All'), badge: counts.value[''] },
-  { value: 'open', label: __('In progress'), badge: counts.value.open },
-  { value: 'completed', label: __('Completed'), badge: counts.value.completed },
-  { value: 'closed', label: __('Cancelled'), badge: counts.value.closed },
+  ...statusGroups.value.map((group) => ({ value: group.id, label: group.label || groupLabels.value[group.id] || group.id, badge: counts.value[group.id] })),
 ]);
 
 const tab = computed({ get: () => query.value.tab, set: (value: string) => setFilter('tab', value) });
@@ -248,7 +255,7 @@ const customColumns = computed(() => (manifest.value?.columns ?? []).filter((col
                   <span v-if="row.ui?.meta" class="ag:mt-1 ag:flex ag:flex-wrap ag:gap-1"><ItemNodes :payload="row.ui.meta" @reload="load" /></span>
                 </template>
                 <template #cell-date="{ row }">{{ row.date?.formatted }}</template>
-                <template #cell-status="{ row }"><AgBadge :tone="row.status.tone">{{ row.status.label }}</AgBadge></template>
+                <template #cell-status="{ row }"><AgBadge :tone="row.status.tone" :icon="statusIcon(row.status)">{{ row.status.label }}</AgBadge></template>
                 <template #cell-total="{ row }">
                   <span class="ag:font-medium">{{ row.total.formatted }}</span>
                   <span class="ag:block ag:text-xs ag:text-muted">{{ sprintf(__('%d items'), row.item_count) }}</span>
