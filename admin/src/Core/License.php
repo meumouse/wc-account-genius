@@ -38,7 +38,7 @@ class License {
 	 * @since 3.0.0
 	 * @var string
 	 */
-	public const PRODUCT_SLUG = 'account-genius';
+	public const PRODUCT_SLUG = 'wc-account-genius';
 
 	/**
 	 * MDS API base URL.
@@ -54,7 +54,7 @@ class License {
 	 * @since 3.0.0
 	 * @var string
 	 */
-	private const API_KEY = '';
+	private const API_KEY = 'mds_3603e3d6f5d3b887bdb615894b83be6657190fa43cdecd5fae4e1e0a7348928f';
 
 	/**
 	 * Base64 ed25519 public key that verifies the MDS signed responses.
@@ -62,7 +62,7 @@ class License {
 	 * @since 3.0.0
 	 * @var string
 	 */
-	private const PUBLIC_KEY = '';
+	private const PUBLIC_KEY = 'fLpjcbSx1ccEDAYjf0BheQDhn9W+iBYaJAxT+eQ0Mac=';
 
 	/**
 	 * Constructor.
