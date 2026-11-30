@@ -26,7 +26,7 @@ const menu = computed<DropdownItem[]>(() => {
 </script>
 
 <template>
-  <AgDropdown v-if="session.user" :items="menu" :label="__('Account menu')" width="16rem" data-ag-component="user-menu">
+  <AgDropdown v-if="session.user" :items="menu" :label="__('Account menu')" width="16rem" sheet data-ag-component="user-menu">
     <template #trigger="{ toggle, attrs }">
       <button
         type="button"

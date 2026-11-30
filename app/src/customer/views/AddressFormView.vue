@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
+import AgActionBar from '@/shared/ui/AgActionBar.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgCard from '@/shared/ui/AgCard.vue';
 import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
@@ -148,10 +149,10 @@ async function save(): Promise<void> {
           <div v-for="option in address?.options ?? []" :key="option.key" class="ag:@2xl:col-span-2" data-ag-widget="address-option">
             <AgCheckbox v-model="options[option.key]" :label="option.label" />
           </div>
-          <div class="ag:flex ag:justify-end ag:gap-2 ag:@2xl:col-span-2">
+          <AgActionBar class="ag:@2xl:col-span-2">
             <AgButton variant="ghost" :to="backPath">{{ __('Cancel') }}</AgButton>
             <AgButton type="submit" :loading="saving" :disabled="reloading">{{ __('Save address') }}</AgButton>
-          </div>
+          </AgActionBar>
         </form>
       </AgCard>
     </ViewState>

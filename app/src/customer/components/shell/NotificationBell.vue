@@ -82,7 +82,7 @@ function onListClick(event: MouseEvent): void {
 </script>
 
 <template>
-  <AgPopover v-model:open="open" :label="__('Notifications')" width="24rem" data-ag-component="notifications">
+  <AgPopover v-model:open="open" :label="__('Notifications')" width="24rem" sheet data-ag-component="notifications">
     <template #trigger="{ toggle: base, attrs }">
       <button
         type="button"

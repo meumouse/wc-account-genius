@@ -9,6 +9,7 @@ import AnnouncementBanner from '../components/AnnouncementBanner.vue';
 import AppTabBar from '../components/shell/AppTabBar.vue';
 import MoreSheet from '../components/shell/MoreSheet.vue';
 import { useMediaQuery } from '@/shared/composables/useMediaQuery';
+import { useTypingFocus } from '@/shared/composables/useTypingFocus';
 import { __ } from '@/shared/i18n';
 import { usePageTrail } from '../composables/usePageTrail';
 import { useTabBar } from '../composables/useTabBar';
@@ -45,6 +46,13 @@ const drawerOpen = ref(false);
 const moreOpen = ref(false);
 const { visible: tabBar } = useTabBar();
 
+/**
+ * Height of the tab bar for what sticks to the bottom of the screen (AgActionBar): none while a field
+ * has the keyboard, which hides the bar.
+ */
+const typing = useTypingFocus();
+const bottomBar = computed(() => (tabBar.value && !typing.value ? 'calc(4rem + 1px + env(safe-area-inset-bottom))' : '0px'));
+
 // Phone app layout: the top bar shows the page title and "Back" (AgPageHeader hands them over).
 provide(pageBarKey, createPageBar(tabBar));
 
@@ -79,7 +87,7 @@ watch(tabBar, (value) => (value ? (drawerOpen.value = false) : (moreOpen.value =
 
 <template>
   <!-- Horizontal safe-area insets: phones in landscape keep the notch off the content. -->
-  <div class="ag:flex ag:min-h-dvh ag:bg-background ag:pl-[env(safe-area-inset-left)] ag:pr-[env(safe-area-inset-right)]" data-ag-layout="canvas-app">
+  <div class="ag:flex ag:min-h-dvh ag:bg-background ag:pl-[env(safe-area-inset-left)] ag:pr-[env(safe-area-inset-right)]" :style="{ '--ag-bottom-bar': bottomBar }" data-ag-layout="canvas-app">
     <aside
       v-if="large"
       :aria-label="__('Account navigation')"

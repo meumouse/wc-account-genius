@@ -21,8 +21,16 @@ export interface DropdownItem {
 }
 
 withDefaults(
-  defineProps<{ items: DropdownItem[]; label: string; icon?: IconRef | string; align?: 'left' | 'right'; width?: string }>(),
-  { icon: 'dots-vertical', align: 'right', width: undefined },
+  defineProps<{
+    items: DropdownItem[];
+    label: string;
+    icon?: IconRef | string;
+    align?: 'left' | 'right';
+    width?: string;
+    /** On phones, open as a bottom sheet (AgPopover `sheet`). */
+    sheet?: boolean;
+  }>(),
+  { icon: 'dots-vertical', align: 'right', width: undefined, sheet: false },
 );
 
 const emit = defineEmits<{ select: [id: string] }>();
@@ -62,14 +70,14 @@ function choose(item: DropdownItem, close: () => void): void {
 }
 
 const itemClass = (item: DropdownItem) => [
-  'ag:flex ag:w-full ag:items-center ag:gap-2 ag:rounded-[calc(var(--ag-dropdown-radius)-4px)] ag:px-3 ag:py-2 ag:text-left ag:text-sm ag:transition-colors ag:focus-visible:outline-none',
+  'ag:flex ag:w-full ag:items-center ag:gap-2 ag:rounded-[calc(var(--ag-dropdown-radius)-4px)] ag:px-3 ag:py-2 ag:text-left ag:text-sm ag:max-sm:min-h-11 ag:transition-colors ag:focus-visible:outline-none',
   item.disabled ? 'ag:cursor-not-allowed ag:opacity-50' : '',
   item.danger ? 'ag:text-danger ag:hover:bg-danger/10 ag:focus-visible:bg-danger/10' : 'ag:text-(--ag-dropdown-item-text) ag:hover:bg-(--ag-dropdown-item-hover-bg) ag:focus-visible:bg-(--ag-dropdown-item-hover-bg)',
 ];
 </script>
 
 <template>
-  <AgPopover v-model:open="open" role="menu" :align="align === 'right' ? 'end' : 'start'" :width="width" data-ag-component="dropdown">
+  <AgPopover v-model:open="open" :sheet="sheet" role="menu" :align="align === 'right' ? 'end' : 'start'" :width="width" data-ag-component="dropdown">
     <template #trigger="{ toggle, attrs }">
       <slot name="trigger" :open="open" :toggle="() => onOpen(toggle)" :attrs="attrs">
         <AgIconButton :icon="icon" :label="label" size="sm" v-bind="attrs" @click="onOpen(toggle)" />

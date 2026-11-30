@@ -102,10 +102,43 @@ test.describe('Canvas dashboard on a phone', () => {
     const title = page.locator('[data-ag-component="topbar-title"]');
 
     await expect(title).toHaveCSS('opacity', '0');
-    await page.evaluate(() => window.scrollTo(0, 600));
-    await expect(title).toHaveCSS('opacity', '1');
+    // Scrolled again until the page has loaded enough to scroll.
+    await expect(async () => {
+      await page.evaluate(() => window.scrollTo(0, 600));
+      await expect(title).toHaveCSS('opacity', '1', { timeout: 1000 });
+    }).toPass();
     await page.evaluate(() => window.scrollTo(0, 0));
     await expect(title).toHaveCSS('opacity', '0');
+  });
+
+  test('opens the notifications as a bottom sheet', async ({ page }) => {
+    await openPanel(page);
+
+    const bell = page.locator('[data-ag-component="topbar"] [data-ag-component="notifications"] button[aria-haspopup="dialog"]');
+
+    await bell.click();
+
+    const sheet = page.locator('[data-ag-component="popover"][data-ag-variant="sheet"]');
+    const viewport = page.viewportSize();
+
+    await expect(sheet).toBeVisible();
+    await expect.poll(async () => Math.round(((await sheet.boundingBox())?.y ?? 0) + ((await sheet.boundingBox())?.height ?? 0))).toBe(viewport?.height);
+    expect(Math.round((await sheet.boundingBox())?.width ?? 0)).toBe(viewport?.width);
+
+    await page.keyboard.press('Escape');
+    await expect(sheet).toHaveCount(0);
+    await expect(bell).toBeFocused();
+  });
+
+  test('keeps the form actions above the tab bar', async ({ page }) => {
+    await openPanel(page, 'edit-address/billing/');
+
+    const actions = page.locator('[data-ag-component="action-bar"]');
+    const bar = page.locator('[data-ag-component="tab-bar"]');
+
+    await expect(actions).toBeVisible();
+    await expect(actions).toBeInViewport();
+    expect(Math.round(((await actions.boundingBox())?.y ?? 0) + ((await actions.boundingBox())?.height ?? 0))).toBeLessThanOrEqual(Math.round((await bar.boundingBox())?.y ?? 0) + 1);
   });
 
   for (const path of ['', 'orders/', 'edit-account/', 'downloads/', 'edit-address/', 'payment-methods/']) {
@@ -157,6 +190,18 @@ test.describe('Canvas dashboard on a phone, menu button', () => {
 
     await expect(drawer).toBeHidden();
     await expect(page.locator('[data-ag-view="orders"]')).toBeVisible();
+  });
+
+  test('opens the account menu as a bottom sheet', async ({ page }) => {
+    await openPanel(page);
+    await page.locator('[data-ag-component="user-menu"] button[aria-haspopup="menu"]').click();
+
+    const sheet = page.locator('[data-ag-component="popover"][data-ag-variant="sheet"]');
+
+    await expect(sheet).toBeVisible();
+    await expect(sheet.locator('[role="menuitem"]').first()).toBeVisible();
+    await page.locator('[data-ag-component="sheet"] > div').first().click({ position: { x: 10, y: 10 } });
+    await expect(sheet).toHaveCount(0);
   });
 
   test('closes the drawer with Escape and gives the focus back', async ({ page }) => {
