@@ -107,9 +107,18 @@ test.describe.serial('Card vault', () => {
     await expect(reveal).toContainText('4111 1111 1111 1111');
     await expect(reveal).toContainText('ANA TESTER');
 
-    const results = await new AxeBuilder({ page }).include('#ag-customer').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    // The vault's own components. Colors come from the appearance tokens, whose contrast
+    // accessibility.e2e.ts checks on every screen, so that rule is left to it.
+    const results = await new AxeBuilder({ page })
+      .include('[data-ag-widget="card-vault"]')
+      .include('[role="dialog"]')
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .disableRules(['color-contrast'])
+      .analyze();
 
-    expect(results.violations.filter((item) => item.impact === 'serious' || item.impact === 'critical').map((item) => item.id)).toEqual([]);
+    const serious = results.violations.filter((item) => item.impact === 'serious' || item.impact === 'critical');
+
+    expect(serious.flatMap((item) => item.nodes.map((node) => `${item.id}: ${node.target.join(' ')} ${node.failureSummary ?? ''}`))).toEqual([]);
 
     await page.keyboard.press('Escape');
     await page.locator('[data-ag-action="vault-lock"]').click();
@@ -122,8 +131,14 @@ test.describe.serial('Card vault', () => {
 
     const gateway = page.locator('input[name="payment_method"][value="ag_e2e_card"]');
 
+    // The checkout refreshes the payment methods right after loading (update_order_review): choose
+    // the method once that is over, and again if a refresh still resets it.
     await expect(gateway).toBeAttached({ timeout: 20_000 });
-    await gateway.check({ force: true });
+    await expect(async () => {
+      await expect(page.locator('.blockUI')).toHaveCount(0);
+      await page.locator('label[for="payment_method_ag_e2e_card"]').click();
+      await expect(gateway).toBeChecked({ timeout: 1_000 });
+    }).toPass({ timeout: 20_000 });
 
     const box = page.locator('.payment_box.payment_method_ag_e2e_card');
     const fill = box.locator('[data-ag-action="vault-fill"]');

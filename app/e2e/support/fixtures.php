@@ -10,6 +10,8 @@
  *
  * `setup` backs up the plugin options (restored by `teardown`), creates a customer with orders,
  * products and notifications, and prints a login cookie for it: the tests never type a password.
+ * It holds the `account_genius_test_lock` option of tests/run.php until `teardown` (every command
+ * refreshes it), so a PHP test run and an end-to-end run never back up each other's test values.
  * Each command prints one JSON line.
  *
  * @since 3.0.0
@@ -102,6 +104,11 @@ function account_genius_e2e_vault( bool $on ): array {
 		delete_user_meta( $user->ID, 'account_genius_card_vault' );
 	}
 
+	// The vault routes count attempts per IP (setup: 5 an hour); start every run from zero.
+	global $wpdb;
+	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_account_genius_rl_card_vault_' ) . '%', $wpdb->esc_like( '_transient_timeout_account_genius_rl_card_vault_' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- test fixture.
+	wp_cache_flush_group( 'account_genius_rate_limit' );
+
 	if ( ! $on ) {
 		if ( file_exists( $plugin ) ) {
 			wp_delete_file( $plugin );
@@ -169,6 +176,22 @@ PHP
 }
 
 $account_genius_command = (string) ( $args[0] ?? '' );
+
+// One test run at a time (shared with tests/run.php). A lock older than 15 minutes was left by a
+// killed run; every command refreshes the one this run holds.
+if ( 'setup' === $account_genius_command && ! add_option( 'account_genius_test_lock', time(), '', false ) ) {
+	$account_genius_locked_at = (int) get_option( 'account_genius_test_lock', 0 );
+
+	if ( time() - $account_genius_locked_at < 15 * MINUTE_IN_SECONDS && false === get_option( ACCOUNT_GENIUS_E2E_BACKUP, false ) ) {
+		fwrite( STDERR, sprintf( "Another test run started %d seconds ago and is still running. Wait for it (or delete the account_genius_test_lock option if it was killed).
+", time() - $account_genius_locked_at ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite -- WP-CLI output.
+		exit( 1 );
+	}
+}
+
+if ( 'teardown' !== $account_genius_command ) {
+	update_option( 'account_genius_test_lock', time(), false );
+}
 
 if ( 'setup' === $account_genius_command ) {
 	if ( false === get_option( ACCOUNT_GENIUS_E2E_BACKUP, false ) ) {
@@ -292,6 +315,7 @@ if ( 'setup' === $account_genius_command ) {
 	}
 
 	delete_option( ACCOUNT_GENIUS_E2E_BACKUP );
+	delete_option( 'account_genius_test_lock' );
 	account_genius_e2e_out( array( 'restored' => is_array( $account_genius_backup ) ) );
 } else {
 	account_genius_e2e_out( array( 'error' => 'Unknown command.' ) );
