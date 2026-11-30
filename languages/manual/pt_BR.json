@@ -1386,5 +1386,7 @@
 	"%s activated.": "%s ativado.",
 	"Activate %s": "Ativar %s",
 	"Install %s": "Instalar %s",
-	"View on WordPress.org": "Ver no WordPress.org"
+	"View on WordPress.org": "Ver no WordPress.org",
+	"Fullscreen": "Tela cheia",
+	"Exit fullscreen": "Sair da tela cheia"
 }

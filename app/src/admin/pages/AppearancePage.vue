@@ -15,6 +15,7 @@ import LayoutPanel from '../appearance/LayoutPanel.vue';
 import PresetsPanel from '../appearance/PresetsPanel.vue';
 import TokensPanel from '../appearance/TokensPanel.vue';
 import { useToasts } from '@/shared/composables/useToasts';
+import { useFullscreen } from '../composables/useFullscreen';
 import { __ } from '@/shared/i18n';
 import type { PreviewView } from '@/shared/preview/protocol';
 import { compileCss } from '@/shared/tokens';
@@ -28,6 +29,7 @@ import { useAppearanceStore } from '../stores/appearance';
 const store = useAppearanceStore();
 const app = useAppStore();
 const toasts = useToasts();
+const { enabled: fullscreen, toggle: toggleFullscreen } = useFullscreen();
 
 const tab = ref('presets');
 const component = ref('');
@@ -189,7 +191,7 @@ watch(component, () => (inspect.value = false));
 </script>
 
 <template>
-  <div class="ag:flex ag:flex-col ag:gap-4" data-ag-page="appearance">
+  <div class="ag:flex ag:flex-col" :class="fullscreen ? 'ag:gap-3' : 'ag:gap-4'" data-ag-page="appearance">
     <AgNotice v-if="store.error" tone="error" :title="__('Could not load the appearance')">{{ store.error }}</AgNotice>
 
     <div v-else-if="!store.payload || !store.values" class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[24rem_1fr]">
@@ -212,6 +214,14 @@ watch(component, () => (inspect.value = false));
         </div>
 
         <div class="ag:flex ag:items-center ag:gap-1">
+          <AgIconButton
+            :icon="fullscreen ? 'fullscreen-exit' : 'fullscreen'"
+            size="sm"
+            :label="fullscreen ? __('Exit fullscreen') : __('Fullscreen')"
+            :aria-pressed="fullscreen"
+            data-ag-action="toggle-fullscreen"
+            @click="toggleFullscreen"
+          />
           <AgIconButton icon="undo" size="sm" :label="__('Undo')" :disabled="!store.canUndo" @click="store.undo()" />
           <AgIconButton icon="redo" size="sm" :label="__('Redo')" :disabled="!store.canRedo" @click="store.redo()" />
           <AgDropdown :items="menu" :label="__('More actions')" @select="onMenu" />
@@ -219,7 +229,7 @@ watch(component, () => (inspect.value = false));
         </div>
       </div>
 
-      <div class="ag:grid ag:gap-4 ag:@5xl:h-[calc(100vh-22rem)] ag:@5xl:min-h-[36rem] ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]">
+      <div class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]" :class="fullscreen ? 'ag:@5xl:min-h-0 ag:@5xl:flex-1' : 'ag:@5xl:h-[calc(100vh-22rem)] ag:@5xl:min-h-[36rem]'">
         <!-- Controls -->
         <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4" :aria-label="__('Appearance settings')">
           <AgTabs v-model="tab" :tabs="tabs" variant="pills" stretch>

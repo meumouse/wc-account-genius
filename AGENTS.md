@@ -123,6 +123,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   as the customer routes; tests/customizer-test.php checks them) driven over postMessage
   (`shared/preview/protocol.ts`, docs/api/admin.md). The editor compiles the stylesheet in the
   browser with `compileCss()` (`shared/tokens`), which must stay identical to `Css_Compiler`.
+  Its toolbar toggles a fullscreen mode (`admin/composables/useFullscreen.ts`, remembered in
+  localStorage): the shell hides its header and tabs and turns `#ag-admin` itself into a fixed layer
+  over the wp-admin bar and menu, so the portal still stacks inside it. Leaving a wide screen ends it.
 - **Icons**: uploads are sanitized (`Icons\Svg_Sanitizer`, enshrined/svg-sanitize) and stored as the
   private post type `ag_icon`; `Icons\Icon_Resolver` turns references into payload data (Boxicons
   data cached in `account_genius_icon_cache`, so front-end requests never read the catalog).
