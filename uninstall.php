@@ -46,6 +46,7 @@ function account_genius_uninstall_site(): void {
 		'account_genius_v2_migration',
 		'account_genius_legacy_license_key',
 		'account_genius_flush_rewrites',
+		'account_genius_vault_key',
 		'mds_account_genius_license_key',
 		'mds_account_genius_license_state',
 		// Version 2 options, kept by the migration for rollbacks.
@@ -81,6 +82,9 @@ function account_genius_uninstall_site(): void {
 	// Google accounts linked to customers (module google_login): every user's.
 	delete_metadata( 'user', 0, 'account_genius_google_sub', '', true );
 	delete_metadata( 'user', 0, 'account_genius_google', '', true );
+
+	// Card vaults (module card_vault): every customer's encrypted cards and key material.
+	delete_metadata( 'user', 0, 'account_genius_card_vault', '', true );
 }
 
 if ( is_multisite() ) {
