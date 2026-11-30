@@ -448,6 +448,23 @@ sessão) traz `shared/cards/brands.ts` e `AgCreditCard`; ao integrar, as bandeir
 personalizado), `account-genius.d.ts`, traduções em `languages/manual/`, AGENTS.md atualizado.
 **Aceite:** um desenvolvedor externo segue o `extending.md` e cria uma tela com widget e formulário
 sem ler o código do core.
+**Status (30/11/2026): implementada.** `docs/extending.md` ganhou as seções "Building panel UI from
+PHP", "Changing the panel views from PHP", "Screens, widgets and forms from PHP" e "Sign-in
+providers", além das linhas de cada hook novo; `docs/api/customer.md` documenta `ui`, telas,
+conexões, `add_options` e o desafio de login. Exemplos só em PHP: `account-genius-loyalty`
+(reescrito), `account-genius-shipping-status` e `account-genius-social-login`; tipos em
+`examples/types/account-genius.d.ts` (escrito à mão e conferido com `tsc`, não gerado no build). As 19
+frases novas estão em `languages/manual/` (pt_BR e es_ES); os `.po`/`.mo`/JSON compilados são
+regenerados pelo `npm run build` (não recompilei agora porque outra sessão tem alterações pendentes
+nesses arquivos). Ficou de fora o `registerSettingsSection()` do admin (decisão 5).
+
+### Resumo da execução
+
+Todas as fases (EX1–EX7) foram implementadas e commitadas, cada uma no seu commit. Pontos que dependem
+de decisão ou de ambiente: adaptadores prontos para plugins de login social (5.2), validação com
+gateways reais (5.4), telas de configuração próprias para add-ons no admin (5.5) e manifesto editável
+pelo lojista (5.6). Verificação: testes PHP (suíte completa), Vitest, typecheck, build e e2e do login;
+o e2e de acessibilidade já falhava antes por contraste da cor de link (`#008aff`).
 
 Ordem sugerida: EX1 → EX2 → (EX3 ∥ EX5) → EX4 → EX6 → EX7. EX5 tem o maior retorno imediato para
 lojas brasileiras (status de envio) e só depende de EX1 para as ações `request`.
@@ -474,9 +491,8 @@ lojas brasileiras (status de envio) e só depende de EX1 para as ações `reques
 2. **Adaptadores de login social:** quais plugins suportar de fábrica (Nextend, Super Socializer,
    WooCommerce Social Login, miniOrange) e se algum provedor nativo novo entra (Facebook, Apple),
    como o Google entrou.
-3. **Status de pedido:** a tela de mapeamento no admin fica no Settings (nova seção "Pedidos") ou
-   dentro do Navigation? E quais plugins de status/envio validar (ex.: Melhor Envio, Custom Order
-   Status for WooCommerce)?
+3. ~~**Status de pedido**~~ — a tela ficou no Features (módulo "Order statuses"). Falta escolher quais
+   plugins de status/envio validar (ex.: Melhor Envio, Custom Order Status for WooCommerce).
 4. **Métodos de pagamento:** quais gateways validar na EX6 (Stripe, Mercado Pago, Pagar.me, Asaas,
    Banco Inter, PayPal)?
 5. **Admin:** incluir `registerSettingsSection()` (telas de configuração próprias para add-ons) nesta

@@ -94,7 +94,9 @@ docs/                      Roadmap, spikes, API docs
 legacy/v2/                 Version 2 source, migration reference only
 ```
 
-examples/ holds a complete add-on (`account-genius-loyalty`, not shipped in the zip); docs/extending.md
+examples/ holds PHP-only add-ons (`account-genius-loyalty`, `account-genius-shipping-status`,
+`account-genius-social-login`) and `types/account-genius.d.ts` (types of the JavaScript API for add-ons;
+keep it in step with `customer/extensions.ts`), none shipped in the zip; docs/extending.md
 lists every hook and the JavaScript APIs, docs/compatibility.md the theme and plugin matrix.
 
 ### 2.1 Core contracts

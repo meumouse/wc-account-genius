@@ -1,8 +1,13 @@
 # Extending Account Genius
 
 Account Genius is API-first: PHP owns the data and the REST routes, the Vue panels render them.
-Add-ons extend both sides without a build step. A complete working add-on is in
-[`examples/account-genius-loyalty`](../examples/account-genius-loyalty/README.md).
+Add-ons extend both sides without a build step. Working add-ons, written only in PHP, are in
+`examples/`: [`account-genius-loyalty`](../examples/account-genius-loyalty/README.md) (screen, form,
+dashboard widget, order list column and regions), [`account-genius-shipping-status`](../examples/account-genius-shipping-status/README.md)
+(order statuses as progress steps, a list tab, an order action through the API) and
+[`account-genius-social-login`](../examples/account-genius-social-login/README.md) (a sign-in provider,
+"Connected accounts", a login challenge). Add-ons written in TypeScript can copy the types of the
+JavaScript API and of the shapes PHP sends from [`examples/types/account-genius.d.ts`](../examples/types/account-genius.d.ts).
 
 ## Adding a screen to the customer panel
 

@@ -15,7 +15,40 @@ customers answer `404 account_genius_not_found`, never `403`.
 |---|---|
 | money | `{ amount: number, formatted: string }` (store currency format, plain text) |
 | date | `{ iso: string, formatted: string } \| null` (site date format) |
-| status | `{ key, label, tone }`, tone ∈ neutral, success, info, warning, danger (`Account_Genius/Customer/Status_Tone`) |
+| status | `{ key, label, tone, icon }`, tone ∈ neutral, success, info, warning, danger, icon: icon reference or `[]` (`Customer\Order_Statuses`: Features → Order statuses, `Account_Genius/Orders/Statuses`, then `Account_Genius/Customer/Status_Tone`) |
+| ui | View manifest (`Ui\Views::payload()`): `{ sections: [{ id, area, props?, node?, wrap?, component?, size?, wide? }], columns: [{ key, label?, align?, custom? }], icons }` — see "Views described from PHP" below |
+| payload | Nodes (`Ui::payload()`): `{ nodes: Node[], icons }`; a node is `{ component, props?, children?, action?, key? }` |
+
+## Views described from PHP
+
+The views of the panel are Vue, but the API says which sections they show (docs/extending.md,
+"Changing the panel views from PHP"):
+
+- `ui` (a view manifest) comes with GET `/customer/orders/{id}`, `/customer/account`,
+  `/customer/payment-methods` (and its changes) and `/customer/subscriptions/{id}`; the boot payload
+  carries `ui.views` for `shell`, `login`, `dashboard`, `orders`, `downloads` and `addresses`, plus
+  `ui.screens` (`[{ id, endpoint }]`: screens add-ons describe in PHP) and `ui.widgets` (id → default
+  size of their dashboard widgets).
+- List items carry `ui` too when plugins add to them: orders (`ui.cells`: key → payload of the columns
+  plugins added; `ui.meta`: payload of `orders.row.meta`), downloads and payment methods (`ui.actions`).
+- The boot payload also has `order_groups` (`[{ id, label, statuses }]`: tabs of the order list; core
+  tabs have an empty label) and, for visitors and the preview, `auth_providers` (`[{ id, label, labels,
+  mark, type, position, contexts, start?, urls? }]`: sign-in buttons of `Auth\Providers`).
+- Order actions may carry `icon`, `variant` and `node` (a payload with one button whose action calls a
+  REST route: `Account_Genius/Orders/Actions`, `Account_Genius/Orders/Action_Meta`).
+
+| Method | Route | Scope | Notes |
+|---|---|---|---|
+| GET | `/customer/screens/{id}` | customer | A screen an add-on registered (`Ui\Screens`): `{ id, title, description, ui }`; `value` is the endpoint value of the URL. 404 for unknown screens and screens the customer can't see. |
+| DELETE | `/customer/connections/{id}` | customer | Unlinks a sign-in provider (`Auth\Providers`, `account.unlink`): `{ connections }`. 404 for providers that can't be unlinked. |
+
+`GET /customer/dashboard` adds `widgets` (id → payload of the enabled widgets of `Ui\Widgets`);
+`GET /customer/account` adds `connections` (`[{ id, label, mark, linked, detail, link_url, can_unlink }]`);
+`GET /customer/payment-methods` adds `add_options` (`[{ gateway, label, mode: server | redirect |
+component, url }]`) and, per method, `kind` (card or other), `type_label`, `icon` and `details`
+(`Payments\Method_Types`). Blocks add-ons offer to sections tabs come in `GET /customer/tabs/{id}` with
+`ui` (a payload) instead of their values. A sign-in refused by `Account_Genius/Auth/Login_Challenge`
+answers `401 account_genius_login_challenge` with `data.challenge` (a payload).
 
 ## Panel
 
