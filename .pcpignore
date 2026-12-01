@@ -1,0 +1,53 @@
+# Plugin Check (2.2+) exclusions: paths relative to the plugin root, a trailing slash for folders,
+# `*` and `?` wildcards. Only what never reaches the release zip belongs here, so a local scan of the
+# repository reports what customers install. scripts/build.mjs ships: wc-account-genius.php,
+# uninstall.php, readme.txt, LICENSE, admin/src, admin/vendor (no dev packages), admin/composer.json,
+# app/dist and the compiled languages (.pot, .mo, .l10n.php, .json). Keep both lists in step.
+
+# Tooling, editors and agents
+.claude/
+.github/
+.history/
+.vscode/
+.idea/
+.env
+.env.example
+.gitattributes
+.gitignore
+AGENTS.md
+CLAUDE.md
+README.md
+CHANGELOG.md
+phpcs.xml.dist
+package.json
+package-lock.json
+
+# Development sources and outputs (the zip carries app/dist only)
+app/build/
+app/e2e/
+app/node_modules/
+app/src/
+app/package.json
+app/playwright.config.ts
+app/tsconfig.json
+app/vite.config.ts
+admin/composer.lock
+brand/
+docs/
+scripts/
+tests/
+examples/
+updater/
+dist/
+release/
+node_modules/
+
+# Version 2 source, read-only migration reference: never loaded or shipped
+legacy/
+
+# Translation pipeline (sources, scripts and hand translations)
+languages/manual/
+languages/README.md
+languages/*.mjs
+languages/*.po
+languages/.env

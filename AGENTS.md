@@ -11,6 +11,10 @@ the Vue frontend, REST routes as the only contract between them.
 > request before the owner enables the feature that makes it, no tracking, and no minified asset
 > without its source (the zip ships only the Vite build `app/dist`; the source is public on GitHub,
 > linked from the "Source code" section of `readme.txt`, which must stay in step).
+> Check with Plugin Check: `wp plugin check wc-account-genius --use-pcpignore` (or the
+> ".pcpignore" option of its screen). `.pcpignore` lists what never reaches the zip and must follow
+> `scripts/build.mjs`. What remains is the MDS updater (`Update URI`, `License`) and the "wc" slug, by
+> design: the plugin is not hosted on WordPress.org.
 
 ---
 

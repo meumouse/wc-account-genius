@@ -10,7 +10,6 @@
  * Requires at least:       6.8
  * Requires PHP:            8.1
  * Requires Plugins:        woocommerce
- * Tested up to:            7.1
  * WC requires at least:    9.0
  * WC tested up to:         11.2
  * Text Domain:             wc-account-genius

@@ -1,4 +1,5 @@
 <?php
+// phpcs:disable PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- translated strings only; nothing is loaded from the hosts they name.
 return [
 	'project-id-version' => 'Account Genius',
 	'report-msgid-bugs-to' => 'https://github.com/meumouse/wc-account-genius/issues',

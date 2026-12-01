@@ -118,9 +118,9 @@ class Google_Login_Module extends Abstract_Module {
 				'type'        => 'text',
 				'section'     => 'credentials',
 				'label'       => __( 'Client ID', 'wc-account-genius' ),
-				'description' => defined( 'ACCOUNT_GENIUS_GOOGLE_CLIENT_ID' ) ? sprintf( $in_config, 'ACCOUNT_GENIUS_GOOGLE_CLIENT_ID' ) : __( 'Ends in .apps.googleusercontent.com.', 'wc-account-genius' ),
-				'placeholder' => '1234567890-abc.apps.googleusercontent.com',
-				'pattern'     => '^\S+\.apps\.googleusercontent\.com$',
+				'description' => defined( 'ACCOUNT_GENIUS_GOOGLE_CLIENT_ID' ) ? sprintf( $in_config, 'ACCOUNT_GENIUS_GOOGLE_CLIENT_ID' ) : __( 'Ends in .apps.googleusercontent.com.', 'wc-account-genius' ), // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- describes the client ID format; nothing is loaded.
+				'placeholder' => '1234567890-abc.apps.googleusercontent.com', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- the format of a Google client ID, shown as an example; nothing is loaded.
+				'pattern'     => '^\S+\.apps\.googleusercontent\.com$', // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- validates the client ID format; nothing is loaded.
 			),
 			array(
 				'key'         => 'client_secret',

@@ -2,6 +2,8 @@
 
 namespace MeuMouse\Account_Genius\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 use MeuMouse\Account_Genius\Account\Endpoints;
 use MeuMouse\Account_Genius\Account\Navigation_Counts;
 use MeuMouse\Account_Genius\Account\Tab_Endpoints;
@@ -60,8 +62,6 @@ use MeuMouse\Account_Genius\Ui\Screens as Ui_Screens;
 use MeuMouse\Account_Genius\Ui\Section_Types as Ui_Section_Types;
 use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
 use MeuMouse\Account_Genius\Ui\Widgets as Ui_Widgets;
-
-defined( 'ABSPATH' ) || exit;
 
 /**
  * Plugin kernel: defines constants, builds the service container and wires the core services.
@@ -347,6 +347,6 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain(): void {
-		load_plugin_textdomain( 'wc-account-genius', false, dirname( ACCOUNT_GENIUS_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'wc-account-genius', false, dirname( ACCOUNT_GENIUS_BASENAME ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- distributed through MDS, not WordPress.org: no language pack is downloaded for it.
 	}
 }
