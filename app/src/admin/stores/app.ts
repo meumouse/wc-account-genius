@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia';
 import { adminApi } from '../api';
 import { iconKey, registerIconData } from '@/shared/icons/registry';
-import type { Bootstrap, CustomIcon, LicenseSummary } from '../types';
+import type { Bootstrap, CustomIcon, LicenseSummary, Tab } from '../types';
 
 /**
  * Admin panel state loaded from GET /admin/bootstrap.
@@ -78,6 +78,16 @@ export const useAppStore = defineStore('ag-admin', {
     setLicense(license: LicenseSummary): void {
       if (this.bootstrap) {
         this.bootstrap.license = license;
+      }
+    },
+
+    /**
+     * Keep the version 2 import notice in step with the saved tabs: the icons still to review are the
+     * ones of the tabs that keep a `legacy_icon`.
+     */
+    syncUnmappedIcons(tabs: Tab[]): void {
+      if (this.bootstrap?.migration) {
+        this.bootstrap.migration.unmapped_icons = tabs.map((tab) => tab.legacy_icon ?? '').filter(Boolean);
       }
     },
 

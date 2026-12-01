@@ -120,6 +120,9 @@ automatically and kept for rollback.
 
 == Changelog ==
 
+= 3.0.2 =
+* Fixed: The version 2 import notice goes away once the tab icons are reviewed.
+
 = 3.0.1 =
 * New: Phone number on registration (required, optional or not asked), without Joinotify.
 * Changed: Registration phones must include the country code.

@@ -87,6 +87,24 @@ account_genius_check_same( 'bx bx-no-such-icon', $account_genius_by_id['suporte'
 account_genius_check_same( 'endpoint', $account_genius_by_id['subscriptions']['type'] ?? null, 'the subscriptions tab becomes an endpoint tab' );
 account_genius_check_same( array( 'bx bx-no-such-icon' ), $account_genius_report['unmapped_icons'] ?? null, 'the report lists unmapped icons' );
 
+// The admin notice follows the tabs: once the icon is reviewed (legacy_icon gone), nothing is left to review.
+$account_genius_admin_id = account_genius_test_user( 'administrator' );
+$account_genius_boot     = account_genius_rest( 'GET', '/admin/bootstrap', array(), $account_genius_admin_id )->get_data();
+account_genius_check_same( array( 'bx bx-no-such-icon' ), $account_genius_boot['migration']['unmapped_icons'] ?? null, 'the bootstrap lists the icons still to review' );
+
+$account_genius_reviewed = array_map(
+	function ( array $tab ) {
+		unset( $tab['legacy_icon'] );
+
+		return $tab;
+	},
+	$account_genius_tabs
+);
+$account_genius_container->get( 'tabs' )->save( $account_genius_reviewed );
+$account_genius_boot = account_genius_rest( 'GET', '/admin/bootstrap', array(), $account_genius_admin_id )->get_data();
+account_genius_check_same( array(), $account_genius_boot['migration']['unmapped_icons'] ?? null, 'reviewed icons leave the bootstrap list' );
+account_genius_check_same( array( 'bx bx-no-such-icon' ), get_option( V2_Migrator::REPORT_OPTION )['unmapped_icons'] ?? null, 'the stored report is left as it was' );
+
 // License.
 account_genius_check_same( true, $account_genius_report['license'] ?? null, 'a valid version 2 key is queued for MDS activation' );
 account_genius_check_same( 'LEGACY-KEY-1234', get_option( 'account_genius_legacy_license_key' ), 'the key waits for the activation event' );

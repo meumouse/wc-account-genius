@@ -143,6 +143,11 @@ const endpointOptions = computed(() =>
   props.endpoints.filter((endpoint) => (!endpoint.native && !endpoint.module) || endpoint.key === draft.value.endpoint).map((endpoint) => ({ value: endpoint.key, label: `${endpoint.label} (${endpoint.key})` })),
 );
 
+/** The placeholder chosen for an unmatched version 2 icon is fine: the tab no longer needs review. */
+function keepIcon(): void {
+  delete draft.value.legacy_icon;
+}
+
 function toggleRole(role: string, checked: boolean): void {
   draft.value.roles = checked ? [...draft.value.roles, role] : draft.value.roles.filter((item) => item !== role);
 }
@@ -178,6 +183,11 @@ function submit(): void {
     errors.value.endpoint = __('Choose the endpoint the tab opens.');
   }
 
+  // Choosing another icon settles the review of an icon version 2 could not match.
+  if (draft.value.legacy_icon && props.tab && JSON.stringify(draft.value.icon) !== JSON.stringify(props.tab.icon)) {
+    delete draft.value.legacy_icon;
+  }
+
   if (Object.keys(errors.value).length === 0) {
     emit('save', { ...draft.value, label: draft.value.label.trim(), id: draft.value.id.trim() });
     open.value = false;
@@ -190,6 +200,9 @@ function submit(): void {
     <form class="ag:grid ag:gap-5" @submit.prevent="submit">
       <AgNotice v-if="draft.legacy_icon" tone="info">
         {{ __('The version 2 icon of this tab had no match in the new library:') }} <code>{{ draft.legacy_icon }}</code>
+        <div class="ag:mt-2">
+          <AgButton size="sm" variant="outline" @click="keepIcon">{{ __('Keep the current icon') }}</AgButton>
+        </div>
       </AgNotice>
 
       <AgNotice v-if="isHeading" tone="info">

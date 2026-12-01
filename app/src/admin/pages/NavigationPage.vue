@@ -17,9 +17,11 @@ import { ApiError } from '@/shared/api/client';
 import { registerIconData } from '@/shared/icons/registry';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
+import { useAppStore } from '../stores/app';
 import type { Endpoint, Tab, TabsPayload } from '../types';
 
 const toasts = useToasts();
+const store = useAppStore();
 const tabs = ref<Tab[]>([]);
 const saved = ref('');
 const endpoints = ref<Endpoint[]>([]);
@@ -133,7 +135,10 @@ async function save(): Promise<boolean> {
   saving.value = true;
 
   try {
-    apply(await adminApi.saveTabs(tabs.value));
+    const payload = await adminApi.saveTabs(tabs.value);
+
+    apply(payload);
+    store.syncUnmappedIcons(payload.tabs);
 
     return true;
   } catch (error) {
