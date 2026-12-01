@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
+import Button from '@/shared/ui/Button.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import NavMenu from '@/shared/ui/NavMenu.vue';
 import StoreBrand from './StoreBrand.vue';
 import { __ } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
@@ -69,20 +69,20 @@ const card = computed(() => ({
   >
     <div :class="['ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-3 ag:lg:h-[4.75rem]', compact ? 'ag:justify-center ag:px-2' : 'ag:px-6']">
       <StoreBrand :compact="compact" />
-      <AgIconButton v-if="inDrawer" icon="x" :label="__('Close')" size="sm" class="ag:ml-auto" @click="$emit('close')" />
+      <IconButton v-if="inDrawer" icon="x" :label="__('Close')" size="sm" class="ag:ml-auto" @click="$emit('close')" />
     </div>
 
     <div :class="['ag:min-h-0 ag:flex-1 ag:overflow-y-auto ag:overscroll-contain ag:pb-6 ag:pt-6', compact ? 'ag:px-2' : 'ag:px-4']">
       <p v-if="ungrouped && !compact" aria-hidden="true" class="ag:px-3 ag:pb-3 ag:text-xs ag:uppercase ag:tracking-wider ag:text-(--ag-nav-group-text)" data-ag-component="nav-group">
         {{ __('Menu') }}
       </p>
-      <AgNavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :label="__('Account')" />
+      <NavMenu :items="tree" :active-id="activeId" :variant="compact ? 'icons' : 'list'" :label="__('Account')" />
     </div>
 
     <div v-if="card.title && !compact" class="ag:m-4 ag:mt-0 ag:rounded-(--ag-card-radius) ag:bg-(--ag-sidebar-card-bg) ag:p-4 ag:text-sm" data-ag-component="sidebar-card">
       <p class="ag:font-semibold ag:text-(--ag-sidebar-card-title)">{{ card.title }}</p>
       <p v-if="card.text" class="ag:mt-1 ag:text-muted">{{ card.text }}</p>
-      <AgButton v-if="card.label && card.url" :href="card.url" size="sm" block class="ag:mt-3">{{ card.label }}</AgButton>
+      <Button v-if="card.label && card.url" :href="card.url" size="sm" block class="ag:mt-3">{{ card.label }}</Button>
     </div>
   </div>
 </template>

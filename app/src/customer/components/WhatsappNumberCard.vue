@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PhoneInput from '@/shared/ui/PhoneInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import WhatsappCodeForm from './auth/WhatsappCodeForm.vue';
 import { whatsappIcon } from './auth/whatsappIcon';
@@ -79,19 +79,19 @@ async function confirmNumber(): Promise<void> {
 </script>
 
 <template>
-  <AgCard :title="__('WhatsApp')" data-ag-component="whatsapp-number">
+  <Card :title="__('WhatsApp')" data-ag-component="whatsapp-number">
     <template #actions>
-      <AgButton v-if="hasNumber && !state.verified" size="sm" :icon="whatsappIcon" data-ag-action="whatsapp-confirm" @click="start('confirm')">{{ __('Confirm') }}</AgButton>
-      <AgButton variant="outline" size="sm" :icon="hasNumber ? 'edit' : 'plus'" data-ag-action="whatsapp-change" @click="start('change')">
+      <Button v-if="hasNumber && !state.verified" size="sm" :icon="whatsappIcon" data-ag-action="whatsapp-confirm" @click="start('confirm')">{{ __('Confirm') }}</Button>
+      <Button variant="outline" size="sm" :icon="hasNumber ? 'edit' : 'plus'" data-ag-action="whatsapp-change" @click="start('change')">
         {{ hasNumber ? __('Change') : __('Add') }}
-      </AgButton>
+      </Button>
     </template>
 
     <div class="ag:flex ag:flex-col ag:gap-2">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
         <span class="ag:text-sm ag:font-medium ag:text-text">{{ hasNumber ? numberLabel : __('No number yet.') }}</span>
-        <AgBadge v-if="hasNumber && state.verified" tone="success" icon="check-circle">{{ __('Confirmed') }}</AgBadge>
-        <AgBadge v-else-if="hasNumber" tone="warning" icon="alert-triangle">{{ __('Not confirmed') }}</AgBadge>
+        <Badge v-if="hasNumber && state.verified" tone="success" icon="check-circle">{{ __('Confirmed') }}</Badge>
+        <Badge v-else-if="hasNumber" tone="warning" icon="alert-triangle">{{ __('Not confirmed') }}</Badge>
       </div>
       <p class="ag:text-sm ag:text-muted">
         {{
@@ -102,15 +102,15 @@ async function confirmNumber(): Promise<void> {
       </p>
     </div>
 
-    <AgModal v-model:open="open" :title="__('Confirm your WhatsApp')" :description="step === 'phone' ? __('We send a code to the number to confirm it is yours.') : ''">
+    <Modal v-model:open="open" :title="__('Confirm your WhatsApp')" :description="step === 'phone' ? __('We send a code to the number to confirm it is yours.') : ''">
       <div class="ag:flex ag:flex-col ag:gap-5">
-        <AgNotice v-if="message" tone="error">{{ message }}</AgNotice>
+        <Notice v-if="message" tone="error">{{ message }}</Notice>
 
         <form v-if="step === 'phone'" ref="phoneForm" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="requestCode">
-          <AgFormField :label="__('WhatsApp')" :error="errors.phone" required>
-            <AgPhoneInput v-model="phone" v-model:valid="valid" :default-country="config.default_country" />
-          </AgFormField>
-          <AgButton type="submit" block :icon="whatsappIcon" :loading="busy" :disabled="phone === ''" data-ag-action="whatsapp-send-code">{{ __('Send code') }}</AgButton>
+          <FormField :label="__('WhatsApp')" :error="errors.phone" required>
+            <PhoneInput v-model="phone" v-model:valid="valid" :default-country="config.default_country" />
+          </FormField>
+          <Button type="submit" block :icon="whatsappIcon" :loading="busy" :disabled="phone === ''" data-ag-action="whatsapp-send-code">{{ __('Send code') }}</Button>
         </form>
 
         <WhatsappCodeForm
@@ -127,6 +127,6 @@ async function confirmNumber(): Promise<void> {
           @change="(step = 'phone'), clear()"
         />
       </div>
-    </AgModal>
-  </AgCard>
+    </Modal>
+  </Card>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
 import { client } from '../api';
@@ -28,7 +28,7 @@ const { data, loading, error, reload } = useResource(
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" :data-ag-view="`screen-${id}`">
-    <AgPageHeader :title="data?.title ?? ''" :description="data?.description ?? ''" />
+    <PageHeader :title="data?.title ?? ''" :description="data?.description ?? ''" />
     <ViewState :loading="loading" :error="error" :lines="3" @retry="reload">
       <ViewSections v-if="data" :view="`screen-${id}`" :manifest="data.ui" :data="data" @reload="reload">
         <template #layout="{ area }">

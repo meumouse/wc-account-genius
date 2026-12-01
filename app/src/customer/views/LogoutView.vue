@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { useRouter } from 'vue-router';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
 import { customerApi } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
@@ -26,11 +26,11 @@ async function logout(): Promise<void> {
 </script>
 
 <template>
-  <AgCard :title="__('Log out')" data-ag-view="logout">
+  <Card :title="__('Log out')" data-ag-view="logout">
     <p class="ag:text-muted">{{ __('Are you sure you want to log out?') }}</p>
     <div class="ag:mt-6 ag:flex ag:flex-wrap ag:gap-2">
-      <AgButton icon="arrow-out-right-square-half" :loading="busy" @click="logout">{{ __('Confirm and log out') }}</AgButton>
-      <AgButton variant="ghost" :disabled="busy" @click="router.push('/')">{{ __('Cancel') }}</AgButton>
+      <Button icon="arrow-out-right-square-half" :loading="busy" @click="logout">{{ __('Confirm and log out') }}</Button>
+      <Button variant="ghost" :disabled="busy" @click="router.push('/')">{{ __('Cancel') }}</Button>
     </div>
-  </AgCard>
+  </Card>
 </template>

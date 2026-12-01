@@ -38,7 +38,7 @@ export function useTabBar() {
 }
 
 /**
- * Value of `--ag-bottom-bar` for what sticks to the bottom of the screen (AgActionBar): the tab bar's
+ * Value of `--ag-bottom-bar` for what sticks to the bottom of the screen (ActionBar): the tab bar's
  * height while it shows, 0 while a field has the keyboard (which hides the bar) or without the bar.
  *
  * @param shown Whether the tab bar shows.

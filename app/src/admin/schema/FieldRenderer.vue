@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
+import FormField from '@/shared/ui/FormField.vue';
 import FieldRow from '../ui/FieldRow.vue';
 import { fieldComponent } from './registry';
 import type { FieldDefinition } from '../types';
@@ -30,7 +30,7 @@ const stacked = ['repeater', 'list', 'object'];
   >
     <component :is="component" v-model="model" :field="field" :label="field.label" />
   </FieldRow>
-  <AgFormField v-else :data-ag-setting="field.key" :label="field.label" :hint="field.description" :error="error" :required="field.required" :group="groups.includes(field.type)">
+  <FormField v-else :data-ag-setting="field.key" :label="field.label" :hint="field.description" :error="error" :required="field.required" :group="groups.includes(field.type)">
     <component :is="component" v-model="model" :field="field" :label="field.label" />
-  </AgFormField>
+  </FormField>
 </template>

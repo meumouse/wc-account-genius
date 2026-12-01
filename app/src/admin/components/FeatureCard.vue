@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Switch from '@/shared/ui/Switch.vue';
 import SchemaForm from '../schema/SchemaForm.vue';
 import { useModuleSettings } from '../composables/useModuleSettings';
 import { highlightElement, useQueryParam } from '../composables/useQueryState';
@@ -106,16 +106,16 @@ function discardAndClose(): void {
         <component :is="mark" :size="44" />
       </span>
       <span v-else class="ag:flex ag:size-20 ag:items-center ag:justify-center ag:rounded-2xl ag:bg-primary-50 ag:text-primary-700">
-        <AgIcon :icon="module.icon" :size="40" />
+        <Icon :icon="module.icon" :size="40" />
       </span>
     </div>
 
     <div class="ag:flex ag:flex-1 ag:flex-col ag:px-6 ag:py-6 ag:text-center">
       <h3 class="ag:text-xl ag:font-semibold ag:leading-7 ag:text-slate-700">{{ module.label }}</h3>
       <div v-if="unavailable || failed || dirty" class="ag:mt-2 ag:flex ag:flex-wrap ag:justify-center ag:gap-2">
-        <AgBadge v-if="unavailable" tone="warning">{{ __('Unavailable') }}</AgBadge>
-        <AgBadge v-else-if="failed" tone="danger">{{ __('Error') }}</AgBadge>
-        <AgBadge v-if="dirty" tone="info">{{ __('Unsaved changes') }}</AgBadge>
+        <Badge v-if="unavailable" tone="warning">{{ __('Unavailable') }}</Badge>
+        <Badge v-else-if="failed" tone="danger">{{ __('Error') }}</Badge>
+        <Badge v-if="dirty" tone="info">{{ __('Unsaved changes') }}</Badge>
       </div>
       <p v-if="module.description" class="ag:mt-4 ag:text-sm ag:leading-6 ag:text-slate-500">{{ module.description }}</p>
 
@@ -127,7 +127,7 @@ function discardAndClose(): void {
         <div v-if="problem" class="ag:rounded-lg ag:border ag:border-amber-200 ag:bg-amber-50 ag:px-4 ag:py-3 ag:text-amber-800">
           <p>{{ problem }}</p>
           <div v-for="requirement in missing" :key="requirement.key" class="ag:mt-3 ag:flex ag:flex-wrap ag:items-center ag:gap-2">
-            <AgButton
+            <Button
               v-if="canInstall(requirement)"
               size="sm"
               :icon="requirement.installed ? 'bolt' : 'arrow-in-down-square-half'"
@@ -137,10 +137,10 @@ function discardAndClose(): void {
               @click="install(requirement)"
             >
               {{ requirement.installed ? sprintf(__('Activate %s'), requirement.label) : sprintf(__('Install %s'), requirement.label) }}
-            </AgButton>
-            <AgButton v-if="requirement.url" variant="ghost" size="sm" :href="requirement.url" target="_blank" icon-end="arrow-up-right">
+            </Button>
+            <Button v-if="requirement.url" variant="ghost" size="sm" :href="requirement.url" target="_blank" icon-end="arrow-up-right">
               {{ __('View on WordPress.org') }}
-            </AgButton>
+            </Button>
           </div>
         </div>
         <p v-else-if="configurable && !module.enabled" class="ag:rounded-lg ag:border ag:border-slate-200 ag:bg-slate-50 ag:px-4 ag:py-3 ag:text-slate-600">
@@ -149,24 +149,24 @@ function discardAndClose(): void {
       </div>
 
       <div class="ag:mt-6 ag:flex ag:flex-1 ag:flex-col ag:items-center ag:justify-end ag:gap-4">
-        <AgSwitch
+        <Switch
           :model-value="module.enabled"
           :label="module.label"
           :disabled="busy || (!module.available && !module.enabled)"
           data-ag-action="toggle-feature"
           @update:model-value="emit('toggle', $event)"
         />
-        <AgButton v-if="canConfigure" variant="outline" icon="cog" data-ag-action="configure-feature" @click="open = true">{{ __('Configure') }}</AgButton>
+        <Button v-if="canConfigure" variant="outline" icon="cog" data-ag-action="configure-feature" @click="open = true">{{ __('Configure') }}</Button>
       </div>
     </div>
   </article>
 
-  <AgModal v-if="configurable && schema" v-model:open="open" :title="module.label" :description="module.description" size="lg">
+  <Modal v-if="configurable && schema" v-model:open="open" :title="module.label" :description="module.description" size="lg">
     <SchemaForm v-model="values" :schema="schema" :errors="errors" />
     <template #footer>
       <span v-if="dirty" class="ag:mr-auto ag:self-center ag:text-xs ag:text-muted">{{ __('You have unsaved changes.') }}</span>
-      <AgButton variant="ghost" :disabled="saving" @click="dirty ? discardAndClose() : (open = false)">{{ dirty ? __('Discard') : __('Close') }}</AgButton>
-      <AgButton :loading="saving" data-ag-action="save-feature" @click="saveAndClose">{{ __('Save changes') }}</AgButton>
+      <Button variant="ghost" :disabled="saving" @click="dirty ? discardAndClose() : (open = false)">{{ dirty ? __('Discard') : __('Close') }}</Button>
+      <Button :loading="saving" data-ag-action="save-feature" @click="saveAndClose">{{ __('Save changes') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

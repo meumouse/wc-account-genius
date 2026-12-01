@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgOtpInput from '@/shared/ui/AgOtpInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import OtpInput from '@/shared/ui/OtpInput.vue';
 import type { ButtonSize } from '@/shared/ui/button';
 import { __, sprintf } from '@/shared/i18n';
 
@@ -29,7 +29,7 @@ const props = withDefaults(
 
 const emit = defineEmits<{ submit: [code: string]; resend: []; change: [] }>();
 
-const otp = ref<InstanceType<typeof AgOtpInput> | null>(null);
+const otp = ref<InstanceType<typeof OtpInput> | null>(null);
 const wait = ref(0);
 let timer: ReturnType<typeof setInterval> | undefined;
 
@@ -74,20 +74,20 @@ defineExpose({ restart, focus: () => otp.value?.focus() });
 <template>
   <form class="ag:flex ag:flex-col ag:gap-5" data-ag-component="whatsapp-code" @submit.prevent="submit()">
     <p class="ag:text-sm ag:text-muted" aria-live="polite">{{ sentTo }}</p>
-    <AgFormField :label="__('Verification code')" :error="error" required>
-      <AgOtpInput ref="otp" v-model="code" :length="codeLength" :size="size" :disabled="busy" @complete="submit" />
-    </AgFormField>
+    <FormField :label="__('Verification code')" :error="error" required>
+      <OtpInput ref="otp" v-model="code" :length="codeLength" :size="size" :disabled="busy" @complete="submit" />
+    </FormField>
     <slot />
-    <AgButton type="submit" block :size="size" :loading="busy" :disabled="code.length < codeLength" data-ag-action="whatsapp-verify">
+    <Button type="submit" block :size="size" :loading="busy" :disabled="code.length < codeLength" data-ag-action="whatsapp-verify">
       {{ submitLabel }}
-    </AgButton>
+    </Button>
     <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-center ag:gap-2">
-      <AgButton variant="ghost" size="sm" :disabled="wait > 0 || busy" data-ag-action="whatsapp-resend" @click="emit('resend')">
+      <Button variant="ghost" size="sm" :disabled="wait > 0 || busy" data-ag-action="whatsapp-resend" @click="emit('resend')">
         {{ resendLabel }}
-      </AgButton>
-      <AgButton variant="ghost" size="sm" :disabled="busy" data-ag-action="whatsapp-change-number" @click="emit('change')">
+      </Button>
+      <Button variant="ghost" size="sm" :disabled="busy" data-ag-action="whatsapp-change-number" @click="emit('change')">
         {{ __('Change number') }}
-      </AgButton>
+      </Button>
     </div>
   </form>
 </template>

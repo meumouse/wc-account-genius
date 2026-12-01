@@ -8,21 +8,21 @@ import type { useSession } from './stores/session';
 import type { NavItem } from './types';
 import { useResource } from '@/shared/composables/useResource';
 import { useToasts } from '@/shared/composables/useToasts';
-import AgIcon from '@/shared/icons/AgIcon.vue';
+import Icon from '@/shared/icons/Icon.vue';
 import { registerIconComponent } from '@/shared/icons/registry';
 import type { IconRef } from '@/shared/icons/types';
 import { __, _n, sprintf } from '@/shared/i18n';
 import { nodeContextKey } from '@/shared/nodes/context';
 import { registerNodeComponent, registerPaymentAddComponent, registerSectionComponent } from '@/shared/nodes/custom';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgStatTile from '@/shared/ui/AgStatTile.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import DescriptionList from '@/shared/ui/DescriptionList.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import StatTile from '@/shared/ui/StatTile.vue';
 
 /** Dashboard widgets added by add-ons, keyed by widget id. */
 export const extraWidgets = reactive<Record<string, Component>>({});
@@ -84,14 +84,35 @@ export interface CustomerExtensionApi {
   toasts: ReturnType<typeof useToasts>;
   i18n: { __: typeof __; _n: typeof _n; sprintf: typeof sprintf };
   /**
-   * Components of the panel, so add-on views look native and follow the appearance. `AgNodeRenderer`
-   * draws the nodes a route built with `Ui` (PHP): `h(ui.AgNodeRenderer, { payload, onReload })`.
+   * Components of the panel, so add-on views look native and follow the appearance. `UiNodeRenderer`
+   * draws the nodes a route built with `Ui` (PHP): `h(ui.UiNodeRenderer, { payload, onReload })`.
    */
   ui: Record<string, Component>;
 }
 
 /** Nodes render on demand: the renderer and the components it maps stay out of the first screen. */
-const AgNodeRenderer = defineAsyncComponent(() => import('@/shared/nodes/AgNodeRenderer.vue'));
+const UiNodeRenderer = defineAsyncComponent(() => import('@/shared/nodes/UiNodeRenderer.vue'));
+
+const ui = { Badge, Button, Card, DescriptionList, EmptyState, Icon, UiNodeRenderer, Notice, PageHeader, Skeleton, StatTile, ViewState };
+
+/**
+ * Names `ui` had up to 3.0.1, kept for the add-ons written for them.
+ *
+ * @deprecated 3.0.2 Use the names without the `Ag` prefix (`ui.Card`, `ui.UiNodeRenderer`).
+ */
+const legacyUi = {
+  AgBadge: Badge,
+  AgButton: Button,
+  AgCard: Card,
+  AgDescriptionList: DescriptionList,
+  AgEmptyState: EmptyState,
+  AgIcon: Icon,
+  AgNodeRenderer: UiNodeRenderer,
+  AgNotice: Notice,
+  AgPageHeader: PageHeader,
+  AgSkeleton: Skeleton,
+  AgStatTile: StatTile,
+};
 
 type AddonCallback = (api: CustomerExtensionApi) => void;
 
@@ -163,7 +184,7 @@ export function setupCustomerExtensions(app: App, router: Router, vue: typeof Vu
     useResource,
     toasts: useToasts(),
     i18n: { __, _n, sprintf },
-    ui: { AgBadge, AgButton, AgCard, AgDescriptionList, AgEmptyState, AgIcon, AgNodeRenderer, AgNotice, AgPageHeader, AgSkeleton, AgStatTile, ViewState },
+    ui: { ...ui, ...legacyUi },
   };
 
   // Nodes reach REST routes of this site and panel screens by endpoint (Ui\Action).

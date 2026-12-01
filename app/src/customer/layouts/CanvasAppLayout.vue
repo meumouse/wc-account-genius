@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, provide, ref, watch } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
-import AgDrawer from '@/shared/ui/AgDrawer.vue';
+import Drawer from '@/shared/ui/Drawer.vue';
 import { createPageBar, pageBarKey } from '@/shared/ui/pageBar';
 import AppSidebar from '../components/shell/AppSidebar.vue';
 import AppTopbar from '../components/shell/AppTopbar.vue';
@@ -45,10 +45,10 @@ const drawerOpen = ref(false);
 const moreOpen = ref(false);
 const { visible: tabBar } = useTabBar();
 
-// What sticks to the bottom of the screen (AgActionBar) clears the tab bar.
+// What sticks to the bottom of the screen (ActionBar) clears the tab bar.
 const bottomBar = useBottomBarOffset(tabBar);
 
-// Phone app layout: the top bar shows the page title and "Back" (AgPageHeader hands them over).
+// Phone app layout: the top bar shows the page title and "Back" (PageHeader hands them over).
 provide(pageBarKey, createPageBar(tabBar));
 
 const navigationOpen = computed(() => (large.value ? !collapsed.value : drawerOpen.value));
@@ -110,11 +110,11 @@ watch(tabBar, (value) => (value ? (drawerOpen.value = false) : (moreOpen.value =
       </footer>
     </div>
 
-    <AgDrawer v-if="!large && !tabBar" v-model:open="drawerOpen" :title="__('Account navigation')" hide-header width="min(18rem, 86vw)">
+    <Drawer v-if="!large && !tabBar" v-model:open="drawerOpen" :title="__('Account navigation')" hide-header width="min(18rem, 86vw)">
       <template #default="{ close }">
         <AppSidebar in-drawer @close="close" />
       </template>
-    </AgDrawer>
+    </Drawer>
 
     <template v-if="tabBar">
       <AppTabBar :more-open="moreOpen" @more="moreOpen = true" />

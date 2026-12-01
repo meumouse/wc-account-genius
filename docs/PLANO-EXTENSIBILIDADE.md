@@ -7,7 +7,7 @@ cartões salvos, telas de add-ons) entram por registros documentados, não por e
 **Premissa: o frontend continua sendo Vue.** O PHP não gera HTML nem substitui as views. O que muda
 é a API: as respostas REST e o boot payload passam a descrever também **quais componentes a tela
 mostra, em que ordem e com quais props**, e essa descrição passa por filtros e ações
-`Account_Genius/*`. O Vue lê a descrição e renderiza com os componentes `Ag*` de sempre. Ou seja,
+`Account_Genius/*`. O Vue lê a descrição e renderiza com os componentes de `shared/ui` de sempre. Ou seja,
 alterar o painel pelo PHP = alterar a API com hooks (AGENTS.md, regra 1, "API first").
 
 Documento para o dono do produto. O código, os hooks e a documentação técnica seguem em inglês
@@ -25,7 +25,7 @@ Documento para o dono do produto. O código, os hooks e a documentação técnic
 | Abas `sections` (`text`, `cards`, `faq`, `cta`, `links`) renderizadas por `ContentView` | É uma UI dirigida por dados, mas fechada: só o lojista cria, só 5 blocos. |
 | Login Google e WhatsApp | Fixos no código (`LoginView.vue` importa `GoogleButton` e `WhatsappLogin`; `AccountView.vue` importa `GoogleAccountCard` e `WhatsappNumberCard`). Um terceiro provedor exige editar o core. |
 | Status de pedido | Abas de `OrdersView.vue` com grupos fixos (`open: pending,failed,on-hold,processing`…); `Orders_Service::tracker()` só conhece os status nativos. Status de plugins ("Enviado", "Entregue", "Aguardando retirada") caem só em "Todos" e não viram etapa. Só o tom é filtrável (`Status_Tone`). |
-| Cartões salvos | Cores das bandeiras fixas em hexadecimal em `AgPaymentMethodCard.vue` (fere a regra 3, "tokens, não valores"); tokens que não são cartão (Pix automático, boleto recorrente, PayPal, SEPA) aparecem como cartão genérico; "Adicionar" só leva à página `add-payment-method`. |
+| Cartões salvos | Cores das bandeiras fixas em hexadecimal em `PaymentMethodCard.vue` (fere a regra 3, "tokens, não valores"); tokens que não são cartão (Pix automático, boleto recorrente, PayPal, SEPA) aparecem como cartão genérico; "Adicionar" só leva à página `add-payment-method`. |
 
 Conclusão: falta uma **descrição dos componentes na API** (o PHP descreve e filtra, o Vue renderiza),
 tanto para **inserir** componentes novos quanto para **modificar** os que as views já mostram
@@ -40,7 +40,7 @@ dois.
 ```
 PHP (serviços)  ──►  payload da API (dados + ui)  ──►  filtros/ações Account_Genius/Ui/*  ──►  JSON
                                                                                                │
-Vue (views)  ◄── renderiza seções nativas e nós com os componentes Ag* ◄── lê ui.view / ui.regions
+Vue (views)  ◄── renderiza seções nativas e nós com os componentes de shared/ui ◄── lê ui.view / ui.regions
 ```
 
 - **Vue é dono da renderização**: as views, o roteador, os layouts, o estado e as interações
@@ -57,7 +57,7 @@ Vue (views)  ◄── renderiza seções nativas e nós com os componentes Ag* 
 
 ### 2.1 Inserir: componentes descritos em PHP ("nós")
 
-O PHP monta uma árvore JSON de nós; o Vue a renderiza com os mesmos componentes `Ag*`.
+O PHP monta uma árvore JSON de nós; o Vue a renderiza com os mesmos componentes de `shared/ui`.
 
 ```php
 use MeuMouse\Account_Genius\Ui\Ui;
@@ -90,7 +90,7 @@ Vira `{ "component": "card", "props": {…}, "children": [ … ] }`.
 
 **Frontend (`app/src/shared/ui-schema/`, novo):**
 
-- `AgNodeRenderer.vue`: recursivo, mapeia `component` → componente `Ag*` por um registro
+- `UiNodeRenderer.vue`: recursivo, mapeia `component` → componente de `shared/ui` por um registro
   (`nodeRegistry.ts`). Componentes pesados (gráficos, carrossel, telefone) entram por `import()`
   sob demanda, para não pesar no primeiro carregamento (teste de orçamento do bundle continua valendo).
 - Componentes registrados por JS (`registerNodeComponent(name, component)`) também viram nós — o
@@ -109,9 +109,9 @@ Vira `{ "component": "card", "props": {…}, "children": [ … ] }`.
 - `navigate`: rota interna do painel (`endpoint` + `value`, resolvido por `session.endpointPath()`).
 - `request`: chamada JSON a `account-genius/v1` **ou** a outro namespace do mesmo site (somente
   caminhos relativos a `rest_url()`; nunca host externo), com nonce, `confirm` opcional
-  (`AgConfirmDialog`), e o que fazer depois: `reload` (região/tela), `toast`, `redirect`, `replace`
+  (`ConfirmDialog`), e o que fazer depois: `reload` (região/tela), `toast`, `redirect`, `replace`
   (a resposta traz novos nós para a região).
-- `modal`: abre `AgModal` com uma árvore de nós (vira bottom sheet no celular, como os demais).
+- `modal`: abre `Modal` com uma árvore de nós (vira bottom sheet no celular, como os demais).
 - `copy`: copia um valor (código de cupom, chave Pix).
 
 ### 2.2 Modificar: manifesto das views nativas
@@ -140,8 +140,8 @@ add_filter( 'Account_Genius/Ui/View/order', function ( View_Manifest $view, arra
 - **Seções nativas continuam em Vue.** Cada view é refatorada para que cada bloco seja uma seção
   nomeada (`order.tracker`, `order.items`, `order.invoices`, `order.tracking`, `order.billing_address`,
   `order.shipping_address`, `order.note`, `order.downloads`, `order.updates`, `order.subscriptions`…).
-  Um componente `AgViewSections` percorre o manifesto e, para cada id nativo, renderiza o bloco Vue
-  correspondente; para um nó, usa o `AgNodeRenderer`; para um componente registrado por JS
+  Um componente `ViewSections` percorre o manifesto e, para cada id nativo, renderiza o bloco Vue
+  correspondente; para um nó, usa o `UiNodeRenderer`; para um componente registrado por JS
   (`registerSectionComponent`), usa esse componente. A lógica de cada seção (estado, requisições,
   diálogos) não sai do Vue.
 - **Manifesto padrão no PHP** (`Ui\View_Registry`): cada view declara suas seções, áreas (`header`,
@@ -156,7 +156,7 @@ add_filter( 'Account_Genius/Ui/View/order', function ( View_Manifest $view, arra
   manifesto filtrado entra na posição padrão; um id desconhecido em `hide()`/`move()` é ignorado.
   Assim, atualizar o core não quebra quem modificou a view, e vice-versa.
 - **Listas também:** as colunas da tabela de pedidos (`orders_layout: table`) e os campos de
-  `AgOrderRow`/`AgOrderCard` entram no manifesto de `orders` (`$view->columns()->add( 'tracking',
+  `OrderRow`/`OrderCard` entram no manifesto de `orders` (`$view->columns()->add( 'tracking',
   __( 'Rastreio' ), fn( WC_Order $order ) => Ui::badge( … ) )`), com o valor de cada linha calculado
   no servidor e enviado junto com o pedido.
 - **Padrões de componente:** filtro `Account_Genius/Ui/Component_Defaults` para props não visuais
@@ -219,12 +219,12 @@ add_filter( 'Account_Genius/Ui/Region/order.sidebar', function ( array $nodes, a
   (`dashboard_widgets`, Dashboard screen) — hoje o add-on precisa mexer em `Appearance/Layout` à mão.
   Os dados vão junto de GET /customer/dashboard.
 - **Formulários** (nó `form`): os campos usam a mesma definição de `Settings\Field` (tipo, rótulo,
-  padrão, `depends_on`, `options`), renderizados com `AgFormField` + `AgInput`/`AgSelect`/`AgSwitch`/
-  `AgPhoneInput`…; envio por uma ação `request`; erros 422 com `data.fields` aparecem sob cada campo
-  (o mesmo contrato de hoje). Botões no `AgActionBar` quando o formulário é a página.
+  padrão, `depends_on`, `options`), renderizados com `FormField` + `Input`/`Select`/`Switch`/
+  `PhoneInput`…; envio por uma ação `request`; erros 422 com `data.fields` aparecem sob cada campo
+  (o mesmo contrato de hoje). Botões no `ActionBar` quando o formulário é a página.
 - **Ilhas no renderer `server`:** a função `account_genius_render_ui( $nodes )` imprime
   `<div data-ag-ui='…json…'>` com HTML de fallback; o `ServerView` encontra esses elementos e monta o
-  `AgNodeRenderer` neles. Plugins que já imprimem HTML nos endpoints podem migrar aos poucos, sem
+  `UiNodeRenderer` neles. Plugins que já imprimem HTML nos endpoints podem migrar aos poucos, sem
   trocar de arquitetura.
 - **Blocos de abas `sections`:** passam a ser um caso particular dos nós (mesmo renderer), e o
   filtro `Account_Genius/Tabs/Section_Types` permite add-ons oferecerem blocos novos ao lojista no
@@ -297,13 +297,13 @@ array(
 - **Tipos de token:** `CC` e `eCheck` nativos, mais os tipos próprios de gateways (classes que
   estendem `WC_Payment_Token`). Cada tipo declara: rótulo, campos a exibir (final, validade, e-mail
   da conta, banco), marca/ícone e o "rosto" do cartão.
-- **Bandeiras por tokens:** as cores de `AgPaymentMethodCard` saem do hexadecimal e vão para o
+- **Bandeiras por tokens:** as cores de `PaymentMethodCard` saem do hexadecimal e vão para o
   `Component_Schema` (`--ag-payment-card-<brand>-from/to`), com as cores atuais como padrão. Filtro
   `Account_Genius/Payment_Methods/Brands` para bandeiras novas (Hipercard, Cabal, Elo já mapeada…).
   O lojista pode ajustar no editor visual.
 - **Adicionar método:** cada gateway declara o modo — `server` (padrão: a página `add-payment-method`
   no renderer `server`, com os scripts do gateway, conclusão do spike 03), `redirect` ou `component`
-  (componente JS do gateway dentro de um `AgModal`). Com mais de um gateway, um seletor antes.
+  (componente JS do gateway dentro de um `Modal`). Com mais de um gateway, um seletor antes.
 - **Ações por método:** região `payment_methods.method.actions` + `Action_Meta` (ex.: "Atualizar
   validade", "Usar nas assinaturas"). `Can_Delete`/`Deleted` continuam.
 - O módulo Subscriptions migra o que hoje faz por `Payment_Methods/Method` para o registro, como
@@ -315,7 +315,7 @@ O PHP decide **o quê e onde**; quando um add-on precisa de um componente Vue pr
 catálogo não cobre), ele o registra em JS e o PHP o referencia pelo nome (`Ui::component( 'meu-plugin/x' )`
 ou `$view->replace( …, Ui::component( … ) )`). O componente recebe as props que o PHP mandou.
 
-- `ui` passa a expor todo o catálogo (hoje 11 componentes) + `AgNodeRenderer` + `AgViewSections`.
+- `ui` passa a expor todo o catálogo (hoje 11 componentes) + `UiNodeRenderer` + `ViewSections`.
 - `registerNodeComponent(name, component, propsSchema?)` — componente JS que o PHP pode usar como nó.
 - `registerSectionComponent(view, id, component)` — componente Vue para uma seção do manifesto
   (nova ou substituindo uma nativa); recebe os dados da resposta da view e as props do manifesto.
@@ -344,22 +344,22 @@ ou `$view->replace( …, Ui::component( … ) )`). O componente recebe as props 
 ## 3. Fases
 
 ### EX1 — Fundação: componentes descritos na API
-`Ui\Node`, `Ui\Ui`, `Ui\Action`, `Ui\Catalog`, `Ui\Sanitizer`; `AgNodeRenderer` + `nodeRegistry`;
+`Ui\Node`, `Ui\Ui`, `Ui\Action`, `Ui\Catalog`, `Ui\Sanitizer`; `UiNodeRenderer` + `nodeRegistry`;
 ações `link`, `navigate`, `request`, `modal`, `copy`; ícones dos nós pelo `Icon_Resolver`.
 **Aceite:** uma árvore com card, métrica, botão com `request` + `confirm` renderiza igual a um
 componente escrito à mão; o `Sanitizer` descarta componente/prop desconhecidos e HTML fora do nó
 `html` (testes PHP e Vitest); orçamento do bundle mantido.
 **Status (30/11/2026): implementada.** `admin/src/Ui/` e `app/src/shared/nodes/`; catálogo com 22
 componentes (sem tabela, gráficos, carrossel, abas, acordeão e formulário, que entram sob demanda — o
-`form` na EX3); `AgNodeRenderer` em chunk carregado sob demanda e exposto como `ui.AgNodeRenderer`, mais
+`form` na EX3); `UiNodeRenderer` em chunk carregado sob demanda e exposto como `ui.UiNodeRenderer`, mais
 `registerNodeComponent()`; `client.requestUrl()` para rotas de outros namespaces do mesmo site.
-Testes: `tests/ui-test.php` (34 verificações), `AgNodeRenderer.test.ts` (11) e `client.test.ts` (3).
+Testes: `tests/ui-test.php` (34 verificações), `UiNodeRenderer.test.ts` (11) e `client.test.ts` (3).
 Documentado em `docs/extending.md` ("Building panel UI from PHP") e no AGENTS.md. Nenhuma tela usa
 nós ainda: isso começa na EX2.
 
 ### EX2 — Manifestos e regiões nas views
 `Ui\View_Registry`, `Ui\View_Manifest` (`hide`, `move`, `set_props`, `insert`, `wrap`, `replace`,
-`columns`), filtro `Account_Genius/Ui/View/{view}`, `AgViewSections` e `registerSectionComponent`;
+`columns`), filtro `Account_Genius/Ui/View/{view}`, `ViewSections` e `registerSectionComponent`;
 refatoração das views em seções nomeadas, uma por vez, sem mudar o visual: pedido → conta → dashboard
 → pedidos (lista e colunas) → métodos de pagamento → assinatura → login/cadastro → shell. Filtro
 `Account_Genius/Ui/Region/{region}`, `ui.view`/`ui.regions` nas respostas REST e no boot payload,
@@ -385,12 +385,12 @@ layout; nó `form` com erros 422; `account_genius_render_ui()` no `ServerView`; 
 **Aceite:** o add-on de exemplo `examples/account-genius-loyalty` é reescrito **só em PHP** (tela,
 widget, formulário de resgate) com o mesmo resultado visual da versão JS.
 **Status (30/11/2026): implementada.** `Ui\Screens`, `Ui\Widgets`, `Ui\Section_Types`, `Ui\Html`,
-rota `GET /customer/screens/{id}`, nó `form` (`AgNodeForm`), `account_genius_render_ui()` e ilhas no
+rota `GET /customer/screens/{id}`, nó `form` (`UiNodeForm`), `account_genius_render_ui()` e ilhas no
 `ServerView`. O exemplo de fidelidade agora é só PHP: tela com resgate, widget, selo nos pedidos,
 coluna na tabela e card no pedido. Diferenças: o card de pontos usa `metric` (o componente com cor
 própria da versão JS exigia CSS do add-on); as ilhas ficam dentro de `.ag-raw` (conteúdo de terceiros),
 então o reset do painel não se aplica a elas — os componentes usam utilitários `!important` e ficam
-corretos, mas o tema pode influenciar detalhes. Testes: `tests/screens-test.php`, `AgNodeForm.test.ts`.
+corretos, mas o tema pode influenciar detalhes. Testes: `tests/screens-test.php`, `UiNodeForm.test.ts`.
 Não verificado no navegador: o exemplo não foi instalado no site de desenvolvimento.
 
 ### EX4 — Provedores de login
@@ -433,13 +433,13 @@ método; Subscriptions migrado para o registro; conferência real com Stripe/Mer
 **Aceite:** um token de tipo próprio (ex.: Pix automático) aparece com rótulo e marca corretos; as
 cores das bandeiras são editáveis no editor visual.
 **Status (30/11/2026): implementada.** `Payments\Method_Types` (tipos de token, bandeiras, formas de
-adicionar), `AgPaymentMethodCard` sem hexadecimal (as cores viraram o componente "Payment cards" do editor
+adicionar), `PaymentMethodCard` sem hexadecimal (as cores viraram o componente "Payment cards" do editor
 de aparência), menu "Adicionar" por gateway e `registerPaymentAddComponent()`. As ações por método usam a
 região `payment_methods.method.actions` da EX2. Diferenças: o módulo Subscriptions continua no filtro
 `Account_Genius/Payment_Methods/Method` (são dados, não apresentação: migrar não traria ganho); a
 conferência com Stripe, Mercado Pago e Pagar.me (pendência do spike 03) segue pendente — nenhum desses
 gateways está instalado no site de desenvolvimento. **Atenção:** o branch `feature/card-vault` (outra
-sessão) traz `shared/cards/brands.ts` e `AgCreditCard`; ao integrar, as bandeiras dele e as de
+sessão) traz `shared/cards/brands.ts` e `CreditCard`; ao integrar, as bandeiras dele e as de
 `Method_Types::brands()` devem ser unificadas. Testes: `tests/payment-types-test.php`.
 
 ### EX7 — Documentação, exemplos e tipos

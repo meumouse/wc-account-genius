@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import AgActionBar from '@/shared/ui/AgActionBar.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgRadioGroup from '@/shared/ui/AgRadioGroup.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import ActionBar from '@/shared/ui/ActionBar.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import RadioGroup from '@/shared/ui/RadioGroup.vue';
+import Select from '@/shared/ui/Select.vue';
+import Textarea from '@/shared/ui/Textarea.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
@@ -122,25 +122,25 @@ async function save(): Promise<void> {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="address-form">
-    <AgPageHeader :title="title" back @back="router.push(backPath)" />
+    <PageHeader :title="title" back @back="router.push(backPath)" />
 
     <ViewState :loading="loading" :error="error" :lines="6" @retry="reload">
-      <AgNotice v-if="address?.notice" tone="info" class="ag:mb-4">{{ address.notice }}</AgNotice>
-      <AgCard>
+      <Notice v-if="address?.notice" tone="info" class="ag:mb-4">{{ address.notice }}</Notice>
+      <Card>
         <form ref="form" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2" :aria-busy="reloading" @submit.prevent="save">
           <div v-for="field in visible" :key="field.key" :class="field.width === 'half' ? '' : 'ag:@2xl:col-span-2'">
-            <AgCheckbox v-if="field.type === 'checkbox'" :model-value="values[field.key] === '1'" :label="field.label" @update:model-value="values[field.key] = $event ? '1' : ''" />
-            <AgFormField v-else :label="field.label" :required="field.required" :error="errors[field.key]" :group="field.type === 'radio'">
-              <AgSelect
+            <Checkbox v-if="field.type === 'checkbox'" :model-value="values[field.key] === '1'" :label="field.label" @update:model-value="values[field.key] = $event ? '1' : ''" />
+            <FormField v-else :label="field.label" :required="field.required" :error="errors[field.key]" :group="field.type === 'radio'">
+              <Select
                 v-if="field.type === 'select'"
                 v-model="values[field.key]"
                 :options="field.options"
                 :placeholder="field.placeholder || __('Select an option…')"
                 @change="onCountry(field)"
               />
-              <AgRadioGroup v-else-if="field.type === 'radio'" v-model="values[field.key]" :options="field.options" inline />
-              <AgTextarea v-else-if="field.type === 'textarea'" v-model="values[field.key]" :name="field.key" :placeholder="field.placeholder || undefined" />
-              <AgInput
+              <RadioGroup v-else-if="field.type === 'radio'" v-model="values[field.key]" :options="field.options" inline />
+              <Textarea v-else-if="field.type === 'textarea'" v-model="values[field.key]" :name="field.key" :placeholder="field.placeholder || undefined" />
+              <Input
                 v-else
                 v-model="values[field.key]"
                 :type="field.type === 'email' || field.type === 'tel' || field.type === 'number' || field.type === 'date' ? field.type : 'text'"
@@ -148,17 +148,17 @@ async function save(): Promise<void> {
                 :placeholder="field.placeholder || undefined"
                 :autocomplete="field.autocomplete || undefined"
               />
-            </AgFormField>
+            </FormField>
           </div>
           <div v-for="option in address?.options ?? []" :key="option.key" class="ag:@2xl:col-span-2" data-ag-widget="address-option">
-            <AgCheckbox v-model="options[option.key]" :label="option.label" />
+            <Checkbox v-model="options[option.key]" :label="option.label" />
           </div>
-          <AgActionBar class="ag:@2xl:col-span-2">
-            <AgButton variant="ghost" :to="backPath">{{ __('Cancel') }}</AgButton>
-            <AgButton type="submit" :loading="saving" :disabled="reloading">{{ __('Save address') }}</AgButton>
-          </AgActionBar>
+          <ActionBar class="ag:@2xl:col-span-2">
+            <Button variant="ghost" :to="backPath">{{ __('Cancel') }}</Button>
+            <Button type="submit" :loading="saving" :disabled="reloading">{{ __('Save address') }}</Button>
+          </ActionBar>
         </form>
-      </AgCard>
+      </Card>
     </ViewState>
   </div>
 </template>

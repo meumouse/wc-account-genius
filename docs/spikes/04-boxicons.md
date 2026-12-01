@@ -19,9 +19,9 @@ whole library to the customer panel?
   `[viewBox, svg]` per pack, keyed by kebab-case name. 1.68 MB (420 kB gzip). It is loaded only by the
   admin icon picker, lazily.
 - PHP resolves the icons configured for the panel from that catalog (cached when settings are saved)
-  and inlines their SVG data in the boot payload. `AgIcon` renders them from `registerIconSvgs()`.
+  and inlines their SVG data in the boot payload. `Icon` renders them from `registerIconSvgs()`.
   Uploaded icons follow the same path, after server-side sanitization.
 
 ## Numbers (phase 0 build)
 
-Customer panel initial JS: about 110 kB raw / 40 kB gzip (Vue, Router, Pinia, AgIcon with 8 icons).
+Customer panel initial JS: about 110 kB raw / 40 kB gzip (Vue, Router, Pinia, Icon with 8 icons).

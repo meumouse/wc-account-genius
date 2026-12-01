@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import Switch from '@/shared/ui/Switch.vue';
 import AccountMenuCard from '../components/AccountMenuCard.vue';
 import SiteMenuCard from '../components/SiteMenuCard.vue';
 import TabEditor from '../components/TabEditor.vue';
@@ -170,12 +170,12 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
     <SectionCard plain :title="__('Navigation tabs')" :description="__('Drag to reorder. WooCommerce tabs can be hidden but not removed.')">
       <template #actions>
         <div class="ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton icon="plus" size="sm" variant="outline" @click="edit(null, 'heading')">{{ __('Add group title') }}</AgButton>
-          <AgButton icon="plus" size="sm" @click="edit(null)">{{ __('Add tab') }}</AgButton>
+          <Button icon="plus" size="sm" variant="outline" @click="edit(null, 'heading')">{{ __('Add group title') }}</Button>
+          <Button icon="plus" size="sm" @click="edit(null)">{{ __('Add tab') }}</Button>
         </div>
       </template>
 
-      <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 6" :key="n" height="3rem" /></div>
+      <div v-if="loading" class="ag:grid ag:gap-2"><Skeleton v-for="n in 6" :key="n" height="3rem" /></div>
       <ul v-else class="ag:divide-y ag:divide-slate-100 ag:overflow-hidden ag:rounded-lg ag:border ag:border-slate-200">
         <li
           v-for="(tab, index) in tabs"
@@ -193,32 +193,32 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
           @drop.prevent="onDrop(index)"
           @dragend="dragIndex = null"
         >
-          <span class="ag:cursor-grab ag:text-muted" aria-hidden="true"><AgIcon icon="menu" :size="18" /></span>
+          <span class="ag:cursor-grab ag:text-muted" aria-hidden="true"><Icon icon="menu" :size="18" /></span>
           <span v-if="tab.type !== 'heading'" class="ag:flex ag:size-10 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
-            <AgIcon v-if="!Array.isArray(tab.icon)" :icon="tab.icon" :size="20" />
+            <Icon v-if="!Array.isArray(tab.icon)" :icon="tab.icon" :size="20" />
           </span>
           <div class="ag:min-w-0 ag:flex-1">
             <p :class="['ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:font-semibold', tab.type === 'heading' ? 'ag:text-xs ag:uppercase ag:tracking-wider ag:text-slate-500' : 'ag:text-[15px] ag:text-slate-800']">
               {{ tab.label }}
-              <AgBadge>{{ typeLabels[tab.type] }}</AgBadge>
-              <AgBadge v-if="tab.parent" tone="neutral">{{ __('Inside') }}: {{ labelOf(tab.parent) }}</AgBadge>
-              <AgBadge v-if="tab.badge" tone="info">{{ tab.badge }}</AgBadge>
-              <AgBadge v-if="tab.count" tone="neutral">{{ __('Counter') }}: {{ sourceLabel(tab.count) }}</AgBadge>
-              <AgBadge v-if="tab.condition" tone="warning">{{ __('Conditional') }}</AgBadge>
-              <AgBadge v-if="tab.native" tone="info">WooCommerce</AgBadge>
-              <AgBadge v-if="unavailable(tab)" tone="warning">{{ __('Unavailable') }}</AgBadge>
-              <AgBadge v-if="tab.legacy_icon" tone="warning">{{ __('Review icon') }}</AgBadge>
-              <AgBadge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles') }}</AgBadge>
+              <Badge>{{ typeLabels[tab.type] }}</Badge>
+              <Badge v-if="tab.parent" tone="neutral">{{ __('Inside') }}: {{ labelOf(tab.parent) }}</Badge>
+              <Badge v-if="tab.badge" tone="info">{{ tab.badge }}</Badge>
+              <Badge v-if="tab.count" tone="neutral">{{ __('Counter') }}: {{ sourceLabel(tab.count) }}</Badge>
+              <Badge v-if="tab.condition" tone="warning">{{ __('Conditional') }}</Badge>
+              <Badge v-if="tab.native" tone="info">WooCommerce</Badge>
+              <Badge v-if="unavailable(tab)" tone="warning">{{ __('Unavailable') }}</Badge>
+              <Badge v-if="tab.legacy_icon" tone="warning">{{ __('Review icon') }}</Badge>
+              <Badge v-if="tab.roles.length" tone="neutral">{{ tab.roles.length }} {{ __('roles') }}</Badge>
             </p>
             <p v-if="tab.type === 'heading'" class="ag:truncate ag:text-xs ag:text-muted">{{ __('The tabs below, up to the next group title, form this group.') }}</p>
             <p v-else class="ag:truncate ag:text-xs ag:text-muted">{{ pathOf(tab) }}</p>
           </div>
           <div class="ag:flex ag:items-center ag:gap-1">
-            <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
-            <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === tabs.length - 1" @click="move(index, index + 1)" />
-            <AgSwitch v-model="tab.enabled" :label="__('Visible')" class="ag:mx-2" />
-            <AgIconButton icon="edit" :label="__('Edit')" size="sm" @click="edit(tab)" />
-            <AgIconButton v-if="!tab.native && !tab.module" icon="trash" :label="__('Remove')" size="sm" @click="removing = tab" />
+            <IconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
+            <IconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === tabs.length - 1" @click="move(index, index + 1)" />
+            <Switch v-model="tab.enabled" :label="__('Visible')" class="ag:mx-2" />
+            <IconButton icon="edit" :label="__('Edit')" size="sm" @click="edit(tab)" />
+            <IconButton v-if="!tab.native && !tab.module" icon="trash" :label="__('Remove')" size="sm" @click="removing = tab" />
           </div>
         </li>
       </ul>
@@ -239,7 +239,7 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
       @save="onSave"
     />
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="removing !== null"
       :title="__('Remove this tab?')"
       :message="removing?.label"

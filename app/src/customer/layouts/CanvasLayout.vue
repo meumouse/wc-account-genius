@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import Button from '@/shared/ui/Button.vue';
+import UserCard from '@/shared/ui/UserCard.vue';
 import PanelShell from '../components/PanelShell.vue';
 import { __ } from '@/shared/i18n';
 import { useSession } from '../stores/session';
@@ -34,11 +34,11 @@ const background = computed(() => session.layout.canvas_background);
         </a>
         <div class="ag:flex ag:items-center ag:gap-3">
           <span v-if="session.layout.show_store_link" class="ag:hidden ag:@2xl:contents">
-            <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">
+            <Button :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">
               {{ __('Back to store') }}
-            </AgButton>
+            </Button>
           </span>
-          <AgUserCard v-if="session.user" :name="session.user.display_name" :avatar="session.user.avatar" compact />
+          <UserCard v-if="session.user" :name="session.user.display_name" :avatar="session.user.avatar" compact />
         </div>
       </div>
     </header>

@@ -3,41 +3,41 @@ import BrandMark from '../ui/BrandMark.vue';
 import FieldRow from '../ui/FieldRow.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { ref } from 'vue';
-import AgAccordion from '@/shared/ui/AgAccordion.vue';
-import AgAvatar from '@/shared/ui/AgAvatar.vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgColorPicker from '@/shared/ui/AgColorPicker.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
-import AgDivider from '@/shared/ui/AgDivider.vue';
-import AgDropdown from '@/shared/ui/AgDropdown.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgFileUpload from '@/shared/ui/AgFileUpload.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgLink from '@/shared/ui/AgLink.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNavMenu, { type NavMenuItem } from '@/shared/ui/AgNavMenu.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgPagination from '@/shared/ui/AgPagination.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
-import AgRadioGroup from '@/shared/ui/AgRadioGroup.vue';
-import AgSection from '@/shared/ui/AgSection.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgSpinner from '@/shared/ui/AgSpinner.vue';
-import AgStatTile from '@/shared/ui/AgStatTile.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
-import AgTable, { type TableColumn } from '@/shared/ui/AgTable.vue';
-import AgTabs from '@/shared/ui/AgTabs.vue';
-import AgTextarea from '@/shared/ui/AgTextarea.vue';
-import AgTimeline from '@/shared/ui/AgTimeline.vue';
-import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import Accordion from '@/shared/ui/Accordion.vue';
+import Avatar from '@/shared/ui/Avatar.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import ColorPicker from '@/shared/ui/ColorPicker.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import DescriptionList from '@/shared/ui/DescriptionList.vue';
+import Divider from '@/shared/ui/Divider.vue';
+import Dropdown from '@/shared/ui/Dropdown.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import FileUpload from '@/shared/ui/FileUpload.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Input from '@/shared/ui/Input.vue';
+import Link from '@/shared/ui/Link.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import NavMenu, { type NavMenuItem } from '@/shared/ui/NavMenu.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Pagination from '@/shared/ui/Pagination.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
+import RadioGroup from '@/shared/ui/RadioGroup.vue';
+import Section from '@/shared/ui/Section.vue';
+import Select from '@/shared/ui/Select.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import Spinner from '@/shared/ui/Spinner.vue';
+import StatTile from '@/shared/ui/StatTile.vue';
+import Switch from '@/shared/ui/Switch.vue';
+import Table, { type TableColumn } from '@/shared/ui/Table.vue';
+import Tabs from '@/shared/ui/Tabs.vue';
+import Textarea from '@/shared/ui/Textarea.vue';
+import Timeline from '@/shared/ui/Timeline.vue';
+import Tooltip from '@/shared/ui/Tooltip.vue';
 import { __, sprintf } from '@/shared/i18n';
 import { useToasts } from '@/shared/composables/useToasts';
 
@@ -134,7 +134,7 @@ function selectedText(name: string): string {
 
 <template>
   <div class="ag:grid ag:gap-6">
-    <AgPageHeader :title="__('Component catalog')" :description="__('Every component of the shared library, in its states.')" />
+    <PageHeader :title="__('Component catalog')" :description="__('Every component of the shared library, in its states.')" />
 
     <SectionCard :eyebrow="__('Admin design system')" :title="__('Admin layout pieces')" :description="__('src/admin/ui: the admin screens only. The customer components below take the admin theme here.')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-4">
@@ -148,121 +148,121 @@ function selectedText(name: string): string {
       </div>
       <div class="ag:divide-y ag:divide-slate-100">
         <FieldRow :label="__('Field row')" :description="__('Title and description on the left, the control on the right.')">
-          <AgInput :placeholder="__('Placeholder')" />
+          <Input :placeholder="__('Placeholder')" />
         </FieldRow>
         <FieldRow :label="__('With an error')" :description="__('Errors show below the control.')" :error="__('This field is required.')" required>
-          <AgInput />
+          <Input />
         </FieldRow>
       </div>
     </SectionCard>
 
-    <AgCard :title="__('Buttons')">
+    <Card :title="__('Buttons')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
-        <AgButton icon="home">{{ __('Primary') }}</AgButton>
-        <AgButton variant="secondary">{{ __('Secondary') }}</AgButton>
-        <AgButton variant="outline">{{ __('Outline') }}</AgButton>
-        <AgButton variant="ghost">{{ __('Ghost') }}</AgButton>
-        <AgButton variant="danger" icon="trash">{{ __('Danger') }}</AgButton>
-        <AgButton loading>{{ __('Loading') }}</AgButton>
-        <AgButton disabled>{{ __('Disabled') }}</AgButton>
-        <AgButton size="sm">{{ __('Small') }}</AgButton>
-        <AgButton size="lg" icon-end="chevron-right">{{ __('Large') }}</AgButton>
-        <AgIconButton icon="edit" :label="__('Edit')" />
-        <AgIconButton icon="trash" :label="__('Delete')" variant="danger" />
-        <AgLink href="#">{{ __('Link') }}</AgLink>
-        <AgTooltip :text="__('Tooltip text')"><AgButton variant="outline" size="sm">{{ __('Hover me') }}</AgButton></AgTooltip>
-        <AgDropdown :label="__('More')" :items="dropdownItems" @select="toasts.info(selectedText($event))" />
+        <Button icon="home">{{ __('Primary') }}</Button>
+        <Button variant="secondary">{{ __('Secondary') }}</Button>
+        <Button variant="outline">{{ __('Outline') }}</Button>
+        <Button variant="ghost">{{ __('Ghost') }}</Button>
+        <Button variant="danger" icon="trash">{{ __('Danger') }}</Button>
+        <Button loading>{{ __('Loading') }}</Button>
+        <Button disabled>{{ __('Disabled') }}</Button>
+        <Button size="sm">{{ __('Small') }}</Button>
+        <Button size="lg" icon-end="chevron-right">{{ __('Large') }}</Button>
+        <IconButton icon="edit" :label="__('Edit')" />
+        <IconButton icon="trash" :label="__('Delete')" variant="danger" />
+        <Link href="#">{{ __('Link') }}</Link>
+        <Tooltip :text="__('Tooltip text')"><Button variant="outline" size="sm">{{ __('Hover me') }}</Button></Tooltip>
+        <Dropdown :label="__('More')" :items="dropdownItems" @select="toasts.info(selectedText($event))" />
       </div>
-    </AgCard>
+    </Card>
 
-    <AgCard :title="__('Badges, avatars and loading')">
+    <Card :title="__('Badges, avatars and loading')">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
-        <AgBadge>{{ __('Neutral') }}</AgBadge>
-        <AgBadge tone="success" icon="check">{{ __('Completed') }}</AgBadge>
-        <AgBadge tone="info">{{ __('Processing') }}</AgBadge>
-        <AgBadge tone="warning">{{ __('On hold') }}</AgBadge>
-        <AgBadge tone="danger">{{ __('Cancelled') }}</AgBadge>
-        <AgAvatar name="Maria Silva" />
-        <AgAvatar name="João" :size="56" />
-        <AgSpinner :size="24" :label="__('Loading')" />
-        <div class="ag:w-48"><AgSkeleton :lines="3" /></div>
+        <Badge>{{ __('Neutral') }}</Badge>
+        <Badge tone="success" icon="check">{{ __('Completed') }}</Badge>
+        <Badge tone="info">{{ __('Processing') }}</Badge>
+        <Badge tone="warning">{{ __('On hold') }}</Badge>
+        <Badge tone="danger">{{ __('Cancelled') }}</Badge>
+        <Avatar name="Maria Silva" />
+        <Avatar name="João" :size="56" />
+        <Spinner :size="24" :label="__('Loading')" />
+        <div class="ag:w-48"><Skeleton :lines="3" /></div>
       </div>
-    </AgCard>
+    </Card>
 
-    <AgCard :title="__('Form fields')">
+    <Card :title="__('Form fields')">
       <div class="ag:grid ag:gap-4 ag:@3xl:grid-cols-2">
-        <AgFormField :label="__('Name')" :hint="__('As it appears on invoices.')" required><AgInput v-model="text" :placeholder="__('Your name')" /></AgFormField>
-        <AgFormField :label="__('E-mail')" :error="__('Enter a valid email address.')"><AgInput v-model="email" type="email" icon="envelope" /></AgFormField>
-        <AgFormField :label="__('Password')"><AgPasswordInput v-model="password" autocomplete="new-password" show-strength /></AgFormField>
-        <AgFormField :label="__('Plan')">
-          <AgSelect v-model="choice" :options="selectOptions" />
-        </AgFormField>
-        <AgFormField :label="__('Notes')"><AgTextarea v-model="notes" /></AgFormField>
-        <AgFormField :label="__('Billing')" group>
-          <AgRadioGroup v-model="radio" :options="billingOptions" />
-        </AgFormField>
-        <AgCheckbox v-model="checked" :label="__('Subscribe to the newsletter')" :description="__('One e-mail a month.')" />
-        <AgFormField :label="__('Enabled')" inline><AgSwitch v-model="enabled" /></AgFormField>
-        <AgFormField :label="__('Color')"><AgColorPicker v-model="color" /></AgFormField>
-        <AgFileUpload :hint="__('PNG or JPG up to 2 MB')" :max-bytes="2097152" @select="toasts.success(selectedText($event.name))" @error="toasts.error($event)" />
+        <FormField :label="__('Name')" :hint="__('As it appears on invoices.')" required><Input v-model="text" :placeholder="__('Your name')" /></FormField>
+        <FormField :label="__('E-mail')" :error="__('Enter a valid email address.')"><Input v-model="email" type="email" icon="envelope" /></FormField>
+        <FormField :label="__('Password')"><PasswordInput v-model="password" autocomplete="new-password" show-strength /></FormField>
+        <FormField :label="__('Plan')">
+          <Select v-model="choice" :options="selectOptions" />
+        </FormField>
+        <FormField :label="__('Notes')"><Textarea v-model="notes" /></FormField>
+        <FormField :label="__('Billing')" group>
+          <RadioGroup v-model="radio" :options="billingOptions" />
+        </FormField>
+        <Checkbox v-model="checked" :label="__('Subscribe to the newsletter')" :description="__('One e-mail a month.')" />
+        <FormField :label="__('Enabled')" inline><Switch v-model="enabled" /></FormField>
+        <FormField :label="__('Color')"><ColorPicker v-model="color" /></FormField>
+        <FileUpload :hint="__('PNG or JPG up to 2 MB')" :max-bytes="2097152" @select="toasts.success(selectedText($event.name))" @error="toasts.error($event)" />
       </div>
-    </AgCard>
+    </Card>
 
-    <AgCard :title="__('Navigation and tabs')">
+    <Card :title="__('Navigation and tabs')">
       <div class="ag:grid ag:gap-6 ag:@3xl:grid-cols-[14rem_1fr]">
-        <AgNavMenu :label="__('Account')" active-id="orders" :items="navItems" />
-        <AgTabs v-model="tab" :tabs="tabs">
+        <NavMenu :label="__('Account')" active-id="orders" :items="navItems" />
+        <Tabs v-model="tab" :tabs="tabs">
           <template #default="{ active }"><p class="ag:text-sm ag:text-muted">{{ activeTabText(active) }}</p></template>
-        </AgTabs>
+        </Tabs>
       </div>
-    </AgCard>
+    </Card>
 
-    <AgCard :title="__('Data')" flush>
-      <AgTable :columns="columns" :rows="rows" row-key="id">
-        <template #cell-status="{ row }"><AgBadge :tone="statuses[row.status].tone">{{ statuses[row.status].label }}</AgBadge></template>
-      </AgTable>
-      <div class="ag:border-t ag:border-border ag:p-4"><AgPagination v-model="page" :total-pages="12" /></div>
-    </AgCard>
+    <Card :title="__('Data')" flush>
+      <Table :columns="columns" :rows="rows" row-key="id">
+        <template #cell-status="{ row }"><Badge :tone="statuses[row.status].tone">{{ statuses[row.status].label }}</Badge></template>
+      </Table>
+      <div class="ag:border-t ag:border-border ag:p-4"><Pagination v-model="page" :total-pages="12" /></div>
+    </Card>
 
     <div class="ag:grid ag:gap-4 ag:@3xl:grid-cols-3">
-      <AgStatTile :label="__('Orders')" value="24" icon="cart" />
-      <AgStatTile :label="__('Downloads')" value="8" icon="arrow-in-down-square-half" />
-      <AgStatTile :label="__('Total spent')" value="R$ 2.340,00" icon="receipt" :hint="__('Since 2023')" />
+      <StatTile :label="__('Orders')" value="24" icon="cart" />
+      <StatTile :label="__('Downloads')" value="8" icon="arrow-in-down-square-half" />
+      <StatTile :label="__('Total spent')" value="R$ 2.340,00" icon="receipt" :hint="__('Since 2023')" />
     </div>
 
-    <AgCard :title="__('Lists and states')">
+    <Card :title="__('Lists and states')">
       <div class="ag:grid ag:gap-6 ag:@3xl:grid-cols-2">
-        <AgSection :title="__('Description list')">
-          <AgDescriptionList :columns="2" :items="descriptionItems" />
-        </AgSection>
-        <AgSection :title="__('Timeline')">
-          <AgTimeline :items="timelineItems" />
-        </AgSection>
+        <Section :title="__('Description list')">
+          <DescriptionList :columns="2" :items="descriptionItems" />
+        </Section>
+        <Section :title="__('Timeline')">
+          <Timeline :items="timelineItems" />
+        </Section>
       </div>
-      <AgDivider :label="__('or')" class="ag:my-6" />
-      <AgAccordion v-model:open="accordion" :title="__('Accordion')" :description="__('Collapsible content')"><p class="ag:text-sm ag:text-muted">{{ __('Hidden content.') }}</p></AgAccordion>
-      <AgEmptyState :title="__('No orders yet')" :description="__('Orders you place appear here.')" icon="cart"><AgButton size="sm">{{ __('Browse products') }}</AgButton></AgEmptyState>
-    </AgCard>
+      <Divider :label="__('or')" class="ag:my-6" />
+      <Accordion v-model:open="accordion" :title="__('Accordion')" :description="__('Collapsible content')"><p class="ag:text-sm ag:text-muted">{{ __('Hidden content.') }}</p></Accordion>
+      <EmptyState :title="__('No orders yet')" :description="__('Orders you place appear here.')" icon="cart"><Button size="sm">{{ __('Browse products') }}</Button></EmptyState>
+    </Card>
 
-    <AgCard :title="__('Feedback')">
+    <Card :title="__('Feedback')">
       <div class="ag:grid ag:gap-3">
-        <AgNotice tone="success" :title="__('Saved')">{{ __('Your changes were saved.') }}</AgNotice>
-        <AgNotice tone="error" dismissible>{{ __('Something went wrong.') }}</AgNotice>
-        <AgNotice tone="info">{{ __('Information notice.') }}</AgNotice>
-        <AgNotice tone="warning">{{ __('Warning notice.') }}</AgNotice>
+        <Notice tone="success" :title="__('Saved')">{{ __('Your changes were saved.') }}</Notice>
+        <Notice tone="error" dismissible>{{ __('Something went wrong.') }}</Notice>
+        <Notice tone="info">{{ __('Information notice.') }}</Notice>
+        <Notice tone="warning">{{ __('Warning notice.') }}</Notice>
         <div class="ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton variant="outline" @click="toasts.success(__('Saved successfully.'))">{{ __('Success toast') }}</AgButton>
-          <AgButton variant="outline" @click="toasts.error(__('Could not save.'))">{{ __('Error toast') }}</AgButton>
-          <AgButton variant="outline" @click="modal = true">{{ __('Open modal') }}</AgButton>
-          <AgButton variant="outline" @click="confirm = true">{{ __('Confirm dialog') }}</AgButton>
+          <Button variant="outline" @click="toasts.success(__('Saved successfully.'))">{{ __('Success toast') }}</Button>
+          <Button variant="outline" @click="toasts.error(__('Could not save.'))">{{ __('Error toast') }}</Button>
+          <Button variant="outline" @click="modal = true">{{ __('Open modal') }}</Button>
+          <Button variant="outline" @click="confirm = true">{{ __('Confirm dialog') }}</Button>
         </div>
       </div>
-    </AgCard>
+    </Card>
 
-    <AgModal v-model:open="modal" :title="__('Modal title')" :description="__('Optional description.')">
-      <AgFormField :label="__('Field')"><AgInput v-model="text" /></AgFormField>
-      <template #footer><AgButton variant="ghost" @click="modal = false">{{ __('Cancel') }}</AgButton><AgButton @click="modal = false">{{ __('Save') }}</AgButton></template>
-    </AgModal>
-    <AgConfirmDialog v-model:open="confirm" :title="__('Delete this item?')" :message="__('This cannot be undone.')" danger :confirm-label="__('Delete')" @confirm="confirm = false" />
+    <Modal v-model:open="modal" :title="__('Modal title')" :description="__('Optional description.')">
+      <FormField :label="__('Field')"><Input v-model="text" /></FormField>
+      <template #footer><Button variant="ghost" @click="modal = false">{{ __('Cancel') }}</Button><Button @click="modal = false">{{ __('Save') }}</Button></template>
+    </Modal>
+    <ConfirmDialog v-model:open="confirm" :title="__('Delete this item?')" :message="__('This cannot be undone.')" danger :confirm-label="__('Delete')" @confirm="confirm = false" />
   </div>
 </template>

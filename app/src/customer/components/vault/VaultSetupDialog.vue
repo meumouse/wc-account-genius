@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import { vaultErrorMessage } from '@/shared/cards/messages';
 import { __ } from '@/shared/i18n';
@@ -78,28 +78,28 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Create your card vault')" :description="__('Save cards in your account and fill them in at checkout.')">
+  <Modal v-model:open="open" :title="__('Create your card vault')" :description="__('Save cards in your account and fill them in at checkout.')">
     <form :id="formId" class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-setup" @submit.prevent="submit">
       <ul class="ag:flex ag:flex-col ag:gap-2 ag:rounded-(--ag-card-radius) ag:bg-surface-muted ag:p-4 ag:text-sm ag:text-text">
         <li v-for="point in points" :key="point.icon" class="ag:flex ag:items-start ag:gap-2">
-          <AgIcon :icon="point.icon" :size="18" class="ag:mt-0.5 ag:shrink-0 ag:text-primary" />
+          <Icon :icon="point.icon" :size="18" class="ag:mt-0.5 ag:shrink-0 ag:text-primary" />
           <span>{{ point.text }}</span>
         </li>
       </ul>
-      <AgFormField :label="__('Vault password')" :error="errors.password" required>
-        <AgPasswordInput v-model="password" autocomplete="new-password" show-strength :disabled="busy" />
-      </AgFormField>
-      <AgFormField :label="__('Repeat the vault password')" :error="errors.confirm" required>
-        <AgPasswordInput v-model="confirm" autocomplete="new-password" :disabled="busy" />
-      </AgFormField>
-      <AgFormField :error="errors.understood">
-        <AgCheckbox v-model="understood" :label="__('I understand that if I forget this password, the vault is reset and my saved cards are deleted.')" />
-      </AgFormField>
+      <FormField :label="__('Vault password')" :error="errors.password" required>
+        <PasswordInput v-model="password" autocomplete="new-password" show-strength :disabled="busy" />
+      </FormField>
+      <FormField :label="__('Repeat the vault password')" :error="errors.confirm" required>
+        <PasswordInput v-model="confirm" autocomplete="new-password" :disabled="busy" />
+      </FormField>
+      <FormField :error="errors.understood">
+        <Checkbox v-model="understood" :label="__('I understand that if I forget this password, the vault is reset and my saved cards are deleted.')" />
+      </FormField>
       <p v-if="errors.form" role="alert" class="ag:text-sm ag:text-danger">{{ errors.form }}</p>
     </form>
     <template #footer>
-      <AgButton variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</AgButton>
-      <AgButton type="submit" :form="formId" icon="lock" :loading="busy" data-ag-action="vault-setup">{{ __('Create vault') }}</AgButton>
+      <Button variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</Button>
+      <Button type="submit" :form="formId" icon="lock" :loading="busy" data-ag-action="vault-setup">{{ __('Create vault') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Select from '@/shared/ui/Select.vue';
+import Switch from '@/shared/ui/Switch.vue';
 import MediaControl from './MediaControl.vue';
 import { __ } from '@/shared/i18n';
 import { optionList, type LayoutOption } from '@/shared/tokens';
@@ -88,17 +88,17 @@ function setText(option: LayoutOption, value: string): void {
       <h3 :id="`ag-layout-${section.id}`" class="ag:mb-1 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-wider ag:text-muted">{{ section.label }}</h3>
       <div class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
         <div v-for="option in section.options" :key="option.key" class="ag:flex ag:flex-col ag:gap-1.5 ag:py-3">
-          <!-- AgSwitch only names itself for assistive technology: the field shows the label beside it. -->
-          <AgFormField v-if="option.type === 'toggle'" :label="option.label" inline>
-            <AgSwitch :model-value="Boolean(store.values.layout[option.key])" @update:model-value="store.setLayout(option.key, $event)" />
-          </AgFormField>
+          <!-- Switch only names itself for assistive technology: the field shows the label beside it. -->
+          <FormField v-if="option.type === 'toggle'" :label="option.label" inline>
+            <Switch :model-value="Boolean(store.values.layout[option.key])" @update:model-value="store.setLayout(option.key, $event)" />
+          </FormField>
           <template v-else>
             <span class="ag:text-sm ag:text-text">{{ option.label }}</span>
-            <AgSelect v-if="option.type === 'select'" :model-value="String(store.values.layout[option.key] ?? option.default)" :options="optionList(option.options)" size="sm" :aria-label="option.label" @update:model-value="store.setLayout(option.key, $event)" />
+            <Select v-if="option.type === 'select'" :model-value="String(store.values.layout[option.key] ?? option.default)" :options="optionList(option.options)" size="sm" :aria-label="option.label" @update:model-value="store.setLayout(option.key, $event)" />
             <div v-else-if="option.type === 'length'" class="ag:w-40">
-              <AgInput :model-value="String(store.values.layout[option.key] ?? option.default)" size="sm" :aria-label="option.label" @change="setLength(option.key, ($event.target as HTMLInputElement).value)" />
+              <Input :model-value="String(store.values.layout[option.key] ?? option.default)" size="sm" :aria-label="option.label" @change="setLength(option.key, ($event.target as HTMLInputElement).value)" />
             </div>
-            <AgInput
+            <Input
               v-else-if="option.type === 'text' || option.type === 'url'"
               :model-value="String(store.values.layout[option.key] ?? option.default ?? '')"
               :type="option.type === 'url' ? 'url' : 'text'"

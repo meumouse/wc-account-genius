@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue';
-import AgCopyField from '@/shared/ui/AgCopyField.vue';
-import AgCreditCard from '@/shared/ui/AgCreditCard.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgProgress from '@/shared/ui/AgProgress.vue';
+import CopyValue from '@/shared/ui/CopyValue.vue';
+import CreditCard from '@/shared/ui/CreditCard.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Progress from '@/shared/ui/Progress.vue';
 import { formatExpiry, maskCardNumber } from '@/shared/cards/brands';
 import { vaultErrorMessage } from '@/shared/cards/messages';
 import type { VaultCard } from '@/shared/cards/vault-client';
@@ -61,18 +61,18 @@ const expiry = computed(() => (secret.value ? formatExpiry(secret.value.exp_mont
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="card?.nickname || __('Card details')" :description="__('Only on this screen, for a few seconds. Never share these numbers.')" size="sm">
+  <Modal v-model:open="open" :title="card?.nickname || __('Card details')" :description="__('Only on this screen, for a few seconds. Never share these numbers.')" size="sm">
     <div class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-card-reveal">
       <p v-if="error" role="alert" class="ag:text-sm ag:text-danger">{{ error }}</p>
       <template v-else-if="secret">
-        <AgCreditCard :number="secret.number" :holder="secret.holder" :expiry="expiry" :brand="card?.brand" />
-        <AgCopyField :label="__('Card number')" :value="number" />
+        <CreditCard :number="secret.number" :holder="secret.holder" :expiry="expiry" :brand="card?.brand" />
+        <CopyValue :label="__('Card number')" :value="number" />
         <div class="ag:grid ag:grid-cols-2 ag:gap-3">
-          <AgCopyField :label="__('Name on card')" :value="secret.holder" />
-          <AgCopyField :label="__('Expiry')" :value="expiry" />
+          <CopyValue :label="__('Name on card')" :value="secret.holder" />
+          <CopyValue :label="__('Expiry')" :value="expiry" />
         </div>
-        <AgProgress :value="(left / SECONDS) * 100" :label="sprintf(__('Hides in %d seconds'), left)" />
+        <Progress :value="(left / SECONDS) * 100" :label="sprintf(__('Hides in %d seconds'), left)" />
       </template>
     </div>
-  </AgModal>
+  </Modal>
 </template>

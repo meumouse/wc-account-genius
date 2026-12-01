@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 final class Ui {
 
 	/**
-	 * Validated nodes plus the data of the icons they use: the shape `AgNodeRenderer` takes as
+	 * Validated nodes plus the data of the icons they use: the shape `UiNodeRenderer` takes as
 	 * `payload`.
 	 *
 	 * @since 3.0.0
@@ -85,7 +85,7 @@ final class Ui {
 	}
 
 	/**
-	 * Card (`AgCard`): `title`, `description`, `flush`, `actions` and `footer` (nodes).
+	 * Card (`Card`): `title`, `description`, `flush`, `actions` and `footer` (nodes).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -98,7 +98,7 @@ final class Ui {
 	}
 
 	/**
-	 * Titled group without a card (`AgSection`): `title`, `description`, `actions` (nodes).
+	 * Titled group without a card (`Section`): `title`, `description`, `actions` (nodes).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -137,7 +137,7 @@ final class Ui {
 	}
 
 	/**
-	 * Notice (`AgNotice`): `tone` (success, error, info, warning), `title`, `text`; children below.
+	 * Notice (`Notice`): `tone` (success, error, info, warning), `title`, `text`; children below.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -150,7 +150,7 @@ final class Ui {
 	}
 
 	/**
-	 * Badge (`AgBadge`): `tone` (neutral, success, info, warning, danger), `icon`.
+	 * Badge (`Badge`): `tone` (neutral, success, info, warning, danger), `icon`.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -163,7 +163,7 @@ final class Ui {
 	}
 
 	/**
-	 * Button (`AgButton`): `variant`, `size`, `icon`, `icon_end`, `block`, `disabled`. Give it an
+	 * Button (`Button`): `variant`, `size`, `icon`, `icon_end`, `block`, `disabled`. Give it an
 	 * action with `->action()`.
 	 *
 	 * @since 3.0.0
@@ -177,7 +177,7 @@ final class Ui {
 	}
 
 	/**
-	 * Text link (`AgLink`): `muted`. Give it an action with `->action()`.
+	 * Text link (`Link`): `muted`. Give it an action with `->action()`.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -190,7 +190,7 @@ final class Ui {
 	}
 
 	/**
-	 * Icon (`AgIcon`): `size` in pixels, `label` (otherwise decorative).
+	 * Icon (`Icon`): `size` in pixels, `label` (otherwise decorative).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -203,7 +203,7 @@ final class Ui {
 	}
 
 	/**
-	 * Label/value pairs (`AgDescriptionList`): `columns` 1 or 2.
+	 * Label/value pairs (`DescriptionList`): `columns` 1 or 2.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -216,7 +216,7 @@ final class Ui {
 	}
 
 	/**
-	 * Rows (`AgList`): items with `id`, `title`, `description`, `icon`, `tone`, `meta`, `highlight`
+	 * Rows (`List`): items with `id`, `title`, `description`, `icon`, `tone`, `meta`, `highlight`
 	 * and `link` (`label` plus `url` or `endpoint`/`value`); `divided`.
 	 *
 	 * @since 3.0.0
@@ -230,7 +230,7 @@ final class Ui {
 	}
 
 	/**
-	 * Metric card (`AgMetricCard`): `label`, `value`, `icon`, `trend` (percent), `trend_label`,
+	 * Metric card (`MetricCard`): `label`, `value`, `icon`, `trend` (percent), `trend_label`,
 	 * `hint`, `sparkline` (numbers). A `link` or `navigate` action makes the card a link.
 	 *
 	 * @since 3.0.0
@@ -243,7 +243,7 @@ final class Ui {
 	}
 
 	/**
-	 * Small figure with an icon (`AgStatTile`): `label`, `value`, `icon`, `hint`.
+	 * Small figure with an icon (`StatTile`): `label`, `value`, `icon`, `hint`.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -255,7 +255,7 @@ final class Ui {
 	}
 
 	/**
-	 * Progress bar or ring (`AgProgress`): `value` (0–100), `label`, `variant`, `tone`, `size`, `display`.
+	 * Progress bar or ring (`Progress`): `value` (0–100), `label`, `variant`, `tone`, `size`, `display`.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -267,7 +267,7 @@ final class Ui {
 	}
 
 	/**
-	 * Timeline (`AgTimeline`): items with `id`, `title`, `date`, `text`, `highlight`.
+	 * Timeline (`Timeline`): items with `id`, `title`, `date`, `text`, `highlight`.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -279,7 +279,7 @@ final class Ui {
 	}
 
 	/**
-	 * Value with a copy button (`AgCopyField`): a coupon code, an access key.
+	 * Value with a copy button (`CopyValue`): a coupon code, an access key.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -292,7 +292,7 @@ final class Ui {
 	}
 
 	/**
-	 * Empty state (`AgEmptyState`): `icon`, `title`, `description`; children (buttons) below.
+	 * Empty state (`EmptyState`): `icon`, `title`, `description`; children (buttons) below.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
@@ -305,7 +305,7 @@ final class Ui {
 	}
 
 	/**
-	 * Divider (`AgDivider`), with an optional label.
+	 * Divider (`Divider`), with an optional label.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0

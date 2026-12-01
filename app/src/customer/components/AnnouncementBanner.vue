@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgBanner from '@/shared/ui/AgBanner.vue';
+import Banner from '@/shared/ui/Banner.vue';
 import { useSession } from '../stores/session';
 import ViewSections from './ViewSections.vue';
 
@@ -48,7 +48,7 @@ function dismiss(): void {
 <template>
   <ViewSections view="shell" :manifest="session.boot.ui?.views.shell">
     <template #layout="{ area }">
-      <AgBanner
+      <Banner
         v-if="text && !dismissed"
         :text="text"
         :tone="settings.announcement_tone ?? 'info'"

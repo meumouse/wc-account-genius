@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCardForm from '@/shared/ui/AgCardForm.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
+import Button from '@/shared/ui/Button.vue';
+import CardForm from '@/shared/ui/CardForm.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Modal from '@/shared/ui/Modal.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import { validateCard, type CardValues } from '@/shared/cards/brands';
 import { cardErrorMessage, vaultErrorMessage } from '@/shared/cards/messages';
@@ -71,18 +71,18 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Add a card')" :description="__('Encrypted on this device before it is saved.')">
+  <Modal v-model:open="open" :title="__('Add a card')" :description="__('Encrypted on this device before it is saved.')">
     <form :id="formId" data-ag-component="vault-card-add" @submit.prevent="submit">
-      <AgCardForm v-model="values" :errors="errors" :disabled="busy">
-        <AgFormField :label="__('Nickname (optional)')">
-          <AgInput v-model="nickname" :maxlength="40" :placeholder="__('Personal')" :disabled="busy" autocomplete="off" />
-        </AgFormField>
-      </AgCardForm>
+      <CardForm v-model="values" :errors="errors" :disabled="busy">
+        <FormField :label="__('Nickname (optional)')">
+          <Input v-model="nickname" :maxlength="40" :placeholder="__('Personal')" :disabled="busy" autocomplete="off" />
+        </FormField>
+      </CardForm>
       <p v-if="failure" role="alert" class="ag:mt-4 ag:text-sm ag:text-danger">{{ failure }}</p>
     </form>
     <template #footer>
-      <AgButton variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</AgButton>
-      <AgButton type="submit" :form="formId" icon="check" :loading="busy" data-ag-action="vault-card-save">{{ __('Save card') }}</AgButton>
+      <Button variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</Button>
+      <Button type="submit" :form="formId" icon="check" :loading="busy" data-ag-action="vault-card-save">{{ __('Save card') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

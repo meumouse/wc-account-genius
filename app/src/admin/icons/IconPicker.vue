@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgTabs from '@/shared/ui/AgTabs.vue';
-import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import Button from '@/shared/ui/Button.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Input from '@/shared/ui/Input.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import Tabs from '@/shared/ui/Tabs.vue';
+import Tooltip from '@/shared/ui/Tooltip.vue';
 import { iconKey, registerIconData } from '@/shared/icons/registry';
 import type { IconPack, IconRef } from '@/shared/icons/types';
 import { __ } from '@/shared/i18n';
@@ -55,9 +55,9 @@ function chooseCustom(ref: IconRef): void {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Choose an icon')" size="lg">
+  <Modal v-model:open="open" :title="__('Choose an icon')" size="lg">
     <div class="ag:flex ag:flex-col ag:gap-4">
-      <AgTabs
+      <Tabs
         v-model="source"
         variant="pills"
         :tabs="[
@@ -67,9 +67,9 @@ function chooseCustom(ref: IconRef): void {
       />
       <div class="ag:flex ag:flex-wrap ag:gap-2">
         <div class="ag:min-w-48 ag:flex-1">
-          <AgInput v-model="query" type="search" icon="search" :placeholder="__('Search icons')" />
+          <Input v-model="query" type="search" icon="search" :placeholder="__('Search icons')" />
         </div>
-        <AgTabs
+        <Tabs
           v-if="source === 'boxicons'"
           v-model="pack"
           variant="pills"
@@ -83,10 +83,10 @@ function chooseCustom(ref: IconRef): void {
 
       <template v-if="source === 'boxicons'">
         <p v-if="failed" class="ag:text-sm ag:text-danger">{{ failed }}</p>
-        <div v-else-if="!catalog" class="ag:grid ag:grid-cols-8 ag:gap-2"><AgSkeleton v-for="n in 16" :key="n" height="3rem" /></div>
+        <div v-else-if="!catalog" class="ag:grid ag:grid-cols-8 ag:gap-2"><Skeleton v-for="n in 16" :key="n" height="3rem" /></div>
         <div v-else class="ag:grid ag:max-h-[50vh] ag:grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] ag:gap-2 ag:overflow-y-auto">
           <!-- The full name: the caption under the icon is truncated. -->
-          <AgTooltip v-for="icon in results" :key="icon.name" :text="icon.name" :describe="false">
+          <Tooltip v-for="icon in results" :key="icon.name" :text="icon.name" :describe="false">
             <button
               type="button"
               class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:rounded-control ag:border ag:border-transparent ag:p-2 ag:text-text ag:hover:border-primary ag:hover:bg-primary/5 ag:focus-visible:outline-2 ag:focus-visible:outline-primary"
@@ -95,32 +95,32 @@ function chooseCustom(ref: IconRef): void {
               <svg :viewBox="icon.svg[0]" width="24" height="24" fill="currentColor" aria-hidden="true" v-html="icon.svg[1]" />
               <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
             </button>
-          </AgTooltip>
+          </Tooltip>
         </div>
         <p v-if="catalog && results.length >= 240" class="ag:text-xs ag:text-muted">{{ __('Showing the first results; refine the search to find more icons.') }}</p>
       </template>
 
       <template v-else>
-        <AgEmptyState v-if="custom.length === 0" icon="image" :title="__('No uploaded icons')" :description="__('Upload your own icons on the Icons screen.')">
-          <AgButton to="/icons" size="sm" variant="outline" @click="open = false">{{ __('Go to Icons') }}</AgButton>
-        </AgEmptyState>
+        <EmptyState v-if="custom.length === 0" icon="image" :title="__('No uploaded icons')" :description="__('Upload your own icons on the Icons screen.')">
+          <Button to="/icons" size="sm" variant="outline" @click="open = false">{{ __('Go to Icons') }}</Button>
+        </EmptyState>
         <div v-else class="ag:grid ag:grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] ag:gap-2">
           <!-- The full name: the caption under the icon is truncated. -->
-          <AgTooltip v-for="icon in custom" :key="icon.id" :text="icon.name" :describe="false">
+          <Tooltip v-for="icon in custom" :key="icon.id" :text="icon.name" :describe="false">
             <button
               type="button"
               class="ag:flex ag:flex-col ag:items-center ag:gap-1 ag:rounded-control ag:border ag:border-transparent ag:p-2 ag:text-text ag:hover:border-primary ag:hover:bg-primary/5"
               @click="chooseCustom(icon.ref)"
             >
-              <AgIcon :icon="icon.ref" :size="24" />
+              <Icon :icon="icon.ref" :size="24" />
               <span class="ag:w-full ag:truncate ag:text-center ag:text-[10px] ag:text-muted">{{ icon.name }}</span>
             </button>
-          </AgTooltip>
+          </Tooltip>
         </div>
       </template>
     </div>
     <template #footer>
-      <AgButton variant="ghost" @click="emit('select', null); open = false">{{ __('No icon') }}</AgButton>
+      <Button variant="ghost" @click="emit('select', null); open = false">{{ __('No icon') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

@@ -8,7 +8,7 @@ defined( 'ABSPATH' ) || exit;
  * The sections of one panel view, in order, as the `Account_Genius/Ui/View/{view}` filter receives
  * them. Native sections are Vue blocks of the view (`items` of the order view); a plugin hides them,
  * moves them to another area, changes their public props, wraps them in a node or replaces them, and
- * inserts nodes of its own. The panel renders the result (`AgViewSections`), so the view itself stays
+ * inserts nodes of its own. The panel renders the result (`ViewSections`), so the view itself stays
  * Vue: only what it shows, where and with which texts comes from here.
  *
  *     add_filter( 'Account_Genius/Ui/View/order', function ( View_Manifest $view, array $context ) {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import { __ } from '@/shared/i18n';
 import { vaultErrorMessage } from './messages';
@@ -56,13 +56,13 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Unlock your card vault')" :description="description || __('Type the password you created for your card vault. It is not your account password.')" size="sm">
+  <Modal v-model:open="open" :title="__('Unlock your card vault')" :description="description || __('Type the password you created for your card vault. It is not your account password.')" size="sm">
     <form ref="form" class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-unlock" @submit.prevent="submit">
-      <AgFormField :label="__('Vault password')" :error="error">
-        <AgPasswordInput v-model="password" autocomplete="off" :disabled="busy" />
-      </AgFormField>
-      <AgButton type="submit" icon="lock" :loading="busy" data-ag-action="vault-unlock">{{ __('Unlock') }}</AgButton>
-      <AgButton v-if="forgot" variant="ghost" size="sm" data-ag-action="vault-forgot" @click="open = false; emit('forgot')">{{ __('Forgot the vault password?') }}</AgButton>
+      <FormField :label="__('Vault password')" :error="error">
+        <PasswordInput v-model="password" autocomplete="off" :disabled="busy" />
+      </FormField>
+      <Button type="submit" icon="lock" :loading="busy" data-ag-action="vault-unlock">{{ __('Unlock') }}</Button>
+      <Button v-if="forgot" variant="ghost" size="sm" data-ag-action="vault-forgot" @click="open = false; emit('forgot')">{{ __('Forgot the vault password?') }}</Button>
     </form>
-  </AgModal>
+  </Modal>
 </template>

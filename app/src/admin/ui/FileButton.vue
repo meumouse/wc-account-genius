@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
+import Button from '@/shared/ui/Button.vue';
 import type { ButtonSize, ButtonVariant } from '@/shared/ui/button';
 import type { IconRef } from '@/shared/icons/types';
 
@@ -33,8 +33,8 @@ function onChange(): void {
 </script>
 
 <template>
-  <AgButton v-bind="$attrs" :variant="variant" :size="size" :icon="icon" :loading="loading" :disabled="disabled" @click="input?.click()">
+  <Button v-bind="$attrs" :variant="variant" :size="size" :icon="icon" :loading="loading" :disabled="disabled" @click="input?.click()">
     <slot />
-  </AgButton>
+  </Button>
   <input ref="input" type="file" :accept="accept" class="ag:hidden" tabindex="-1" aria-hidden="true" @change="onChange" />
 </template>

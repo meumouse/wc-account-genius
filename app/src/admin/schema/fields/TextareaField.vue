@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import Textarea from '@/shared/ui/Textarea.vue';
 import type { FieldDefinition } from '../../types';
 
 const model = defineModel<unknown>();
@@ -13,5 +13,5 @@ const text = computed({
 </script>
 
 <template>
-  <AgTextarea v-model="text" :placeholder="field.placeholder || undefined" :rows="3" />
+  <Textarea v-model="text" :placeholder="field.placeholder || undefined" :rows="3" />
 </template>

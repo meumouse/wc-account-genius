@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
-import AgIcon from '@/shared/icons/AgIcon.vue';
+import Icon from '@/shared/icons/Icon.vue';
 import type { IconRef } from '@/shared/icons/types';
 
 export interface SectionTab {
@@ -46,11 +46,11 @@ const tabClasses = (active: boolean, index: number) => [
   >
     <template v-for="(tab, index) in tabs" :key="tab.id">
       <RouterLink v-if="tab.to" :to="tab.to" :class="tabClasses(tab.id === activeId, index)" :aria-current="tab.id === activeId ? 'page' : undefined">
-        <AgIcon v-if="tab.icon" :icon="tab.icon" :size="20" />
+        <Icon v-if="tab.icon" :icon="tab.icon" :size="20" />
         <span>{{ tab.label }}</span>
       </RouterLink>
       <button v-else type="button" :class="tabClasses(tab.id === activeId, index)" :aria-pressed="tab.id === activeId" @click="$emit('select', tab.id)">
-        <AgIcon v-if="tab.icon" :icon="tab.icon" :size="20" />
+        <Icon v-if="tab.icon" :icon="tab.icon" :size="20" />
         <span>{{ tab.label }}</span>
       </button>
     </template>

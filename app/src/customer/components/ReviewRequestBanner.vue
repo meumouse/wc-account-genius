@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgBanner from '@/shared/ui/AgBanner.vue';
+import Banner from '@/shared/ui/Banner.vue';
 import { _n, sprintf } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 import type { ReviewsConfig } from '../types';
@@ -37,7 +37,7 @@ function dismiss(): void {
 </script>
 
 <template>
-  <AgBanner
+  <Banner
     v-if="pending > 0 && !dismissed"
     tone="info"
     :text="sprintf(_n('You have %d product to review. Tell us how it went!', 'You have %d products to review. Tell us how they went!', pending), pending)"

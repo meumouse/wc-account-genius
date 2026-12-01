@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgCopyField from '@/shared/ui/AgCopyField.vue';
-import DescriptionList from '../ui/DescriptionList.vue';
+import CopyValue from '@/shared/ui/CopyValue.vue';
+import AdminDescriptionList from '../ui/AdminDescriptionList.vue';
 import FieldRow from '../ui/FieldRow.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { __ } from '@/shared/i18n';
@@ -32,20 +32,20 @@ const attributes = computed(() => [
   >
     <div class="ag:divide-y ag:divide-slate-100">
       <FieldRow :label="__('Shortcode')" :description="__('In a Shortcode block, a widget or your theme\'s header builder.')">
-        <AgCopyField :value="SHORTCODE" :label="__('Shortcode')" data-ag-action="copy-site-menu-shortcode" />
+        <CopyValue :value="SHORTCODE" :label="__('Shortcode')" data-ag-action="copy-site-menu-shortcode" />
       </FieldRow>
       <FieldRow :label="__('Classic menus')" :description="__('Appearance → Menus: add a custom link with the shortcode as its navigation label and any URL (for example #). The link becomes the account menu.')">
-        <AgCopyField :value="SHORTCODE" :label="__('Navigation label')" />
+        <CopyValue :value="SHORTCODE" :label="__('Navigation label')" />
       </FieldRow>
       <FieldRow :label="__('Elementor')" :description="__('Search for the \'Account menu\' widget in the editor: the same options as the shortcode, plus a preview of what visitors see.')">
         <span class="ag:text-sm ag:text-slate-600">{{ __('Account menu') }}</span>
       </FieldRow>
       <FieldRow :label="__('Shortcode options')" stacked>
-        <DescriptionList :items="attributes">
+        <AdminDescriptionList :items="attributes">
           <template v-for="item in attributes" :key="item.key" #[`value-${item.key}`]>
             <span class="ag:break-normal">{{ item.value }}</span>
           </template>
-        </DescriptionList>
+        </AdminDescriptionList>
       </FieldRow>
     </div>
   </SectionCard>

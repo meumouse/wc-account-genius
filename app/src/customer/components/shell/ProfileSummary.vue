@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgFileUpload from '@/shared/ui/AgFileUpload.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgSpinner from '@/shared/ui/AgSpinner.vue';
-import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import FileUpload from '@/shared/ui/FileUpload.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Spinner from '@/shared/ui/Spinner.vue';
+import UserCard from '@/shared/ui/UserCard.vue';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
 import { useAvatar } from '../../composables/useAvatar';
@@ -31,16 +31,16 @@ const action = 'ag:absolute ag:flex ag:size-8 ag:items-center ag:justify-center 
 </script>
 
 <template>
-  <AgUserCard v-if="session.user && compact" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
-  <AgUserCard v-else-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" stacked :avatar-only="avatarOnly">
+  <UserCard v-if="session.user && compact" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
+  <UserCard v-else-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" stacked :avatar-only="avatarOnly">
     <template v-if="avatar.enabled.value" #avatar-actions>
       <span v-if="avatar.busy.value" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:rounded-(--ag-avatar-radius) ag:bg-surface/70">
-        <AgSpinner :size="22" />
+        <Spinner :size="22" />
       </span>
       <span v-if="session.user.has_avatar" class="ag:absolute ag:-left-1 ag:bottom-0 ag:*:size-8 ag:*:rounded-full ag:*:bg-(--ag-card-bg) ag:*:text-danger ag:*:shadow-md">
-        <AgIconButton icon="trash" size="sm" variant="outline" :label="__('Remove picture')" :disabled="avatar.busy.value" data-ag-action="remove-avatar" @click="confirmRemove = true" />
+        <IconButton icon="trash" size="sm" variant="outline" :label="__('Remove picture')" :disabled="avatar.busy.value" data-ag-action="remove-avatar" @click="confirmRemove = true" />
       </span>
-      <AgFileUpload
+      <FileUpload
         variant="bare"
         :accept="avatar.accept"
         :disabled="avatar.busy.value"
@@ -49,9 +49,9 @@ const action = 'ag:absolute ag:flex ag:size-8 ag:items-center ag:justify-center 
         @select="avatar.change"
         @error="toasts.error($event)"
       >
-        <AgIcon icon="image" :size="16" />
-      </AgFileUpload>
-      <AgConfirmDialog
+        <Icon icon="image" :size="16" />
+      </FileUpload>
+      <ConfirmDialog
         v-model:open="confirmRemove"
         :title="__('Remove your profile picture?')"
         :message="__('Your picture is deleted and the default one shows in its place. You can upload a new one at any time.')"
@@ -61,5 +61,5 @@ const action = 'ag:absolute ag:flex ag:size-8 ag:items-center ag:justify-center 
         @confirm="removePicture"
       />
     </template>
-  </AgUserCard>
+  </UserCard>
 </template>

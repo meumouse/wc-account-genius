@@ -4,7 +4,7 @@
 > Referências: **TailAdmin** (demo.tailadmin.com) como linguagem visual e catálogo de padrões de interface;
 > captura do painel atual em modo Clássico na meumouse.com como alvo do modo Clássico.
 > Complementa o [PLANO-V3.md](PLANO-V3.md) (seções 4, 6 e 8). Nada aqui muda as regras do AGENTS.md:
-> componentes `Ag*`, tokens, `ag:` + `important`, container queries e API first continuam valendo.
+> componentes de `shared/ui`, tokens, `ag:` + `important`, container queries e API first continuam valendo.
 
 ---
 
@@ -32,7 +32,7 @@ As **views, componentes, tokens e API são os mesmos** nos dois modos. Só o *sh
 - Opções de layout em `Appearance\Layout_Schema`: esquema de cor, posição e estilo da navegação,
   navegação no celular, fundo do Canvas, lista de pedidos (tabela/cards), toasts, largura máxima,
   cartão do cliente, logo, link "voltar à loja", widgets do dashboard (welcome, stats, recent_orders, shortcuts).
-- Biblioteca `shared/ui` com ~45 componentes (AgCard, AgTable, AgStatTile, AgTimeline, AgModal, AgDropdown…).
+- Biblioteca `shared/ui` com ~45 componentes (Card, Table, StatTile, Timeline, Modal, Dropdown…).
 - Rotas `/customer/*` para dashboard, pedidos, downloads, endereços, conta, avatar, métodos de pagamento,
   assinaturas e conteúdo de abas. Ações de pedido (pagar, cancelar, pedir novamente) já vêm como URLs do WooCommerce.
 - Abas (`Tab_Repository`) dos tipos `endpoint`, `content` e `link`, sem grupos nem subitens.
@@ -87,19 +87,19 @@ Tudo vira token e preset; nada fica fixo nos componentes.
 └──────────────┴───────────────────────────────────────────────────────────┘
 ```
 
-- **Sidebar** (`AgSidebar`): logo (com variante só-ícone), grupos com título, itens com ícone, contador
+- **Sidebar** (`Sidebar`): logo (com variante só-ícone), grupos com título, itens com ícone, contador
   ou selo "Novo", subitens (1 nível, acordeão), card de destaque opcional no rodapé (cupom, suporte,
   link para a loja; configurável) e "Sair".
   - Estados: **expandida** (~280px), **recolhida** (trilho de ícones ~80px, tooltip com o rótulo,
     **expande ao passar o mouse** sobre o trilho sem empurrar o conteúdo), **off-canvas** (celular/tablet,
     com overlay, trap de foco, fecha com Esc, gesto e troca de rota).
   - Preferência do cliente (expandida/recolhida) lembrada em `localStorage` (conveniência local, com try/catch).
-- **Barra superior** (`AgTopbar`, sticky): botão do menu (recolhe no desktop, abre o off-canvas no celular),
+- **Barra superior** (`Topbar`, sticky): botão do menu (recolhe no desktop, abre o off-canvas no celular),
   busca (`⌘K`/`Ctrl K`; no celular vira ícone que abre a busca em tela cheia), "voltar à loja",
   mini-carrinho com contador (opcional), alternância claro/escuro/automático, sino de notificações,
   menu do usuário (avatar, nome, e-mail, Perfil, Endereços, Ajuda, Sair). Cada elemento liga/desliga no admin.
-- **Cabeçalho da página** (`AgPageHeader` evoluído): título, descrição curta opcional, **breadcrumb**
-  (`AgBreadcrumb`) à direita no desktop e abaixo do título no celular, ações da página (ex.: "Novo endereço").
+- **Cabeçalho da página** (`PageHeader` evoluído): título, descrição curta opcional, **breadcrumb**
+  (`Breadcrumb`) à direita no desktop e abaixo do título no celular, ações da página (ex.: "Novo endereço").
 - **Conteúdo**: largura máxima configurável (padrão ~96rem), gutters 16/24px, grade de widgets.
 - **Rodapé** opcional: texto livre + links (políticas, contato).
 - A **barra inferior** do celular continua como opção e convive com o off-canvas ("Mais" abre a sidebar).
@@ -147,7 +147,7 @@ Tudo vira token e preset; nada fica fixo nos componentes.
 
 ### 4.3 Estrutura no código
 
-- `layouts/CanvasLayout.vue` passa a montar `AgSidebar` + `AgTopbar` + área de conteúdo;
+- `layouts/CanvasLayout.vue` passa a montar `Sidebar` + `Topbar` + área de conteúdo;
   `layouts/ClassicLayout.vue` monta o par de cards. `PanelShell` vira peças menores reutilizadas pelos dois
   (`components/shell/*`: `NavigationPanel`, `ContentFrame`, `PageHeading`).
 - Nova opção `shell` por modo, para quem quiser o visual antigo (`canvas_shell: app | simple`,
@@ -172,9 +172,9 @@ coluna estreita do tema numa tela larga). Larguras de referência para testes:
 Regras de implementação:
 - Alvos de toque ≥ 44×44px; nada depende só de hover (tooltips também no foco; hover-expand tem botão equivalente).
 - `100dvh` (não `100vh`) no shell; `env(safe-area-inset-*)` na barra inferior e no off-canvas.
-- Tabelas: em largura estreita viram **lista de cards** (já é o comportamento do `AgTable`), nunca rolagem
+- Tabelas: em largura estreita viram **lista de cards** (já é o comportamento do `Table`), nunca rolagem
   horizontal escondida; colunas secundárias somem por prioridade.
-- Modais viram **bottom sheet** no celular (`AgModal` variante responsiva); ações primárias em barra fixa
+- Modais viram **bottom sheet** no celular (`Modal` variante responsiva); ações primárias em barra fixa
   no rodapé quando o formulário é longo.
 - Gráficos responsivos por `ResizeObserver`, rótulos de eixo reduzidos em telas estreitas.
 - `prefers-reduced-motion` desativa animações de sidebar, drawer e gráficos.
@@ -210,37 +210,37 @@ Todos com `data-ag-component`, entrada no `Component_Schema`, suporte a modo esc
 
 | Grupo | Componente | | Uso | Fase |
 |---|---|---|---|---|
-| Shell | `AgSidebar` (+ grupos, subitens, trilho, hover-expand) | novo | navegação Canvas | PC2 |
-| Shell | `AgTopbar` | novo | barra superior Canvas | PC2 |
-| Shell | `AgDrawer` (off-canvas genérico, trap de foco) | novo | sidebar móvel, filtros, busca | PC1 |
-| Shell | `AgBreadcrumb` | novo | cabeçalho da página | PC1 |
-| Shell | `AgUserMenu` | novo | menu do usuário na topbar | PC2 |
-| Shell | `AgThemeToggle` | novo | claro/escuro/auto | PC2 |
-| Shell | `AgNavMenu` (grupos, contadores, selos, subitens) | evoluir | todos os formatos de navegação | PC1 |
-| Shell | `AgUserCard` (variante grande com ações do avatar) | evoluir | Clássico (captura) | PC3 |
-| Overlay | `AgDropdownMenu` / `AgPopover` | evoluir `AgDropdown` | menus, filtros, notificações | PC1 |
-| Overlay | `AgModal` → bottom sheet no celular | evoluir | formulários em modal | PC1 |
-| Dados | `AgMetricCard` (ícone em caixa, valor, tendência, sparkline) | novo (sucede `AgStatTile`) | dashboard, cabeçalhos de lista | PC4 |
-| Dados | `AgTrendBadge` (variante do `AgBadge`) | novo | métricas | PC4 |
-| Dados | `AgChartBar`, `AgChartArea`, `AgChartDonut`, `AgChartRadial`, `AgSparkline` | novo | gastos, status, metas | PC4 |
-| Dados | `AgProgress` (barra e circular) | novo | downloads restantes, metas, perfil completo | PC4 |
-| Dados | `AgSegmented` | novo | alternar período/visão ("12 meses / 30 dias") | PC4 |
-| Dados | `AgDataTable` (ordenação, ações por linha, densidade, layout "linhas") | evoluir `AgTable` | pedidos, downloads, assinaturas | PC5 |
-| Dados | `AgFilterBar` (busca + filtros + período, vira drawer no celular) | novo | listas | PC5 |
-| Dados | `AgLoadMore` | novo | alternativa à paginação (captura) | PC5 |
-| Dados | `AgList` (lista com avatar/ícone/miniatura) | novo | notificações, atividades, produtos | PC4 |
-| Domínio | `AgOrderRow` (formato da captura) | novo | lista de pedidos "linhas" | PC5 |
-| Domínio | `AgOrderTracker` (etapas do pedido) | novo | detalhe do pedido | PC5 |
-| Domínio | `AgProductThumb` | novo | itens, pedidos recentes | PC5 |
-| Domínio | `AgCopyField` | novo | chaves de licença, códigos de cupom, rastreio | PC5 |
-| Domínio | `AgPaymentMethodCard` (visual de cartão por bandeira) | evoluir | métodos de pagamento | PC5 |
-| Perfil | `AgProfileHeader` (capa, avatar, metadados) | novo | Perfil | PC6 |
-| Perfil | `AgSessionItem` (dispositivo, navegador, último acesso) | novo | Segurança | PC6 |
-| Engajamento | `AgCommandPalette` | novo | busca `⌘K` | PC7 |
-| Engajamento | `AgNotificationList` + sino | novo | notificações | PC7 |
-| Engajamento | `AgBanner` (comunicado dispensável) | novo | avisos da loja | PC7 |
-| Engajamento | `AgCarousel` | novo | produtos recomendados | PC7 |
-| Feedback | `AgEmptyState` (variantes com ilustração SVG tokenizada) | evoluir | estados vazios | PC4 |
+| Shell | `Sidebar` (+ grupos, subitens, trilho, hover-expand) | novo | navegação Canvas | PC2 |
+| Shell | `Topbar` | novo | barra superior Canvas | PC2 |
+| Shell | `Drawer` (off-canvas genérico, trap de foco) | novo | sidebar móvel, filtros, busca | PC1 |
+| Shell | `Breadcrumb` | novo | cabeçalho da página | PC1 |
+| Shell | `UserMenu` | novo | menu do usuário na topbar | PC2 |
+| Shell | `ThemeToggle` | novo | claro/escuro/auto | PC2 |
+| Shell | `NavMenu` (grupos, contadores, selos, subitens) | evoluir | todos os formatos de navegação | PC1 |
+| Shell | `UserCard` (variante grande com ações do avatar) | evoluir | Clássico (captura) | PC3 |
+| Overlay | `DropdownMenu` / `Popover` | evoluir `Dropdown` | menus, filtros, notificações | PC1 |
+| Overlay | `Modal` → bottom sheet no celular | evoluir | formulários em modal | PC1 |
+| Dados | `MetricCard` (ícone em caixa, valor, tendência, sparkline) | novo (sucede `StatTile`) | dashboard, cabeçalhos de lista | PC4 |
+| Dados | `TrendBadge` (variante do `Badge`) | novo | métricas | PC4 |
+| Dados | `ChartBar`, `ChartArea`, `ChartDonut`, `ChartRadial`, `Sparkline` | novo | gastos, status, metas | PC4 |
+| Dados | `Progress` (barra e circular) | novo | downloads restantes, metas, perfil completo | PC4 |
+| Dados | `Segmented` | novo | alternar período/visão ("12 meses / 30 dias") | PC4 |
+| Dados | `DataTable` (ordenação, ações por linha, densidade, layout "linhas") | evoluir `Table` | pedidos, downloads, assinaturas | PC5 |
+| Dados | `FilterBar` (busca + filtros + período, vira drawer no celular) | novo | listas | PC5 |
+| Dados | `LoadMore` | novo | alternativa à paginação (captura) | PC5 |
+| Dados | `List` (lista com avatar/ícone/miniatura) | novo | notificações, atividades, produtos | PC4 |
+| Domínio | `OrderRow` (formato da captura) | novo | lista de pedidos "linhas" | PC5 |
+| Domínio | `OrderTracker` (etapas do pedido) | novo | detalhe do pedido | PC5 |
+| Domínio | `ProductThumb` | novo | itens, pedidos recentes | PC5 |
+| Domínio | `CopyValue` | novo | chaves de licença, códigos de cupom, rastreio | PC5 |
+| Domínio | `PaymentMethodCard` (visual de cartão por bandeira) | evoluir | métodos de pagamento | PC5 |
+| Perfil | `ProfileHeader` (capa, avatar, metadados) | novo | Perfil | PC6 |
+| Perfil | `SessionItem` (dispositivo, navegador, último acesso) | novo | Segurança | PC6 |
+| Engajamento | `CommandPalette` | novo | busca `⌘K` | PC7 |
+| Engajamento | `NotificationList` + sino | novo | notificações | PC7 |
+| Engajamento | `Banner` (comunicado dispensável) | novo | avisos da loja | PC7 |
+| Engajamento | `Carousel` | novo | produtos recomendados | PC7 |
+| Feedback | `EmptyState` (variantes com ilustração SVG tokenizada) | evoluir | estados vazios | PC4 |
 
 **Gráficos:** componentes SVG próprios (escalas e eixos num util `shared/charts`), sem ApexCharts/Chart.js:
 uma biblioteca de gráficos sozinha passa do orçamento de JS inicial (≤150 KB gzip) e não lê os tokens.
@@ -277,7 +277,7 @@ Grade de widgets com **tamanho por widget** (1/3, 1/2, 2/3, largura total) e ord
   método de pagamento, notas do pedido como linha do tempo, chamada "Precisa de ajuda?".
 
 ### 8.3 Downloads
-Agrupados por produto, downloads restantes (`AgProgress`), validade, botão de download, busca.
+Agrupados por produto, downloads restantes (`Progress`), validade, botão de download, busca.
 
 ### 8.4 Assinaturas (WooCommerce Subscriptions)
 Lista com status, próxima cobrança e valor; detalhe com pedidos relacionados, trocar método, ações
@@ -295,7 +295,7 @@ Cartões salvos com visual por bandeira, padrão, remover, adicionar (renderer `
 - **Privacidade**: "baixar meus dados" e "solicitar exclusão" pelas ferramentas de privacidade do
   WordPress (`wp_create_user_request`), sem excluir nada direto.
 - **Zona de perigo** (opcional, desligada por padrão): solicitar encerramento da conta.
-- Indicador de **perfil completo** (`AgProgress`) com o que falta.
+- Indicador de **perfil completo** (`Progress`) com o que falta.
 
 ### 8.7 Notificações (PC7)
 Central com lido/não lido, filtros e "marcar todas como lidas"; sino na topbar. Fontes: mudança de status
@@ -320,7 +320,7 @@ card centralizado dentro do tema.
 404 dentro do painel (rota desconhecida), estado offline/erro de rede com "tentar de novo", vazios com ilustração.
 
 ### 8.12 Integrações de nicho (via add-on, usando os mesmos componentes)
-Licenças de software (como "Minhas licenças" da captura: `AgCopyField`, status, ativações), pontos e
+Licenças de software (como "Minhas licenças" da captura: `CopyValue`, status, ativações), pontos e
 fidelidade, afiliados, cursos/membros. O core oferece componentes e pontos de extensão; não a regra de negócio.
 
 ---
@@ -372,15 +372,15 @@ andar em paralelo depois da PC1.
 ### PC1 — Fundação: tokens, navegação agrupada e primitivas de overlay
 - Tokens e preset "Moderno"; escala de `z-index`; auditoria de regras globais do CSS (4.2, item 5).
 - Modelo de navegação com grupos, subitens, contadores, selos e visibilidade (`Tab_Repository`, tela
-  Navegação do admin, boot payload); `AgNavMenu` evoluído; rota `/navigation/counts`.
-- `AgDrawer`, `AgBreadcrumb`, `AgDropdownMenu`/`AgPopover`, `AgModal` com bottom sheet.
+  Navegação do admin, boot payload); `NavMenu` evoluído; rota `/navigation/counts`.
+- `Drawer`, `Breadcrumb`, `DropdownMenu`/`Popover`, `Modal` com bottom sheet.
 - Guia de breakpoints (seção 5) no AGENTS.md.
 
 **Aceite:** menu com grupos e contadores funcionando no layout atual dos dois modos; preset "Moderno"
 aplicável no customizer; nenhuma regra CSS fora de `#ag-customer`/`#ag-admin`.
 
 ### PC2 — Shell Canvas
-- `AgSidebar` (expandida, trilho, hover-expand, off-canvas), `AgTopbar` (menu, loja, tema, usuário),
+- `Sidebar` (expandida, trilho, hover-expand, off-canvas), `Topbar` (menu, loja, tema, usuário),
   cabeçalho da página com breadcrumb, rodapé opcional, 404 do painel, preferência de sidebar lembrada.
 - Opções `canvas_shell`, `sidebar_*`, `topbar_items`, `show_breadcrumb`, `content_max_width`, `canvas_footer`.
 - Busca, carrinho e notificações ficam ocultos até as fases que os entregam.
@@ -389,7 +389,7 @@ aplicável no customizer; nenhuma regra CSS fora de `#ag-customer`/`#ag-admin`.
 preso e restaurado no off-canvas; Lighthouse acessibilidade ≥ 95.
 
 ### PC3 — Shell Clássico (captura de referência)
-- Par de cards, `AgUserCard` grande com ações do avatar, navegação agrupada com contadores,
+- Par de cards, `UserCard` grande com ações do avatar, navegação agrupada com contadores,
   faixa decorativa de largura total sem rolagem horizontal, sidebar sticky com deslocamento.
 - Opções `classic_shell`, `classic_band`, `sticky_offset`.
 
@@ -397,13 +397,13 @@ preso e restaurado no off-canvas; Lighthouse acessibilidade ≥ 95.
 antes e depois (comparação visual) em Storefront, Astra, Kadence e Twenty Twenty-Five.
 
 ### PC4 — Componentes de dados e Visão geral
-- `AgMetricCard`, `AgTrendBadge`, gráficos SVG, `AgProgress`, `AgSegmented`, `AgList`, `AgEmptyState` com variantes.
+- `MetricCard`, `TrendBadge`, gráficos SVG, `Progress`, `Segmented`, `List`, `EmptyState` com variantes.
 - Widgets novos (seção 8.1), grade com tamanhos, configurador de widgets no admin, `/customer/dashboard` ampliado.
 
 **Aceite:** dashboard completo com dados reais e de exemplo; gráficos legíveis a 320px; JS inicial dentro do orçamento.
 
 ### PC5 — Compras
-- `AgDataTable`, `AgFilterBar`, `AgLoadMore`, `AgOrderRow`, `AgOrderTracker`, `AgProductThumb`, `AgCopyField`.
+- `DataTable`, `FilterBar`, `LoadMore`, `OrderRow`, `OrderTracker`, `ProductThumb`, `CopyValue`.
 - Pedidos (abas, filtros, três formatos, carregar mais), detalhe do pedido v2, downloads v2,
   assinaturas v2, pagamentos com visual por bandeira; filtros de rastreio e documentos.
 
@@ -411,15 +411,15 @@ antes e depois (comparação visual) em Storefront, Astra, Kadence e Twenty Twen
 (deep link e voltar do navegador); nenhum dado de outro cliente acessível (testes de posse).
 
 ### PC6 — Perfil, segurança, privacidade e acesso
-- `AgProfileHeader`, `AgSessionItem`; tela de Perfil (seção 8.6) com modais; sessões; privacidade;
+- `ProfileHeader`, `SessionItem`; tela de Perfil (seção 8.6) com modais; sessões; privacidade;
   zona de perigo opcional; perfil completo; layout de acesso dividido no Canvas.
 
 **Aceite:** encerrar outras sessões funciona e exige sessão válida; pedidos de privacidade aparecem
 em Ferramentas → Exportar/Apagar dados pessoais do WordPress.
 
 ### PC7 — Engajamento e páginas configuráveis
-- Notificações (tabela, rotas, sino, central), busca `⌘K`, comunicados (`AgBanner`), produtos
-  recomendados (`AgCarousel`), aba do tipo `sections` com editor de blocos no admin, mini-carrinho na topbar.
+- Notificações (tabela, rotas, sino, central), busca `⌘K`, comunicados (`Banner`), produtos
+  recomendados (`Carousel`), aba do tipo `sections` com editor de blocos no admin, mini-carrinho na topbar.
 
 **Aceite:** um admin monta uma aba "Ajuda" com FAQ e contato sem código; notificação de mudança de
 status chega ao sino sem recarregar a página após a próxima navegação.
@@ -438,7 +438,7 @@ status chega ao sino sem recarregar a página após a próxima navegação.
 3. **Notificações:** guardadas em **user meta** (50 por cliente), sem tabela nova e sem migração; a troca para tabela fica para quando houver volume que justifique.
 4. **Exclusão de dados:** oferecida como **pedido de privacidade do WordPress**, **desligada por padrão** (General → `privacy_erasure`); a cópia dos dados vem ligada. Nada é apagado sem a loja concluir o pedido em Ferramentas.
 5. **Carrinho na barra superior:** ícone com a **contagem** (lida no boot) e link para o carrinho; um mini-carrinho com itens e Store API ficou de fora.
-6. **Licenças, pontos e afiliados:** continuam como **add-ons**; o core oferece os componentes (`AgCopyField`, `AgMetricCard`, `AgList`…) e os pontos de extensão (contadores, condições, widgets, notificações).
+6. **Licenças, pontos e afiliados:** continuam como **add-ons**; o core oferece os componentes (`CopyValue`, `MetricCard`, `List`…) e os pontos de extensão (contadores, condições, widgets, notificações).
 
 ## 12. Riscos
 
@@ -456,7 +456,7 @@ status chega ao sino sem recarregar a página após a próxima navegação.
 
 | Fase | Commit | Entregue |
 |---|---|---|
-| PC1 | `95f77f5` | Navegação com grupos, submenus, contadores, selos e condições; AgDrawer, AgPopover, AgBreadcrumb, AgDropdown com links; modal vira bottom sheet; preset "Moderno"; CSS global do Tailwind escopado no build; reduced motion |
+| PC1 | `95f77f5` | Navegação com grupos, submenus, contadores, selos e condições; Drawer, Popover, Breadcrumb, Dropdown com links; modal vira bottom sheet; preset "Moderno"; CSS global do Tailwind escopado no build; reduced motion |
 | PC2 | `81bc338` | Shell do Canvas: sidebar (expandida, trilho com hover, drawer), barra superior, breadcrumb, tema claro/escuro/auto, card e rodapé opcionais; opções de layout agrupadas |
 | PC3 | `a564dd8` | Shell Clássico em cards (captura de referência): card do cliente com ações do avatar, navegação em linhas, faixa de largura total sem rolagem lateral, sidebar fixa |
 | PC4 | `1d8bed5` | Dashboard em grade de 12 colunas com larguras por widget; métricas com tendência, gráficos SVG (barras, linha, rosca), pendências, próxima renovação |

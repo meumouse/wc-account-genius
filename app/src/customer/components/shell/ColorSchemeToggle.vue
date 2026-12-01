@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
 import { __ } from '@/shared/i18n';
 import { useColorScheme } from '../../composables/useColorScheme';
 
@@ -19,5 +19,5 @@ const label = computed(
 </script>
 
 <template>
-  <AgIconButton :icon="icon" :label="label" variant="outline" round data-ag-action="color-scheme" @click="cycle" />
+  <IconButton :icon="icon" :label="label" variant="outline" round data-ag-action="color-scheme" @click="cycle" />
 </template>

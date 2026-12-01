@@ -125,7 +125,7 @@ export interface CustomerExtensionApi {
     _n: (single: string, plural: string, count: number) => string;
     sprintf: (format: string, ...args: unknown[]) => string;
   };
-  /** Panel components; `AgNodeRenderer` draws a `UiPayload` (`payload`, `nodes`, event `reload`). */
+  /** Panel components; `UiNodeRenderer` draws a `UiPayload` (`payload`, `nodes`, event `reload`). */
   ui: Record<string, Component>;
 }
 

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AgCard from '@/shared/ui/AgCard.vue';
+import Card from '@/shared/ui/Card.vue';
 import { __ } from '@/shared/i18n';
 import { useAuthPlain } from './authFrame';
 
@@ -16,7 +16,7 @@ const plain = useAuthPlain();
 </script>
 
 <template>
-  <component :is="plain ? 'div' : AgCard" data-ag-component="auth-frame">
+  <component :is="plain ? 'div' : Card" data-ag-component="auth-frame">
     <div :class="['ag:flex ag:flex-col', plain ? 'ag:gap-8' : 'ag:gap-6']">
       <header>
         <p v-if="plain" class="ag:mb-3 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-[0.2em] ag:text-primary">{{ __('Customer area') }}</p>

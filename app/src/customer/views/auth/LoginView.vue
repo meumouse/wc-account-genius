@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgDivider from '@/shared/ui/AgDivider.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgLink from '@/shared/ui/AgLink.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
-import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import Divider from '@/shared/ui/Divider.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Link from '@/shared/ui/Link.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
+import PhoneInput from '@/shared/ui/PhoneInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import AuthFrame from '../../components/AuthFrame.vue';
 import ViewSections from '../../components/ViewSections.vue';
@@ -24,7 +24,7 @@ import { ApiError } from '@/shared/api/client';
 import { __, sprintf } from '@/shared/i18n';
 import { useSession } from '../../stores/session';
 import ProviderButton from '../../components/auth/ProviderButton.vue';
-import AgNodeRenderer from '@/shared/nodes/AgNodeRenderer.vue';
+import UiNodeRenderer from '@/shared/nodes/UiNodeRenderer.vue';
 import type { UiPayload } from '@/shared/nodes/types';
 import type { WhatsappLoginConfig } from '../../types';
 
@@ -269,8 +269,8 @@ async function finishSignUp(): Promise<void> {
         :description="description"
         data-ag-view="login"
       >
-        <AgNotice v-if="notice" tone="error">{{ notice }}</AgNotice>
-        <AgNodeRenderer v-if="challenge" :payload="challenge" data-ag-widget="login-challenge" />
+        <Notice v-if="notice" tone="error">{{ notice }}</Notice>
+        <UiNodeRenderer v-if="challenge" :payload="challenge" data-ag-widget="login-challenge" />
 
         <div v-if="showProviders && providersAbove.length" class="ag:flex ag:flex-col ag:gap-5">
           <div class="ag:flex ag:flex-col ag:gap-3">
@@ -279,7 +279,7 @@ async function finishSignUp(): Promise<void> {
               <ProviderButton v-else :provider="provider" :context="mode" :size="buttonSize" @error="message = $event" />
             </template>
           </div>
-          <AgDivider :label="__('or')" />
+          <Divider :label="__('or')" />
         </div>
 
         <div v-if="mode === 'login' && has('before_form')" class="ag:flex ag:flex-col ag:gap-4"><component :is="area('before_form')" /></div>
@@ -287,20 +287,20 @@ async function finishSignUp(): Promise<void> {
         <WhatsappLogin v-if="mode === 'login' && whatsapp && method === 'whatsapp'" :config="whatsapp" :size="buttonSize" @password="method = 'password'" @step="whatsappStep = $event" />
 
         <form v-else-if="mode === 'login'" ref="form" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signIn">
-          <AgFormField :label="__('Username or email address')" :error="errors.login" required>
-            <AgInput v-model="login.login" name="username" autocomplete="username" icon="user" :spellcheck="false" autocapitalize="none" />
-          </AgFormField>
-          <AgFormField :label="__('Password')" :error="errors.password" required>
-            <AgPasswordInput v-model="login.password" name="password" autocomplete="current-password" enterkeyhint="go" />
-          </AgFormField>
+          <FormField :label="__('Username or email address')" :error="errors.login" required>
+            <Input v-model="login.login" name="username" autocomplete="username" icon="user" :spellcheck="false" autocapitalize="none" />
+          </FormField>
+          <FormField :label="__('Password')" :error="errors.password" required>
+            <PasswordInput v-model="login.password" name="password" autocomplete="current-password" enterkeyhint="go" />
+          </FormField>
           <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3">
-            <AgCheckbox v-model="login.remember" :label="__('Remember me')" />
-            <AgLink :to="session.endpointPath('lost-password')">{{ __('Lost your password?') }}</AgLink>
+            <Checkbox v-model="login.remember" :label="__('Remember me')" />
+            <Link :to="session.endpointPath('lost-password')">{{ __('Lost your password?') }}</Link>
           </div>
-          <AgButton type="submit" block :size="buttonSize" :loading="busy">{{ __('Log in') }}</AgButton>
-          <AgButton v-if="whatsapp" variant="outline" block :size="buttonSize" :icon="whatsappIcon" data-ag-action="show-whatsapp-login" @click="method = 'whatsapp'">
+          <Button type="submit" block :size="buttonSize" :loading="busy">{{ __('Log in') }}</Button>
+          <Button v-if="whatsapp" variant="outline" block :size="buttonSize" :icon="whatsappIcon" data-ag-action="show-whatsapp-login" @click="method = 'whatsapp'">
             {{ __('Sign in with WhatsApp') }}
-          </AgButton>
+          </Button>
         </form>
 
         <WhatsappCodeForm
@@ -319,48 +319,48 @@ async function finishSignUp(): Promise<void> {
         />
 
         <form v-else ref="form" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signUp">
-          <AgFormField v-if="!auth?.generate_username" :label="__('Username')" :error="errors.username" required>
-            <AgInput v-model="register.username" name="username" autocomplete="username" :spellcheck="false" autocapitalize="none" />
-          </AgFormField>
+          <FormField v-if="!auth?.generate_username" :label="__('Username')" :error="errors.username" required>
+            <Input v-model="register.username" name="username" autocomplete="username" :spellcheck="false" autocapitalize="none" />
+          </FormField>
           <!-- Without a user name field the email is what signs in: password managers save it as the username. -->
-          <AgFormField :label="__('Email address')" :error="errors.email" required>
-            <AgInput
+          <FormField :label="__('Email address')" :error="errors.email" required>
+            <Input
               v-model="register.email"
               type="email"
               name="email"
               :autocomplete="auth?.generate_username ? 'username' : 'email'"
               icon="envelope"
             />
-          </AgFormField>
-          <AgFormField v-if="askPhone" :label="phoneField.label" :hint="phoneField.hint" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
-            <AgPhoneInput
+          </FormField>
+          <FormField v-if="askPhone" :label="phoneField.label" :hint="phoneField.hint" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
+            <PhoneInput
               v-model="register.phone"
               v-model:valid="register.phoneValid"
               :default-country="whatsappModule?.default_country || session.boot.store.country"
               :mobile-only="Boolean(whatsappModule)"
               :size="buttonSize"
             />
-          </AgFormField>
-          <AgFormField v-if="!auth?.generate_password" :label="__('Password')" :error="errors.password" required>
-            <AgPasswordInput v-model="register.password" name="new-password" autocomplete="new-password" show-strength />
-          </AgFormField>
+          </FormField>
+          <FormField v-if="!auth?.generate_password" :label="__('Password')" :error="errors.password" required>
+            <PasswordInput v-model="register.password" name="new-password" autocomplete="new-password" show-strength />
+          </FormField>
           <p v-else class="ag:text-sm ag:text-muted">{{ __('A link to set a new password will be sent to your email address.') }}</p>
-          <AgCheckbox v-if="whatsappModule?.consent" v-model="register.consent" :label="whatsappModule.consent" data-ag-action="whatsapp-consent" />
+          <Checkbox v-if="whatsappModule?.consent" v-model="register.consent" :label="whatsappModule.consent" data-ag-action="whatsapp-consent" />
           <component :is="area('register_fields')" />
           <p v-if="privacyParts.length" class="ag:text-xs ag:text-muted" data-ag-component="privacy-text">
             <template v-for="(part, index) in privacyParts" :key="index">
-              <AgLink v-if="part.url" :href="part.url" target="_blank">{{ part.text }}</AgLink>
+              <Link v-if="part.url" :href="part.url" target="_blank">{{ part.text }}</Link>
               <template v-else>{{ part.text }}</template>
             </template>
             <template v-if="privacyTrailingLink">
-              {{ ' ' }}<AgLink :href="auth?.privacy_url" target="_blank">{{ __('Privacy policy') }}</AgLink>
+              {{ ' ' }}<Link :href="auth?.privacy_url" target="_blank">{{ __('Privacy policy') }}</Link>
             </template>
           </p>
-          <AgButton type="submit" block :size="buttonSize" :loading="busy || signupBusy" data-ag-action="register">{{ __('Register') }}</AgButton>
+          <Button type="submit" block :size="buttonSize" :loading="busy || signupBusy" data-ag-action="register">{{ __('Register') }}</Button>
         </form>
 
         <div v-if="showProviders && providersBelow.length" class="ag:flex ag:flex-col ag:gap-5">
-          <AgDivider :label="__('or')" />
+          <Divider :label="__('or')" />
           <div class="ag:flex ag:flex-col ag:gap-3">
             <template v-for="provider in providersBelow" :key="provider.id">
               <GoogleButton v-if="provider.id === 'google'" :start="startGoogle" :label="googleLabel" :size="buttonSize" @error="message = $event" />
@@ -375,11 +375,11 @@ async function finishSignUp(): Promise<void> {
         <template v-if="auth?.registration_enabled" #footer>
           <template v-if="mode === 'login'">
             {{ __("Don't have an account?") }}
-            <AgLink :to="`${route.path}?action=register`" class="ag:font-medium" data-ag-action="show-register">{{ __('Create an account') }}</AgLink>
+            <Link :to="`${route.path}?action=register`" class="ag:font-medium" data-ag-action="show-register">{{ __('Create an account') }}</Link>
           </template>
           <template v-else>
             {{ __('Already have an account?') }}
-            <AgLink :to="route.path" class="ag:font-medium" data-ag-action="show-login">{{ __('Log in') }}</AgLink>
+            <Link :to="route.path" class="ag:font-medium" data-ag-action="show-login">{{ __('Log in') }}</Link>
           </template>
         </template>
       </AuthFrame>

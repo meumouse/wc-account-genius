@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, provide } from 'vue';
 import { RouterView } from 'vue-router';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgLink from '@/shared/ui/AgLink.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Link from '@/shared/ui/Link.vue';
 import ColorSchemeToggle from '../components/shell/ColorSchemeToggle.vue';
 import StoreBrand from '../components/shell/StoreBrand.vue';
 import { authPlainKey } from '../components/authFrame';
@@ -47,10 +47,10 @@ provide(authPlainKey, split);
           <RouterView />
         </div>
         <footer class="ag:flex ag:flex-col ag:items-center ag:gap-2 ag:text-center ag:text-xs ag:text-muted">
-          <AgLink :href="session.boot.urls.shop" muted>
-            <AgIcon icon="chevron-left" :size="16" />
+          <Link :href="session.boot.urls.shop" muted>
+            <Icon icon="chevron-left" :size="16" />
             {{ __('Back to store') }}
-          </AgLink>
+          </Link>
           <p class="ag:tracking-wide">© {{ session.boot.store.name }} · {{ year }}</p>
         </footer>
       </div>

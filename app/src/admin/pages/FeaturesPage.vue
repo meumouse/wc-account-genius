@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
 import FeatureCard from '../components/FeatureCard.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -39,6 +39,6 @@ async function toggle(module: ModuleInfo, enabled: boolean): Promise<void> {
         <FeatureCard :module="module" :busy="busy === module.id" @toggle="toggle(module, $event)" />
       </li>
     </ul>
-    <AgEmptyState v-else icon="extension" :title="__('No optional features')" />
+    <EmptyState v-else icon="extension" :title="__('No optional features')" />
   </SectionCard>
 </template>

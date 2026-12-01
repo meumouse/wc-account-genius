@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { onBeforeRouteLeave } from 'vue-router';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgDropdown from '@/shared/ui/AgDropdown.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgTabs from '@/shared/ui/AgTabs.vue';
+import Button from '@/shared/ui/Button.vue';
+import Dropdown from '@/shared/ui/Dropdown.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Select from '@/shared/ui/Select.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import Tabs from '@/shared/ui/Tabs.vue';
 import AppearancePreview from '../appearance/AppearancePreview.vue';
 import ComponentsPanel from '../appearance/ComponentsPanel.vue';
 import HistoryDialog from '../appearance/HistoryDialog.vue';
@@ -203,29 +203,29 @@ watch(component, () => (inspect.value = false));
 
 <template>
   <div class="ag:flex ag:flex-col" :class="fullscreen ? 'ag:gap-3' : 'ag:gap-4'" data-ag-page="appearance">
-    <AgNotice v-if="store.error" tone="error" :title="__('Could not load the appearance')">{{ store.error }}</AgNotice>
+    <Notice v-if="store.error" tone="error" :title="__('Could not load the appearance')">{{ store.error }}</Notice>
 
     <div v-else-if="!store.payload || !store.values" class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[24rem_1fr]">
-      <AgSkeleton height="36rem" rounded="card" />
-      <AgSkeleton height="36rem" rounded="card" />
+      <Skeleton height="36rem" rounded="card" />
+      <Skeleton height="36rem" rounded="card" />
     </div>
 
     <template v-else>
       <!-- Toolbar -->
       <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:rounded-card ag:border ag:border-border ag:bg-surface ag:px-3 ag:py-2">
         <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
-          <div class="ag:w-48"><AgSelect v-model="view" :options="views" size="sm" :aria-label="__('Screen shown in the preview')" /></div>
+          <div class="ag:w-48"><Select v-model="view" :options="views" size="sm" :aria-label="__('Screen shown in the preview')" /></div>
           <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Device')">
-            <AgIconButton v-for="option in [{ value: 'desktop', icon: 'desktop', label: __('Desktop') }, { value: 'tablet', icon: 'tablet', label: __('Tablet') }, { value: 'phone', icon: 'mobile', label: __('Phone') }] as const" :key="option.value" :icon="option.icon" :label="option.label" size="sm" :variant="device === option.value ? 'secondary' : 'ghost'" :aria-pressed="device === option.value" tooltip="bottom" @click="device = option.value" />
+            <IconButton v-for="option in [{ value: 'desktop', icon: 'desktop', label: __('Desktop') }, { value: 'tablet', icon: 'tablet', label: __('Tablet') }, { value: 'phone', icon: 'mobile', label: __('Phone') }] as const" :key="option.value" :icon="option.icon" :label="option.label" size="sm" :variant="device === option.value ? 'secondary' : 'ghost'" :aria-pressed="device === option.value" tooltip="bottom" @click="device = option.value" />
           </div>
           <div class="ag:flex ag:rounded-control ag:bg-surface-muted ag:p-0.5" role="group" :aria-label="__('Preview colors')">
-            <AgIconButton v-for="option in [{ value: 'layout', icon: 'palette', label: __('Colors of the layout setting') }, { value: 'light', icon: 'sun', label: __('Light colors') }, { value: 'dark', icon: 'moon', label: __('Dark colors') }] as const" :key="option.value" :icon="option.icon" :label="option.label" size="sm" :variant="previewTheme === option.value ? 'secondary' : 'ghost'" :aria-pressed="previewTheme === option.value" tooltip="bottom" @click="previewTheme = option.value" />
+            <IconButton v-for="option in [{ value: 'layout', icon: 'palette', label: __('Colors of the layout setting') }, { value: 'light', icon: 'sun', label: __('Light colors') }, { value: 'dark', icon: 'moon', label: __('Dark colors') }] as const" :key="option.value" :icon="option.icon" :label="option.label" size="sm" :variant="previewTheme === option.value ? 'secondary' : 'ghost'" :aria-pressed="previewTheme === option.value" tooltip="bottom" @click="previewTheme = option.value" />
           </div>
-          <AgButton size="sm" :variant="inspect ? 'primary' : 'outline'" icon="cursor-click" :aria-pressed="inspect" @click="inspect = !inspect">{{ __('Select in preview') }}</AgButton>
+          <Button size="sm" :variant="inspect ? 'primary' : 'outline'" icon="cursor-click" :aria-pressed="inspect" @click="inspect = !inspect">{{ __('Select in preview') }}</Button>
         </div>
 
         <div class="ag:flex ag:items-center ag:gap-1">
-          <AgIconButton
+          <IconButton
             :icon="fullscreen ? 'fullscreen-exit' : 'fullscreen'"
             size="sm"
             :label="fullscreen ? __('Exit fullscreen') : __('Fullscreen')"
@@ -233,24 +233,24 @@ watch(component, () => (inspect.value = false));
             data-ag-action="toggle-fullscreen"
             @click="toggleFullscreen"
           />
-          <AgIconButton icon="undo" size="sm" :label="__('Undo')" :disabled="!store.canUndo" @click="store.undo()" />
-          <AgIconButton icon="redo" size="sm" :label="__('Redo')" :disabled="!store.canRedo" @click="store.redo()" />
-          <AgDropdown :items="menu" :label="__('More actions')" @select="onMenu" />
-          <AgButton size="sm" :disabled="!store.dirty" :loading="store.saving" @click="save">{{ store.dirty ? __('Save') : __('Saved') }}</AgButton>
+          <IconButton icon="undo" size="sm" :label="__('Undo')" :disabled="!store.canUndo" @click="store.undo()" />
+          <IconButton icon="redo" size="sm" :label="__('Redo')" :disabled="!store.canRedo" @click="store.redo()" />
+          <Dropdown :items="menu" :label="__('More actions')" @select="onMenu" />
+          <Button size="sm" :disabled="!store.dirty" :loading="store.saving" @click="save">{{ store.dirty ? __('Save') : __('Saved') }}</Button>
         </div>
       </div>
 
       <div class="ag:grid ag:gap-4 ag:@5xl:grid-cols-[24rem_minmax(0,1fr)]" :class="fullscreen ? 'ag:@5xl:min-h-0 ag:@5xl:flex-1' : 'ag:@5xl:h-[calc(100vh-22rem)] ag:@5xl:min-h-[36rem]'">
         <!-- Controls -->
         <aside class="ag:min-h-0 ag:overflow-y-auto ag:rounded-card ag:border ag:border-border ag:bg-surface ag:p-4" :aria-label="__('Appearance settings')">
-          <AgTabs v-model="tab" :tabs="tabs" variant="pills" stretch>
+          <Tabs v-model="tab" :tabs="tabs" variant="pills" stretch>
             <template #default="{ active }">
               <PresetsPanel v-if="active === 'presets'" />
               <TokensPanel v-else-if="active === 'tokens'" v-model:scheme="scheme" />
               <ComponentsPanel v-else-if="active === 'components'" v-model:selected="component" />
               <LayoutPanel v-else />
             </template>
-          </AgTabs>
+          </Tabs>
         </aside>
 
         <!-- Preview -->

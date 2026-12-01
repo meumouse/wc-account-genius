@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
+import Button from '@/shared/ui/Button.vue';
+import Icon from '@/shared/icons/Icon.vue';
 import GoogleMark from '@/shared/icons/GoogleMark.vue';
 import type { ButtonSize } from '@/shared/ui/button';
 import { client } from '../../api';
@@ -40,12 +40,12 @@ async function go(): Promise<void> {
 </script>
 
 <template>
-  <AgButton variant="outline" block :size="size" :loading="busy" :data-ag-action="`${provider.id}-login`" @click="go">
+  <Button variant="outline" block :size="size" :loading="busy" :data-ag-action="`${provider.id}-login`" @click="go">
     <template v-if="!busy">
       <GoogleMark v-if="provider.mark === 'google'" :size="markSize" />
-      <AgIcon v-else-if="provider.mark === 'whatsapp'" :icon="whatsappIcon" :size="markSize" />
-      <AgIcon v-else-if="provider.mark && typeof provider.mark === 'object'" :icon="provider.mark" :size="markSize" />
+      <Icon v-else-if="provider.mark === 'whatsapp'" :icon="whatsappIcon" :size="markSize" />
+      <Icon v-else-if="provider.mark && typeof provider.mark === 'object'" :icon="provider.mark" :size="markSize" />
     </template>
     {{ label }}
-  </AgButton>
+  </Button>
 </template>

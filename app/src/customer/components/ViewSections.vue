@@ -2,7 +2,7 @@
 import { computed, defineComponent, Fragment, h, provide, useSlots, watch } from 'vue';
 import type { Component, VNode } from 'vue';
 import defaults from '../views/sections.json';
-import AgNode from '@/shared/nodes/AgNode.vue';
+import UiNode from '@/shared/nodes/UiNode.vue';
 import { nodeHostKey } from '@/shared/nodes/context';
 import { customSectionComponents } from '@/shared/nodes/custom';
 import type { ViewManifest, ViewSection } from '@/shared/nodes/types';
@@ -49,7 +49,7 @@ function render(section: ViewSection, wide: string): VNode | null {
   if (custom) {
     content = h(custom, { data: props.data, ...(section.props ?? {}) });
   } else if (section.node) {
-    content = h(AgNode, { node: section.node });
+    content = h(UiNode, { node: section.node });
   } else if (!section.component && slots[section.id]) {
     content = slots[section.id]!({ props: section.props ?? {} });
   }
@@ -61,7 +61,7 @@ function render(section: ViewSection, wide: string): VNode | null {
   if (section.wrap) {
     const inner = content;
 
-    content = h(AgNode, { node: section.wrap }, { default: () => inner });
+    content = h(UiNode, { node: section.wrap }, { default: () => inner });
   }
 
   if (section.wide && wide) {

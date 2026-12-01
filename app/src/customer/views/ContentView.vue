@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { reactive, watch } from 'vue';
 import { RouterLink } from 'vue-router';
-import AgAccordion from '@/shared/ui/AgAccordion.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgNodeRenderer from '@/shared/nodes/AgNodeRenderer.vue';
+import Accordion from '@/shared/ui/Accordion.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import UiNodeRenderer from '@/shared/nodes/UiNodeRenderer.vue';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { registerIconData } from '@/shared/icons/registry';
@@ -37,21 +37,21 @@ const icon = (value: unknown) => (Array.isArray(value) || !value ? null : (value
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" :data-ag-view="`tab-${id}`">
-    <AgPageHeader v-if="data" :title="data.label" />
+    <PageHeader v-if="data" :title="data.label" />
     <ViewState :loading="loading" :error="error" :lines="3" @retry="reload">
-      <AgCard v-if="data && data.type !== 'sections'">
+      <Card v-if="data && data.type !== 'sections'">
         <!-- Merchant content (sanitized on save) with shortcodes rendered by the server; `.ag-raw`
              keeps the theme typography instead of the panel reset. -->
         <div class="ag-raw entry-content" v-html="data.html" />
-      </AgCard>
+      </Card>
 
       <template v-else-if="data">
         <section v-for="block in data.sections" :key="block.id" :data-ag-section="block.type" class="ag:flex ag:flex-col ag:gap-3">
           <h2 v-if="block.title && block.type !== 'cta'" class="ag:text-lg ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight)">{{ block.title }}</h2>
 
-          <AgCard v-if="block.type === 'text'">
+          <Card v-if="block.type === 'text'">
             <div class="ag-raw entry-content" v-html="block.html" />
-          </AgCard>
+          </Card>
 
           <div v-else-if="block.type === 'cards'" class="ag:grid ag:gap-4 ag:@xl:grid-cols-2 ag:@4xl:grid-cols-3">
             <component
@@ -66,18 +66,18 @@ const icon = (value: unknown) => (Array.isArray(value) || !value ? null : (value
               data-ag-component="section-card"
             >
               <span v-if="icon(item.icon)" class="ag:flex ag:size-11 ag:items-center ag:justify-center ag:rounded-(--ag-metric-icon-radius) ag:bg-(--ag-metric-icon-bg) ag:text-(--ag-metric-icon-color)">
-                <AgIcon :icon="icon(item.icon)!" :size="22" />
+                <Icon :icon="icon(item.icon)!" :size="22" />
               </span>
               <span class="ag:text-base ag:font-semibold ag:text-text">{{ item.title }}</span>
               <span v-if="item.text" class="ag:whitespace-pre-line ag:text-sm ag:text-muted">{{ item.text }}</span>
             </component>
           </div>
 
-          <AgCard v-else-if="block.type === 'faq'">
-            <AgAccordion v-for="(item, index) in block.items" :key="index" v-model:open="openFaq[`${block.id}-${index}`]" :title="item.question ?? ''">
+          <Card v-else-if="block.type === 'faq'">
+            <Accordion v-for="(item, index) in block.items" :key="index" v-model:open="openFaq[`${block.id}-${index}`]" :title="item.question ?? ''">
               <p class="ag:whitespace-pre-line ag:text-sm ag:text-muted">{{ item.answer }}</p>
-            </AgAccordion>
-          </AgCard>
+            </Accordion>
+          </Card>
 
           <div
             v-else-if="block.type === 'cta'"
@@ -88,10 +88,10 @@ const icon = (value: unknown) => (Array.isArray(value) || !value ? null : (value
               <p class="ag:text-xl ag:font-semibold">{{ block.title }}</p>
               <p v-if="block.text" class="ag:mt-1 ag:whitespace-pre-line ag:text-sm ag:opacity-85">{{ block.text }}</p>
             </div>
-            <AgButton v-if="block.label && block.url" :href="block.url" variant="secondary">{{ block.label }}</AgButton>
+            <Button v-if="block.label && block.url" :href="block.url" variant="secondary">{{ block.label }}</Button>
           </div>
 
-          <AgCard v-else-if="block.type === 'links'">
+          <Card v-else-if="block.type === 'links'">
             <ul class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
               <li v-for="(item, index) in block.items" :key="index">
                 <component
@@ -99,16 +99,16 @@ const icon = (value: unknown) => (Array.isArray(value) || !value ? null : (value
                   v-bind="panelPath(item.url) ? { to: panelPath(item.url) } : { href: item.url }"
                   class="ag:flex ag:min-h-11 ag:items-center ag:gap-3 ag:py-3 ag:text-sm ag:text-text ag:hover:text-primary"
                 >
-                  <AgIcon :icon="icon(item.icon) ?? 'arrow-up-right'" :size="20" class="ag:shrink-0 ag:text-muted" />
+                  <Icon :icon="icon(item.icon) ?? 'arrow-up-right'" :size="20" class="ag:shrink-0 ag:text-muted" />
                   <span class="ag:flex-1">{{ item.label }}</span>
-                  <AgIcon icon="chevron-right" :size="18" class="ag:text-muted" />
+                  <Icon icon="chevron-right" :size="18" class="ag:text-muted" />
                 </component>
               </li>
             </ul>
-          </AgCard>
+          </Card>
 
           <!-- A block an add-on offers (Account_Genius/Tabs/Section_Types), built as nodes on the server. -->
-          <AgNodeRenderer v-else-if="block.ui" :payload="block.ui" />
+          <UiNodeRenderer v-else-if="block.ui" :payload="block.ui" />
         </section>
       </template>
     </ViewState>

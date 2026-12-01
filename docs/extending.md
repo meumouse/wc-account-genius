@@ -30,7 +30,7 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 
 ```js
 ( window.accountGeniusAddons = window.accountGeniusAddons || [] ).push( function ( ag ) {
-	ag.registerRoute( 'rewards', { setup: () => () => ag.vue.h( ag.ui.AgCard, { title: 'Rewards' } ) } );
+	ag.registerRoute( 'rewards', { setup: () => () => ag.vue.h( ag.ui.Card, { title: 'Rewards' } ) } );
 } );
 ```
 
@@ -43,7 +43,7 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `registerRoute(path, component, nav?)` | A view for a path inside the panel. `nav` names the navigation item to highlight. |
 | `registerWidget(id, component)` | A dashboard widget; add the id to the layout options (`Account_Genius/Appearance/Layout`, `dashboard_widgets`) so the merchant can turn it on. |
 | `registerNavItem({ id, label, path?, url?, icon?, position?, group?, parent?, badge?, count?, highlight? })` | A navigation item added from JavaScript. The path still needs an endpoint on the server. `group` defaults to the group of the item it lands after; `count` names a counter source. |
-| `registerIconComponent(name, component)` | An icon component for `AgIcon`. |
+| `registerIconComponent(name, component)` | An icon component for `Icon`. |
 | `registerNodeComponent(name, component)` | The component of a node name declared in `Account_Genius/Ui/Catalog` (see "Building panel UI from PHP"): it gets the node's props in camelCase, its child nodes in the default slot and, with a click action, an `onClick` listener. |
 | `registerSectionComponent(view, id, component)` | The component of a view section added with `View_Manifest::add_section()`, or of a native section it replaces (see "Changing the panel views from PHP"): it gets `data` (what the view loaded) and the section's props. |
 | `registerPaymentAddComponent(gateway, component)` | The component that adds a payment method of a gateway inside the panel (`mode: component` of `Account_Genius/Payment_Methods/Add`): it gets `gateway` and emits `added` (the list reloads) or `cancel`. |
@@ -51,7 +51,7 @@ already did). Enqueue your script on the `Account_Genius/Frontend/Enqueue_Script
 | `useResource(loader, sources?)` | `{ data, loading, error, reload }` for a view. |
 | `toasts` | `success()`, `error()`, `info()`, `warning()` (message, `{ title?, timeout? }`). Position, style and default duration follow the appearance layout; errors stay until dismissed. |
 | `i18n` | `__`, `_n`, `sprintf` (wp.i18n). |
-| `ui` | Panel components: `AgBadge`, `AgButton`, `AgCard`, `AgDescriptionList`, `AgEmptyState`, `AgIcon`, `AgNodeRenderer` (loads on demand), `AgNotice`, `AgPageHeader`, `AgSkeleton`, `AgStatTile`, `ViewState`. |
+| `ui` | Panel components: `Badge`, `Button`, `Card`, `DescriptionList`, `EmptyState`, `Icon`, `UiNodeRenderer` (loads on demand), `Notice`, `PageHeader`, `Skeleton`, `StatTile`, `ViewState`. The 3.0.1 names with the `Ag` prefix (`AgCard`, `AgNodeRenderer`…) still work and are deprecated. |
 
 Styling: `ag:*` utility classes exist only when the panel itself uses them. Use the `ui` components
 and the CSS variables (`var(--ag-color-primary)`, `var(--ag-card-radius)`…), which follow the
@@ -103,7 +103,7 @@ return Ui::payload( array(
 // In a view registered with registerRoute(): draw the payload, fetch again on "reload".
 var resource = ag.useResource( function () { return ag.request( 'GET', 'customer/points' ); } );
 return function () {
-	return ag.vue.h( ag.ui.AgNodeRenderer, { payload: resource.data.value, onReload: resource.reload } );
+	return ag.vue.h( ag.ui.UiNodeRenderer, { payload: resource.data.value, onReload: resource.reload } );
 };
 ```
 
@@ -111,7 +111,7 @@ return function () {
 queries), `card`, `section`, `heading`, `text`, `notice`, `badge`, `button`, `link`, `icon`,
 `description_list`, `list`, `metric`, `stat_tile`, `progress`, `timeline`, `copy_field`,
 `empty_state`, `divider`, `image` and `html` (markup allowed in posts, shown in `.ag-raw`). Props
-follow the panel components (`AgButton`'s `icon_end`, `AgMetricCard`'s `trend_label`); `card` and
+follow the panel components (`Button`'s `icon_end`, `MetricCard`'s `trend_label`); `card` and
 `section` take nodes in `actions` (and `footer`). Icons are Boxicons names (`gift`) or icon references.
 `Ui::component( 'my-plugin/x', $props )` uses a component an add-on registered (below).
 

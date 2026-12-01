@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
-import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
-import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import NavMenu from '@/shared/ui/NavMenu.vue';
+import UserCard from '@/shared/ui/UserCard.vue';
 import AnnouncementBanner from './AnnouncementBanner.vue';
 import MobileNav from './MobileNav.vue';
 import AppTabBar from './shell/AppTabBar.vue';
@@ -65,9 +65,9 @@ const grid = computed(() => {
         ]"
       >
         <div v-if="session.layout.show_user_card && session.user && position !== 'top'" :class="variant === 'icons' ? 'ag:flex ag:justify-center' : 'ag:border-b ag:border-(--ag-card-border) ag:px-1 ag:pb-3'">
-          <AgUserCard :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" :compact="variant === 'icons'" />
+          <UserCard :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" :compact="variant === 'icons'" />
         </div>
-        <AgNavMenu
+        <NavMenu
           :items="tree"
           :active-id="activeId"
           :orientation="position === 'top' ? 'horizontal' : 'vertical'"

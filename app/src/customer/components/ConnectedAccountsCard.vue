@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import Icon from '@/shared/icons/Icon.vue';
 import { client } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
@@ -42,23 +42,23 @@ async function unlink(): Promise<void> {
 </script>
 
 <template>
-  <AgCard v-if="props.connections.length" :title="__('Connected accounts')" data-ag-widget="connected-accounts">
+  <Card v-if="props.connections.length" :title="__('Connected accounts')" data-ag-widget="connected-accounts">
     <ul class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
       <li v-for="connection in connections" :key="connection.id" class="ag:flex ag:flex-wrap ag:items-center ag:gap-3 ag:py-3 ag:first:pt-0 ag:last:pb-0">
-        <AgIcon v-if="connection.mark && typeof connection.mark === 'object'" :icon="connection.mark" :size="22" class="ag:shrink-0" />
+        <Icon v-if="connection.mark && typeof connection.mark === 'object'" :icon="connection.mark" :size="22" class="ag:shrink-0" />
         <div class="ag:min-w-0 ag:flex-1">
           <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:text-sm ag:font-medium ag:text-text">
             {{ connection.label }}
-            <AgBadge :tone="connection.linked ? 'success' : 'neutral'">{{ connection.linked ? __('Linked') : __('Not linked') }}</AgBadge>
+            <Badge :tone="connection.linked ? 'success' : 'neutral'">{{ connection.linked ? __('Linked') : __('Not linked') }}</Badge>
           </p>
           <p v-if="connection.detail" class="ag:truncate ag:text-xs ag:text-muted">{{ connection.detail }}</p>
         </div>
-        <AgButton v-if="!connection.linked && connection.link_url" :href="connection.link_url" variant="outline" size="sm" :data-ag-action="`${connection.id}-link`">{{ __('Link account') }}</AgButton>
-        <AgButton v-else-if="connection.can_unlink" variant="ghost" size="sm" :data-ag-action="`${connection.id}-unlink`" @click="unlinking = connection">{{ __('Unlink') }}</AgButton>
+        <Button v-if="!connection.linked && connection.link_url" :href="connection.link_url" variant="outline" size="sm" :data-ag-action="`${connection.id}-link`">{{ __('Link account') }}</Button>
+        <Button v-else-if="connection.can_unlink" variant="ghost" size="sm" :data-ag-action="`${connection.id}-unlink`" @click="unlinking = connection">{{ __('Unlink') }}</Button>
       </li>
     </ul>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="unlinking !== null"
       :title="__('Unlink this account?')"
       :message="__('You will no longer be able to sign in with it.')"
@@ -68,5 +68,5 @@ async function unlink(): Promise<void> {
       @update:open="!$event && (unlinking = null)"
       @confirm="unlink"
     />
-  </AgCard>
+  </Card>
 </template>

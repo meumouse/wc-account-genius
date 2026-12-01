@@ -75,7 +75,7 @@ msgstr[1] ""
 msgid "%1$s ending in %2$s"
 msgstr "%1$s terminada en %2$s"
 
-#: app/src/shared/ui/AgSessionItem.vue:23
+#: app/src/shared/ui/SessionItem.vue:23
 msgid "%1$s on %2$s"
 msgstr "%1$s en %2$s"
 
@@ -99,11 +99,11 @@ msgid_plural "%d downloads left"
 msgstr[0] "%d descarga restante"
 msgstr[1] "%d descargas restantes"
 
-#: app/src/shared/ui/AgDownloadItem.vue:19
+#: app/src/shared/ui/DownloadItem.vue:19
 msgid "%d downloads left"
 msgstr "Quedan %d descargas"
 
-#: app/src/shared/ui/AgOrderCard.vue:31
+#: app/src/shared/ui/OrderCard.vue:31
 msgid "%d item"
 msgid_plural "%d items"
 msgstr[0] "%d artículo"
@@ -117,7 +117,7 @@ msgstr "%d artículos"
 msgid "%d properties, outlined in the preview."
 msgstr "%d propiedades, resaltadas en la vista previa."
 
-#: app/src/shared/ui/AgRatingInput.vue:44
+#: app/src/shared/ui/RatingInput.vue:44
 msgid "%d star"
 msgid_plural "%d stars"
 msgstr[0] "%d estrella"
@@ -798,7 +798,7 @@ msgstr "Pendiente de pago"
 msgid "Axis labels"
 msgstr "Etiquetas de los ejes"
 
-#: app/src/customer/components/shell/AppTopbar.vue:47 app/src/shared/ui/AgPageHeader.vue:85
+#: app/src/customer/components/shell/AppTopbar.vue:47 app/src/shared/ui/PageHeader.vue:85
 msgid "Back"
 msgstr "Volver"
 
@@ -986,7 +986,7 @@ msgstr "Marca"
 msgid "Brands"
 msgstr "Marcas"
 
-#: admin/src/Appearance/Component_Schema.php:277 app/src/shared/ui/AgBreadcrumb.vue:21
+#: admin/src/Appearance/Component_Schema.php:277 app/src/shared/ui/Breadcrumb.vue:21
 msgid "Breadcrumb"
 msgstr "Ruta de navegación"
 
@@ -1040,7 +1040,7 @@ msgstr ""
 msgid "Call to action"
 msgstr "Llamada a la acción"
 
-#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:295 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardAddModal.vue:84 app/src/customer/components/vault/CardVaultSection.vue:208 app/src/customer/components/vault/VaultPasswordDialog.vue:82 app/src/customer/components/vault/VaultResetDialog.vue:97 app/src/customer/components/vault/VaultSetupDialog.vue:101 app/src/customer/views/AccountView.vue:420 app/src/customer/views/AccountView.vue:439 app/src/customer/views/AddressFormView.vue:157 app/src/customer/views/LogoutView.vue:33 app/src/customer/views/ReviewsView.vue:231 app/src/shared/ui/AgConfirmDialog.vue:21
+#: admin/src/Modules/Subscriptions/Subscriptions_Service.php:365 app/src/admin/components/TabEditor.vue:295 app/src/admin/pages/ComponentCatalogPage.vue:264 app/src/customer/components/vault/CardAddModal.vue:84 app/src/customer/components/vault/CardVaultSection.vue:208 app/src/customer/components/vault/VaultPasswordDialog.vue:82 app/src/customer/components/vault/VaultResetDialog.vue:97 app/src/customer/components/vault/VaultSetupDialog.vue:101 app/src/customer/views/AccountView.vue:420 app/src/customer/views/AccountView.vue:439 app/src/customer/views/AddressFormView.vue:157 app/src/customer/views/LogoutView.vue:33 app/src/customer/views/ReviewsView.vue:231 app/src/shared/ui/ConfirmDialog.vue:21
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1124,7 +1124,7 @@ msgstr "Tarjeta eliminada de tu bóveda."
 msgid "Card details"
 msgstr "Datos de la tarjeta"
 
-#: app/src/shared/ui/AgCreditCard.vue:78
+#: app/src/shared/ui/CreditCard.vue:78
 msgid "Card holder"
 msgstr "Titular"
 
@@ -1132,7 +1132,7 @@ msgstr "Titular"
 msgid "Card not found."
 msgstr "Tarjeta no encontrada."
 
-#: app/src/customer/components/vault/CardRevealModal.vue:69 app/src/shared/ui/AgCardForm.vue:51
+#: app/src/customer/components/vault/CardRevealModal.vue:69 app/src/shared/ui/CardForm.vue:51
 msgid "Card number"
 msgstr "Número de la tarjeta"
 
@@ -1314,7 +1314,7 @@ msgstr "Elegir"
 msgid "Choose a file"
 msgstr "Elegir archivo"
 
-#: app/src/shared/ui/AgFileUpload.vue:79
+#: app/src/shared/ui/FileUpload.vue:79
 msgid "Choose a file or drag it here"
 msgstr "Elige un archivo o arrástralo aquí"
 
@@ -1438,7 +1438,7 @@ msgstr "ID de cliente"
 msgid "Client secret"
 msgstr "Secreto de cliente"
 
-#: app/src/admin/components/FeatureCard.vue:148 app/src/customer/components/MobileNav.vue:90 app/src/customer/components/shell/AppSidebar.vue:72 app/src/customer/components/shell/MoreSheet.vue:39 app/src/customer/components/shell/NotificationBell.vue:109 app/src/shared/ui/AgDrawer.vue:60 app/src/shared/ui/AgModal.vue:57 app/src/shared/ui/AgToastStack.vue:138 app/src/shared/ui/AgToastStack.vue:154
+#: app/src/admin/components/FeatureCard.vue:148 app/src/customer/components/MobileNav.vue:90 app/src/customer/components/shell/AppSidebar.vue:72 app/src/customer/components/shell/MoreSheet.vue:39 app/src/customer/components/shell/NotificationBell.vue:109 app/src/shared/ui/Drawer.vue:60 app/src/shared/ui/Modal.vue:57 app/src/shared/ui/ToastStack.vue:138 app/src/shared/ui/ToastStack.vue:154
 msgid "Close"
 msgstr "Cerrar"
 
@@ -1454,7 +1454,7 @@ msgstr "Código para restablecer tu bóveda de tarjetas"
 msgid "Coffee club"
 msgstr "Club del café"
 
-#: app/src/shared/ui/AgNavMenu.vue:167
+#: app/src/shared/ui/NavMenu.vue:167
 msgid "Collapse %s"
 msgstr "Contraer %s"
 
@@ -1563,7 +1563,7 @@ msgstr ""
 "WooCommerce: cómo se muestra, la navegación, el escritorio, la apariencia y "
 "los iconos."
 
-#: app/src/customer/components/WhatsappNumberCard.vue:84 app/src/shared/ui/AgConfirmDialog.vue:23
+#: app/src/customer/components/WhatsappNumberCard.vue:84 app/src/shared/ui/ConfirmDialog.vue:23
 msgid "Confirm"
 msgstr "Confirmar"
 
@@ -1635,7 +1635,7 @@ msgstr "Continuar con Google"
 msgid "Control corners"
 msgstr "Esquinas de los controles"
 
-#: app/src/shared/nodes/AgNode.vue:126 app/src/shared/ui/AgCopyField.vue:54 app/src/shared/ui/AgCopyField.vue:58
+#: app/src/shared/nodes/UiNode.vue:126 app/src/shared/ui/CopyValue.vue:54 app/src/shared/ui/CopyValue.vue:58
 msgid "Copied"
 msgstr "Copiado"
 
@@ -1643,11 +1643,11 @@ msgstr "Copiado"
 msgid "Copied to the clipboard."
 msgstr "Copiado al portapapeles."
 
-#: app/src/admin/pages/ToolsPage.vue:174 app/src/shared/ui/AgCopyField.vue:23
+#: app/src/admin/pages/ToolsPage.vue:174 app/src/shared/ui/CopyValue.vue:23
 msgid "Copy"
 msgstr "Copiar"
 
-#: app/src/shared/ui/AgCopyField.vue:22
+#: app/src/shared/ui/CopyValue.vue:22
 #. translators: %s: name of the value to copy (tracking number, license key)
 msgid "Copy %s"
 msgstr "Copiar %s"
@@ -1682,7 +1682,7 @@ msgstr ""
 "No se pudieron buscar actualizaciones ahora. Inténtalo de nuevo en unos "
 "instantes."
 
-#: app/src/shared/ui/AgCopyField.vue:58
+#: app/src/shared/ui/CopyValue.vue:58
 msgid "Could not copy. The text is selected: copy it with your keyboard."
 msgstr "No se pudo copiar. El texto está seleccionado: cópialo con el teclado."
 
@@ -2035,7 +2035,7 @@ msgstr "Desactivar"
 msgid "Deactivate the license on this site?"
 msgstr "¿Desactivar la licencia en este sitio?"
 
-#: app/src/shared/ui/AgPaymentMethodCard.vue:52
+#: app/src/shared/ui/PaymentMethodCard.vue:52
 msgid "Default"
 msgstr "Por defecto"
 
@@ -2116,7 +2116,7 @@ msgstr "Descartar"
 msgid "Discard changes"
 msgstr "Descartar cambios"
 
-#: app/src/shared/ui/AgBanner.vue:34 app/src/shared/ui/AgNotice.vue:35
+#: app/src/shared/ui/Banner.vue:34 app/src/shared/ui/Notice.vue:35
 msgid "Dismiss"
 msgstr "Descartar"
 
@@ -2159,7 +2159,7 @@ msgstr "¿Aún no tienes cuenta?"
 msgid "Done on %s"
 msgstr "Completado el %s"
 
-#: app/src/shared/ui/AgTrendBadge.vue:28
+#: app/src/shared/ui/TrendBadge.vue:28
 msgid "Down %s"
 msgstr "Bajada de %s"
 
@@ -2171,7 +2171,7 @@ msgstr "Fondo de bajada"
 msgid "Down text"
 msgstr "Texto de bajada"
 
-#: app/src/customer/views/DownloadsView.vue:87 app/src/shared/ui/AgDownloadItem.vue:23
+#: app/src/customer/views/DownloadsView.vue:87 app/src/shared/ui/DownloadItem.vue:23
 msgid "Download"
 msgstr "Descargar"
 
@@ -2444,7 +2444,7 @@ msgstr "Escribe la contraseña de la bóveda."
 msgid "Enter your WhatsApp number."
 msgstr "Introduce tu número de WhatsApp."
 
-#: app/src/admin/components/FeatureCard.vue:97 app/src/shared/ui/AgToastStack.vue:89
+#: app/src/admin/components/FeatureCard.vue:97 app/src/shared/ui/ToastStack.vue:89
 msgid "Error"
 msgstr "Error"
 
@@ -2490,7 +2490,7 @@ msgstr ""
 msgid "Everything"
 msgstr "Todo"
 
-#: app/src/shared/ui/AgRatingInput.vue:23
+#: app/src/shared/ui/RatingInput.vue:23
 msgid "Excellent"
 msgstr "Excelente"
 
@@ -2502,7 +2502,7 @@ msgstr "Cuenta existente con el mismo correo electrónico"
 msgid "Exit fullscreen"
 msgstr "Salir de pantalla completa"
 
-#: app/src/shared/ui/AgNavMenu.vue:167
+#: app/src/shared/ui/NavMenu.vue:167
 msgid "Expand %s"
 msgstr "Expandir %s"
 
@@ -2518,19 +2518,19 @@ msgstr "Expandida"
 msgid "Expired"
 msgstr "Caducada"
 
-#: app/src/admin/pages/license/LicenseStatusCard.vue:119 app/src/shared/ui/AgCreditCard.vue:82
+#: app/src/admin/pages/license/LicenseStatusCard.vue:119 app/src/shared/ui/CreditCard.vue:82
 msgid "Expires"
 msgstr "Caduca"
 
-#: app/src/customer/components/vault/CardVaultSection.vue:173 app/src/shared/ui/AgPaymentMethodCard.vue:55
+#: app/src/customer/components/vault/CardVaultSection.vue:173 app/src/shared/ui/PaymentMethodCard.vue:55
 msgid "Expires %s"
 msgstr "Caduca %s"
 
-#: app/src/customer/views/DownloadsView.vue:82 app/src/shared/ui/AgDownloadItem.vue:20
+#: app/src/customer/views/DownloadsView.vue:82 app/src/shared/ui/DownloadItem.vue:20
 msgid "Expires on %s"
 msgstr "Caduca el %s"
 
-#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:565 app/src/customer/components/vault/CardRevealModal.vue:72 app/src/shared/ui/AgCardForm.vue:62
+#: admin/src/Modules/Card_Vault/Card_Vault_Service.php:565 app/src/customer/components/vault/CardRevealModal.vue:72 app/src/shared/ui/CardForm.vue:62
 msgid "Expiry"
 msgstr "Vencimiento"
 
@@ -2550,7 +2550,7 @@ msgstr "Exporta, importa o restablece los ajustes y revisa el estado del sistema
 msgid "Extra CSS classes."
 msgstr "Clases CSS adicionales."
 
-#: app/src/shared/ui/AgPasswordInput.vue:46 app/src/shared/ui/AgRatingInput.vue:23
+#: app/src/shared/ui/PasswordInput.vue:46 app/src/shared/ui/RatingInput.vue:23
 msgid "Fair"
 msgstr "Aceptable"
 
@@ -2641,7 +2641,7 @@ msgstr "Grosor de la fuente"
 msgid "Footer text (empty: no footer)"
 msgstr "Texto del pie (vacío: sin pie)"
 
-#: app/src/shared/ui/AgOrderRow.vue:34
+#: app/src/shared/ui/OrderRow.vue:34
 msgid "for %d item"
 msgid_plural "for %d items"
 msgstr[0] "por %d artículo"
@@ -2744,7 +2744,7 @@ msgstr ""
 msgid "Go to Icons"
 msgstr "Ir a Iconos"
 
-#: app/src/shared/ui/AgPasswordInput.vue:46
+#: app/src/shared/ui/PasswordInput.vue:46
 msgid "Good"
 msgstr "Buena"
 
@@ -3035,7 +3035,7 @@ msgstr ""
 msgid "In progress"
 msgstr "En curso"
 
-#: admin/src/Appearance/Token_Schema.php:94 admin/src/Modules/Dashboard/Dashboard_Module.php:133 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:106 app/src/shared/ui/AgToastStack.vue:90
+#: admin/src/Appearance/Token_Schema.php:94 admin/src/Modules/Dashboard/Dashboard_Module.php:133 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:106 app/src/shared/ui/ToastStack.vue:90
 msgid "Information"
 msgstr "Información"
 
@@ -3111,7 +3111,7 @@ msgstr "Factura"
 msgid "Invoices"
 msgstr "Facturas"
 
-#: app/src/shared/ui/AgInvoiceItem.vue:24
+#: app/src/shared/ui/InvoiceItem.vue:24
 msgid "Issued on %s"
 msgstr "Emitida el %s"
 
@@ -3385,7 +3385,7 @@ msgstr ""
 "Carga un archivo exportado desde otro sitio. Las partes que contiene "
 "reemplazan las actuales."
 
-#: app/src/shared/ui/AgLoadMore.vue:14
+#: app/src/shared/ui/LoadMore.vue:14
 msgid "Load more"
 msgstr "Cargar más"
 
@@ -3525,7 +3525,7 @@ msgstr "No encontrado"
 msgid "Missing: %s"
 msgstr "Falta: %s"
 
-#: app/src/shared/ui/AgCardForm.vue:63 app/src/shared/ui/AgCreditCard.vue:83
+#: app/src/shared/ui/CardForm.vue:63 app/src/shared/ui/CreditCard.vue:83
 msgid "MM/YY"
 msgstr "MM/AA"
 
@@ -3633,7 +3633,7 @@ msgstr ""
 "Nombre y correo arriba del menú, iconos de los elementos y contadores: yes "
 "(predeterminado) o no."
 
-#: app/src/customer/components/vault/CardRevealModal.vue:71 app/src/shared/ui/AgCardForm.vue:58 app/src/shared/ui/AgCreditCard.vue:79
+#: app/src/customer/components/vault/CardRevealModal.vue:71 app/src/shared/ui/CardForm.vue:58 app/src/shared/ui/CreditCard.vue:79
 msgid "Name on card"
 msgstr "Nombre en la tarjeta"
 
@@ -3701,7 +3701,7 @@ msgstr "Texto neutro"
 msgid "Never (lifetime)"
 msgstr "Nunca (vitalicia)"
 
-#: app/src/customer/views/DownloadsView.vue:82 app/src/shared/ui/AgDownloadItem.vue:20
+#: app/src/customer/views/DownloadsView.vue:82 app/src/shared/ui/DownloadItem.vue:20
 msgid "Never expires"
 msgstr "No caduca nunca"
 
@@ -3743,11 +3743,11 @@ msgstr "Nueva contraseña de la bóveda"
 msgid "Newest first"
 msgstr "Más recientes primero"
 
-#: app/src/shared/ui/AgCarousel.vue:57
+#: app/src/shared/ui/Carousel.vue:57
 msgid "Next"
 msgstr "Siguiente"
 
-#: app/src/shared/ui/AgPagination.vue:49
+#: app/src/shared/ui/Pagination.vue:49
 msgid "Next page"
 msgstr "Página siguiente"
 
@@ -3823,7 +3823,7 @@ msgstr "Aún no hay número."
 msgid "No optional features"
 msgstr "No hay funciones opcionales"
 
-#: app/src/shared/ui/AgSelect.vue:351
+#: app/src/shared/ui/Select.vue:351
 msgid "No options found"
 msgstr "No se encontraron opciones"
 
@@ -3929,7 +3929,7 @@ msgstr "Set de cuadernos"
 msgid "Notes"
 msgstr "Notas"
 
-#: app/src/shared/ui/AgCommandPalette.vue:154
+#: app/src/shared/ui/CommandPalette.vue:154
 msgid "Nothing found."
 msgstr "No se encontró nada."
 
@@ -3965,7 +3965,7 @@ msgstr "Los avisos se cierran tras"
 msgid "Notification"
 msgstr "Notificación"
 
-#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:158 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:95 app/src/customer/components/shell/NotificationBell.vue:105 app/src/shared/ui/AgToastStack.vue:101
+#: admin/src/Appearance/Component_Schema.php:365 admin/src/Modules/General/General_Module.php:158 app/src/customer/components/shell/NotificationBell.vue:90 app/src/customer/components/shell/NotificationBell.vue:95 app/src/customer/components/shell/NotificationBell.vue:105 app/src/shared/ui/ToastStack.vue:101
 msgid "Notifications"
 msgstr "Notificaciones"
 
@@ -4039,7 +4039,7 @@ msgstr "Aquí solo se pueden reseñar productos que compraste."
 msgid "Only when closed"
 msgstr "Solo al cerrarlos"
 
-#: app/src/shared/ui/AgInvoiceItem.vue:43
+#: app/src/shared/ui/InvoiceItem.vue:43
 msgid "Open"
 msgstr "Abrir"
 
@@ -4096,7 +4096,7 @@ msgstr "Pedido"
 msgid "Order #%1$s is now %2$s"
 msgstr "El pedido #%1$s ahora está %2$s"
 
-#: app/src/customer/components/shell/SearchPalette.vue:82 app/src/customer/views/OrderView.vue:50 app/src/customer/views/ReviewsView.vue:70 app/src/shared/ui/AgOrderCard.vue:24 app/src/shared/ui/AgOrderRow.vue:23
+#: app/src/customer/components/shell/SearchPalette.vue:82 app/src/customer/views/OrderView.vue:50 app/src/customer/views/ReviewsView.vue:70 app/src/shared/ui/OrderCard.vue:24 app/src/shared/ui/OrderRow.vue:23
 msgid "Order #%s"
 msgstr "Pedido #%s"
 
@@ -4133,7 +4133,7 @@ msgstr "Pedido no encontrado."
 msgid "Order placed"
 msgstr "Pedido realizado"
 
-#: admin/src/Appearance/Component_Schema.php:297 app/src/shared/ui/AgOrderTracker.vue:20
+#: admin/src/Appearance/Component_Schema.php:297 app/src/shared/ui/OrderTracker.vue:20
 msgid "Order progress"
 msgstr "Progreso del pedido"
 
@@ -4221,7 +4221,7 @@ msgstr "Resumen"
 msgid "Padding"
 msgstr "Relleno interior"
 
-#: app/src/shared/ui/AgPagination.vue:39
+#: app/src/shared/ui/Pagination.vue:39
 msgid "Page %d"
 msgstr "Página %d"
 
@@ -4261,7 +4261,7 @@ msgstr "Página con bloques"
 msgid "Pages"
 msgstr "Páginas"
 
-#: app/src/shared/ui/AgPagination.vue:31
+#: app/src/shared/ui/Pagination.vue:31
 msgid "Pagination"
 msgstr "Paginación"
 
@@ -4464,7 +4464,7 @@ msgstr "Por favor, proporciona una dirección de correo electrónico válida."
 msgid "PNG or JPG up to 2 MB"
 msgstr "PNG o JPG de hasta 2 MB"
 
-#: app/src/shared/ui/AgRatingInput.vue:23
+#: app/src/shared/ui/RatingInput.vue:23
 msgid "Poor"
 msgstr "Malo"
 
@@ -4492,11 +4492,11 @@ msgstr "Previsualizar como visitante"
 msgid "Preview colors"
 msgstr "Colores de la vista previa"
 
-#: app/src/shared/ui/AgCarousel.vue:56
+#: app/src/shared/ui/Carousel.vue:56
 msgid "Previous"
 msgstr "Anterior"
 
-#: app/src/shared/ui/AgPagination.vue:32
+#: app/src/shared/ui/Pagination.vue:32
 msgid "Previous page"
 msgstr "Página anterior"
 
@@ -4601,7 +4601,7 @@ msgstr ""
 "avatar y el menú de arriba, los visitantes un botón para iniciar sesión o "
 "crear una cuenta."
 
-#: app/src/shared/ui/AgOrderItems.vue:28
+#: app/src/shared/ui/OrderItems.vue:28
 msgid "Quantity"
 msgstr "Cantidad"
 
@@ -4613,7 +4613,7 @@ msgstr "Pregunta"
 msgid "Questions and answers"
 msgstr "Preguntas y respuestas"
 
-#: app/src/shared/ui/AgRating.vue:12
+#: app/src/shared/ui/Rating.vue:12
 msgid "Rated %d out of 5"
 msgstr "Valoración de %d sobre 5"
 
@@ -5015,7 +5015,7 @@ msgstr "Pantalla mostrada en la vista previa"
 msgid "Scrolling tabs"
 msgstr "Pestañas desplazables"
 
-#: admin/src/Modules/General/General_Module.php:167 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/AgCommandPalette.vue:109 app/src/shared/ui/AgCommandPalette.vue:124
+#: admin/src/Modules/General/General_Module.php:167 app/src/customer/components/shell/SearchPalette.vue:119 app/src/shared/ui/CommandPalette.vue:109 app/src/shared/ui/CommandPalette.vue:124
 msgid "Search"
 msgstr "Buscar"
 
@@ -5039,7 +5039,7 @@ msgstr ""
 msgid "Search icons"
 msgstr "Buscar iconos"
 
-#: app/src/shared/ui/AgSelect.vue:343
+#: app/src/shared/ui/Select.vue:343
 msgid "Search options"
 msgstr "Buscar opciones"
 
@@ -5047,11 +5047,11 @@ msgstr "Buscar opciones"
 msgid "Search orders"
 msgstr "Buscar pedidos"
 
-#: app/src/shared/ui/AgCommandPalette.vue:126
+#: app/src/shared/ui/CommandPalette.vue:126
 msgid "Search pages, orders and downloads…"
 msgstr "Buscar páginas, pedidos y descargas…"
 
-#: app/src/customer/components/shell/SearchPalette.vue:129 app/src/shared/ui/AgSelect.vue:344
+#: app/src/customer/components/shell/SearchPalette.vue:129 app/src/shared/ui/Select.vue:344
 msgid "Search…"
 msgstr "Buscar…"
 
@@ -5079,7 +5079,7 @@ msgstr "Texto secundario"
 msgid "Security"
 msgstr "Seguridad"
 
-#: app/src/shared/ui/AgCreditCard.vue:97
+#: app/src/shared/ui/CreditCard.vue:97
 msgid "Security code"
 msgstr "Código de seguridad"
 
@@ -5087,7 +5087,7 @@ msgstr "Código de seguridad"
 msgid "Segmented controls"
 msgstr "Controles segmentados"
 
-#: app/src/customer/views/AddressFormView.vue:138 app/src/shared/ui/AgSelect.vue:315
+#: app/src/customer/views/AddressFormView.vue:138 app/src/shared/ui/Select.vue:315
 msgid "Select an option…"
 msgstr "Elige una opción…"
 
@@ -5237,7 +5237,7 @@ msgstr "Mostrar solo a"
 msgid "Show or hide the navigation"
 msgstr "Mostrar u ocultar la navegación"
 
-#: app/src/shared/ui/AgPasswordInput.vue:68
+#: app/src/shared/ui/PasswordInput.vue:68
 msgid "Show password"
 msgstr "Mostrar contraseña"
 
@@ -5245,7 +5245,7 @@ msgstr "Mostrar contraseña"
 msgid "Show signed-in devices"
 msgstr "Mostrar dispositivos conectados"
 
-#: app/src/shared/ui/AgCardForm.vue:46
+#: app/src/shared/ui/CardForm.vue:46
 msgid "Show the back"
 msgstr "Ver el reverso"
 
@@ -5261,7 +5261,7 @@ msgstr "Mostrar el carrito en la barra superior"
 msgid "Show the customer card in the navigation"
 msgstr "Mostrar la tarjeta del cliente en la navegación"
 
-#: app/src/shared/ui/AgCardForm.vue:46
+#: app/src/shared/ui/CardForm.vue:46
 msgid "Show the front"
 msgstr "Ver el frente"
 
@@ -5273,7 +5273,7 @@ msgstr ""
 "Muestra WooCommerce Subscriptions con el diseño del panel, con todas las "
 "acciones que puede realizar el cliente."
 
-#: app/src/shared/ui/AgLoadMore.vue:13
+#: app/src/shared/ui/LoadMore.vue:13
 msgid "Showing %1$d of %2$d"
 msgstr "Mostrando %1$d de %2$d"
 
@@ -5442,7 +5442,7 @@ msgstr "Panel de firma"
 msgid "Signature panel text"
 msgstr "Texto del panel de firma"
 
-#: app/src/shared/ui/AgSessionItem.vue:27
+#: app/src/shared/ui/SessionItem.vue:27
 msgid "Signed in on %s"
 msgstr "Conectado el %s"
 
@@ -5609,7 +5609,7 @@ msgstr "Pasos siguientes"
 msgid "Steps done"
 msgstr "Pasos completados"
 
-#: app/src/shared/ui/AgPasswordInput.vue:46
+#: app/src/shared/ui/PasswordInput.vue:46
 msgid "Strong"
 msgstr "Fuerte"
 
@@ -5665,7 +5665,7 @@ msgstr "Las suscripciones que compres aparecen aquí."
 msgid "Subtotal:"
 msgstr "Subtotal:"
 
-#: admin/src/Appearance/Token_Schema.php:91 admin/src/Modules/Dashboard/Dashboard_Module.php:134 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:107 app/src/shared/ui/AgToastStack.vue:88
+#: admin/src/Appearance/Token_Schema.php:91 admin/src/Modules/Dashboard/Dashboard_Module.php:134 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:107 app/src/shared/ui/ToastStack.vue:88
 msgid "Success"
 msgstr "Éxito"
 
@@ -5766,7 +5766,7 @@ msgstr "Cuéntanos qué tal tus compras y sigue las reseñas que escribiste."
 msgid "terms and conditions"
 msgstr "términos y condiciones"
 
-#: app/src/shared/ui/AgRatingInput.vue:23
+#: app/src/shared/ui/RatingInput.vue:23
 msgid "Terrible"
 msgstr "Pésimo"
 
@@ -5923,7 +5923,7 @@ msgstr "El entorno en el que funciona Account Genius."
 msgid "The file could not be uploaded."
 msgstr "No se ha podido subir el archivo."
 
-#: app/src/shared/ui/AgFileUpload.vue:35
+#: app/src/shared/ui/FileUpload.vue:35
 msgid "The file is larger than %s KB."
 msgstr "El archivo ocupa más de %s KB."
 
@@ -6051,7 +6051,7 @@ msgstr "La solicitud ha fallado."
 msgid "The saved value will be removed when you save."
 msgstr "El valor guardado se eliminará cuando guardes."
 
-#: app/src/customer/components/vault/VaultSetupDialog.vue:41 app/src/shared/ui/AgCardForm.vue:43
+#: app/src/customer/components/vault/VaultSetupDialog.vue:41 app/src/shared/ui/CardForm.vue:43
 msgid "The security code is never saved: you type it at checkout."
 msgstr "El código de seguridad nunca se guarda: lo escribes en el pago."
 
@@ -6215,7 +6215,7 @@ msgstr ""
 "Este código es incorrecto o ha caducado. Revisa el mensaje o pide un código "
 "nuevo."
 
-#: app/src/shared/ui/AgSessionItem.vue:24
+#: app/src/shared/ui/SessionItem.vue:24
 msgid "This device"
 msgstr "Este dispositivo"
 
@@ -6490,7 +6490,7 @@ msgstr ""
 "Escribe la contraseña que creaste para tu bóveda de tarjetas. No es la "
 "contraseña de tu cuenta."
 
-#: app/src/shared/ui/AgCommandPalette.vue:154
+#: app/src/shared/ui/CommandPalette.vue:154
 msgid "Type to search."
 msgstr "Escribe para buscar."
 
@@ -6530,7 +6530,7 @@ msgstr "Solicitud desconocida."
 msgid "Unknown settings module."
 msgstr "Módulo de ajustes desconocido."
 
-#: app/src/customer/views/DownloadsView.vue:81 app/src/shared/ui/AgDownloadItem.vue:19
+#: app/src/customer/views/DownloadsView.vue:81 app/src/shared/ui/DownloadItem.vue:19
 msgid "Unlimited downloads"
 msgstr "Descargas ilimitadas"
 
@@ -6562,7 +6562,7 @@ msgstr "Indicador de no leída"
 msgid "Unsaved changes"
 msgstr "Cambios sin guardar"
 
-#: app/src/shared/ui/AgTrendBadge.vue:28
+#: app/src/shared/ui/TrendBadge.vue:28
 msgid "Up %s"
 msgstr "Subida de %s"
 
@@ -6792,15 +6792,15 @@ msgstr "Versiones"
 msgid "Versions appear here after you save the appearance."
 msgstr "Las versiones aparecen aquí después de guardar la apariencia."
 
-#: app/src/shared/ui/AgRatingInput.vue:23
+#: app/src/shared/ui/RatingInput.vue:23
 msgid "Very good"
 msgstr "Muy bueno"
 
-#: app/src/shared/ui/AgPasswordInput.vue:46
+#: app/src/shared/ui/PasswordInput.vue:46
 msgid "Very weak"
 msgstr "Muy débil"
 
-#: app/src/customer/components/shell/NotificationBell.vue:74 app/src/customer/views/OrdersView.vue:266 app/src/customer/views/OrderView.vue:181 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/AgOrderCard.vue:35 app/src/shared/ui/AgOrderRow.vue:38
+#: app/src/customer/components/shell/NotificationBell.vue:74 app/src/customer/views/OrdersView.vue:266 app/src/customer/views/OrderView.vue:181 app/src/customer/views/SubscriptionsView.vue:105 app/src/shared/ui/OrderCard.vue:35 app/src/shared/ui/OrderRow.vue:38
 msgid "View"
 msgstr "Ver"
 
@@ -6856,7 +6856,7 @@ msgstr "vs. 30 días anteriores"
 msgid "Warm tones, serif type and uppercase buttons."
 msgstr "Tonos cálidos, tipografía serif y botones en mayúsculas."
 
-#: admin/src/Appearance/Token_Schema.php:92 admin/src/Modules/Dashboard/Dashboard_Module.php:135 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:108 app/src/shared/ui/AgToastStack.vue:91
+#: admin/src/Appearance/Token_Schema.php:92 admin/src/Modules/Dashboard/Dashboard_Module.php:135 admin/src/Modules/Order_Statuses/Order_Statuses_Module.php:108 app/src/shared/ui/ToastStack.vue:91
 msgid "Warning"
 msgstr "Advertencia"
 
@@ -6946,7 +6946,7 @@ msgstr "Enviamos un código a %s."
 msgid "We won’t ask about %s again."
 msgstr "No volveremos a pedirte una reseña de %s."
 
-#: app/src/shared/ui/AgPasswordInput.vue:46
+#: app/src/shared/ui/PasswordInput.vue:46
 msgid "Weak"
 msgstr "Débil"
 
@@ -7240,7 +7240,7 @@ msgstr[1] "Tienes %d productos por reseñar. ¡Cuéntanos qué tal!"
 msgid "You have no card vault yet."
 msgstr "Aún no tienes una bóveda de tarjetas."
 
-#: app/src/shared/ui/AgAddressCard.vue:23
+#: app/src/shared/ui/AddressCard.vue:23
 msgid "You have not set up this address yet."
 msgstr "Aún no has configurado esta dirección."
 

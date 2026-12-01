@@ -1,6 +1,6 @@
 import { computed, provide } from 'vue';
 import { useRoute } from 'vue-router';
-import type { BreadcrumbItem } from '@/shared/ui/AgBreadcrumb.vue';
+import type { BreadcrumbItem } from '@/shared/ui/Breadcrumb.vue';
 import { breadcrumbKey } from '@/shared/ui/breadcrumb';
 import { __ } from '@/shared/i18n';
 import { useNavigation } from './useNavigation';
@@ -8,7 +8,7 @@ import { useSession } from '../stores/session';
 
 /**
  * Breadcrumb of the current page, from the navigation: the dashboard, the parent tab of a submenu item
- * and the active tab. Shells call it to provide the trail to `AgPageHeader` (layout option
+ * and the active tab. Shells call it to provide the trail to `PageHeader` (layout option
  * `show_breadcrumb`); the page header adds its own title when the page is deeper than the tab.
  */
 export function usePageTrail() {

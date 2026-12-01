@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import Tooltip from '@/shared/ui/Tooltip.vue';
 import { useSession } from '../../stores/session';
 
 /**
@@ -17,7 +17,7 @@ const initial = computed(() => name.value.trim().charAt(0).toUpperCase() || 'A')
 
 <template>
   <!-- Mark only: the store name shows in a tooltip (it repeats the hidden name). -->
-  <AgTooltip :text="name" placement="bottom" :disabled="!compact" :describe="false">
+  <Tooltip :text="name" placement="bottom" :disabled="!compact" :describe="false">
     <a :href="session.boot.urls.home" class="ag:flex ag:min-w-0 ag:items-center ag:gap-3 ag:rounded-control ag:focus-visible:outline-2 ag:focus-visible:outline-offset-2 ag:focus-visible:outline-primary" data-ag-component="brand">
       <template v-if="compact">
         <img v-if="icon" :src="icon" :alt="name" class="ag:size-10 ag:shrink-0 ag:rounded-control ag:object-contain" />
@@ -33,5 +33,5 @@ const initial = computed(() => name.value.trim().charAt(0).toUpperCase() || 'A')
         <span class="ag:truncate ag:text-xl ag:font-semibold ag:text-text">{{ name }}</span>
       </template>
     </a>
-  </AgTooltip>
+  </Tooltip>
 </template>

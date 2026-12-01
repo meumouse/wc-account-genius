@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgAvatar from '@/shared/ui/AgAvatar.vue';
-import AgDropdown, { type DropdownItem } from '@/shared/ui/AgDropdown.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
+import Avatar from '@/shared/ui/Avatar.vue';
+import Dropdown, { type DropdownItem } from '@/shared/ui/Dropdown.vue';
+import Icon from '@/shared/icons/Icon.vue';
 import { __, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
 import { useSession } from '../../stores/session';
@@ -44,7 +44,7 @@ const menu = computed<DropdownItem[]>(() => {
 </script>
 
 <template>
-  <AgDropdown v-if="session.user" :items="menu" :label="__('Account menu')" width="16rem" sheet data-ag-component="user-menu">
+  <Dropdown v-if="session.user" :items="menu" :label="__('Account menu')" width="16rem" sheet data-ag-component="user-menu">
     <template #trigger="{ toggle, attrs }">
       <button
         type="button"
@@ -53,9 +53,9 @@ const menu = computed<DropdownItem[]>(() => {
         :aria-label="sprintf(__('%s, account menu'), session.user.first_name || session.user.display_name)"
         @click="toggle"
       >
-        <AgAvatar :src="session.user.avatar" :name="session.user.display_name" :size="44" />
+        <Avatar :src="session.user.avatar" :name="session.user.display_name" :size="44" />
         <span class="ag:hidden ag:max-w-36 ag:truncate ag:font-medium ag:md:inline">{{ session.user.first_name || session.user.display_name }}</span>
-        <AgIcon icon="chevron-down" :size="16" class="ag:hidden ag:text-muted ag:md:block" />
+        <Icon icon="chevron-down" :size="16" class="ag:hidden ag:text-muted ag:md:block" />
       </button>
     </template>
     <template #header>
@@ -64,5 +64,5 @@ const menu = computed<DropdownItem[]>(() => {
         <p class="ag:truncate ag:text-xs ag:text-muted">{{ session.user.email }}</p>
       </div>
     </template>
-  </AgDropdown>
+  </Dropdown>
 </template>

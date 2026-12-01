@@ -38,7 +38,7 @@ class Icon_Resolver {
 	public function __construct( private Icon_Catalog $catalog, private Custom_Icon_Repository $custom ) {}
 
 	/**
-	 * Resolve references; unknown ones are left out (AgIcon shows its fallback).
+	 * Resolve references; unknown ones are left out (Icon shows its fallback).
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0

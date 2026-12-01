@@ -5,7 +5,7 @@ import CanvasAppLayout from './layouts/CanvasAppLayout.vue';
 import CanvasLayout from './layouts/CanvasLayout.vue';
 import ClassicLayout from './layouts/ClassicLayout.vue';
 import GuestLayout from './layouts/GuestLayout.vue';
-import AgToastStack from '@/shared/ui/AgToastStack.vue';
+import ToastStack from '@/shared/ui/ToastStack.vue';
 import { setToastTimeout, useToasts } from '@/shared/composables/useToasts';
 import { useSession } from './stores/session';
 import { useMediaQuery } from '@/shared/composables/useMediaQuery';
@@ -71,5 +71,5 @@ onMounted(() => {
     <component :is="layout" />
   </div>
   <div data-ag-portal />
-  <AgToastStack :position="session.layout.toast_position" :variant="session.layout.toast_style" :raised="raised" />
+  <ToastStack :position="session.layout.toast_position" :variant="session.layout.toast_style" :raised="raised" />
 </template>

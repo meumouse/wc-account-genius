@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgInput from '@/shared/ui/AgInput.vue';
+import Input from '@/shared/ui/Input.vue';
 import type { FieldDefinition } from '../../types';
 
 const model = defineModel<unknown>();
@@ -14,5 +14,5 @@ const text = computed({
 </script>
 
 <template>
-  <AgInput v-model="text" :type="type" :placeholder="field.placeholder || undefined" />
+  <Input v-model="text" :type="type" :placeholder="field.placeholder || undefined" />
 </template>

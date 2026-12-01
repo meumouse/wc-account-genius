@@ -9,14 +9,14 @@ import type { Plugin } from 'vite';
  * built with Tailwind. This plugin rewrites that selector so it only matches inside `#ag-admin`,
  * `#ag-customer` and the site menu widget `.ag-site-menu` (the utilities only run there anyway).
  *
- * The intl-tel-input stylesheet (AgPhoneInput) declares its `--iti-*` variables on `:root`; those
+ * The intl-tel-input stylesheet (PhoneInput) declares its `--iti-*` variables on `:root`; those
  * blocks move to the mount points too, where the widget lives. Tailwind's own `:root, :host` theme
  * block is left alone.
  */
 
 const SCOPES = ['#ag-admin', '#ag-customer', '.ag-site-menu'];
 
-/** Where AgPhoneInput can live (the site menu widget has no phone field). */
+/** Where PhoneInput can live (the site menu widget has no phone field). */
 const ITI_SCOPES = ['#ag-admin', '#ag-customer'];
 
 /** `*, :before, :after, ::backdrop` as Tailwind prints it (minified or not, one or two colons). */

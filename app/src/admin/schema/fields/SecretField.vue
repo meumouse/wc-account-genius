@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import Input from '@/shared/ui/Input.vue';
 import { __ } from '@/shared/i18n';
 import { savedSecretsKey } from '../secrets';
 import type { FieldDefinition } from '../../types';
@@ -26,17 +26,17 @@ const text = computed({
   <div class="ag:flex ag:flex-col ag:gap-2" data-ag-component="secret-field">
     <div v-if="removing" class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
       <span class="ag:text-sm ag:text-muted">{{ __('The saved value will be removed when you save.') }}</span>
-      <AgButton variant="ghost" size="sm" data-ag-action="keep-secret" @click="model = ''">{{ __('Keep it') }}</AgButton>
+      <Button variant="ghost" size="sm" data-ag-action="keep-secret" @click="model = ''">{{ __('Keep it') }}</Button>
     </div>
     <template v-else>
-      <AgInput
+      <Input
         v-model="text"
         type="password"
         autocomplete="new-password"
         :placeholder="saved ? __('Saved. Type a new value to replace it.') : field.placeholder || undefined"
       />
       <div v-if="saved && text === ''" class="ag:flex">
-        <AgButton variant="ghost" size="sm" data-ag-action="remove-secret" @click="model = null">{{ __('Remove the saved value') }}</AgButton>
+        <Button variant="ghost" size="sm" data-ag-action="remove-secret" @click="model = null">{{ __('Remove the saved value') }}</Button>
       </div>
     </template>
   </div>

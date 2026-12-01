@@ -165,7 +165,7 @@ cliente, então não há tabela própria nem migração.
 Porte de `credit-card.tsx` e `CardPreview.tsx` do storefront, mantendo o que funciona:
 `perspective`, `transform-style: preserve-3d`, `backface-visibility: hidden`, giro de 700 ms,
 `motion-reduce` sem animação e texto em unidades `cqw` (o próprio cartão é o container, então ele
-funciona dentro do `AgModal` teleportado, onde as variantes de container do painel não valem).
+funciona dentro do `Modal` teleportado, onde as variantes de container do painel não valem).
 
 ```
 app/src/shared/cards/            TypeScript sem framework (reaproveitável no headless)
@@ -174,11 +174,11 @@ app/src/shared/cards/            TypeScript sem framework (reaproveitável no he
   vault-client.ts                createCardVault(): o cofre no navegador (painel e checkout)
   messages.ts, VaultUnlockDialog.vue  textos de erro e o diálogo de senha (painel e checkout)
 app/src/shared/ui/
-  AgCreditCard.vue               o cartão 3D (frente, verso, chip, número, titular, validade, marca)
-  AgCardForm.vue                 número, titular e validade com máscaras e autocomplete="cc-*"
+  CreditCard.vue               o cartão 3D (frente, verso, chip, número, titular, validade, marca)
+  CardForm.vue                 número, titular e validade com máscaras e autocomplete="cc-*"
 ```
 
-- `AgCreditCard` props: `number`, `holder`, `expiry`, `brand`, `flipped`, `masked` (mostra só o
+- `CreditCard` props: `number`, `holder`, `expiry`, `brand`, `flipped`, `masked` (mostra só o
   final), `last4`, `holder-caption`. Fica em `aria-hidden`: os campos ao lado já dizem o mesmo.
 - **Tokens, não valores** (regra 3): nova entrada `credit-card` em `Appearance\Component_Schema`
   (`--ag-credit-card-from`, `-to`, `-text`, `-label`, `-chip`, `-stripe`, `-panel`, `-panel-text`,
@@ -189,7 +189,7 @@ app/src/shared/ui/
   storefront não foram usados, então a dúvida de licença deixou de existir.
 - `brands.ts` generaliza `lib/cielo/card.ts` do storefront (Visa, Mastercard, Elo, Hipercard, Hiper,
   Amex, Diners, Discover, JCB), sem a parte da Cielo.
-- `AgCardForm` usa `AgInput` com `inputmode="numeric"` e `autocomplete` (estender o `AgInput` se não
+- `CardForm` usa `Input` com `inputmode="numeric"` e `autocomplete` (estender o `Input` se não
   repassar esses atributos). **Sem campo de CVV**: tocar no cartão gira para o verso, que mostra "O
   código de segurança nunca é salvo".
 
@@ -198,16 +198,16 @@ app/src/shared/ui/
 ## 5. Painel do cliente
 
 - `PaymentMethodsView`: a seção atual (tokens do gateway) continua; abaixo dela entra
-  **"Cartões para preenchimento"** (`data-ag-widget="card-vault"`), listando com `AgPaymentMethodCard`
+  **"Cartões para preenchimento"** (`data-ag-widget="card-vault"`), listando com `PaymentMethodCard`
   e um selo "Cofre".
 - Store Pinia `customer/stores/cardVault.ts`: estado (não configurado, travado, destravado), DEK na
   memória, token de sessão, temporizador de travamento.
 - Componentes em `customer/components/vault/`:
-  - `VaultSetupDialog`: explica o cofre, cria a senha (`AgPasswordInput` duas vezes, força mínima).
+  - `VaultSetupDialog`: explica o cofre, cria a senha (`PasswordInput` duas vezes, força mínima).
   - `VaultUnlockDialog`: pede a senha; mostra tentativas restantes e o bloqueio temporário.
-  - `CardAddModal`: `AgModal` com o `AgCreditCard` acima e o `AgCardForm` abaixo (bottom sheet no
+  - `CardAddModal`: `Modal` com o `CreditCard` acima e o `CardForm` abaixo (bottom sheet no
     celular); valida Luhn, bandeira aceita e validade antes de cifrar.
-  - `CardRevealModal`: número completo no cartão 3D por 30 segundos, `AgCopyField` para número e
+  - `CardRevealModal`: número completo no cartão 3D por 30 segundos, `CopyValue` para número e
     validade, trava ao fechar.
   - `VaultPasswordDialog` e `VaultResetDialog`.
 - Ações com `data-ag-action` (`vault-setup`, `vault-unlock`, `vault-card-add`, `vault-card-reveal`,
@@ -220,7 +220,7 @@ app/src/shared/ui/
 - **Entry Vite `src/checkout/main.ts`**, pequeno, enfileirado por `Checkout_Integration` só no
   checkout, para cliente logado, com o cofre configurado e o módulo ligado para aquele tipo de
   checkout. Monta em `#ag-checkout`; `Css_Compiler` e o reset de `styles/tailwind.css` passam a
-  incluir esse seletor para que tokens e `AgModal` funcionem fora do painel.
+  incluir esse seletor para que tokens e `Modal` funcionem fora do painel.
 - **Fluxo**: botão "Preencher com cartão salvo" ao lado do gateway escolhido → lista dos cartões
   (metadados, sem desbloquear) → senha do cofre → o navegador decifra → os campos do gateway são
   preenchidos → o foco vai para o CVV → `last_used` é marcado. Trocar de gateway mostra ou esconde o
@@ -266,7 +266,7 @@ app/src/shared/ui/
 
 | Fase | Entrega | Verificação |
 |------|---------|-------------|
-| **CV1** Base | `shared/cards` (bandeiras, máscaras, Luhn, criptografia), `AgCreditCard`, `AgCardForm`, tokens `credit-card` | Vitest: ida e volta, senha errada, AAD adulterado, troca de senha, Luhn e bandeiras; teste do componente (giro, `masked`, `aria-hidden`) |
+| **CV1** Base | `shared/cards` (bandeiras, máscaras, Luhn, criptografia), `CreditCard`, `CardForm`, tokens `credit-card` | Vitest: ida e volta, senha errada, AAD adulterado, troca de senha, Luhn e bandeiras; teste do componente (giro, `masked`, `aria-hidden`) |
 | **CV2** Backend | módulo `card_vault`, repositório, rotas, limites, token de sessão, privacidade, desinstalação | `tests/card-vault-test.php`: verificador, bloqueio, posse do cartão, sessão expirada, apagador |
 | **CV3** Painel | seção do cofre, criar, desbloquear, adicionar, revelar, apagar, trocar senha, restaurar | e2e `card-vault.e2e.ts` e `.phone.e2e.ts` com axe; larguras 320 a 1536 px |
 | **CV4** Checkout | entry `src/checkout`, clássico e blocos, adaptadores genérico e Cielo | e2e com um gateway de teste de campos simples nos dois checkouts |
@@ -289,7 +289,7 @@ app/src/shared/ui/
 
 | Fase | Estado |
 |------|--------|
-| CV1 | Feita: `shared/cards` (bandeiras, criptografia), `AgCreditCard`, `AgCardForm`, tokens `credit-card`. |
+| CV1 | Feita: `shared/cards` (bandeiras, criptografia), `CreditCard`, `CardForm`, tokens `credit-card`. |
 | CV2 | Feita: módulo `card_vault`, 11 rotas, limites, sessão, privacidade, desinstalação; `tests/card-vault-test.php` (46 verificações). |
 | CV3 | Feita: seção "Cartões para o checkout" em Métodos de pagamento e os diálogos. |
 | CV4 | Feita: `src/checkout`, adaptador genérico, filtro de adaptadores e `accountGeniusCardFillers`. |

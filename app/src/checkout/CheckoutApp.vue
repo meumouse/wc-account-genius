@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
+import Button from '@/shared/ui/Button.vue';
+import Modal from '@/shared/ui/Modal.vue';
 import { createApiClient } from '@/shared/api/client';
 import { brandLabel } from '@/shared/cards/brands';
 import { vaultErrorMessage, vaultSupported } from '@/shared/cards/messages';
@@ -176,24 +176,24 @@ function unlocked(): void {
 
   <Teleport v-if="host && cards.length" :to="host">
     <div class="ag:my-3 ag:flex ag:flex-col ag:items-start ag:gap-1.5" data-ag-component="vault-fill">
-      <AgButton variant="outline" size="sm" icon="credit-card" data-ag-action="vault-fill" @click="start">{{ __('Fill with a saved card') }}</AgButton>
+      <Button variant="outline" size="sm" icon="credit-card" data-ag-action="vault-fill" @click="start">{{ __('Fill with a saved card') }}</Button>
       <p v-if="status" role="status" class="ag:text-xs ag:text-(--ag-color-muted)">{{ status }}</p>
       <p v-if="error" role="alert" class="ag:text-xs ag:text-(--ag-color-danger)">{{ error }}</p>
     </div>
   </Teleport>
 
-  <AgModal v-model:open="choosing" :title="__('Choose a saved card')" :description="__('The card fields are filled in on this device. You type the security code.')" size="sm">
+  <Modal v-model:open="choosing" :title="__('Choose a saved card')" :description="__('The card fields are filled in on this device. You type the security code.')" size="sm">
     <ul class="ag:flex ag:flex-col ag:gap-2" data-ag-component="vault-card-picker">
       <li v-for="card in cards" :key="card.id">
-        <AgButton variant="outline" block icon="credit-card" :disabled="card.expired" class="ag:justify-start" @click="use(card)">
+        <Button variant="outline" block icon="credit-card" :disabled="card.expired" class="ag:justify-start" @click="use(card)">
           <span class="ag:flex ag:min-w-0 ag:flex-1 ag:justify-between ag:gap-3">
             <span class="ag:truncate">{{ title(card) }} •••• {{ card.last4 }}</span>
             <span class="ag:shrink-0 ag:text-muted">{{ card.expired ? __('Expired') : card.expires }}</span>
           </span>
-        </AgButton>
+        </Button>
       </li>
     </ul>
-  </AgModal>
+  </Modal>
 
   <VaultUnlockDialog v-model:open="unlocking" :vault="vault" :forgot="false" :description="__('Type your vault password to fill in the card. It is not your account password.')" @unlocked="unlocked" />
 </template>

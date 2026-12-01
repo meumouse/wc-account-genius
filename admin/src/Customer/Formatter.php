@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 class Formatter {
 
 	/**
-	 * Badge tone of each order status (AgBadge tones).
+	 * Badge tone of each order status (Badge tones).
 	 *
 	 * @since 3.0.0
 	 * @var array<string, string>
