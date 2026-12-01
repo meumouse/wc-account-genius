@@ -189,7 +189,22 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
             </p>
           </AgCard>
 
-          <div v-else-if="widget === 'stats'" :class="['ag:grid ag:grid-cols-1 ag:gap-4 ag:@md:grid-cols-2 ag:@4xl:grid-cols-4', span(widget)]" data-ag-widget="stats">
+          <!--
+            Narrow containers: a swipeable row where each card takes the width minus a 10% peek of the
+            next one ((100% - gap) / 1.1), snapping card by card. The 0.25rem padding (cancelled by the
+            negative margin) keeps the card shadows from being clipped by the scroll box. From @md on it
+            is the regular grid.
+          -->
+          <div
+            v-else-if="widget === 'stats'"
+            :class="[
+              'ag:-m-1 ag:flex ag:snap-x ag:snap-mandatory ag:scroll-px-1 ag:gap-4 ag:overflow-x-auto ag:overscroll-x-contain ag:p-1 ag:[scrollbar-width:none] ag:motion-safe:scroll-smooth',
+              'ag:*:shrink-0 ag:*:basis-[calc((100%-1rem)/1.1)] ag:*:snap-start',
+              'ag:@md:m-0 ag:@md:grid ag:@md:grid-cols-2 ag:@md:overflow-visible ag:@md:p-0 ag:@4xl:grid-cols-4',
+              span(widget),
+            ]"
+            data-ag-widget="stats"
+          >
             <template v-if="loading || !data"><AgSkeleton v-for="n in 4" :key="n" height="8.5rem" rounded="card" /></template>
             <template v-else>
               <AgMetricCard :label="__('Orders')" :value="data.stats.orders" icon="cart" :trend="data.stats.trends.orders.change" :trend-label="trendLabel" :to="pathOf('orders')" />
