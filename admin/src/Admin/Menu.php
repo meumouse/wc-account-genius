@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * Every screen mounts the same admin app; the mount point tells the app which screen to render.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.2
  * @package MeuMouse\Account_Genius\Admin
  * @author MeuMouse.com
  */
@@ -100,17 +100,24 @@ class Menu {
 	}
 
 	/**
-	 * Admin URL of a screen.
+	 * Admin URL of a screen, optionally pointing at a state of the app: `tab` opens a section of the
+	 * Settings screen (features, navigation, dashboard, appearance, icons) and the other arguments
+	 * open what that section offers, e.g. `array( 'tab' => 'features', 'module' => 'google_login' )`
+	 * for a feature's settings dialog or `'field' => 'render_mode'` to jump to a setting.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
-	 * @param string $screen Screen id (settings, tools or license).
+	 * @version 3.0.2
+	 * @param string                $screen Screen id (settings, tools or license).
+	 * @param array<string, string> $args   Query arguments read by the admin app.
 	 * @return string
 	 */
-	public static function url( string $screen = 'settings' ): string {
+	public static function url( string $screen = 'settings', array $args = array() ): string {
 		$pages = self::pages();
+		$url   = admin_url( 'admin.php?page=' . ( $pages[ $screen ]['slug'] ?? self::SLUG ) );
 
-		return admin_url( 'admin.php?page=' . ( $pages[ $screen ]['slug'] ?? self::SLUG ) );
+		unset( $args['page'] );
+
+		return $args ? add_query_arg( rawurlencode_deep( $args ), $url ) : $url;
 	}
 
 	/**

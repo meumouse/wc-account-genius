@@ -16,6 +16,7 @@ import PresetsPanel from '../appearance/PresetsPanel.vue';
 import TokensPanel from '../appearance/TokensPanel.vue';
 import { useToasts } from '@/shared/composables/useToasts';
 import { useFullscreen } from '../composables/useFullscreen';
+import { useQueryParam } from '../composables/useQueryState';
 import { __ } from '@/shared/i18n';
 import type { PreviewView } from '@/shared/preview/protocol';
 import { compileCss } from '@/shared/tokens';
@@ -25,20 +26,30 @@ import { useAppearanceStore } from '../stores/appearance';
 /**
  * Visual customizer of the customer panel: presets, global tokens, component styles and layout on
  * the left, the real My Account page with sample data on the right, updated live.
+ *
+ * The editor state is in the URL, so a link reopens it as it was: `panel` (presets, tokens,
+ * components, layout), `component`, `scheme` (dark colors of Styles), `preview` (the screen shown),
+ * `device`, `colors` (preview colors) and `dialog=history` (saved versions). Defaults stay out of it.
  */
 const store = useAppearanceStore();
 const app = useAppStore();
 const toasts = useToasts();
 const { enabled: fullscreen, toggle: toggleFullscreen } = useFullscreen();
 
-const tab = ref('presets');
-const component = ref('');
-const scheme = ref<'light' | 'dark'>('light');
-const previewTheme = ref<'layout' | 'light' | 'dark'>('layout');
-const device = ref<'desktop' | 'tablet' | 'phone'>('desktop');
-const view = ref<PreviewView>('dashboard');
+const tab = useQueryParam('panel', { default: 'presets', values: ['presets', 'tokens', 'components', 'layout'] });
+const component = useQueryParam('component');
+const scheme = useQueryParam<'light' | 'dark'>('scheme', { default: 'light', values: ['light', 'dark'] });
+const previewTheme = useQueryParam<'layout' | 'light' | 'dark'>('colors', { default: 'layout', values: ['layout', 'light', 'dark'] });
+const device = useQueryParam<'desktop' | 'tablet' | 'phone'>('device', { default: 'desktop', values: ['desktop', 'tablet', 'phone'] });
+const view = useQueryParam<PreviewView>('preview', { default: 'dashboard', values: () => views.value.map((item) => item.value) });
 const inspect = ref(false);
-const historyOpen = ref(false);
+const dialog = useQueryParam('dialog', { values: ['history'] });
+const historyOpen = computed({
+  get: () => dialog.value === 'history',
+  set: (value: boolean) => {
+    dialog.value = value ? 'history' : '';
+  },
+});
 const fileInput = ref<HTMLInputElement | null>(null);
 
 const tabs = computed(() => [

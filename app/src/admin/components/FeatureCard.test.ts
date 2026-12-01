@@ -2,6 +2,7 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { nextTick } from 'vue';
+import { createMemoryHistory, createRouter, type Router } from 'vue-router';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import FeatureCard from './FeatureCard.vue';
 import { useAppStore } from '../stores/app';
@@ -48,8 +49,14 @@ function moduleInfo(overrides: Partial<ModuleInfo> = {}): ModuleInfo {
   };
 }
 
-async function render(module: ModuleInfo) {
+let router: Router;
+
+/** The open dialog is the `module` argument of the route: the card needs a router. */
+async function render(module: ModuleInfo, url = '/features') {
   const store = useAppStore();
+
+  router = createRouter({ history: createMemoryHistory(), routes: [{ path: '/features', component: { render: () => null } }] });
+  await router.push(url);
 
   store.bootstrap = {
     modules: [module],
@@ -57,7 +64,7 @@ async function render(module: ModuleInfo) {
     settings: { avatar: { module: 'avatar', values: { welcome_text: 'Hello' } } },
   } as unknown as Bootstrap;
 
-  const wrapper = mount(FeatureCard, { props: { module }, attachTo: document.body });
+  const wrapper = mount(FeatureCard, { props: { module }, attachTo: document.body, global: { plugins: [router] } });
 
   await flushPromises();
 
@@ -87,6 +94,32 @@ describe('FeatureCard', () => {
     await nextTick();
 
     expect(dialog()?.textContent).toContain('Welcome text');
+
+    await flushPromises();
+
+    expect(router.currentRoute.value.query.module).toBe('avatar');
+  });
+
+  it('opens the settings dialog the URL points at', async () => {
+    await render(moduleInfo(), '/features?module=avatar');
+
+    expect(dialog()?.textContent).toContain('Welcome text');
+  });
+
+  it('removes the module from the URL when the dialog closes', async () => {
+    await render(moduleInfo(), '/features?module=avatar&field=welcome_text');
+
+    dialog()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    await flushPromises();
+
+    expect(dialog()).toBeNull();
+    expect(router.currentRoute.value.fullPath).toBe('/features?field=welcome_text');
+  });
+
+  it('ignores a URL pointing at a feature that is off', async () => {
+    await render(moduleInfo({ enabled: false, status: 'inactive' }), '/features?module=avatar');
+
+    expect(dialog()).toBeNull();
   });
 
   it('hides the settings of a feature that is off', async () => {

@@ -120,6 +120,9 @@ automatically and kept for rollback.
 
 == Changelog ==
 
+= 3.0.2 =
+* Changed: Settings screens, feature dialogs and editor panels open from links in the address bar.
+
 = 3.0.1 =
 * New: Phone number on registration (required, optional or not asked), without Joinotify.
 * Changed: Registration phones must include the country code.

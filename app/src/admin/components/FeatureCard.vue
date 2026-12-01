@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import AgBadge from '@/shared/ui/AgBadge.vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
@@ -7,6 +7,7 @@ import AgModal from '@/shared/ui/AgModal.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import SchemaForm from '../schema/SchemaForm.vue';
 import { useModuleSettings } from '../composables/useModuleSettings';
+import { highlightElement, useQueryParam } from '../composables/useQueryState';
 import { featureMarks } from './featureMarks';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';
@@ -19,6 +20,9 @@ import type { ModuleInfo, ModuleRequirement } from '../types';
  * dialog. The draft lives in the card, not in the dialog, so closing the dialog keeps it and the
  * screen's save bar still sees it; the dialog saves on its own too. A missing plugin from
  * WordPress.org (Joinotify) can be installed and activated from the card.
+ *
+ * The open dialog is the `module` argument of the URL (`&tab=features&module=google_login`): a link
+ * opens it, and a link to a feature that can't be configured right now scrolls to its card.
  */
 const props = defineProps<{ module: ModuleInfo; busy?: boolean }>();
 
@@ -26,7 +30,8 @@ const emit = defineEmits<{ toggle: [enabled: boolean] }>();
 
 const store = useAppStore();
 const toasts = useToasts();
-const open = ref(false);
+const card = ref<HTMLElement | null>(null);
+const requested = useQueryParam('module');
 const installing = ref('');
 const { schema, values, errors, saving, dirty, save, discard } = useModuleSettings(() => props.module.id);
 
@@ -41,6 +46,20 @@ const noticeClasses = {
 const mark = computed(() => featureMarks[props.module.id] ?? null);
 const configurable = computed(() => props.module.has_settings && !!schema.value);
 const canConfigure = computed(() => configurable.value && props.module.status === 'active');
+
+const open = computed({
+  get: () => requested.value === props.module.id && canConfigure.value,
+  set: (value: boolean) => {
+    requested.value = value ? props.module.id : '';
+  },
+});
+
+// The schema loads after the card: decide from the module, not from it.
+onMounted(() => {
+  if (requested.value === props.module.id && card.value && !(props.module.has_settings && props.module.status === 'active')) {
+    highlightElement(card.value);
+  }
+});
 
 /** Installing needs both rights (WordPress activates right after); activating an installed one, one. */
 function canInstall(requirement: ModuleRequirement): boolean {
@@ -77,7 +96,8 @@ function discardAndClose(): void {
 
 <template>
   <article
-    class="ag:flex ag:h-full ag:flex-col ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white"
+    ref="card"
+    class="ag:flex ag:h-full ag:flex-col ag:rounded-lg ag:border ag:border-slate-200 ag:bg-white ag:transition-shadow ag:duration-500 ag:data-highlighted:ring-4 ag:data-highlighted:ring-primary-200"
     data-ag-component="admin-feature-card"
     :data-ag-feature="module.id"
   >

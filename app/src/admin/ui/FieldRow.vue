@@ -38,6 +38,8 @@ provide(fieldKey, {
     :is="group ? 'fieldset' : 'div'"
     :class="[
       'ag:grid ag:items-start ag:gap-4 ag:py-6 ag:first:pt-0 ag:last:pb-0',
+      // Row a `field=` link pointed at (useSettingFocus): a halo for a moment.
+      'ag:rounded-sm ag:transition-[background-color,box-shadow] ag:duration-500 ag:data-highlighted:bg-primary-50 ag:data-highlighted:ring-[0.75rem] ag:data-highlighted:ring-primary-50',
       stacked ? '' : 'ag:@3xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] ag:@3xl:gap-8',
     ]"
     data-ag-component="admin-field-row"

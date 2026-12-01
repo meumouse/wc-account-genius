@@ -11,6 +11,7 @@ import SettingsPanel from './ui/SettingsPanel.vue';
 import AgToastStack from '@/shared/ui/AgToastStack.vue';
 import { useFullscreen, useFullscreenLayer } from './composables/useFullscreen';
 import { provideSettingsScreen } from './composables/useSettingsScreen';
+import { useSettingFocus } from './composables/useQueryState';
 import { __ } from '@/shared/i18n';
 import { useAppStore } from './stores/app';
 import { pageScreens, screens } from './router';
@@ -20,6 +21,9 @@ const store = useAppStore();
 const route = useRoute();
 const router = useRouter();
 const settings = provideSettingsScreen();
+
+// `field=<key>` in the URL jumps to that setting, on any screen or in the open feature dialog.
+useSettingFocus(() => document.getElementById('ag-admin'));
 
 const tabs = computed(() => screens.map((screen) => ({ id: screen.name, label: screen.label(), to: screen.path, icon: screen.icon })));
 const activeId = computed(() => String(route.matched[0]?.name ?? route.name ?? ''));
@@ -41,7 +45,8 @@ const header = computed(() =>
     : { title: pageScreens[currentPage].label(), description: pageScreens[currentPage].description?.() ?? '' },
 );
 
-// Leaving a section drops its drafts: ask first, like the browser does for a closing tab.
+// Leaving a section drops its drafts: ask first, like the browser does for a closing tab. Query changes
+// (a dialog, an editor panel) stay on the section.
 router.beforeEach((to, from) => {
   if (to.path === from.path || !settings.dirty.value) {
     return true;
