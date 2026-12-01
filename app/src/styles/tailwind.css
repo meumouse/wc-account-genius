@@ -147,6 +147,26 @@
   width: auto;
 }
 
+/*
+ * Where sticky bars stop below the WordPress toolbar. WordPress sets its height on <html> whenever
+ * the toolbar stylesheet loads, but up to 600px the toolbar scrolls away with the page (as core's
+ * own sticky blocks assume), and without the `admin-bar` body class it isn't shown at all: in both
+ * cases a sticky bar at that offset would leave a gap above it and cover the content below it.
+ */
+:is(#ag-admin, #ag-customer, .ag-site-menu) {
+  --ag-toolbar-offset: var(--wp-admin--admin-bar--height, 0px);
+}
+
+body:not(.admin-bar) :is(#ag-admin, #ag-customer, .ag-site-menu) {
+  --ag-toolbar-offset: 0px;
+}
+
+@media screen and (max-width: 600px) {
+  :is(#ag-admin, #ag-customer, .ag-site-menu) {
+    --ag-toolbar-offset: 0px;
+  }
+}
+
 /* Reduced motion: drawers, dialogs, the sidebar and charts appear without animating (loading
    indicators keep spinning: they are feedback, not decoration). */
 @media (prefers-reduced-motion: reduce) {

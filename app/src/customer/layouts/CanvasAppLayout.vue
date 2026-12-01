@@ -89,7 +89,7 @@ watch(tabBar, (value) => (value ? (drawerOpen.value = false) : (moreOpen.value =
       class="ag:relative ag:z-40 ag:shrink-0 ag:transition-[width] ag:duration-(--ag-duration)"
       :style="{ width: collapsed ? 'var(--ag-sidebar-collapsed-width)' : 'var(--ag-sidebar-width)' }"
     >
-      <div class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:h-[calc(100dvh-var(--wp-admin--admin-bar--height,0px))]">
+      <div class="ag:sticky ag:top-(--ag-toolbar-offset) ag:h-[calc(100dvh-var(--ag-toolbar-offset))]">
         <AppSidebar :collapsed="collapsed" :hover-expand="session.layout.sidebar_hover_expand !== false" />
       </div>
     </aside>

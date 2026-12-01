@@ -120,6 +120,10 @@ automatically and kept for rollback.
 
 == Changelog ==
 
+= 3.0.2 =
+* Fixed: Password reset links from the e-mail no longer show as invalid.
+* Fixed: The phone top bar no longer covers the start of the page.
+
 = 3.0.1 =
 * New: Phone number on registration (required, optional or not asked), without Joinotify.
 * Changed: Registration phones must include the country code.
