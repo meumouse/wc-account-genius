@@ -514,8 +514,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - Utilities use the **`ag:` prefix** (`ag:flex`, `ag:@3xl:grid-cols-2`, `ag:hover:bg-primary`). Theme
   variables come out as `--ag-*` (e.g. `--ag-color-primary`), the names appearance tokens override.
 - No preflight; a reset scoped to `#ag-admin` / `#ag-customer` replaces it (`styles/tailwind.css`). It
-  removes the outline of links (the id beats the theme's `a:focus`): a link that needs a keyboard ring
-  draws it with `ag:focus-visible:outline-*`.
+  removes the outline of links, buttons and selects (the id beats the theme's `a:focus`): a control that
+  needs a keyboard ring draws it with `ag:focus-visible:outline-*`.
   HTML the plugin doesn't render (shortcodes, third-party endpoints) goes inside `.ag-raw`, which the
   reset skips.
 - Utilities are emitted with `!important`: Tailwind 4 puts them in cascade layers, which always lose

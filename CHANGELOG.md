@@ -14,7 +14,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 
 ### Changed
 
-- Links of the panel no longer show the theme's focus outline.
+- Links, buttons and selects of the panel no longer show the theme's focus outline.
 
 ### Fixed
 
