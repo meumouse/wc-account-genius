@@ -18,6 +18,8 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 
 ### Fixed
 
+- Password reset links from the e-mail no longer show as invalid.
+- The phone top bar no longer covers the start of the page.
 - The switches of the layout editor show their labels.
 - The version 2 import notice goes away once the tab icons are reviewed.
 

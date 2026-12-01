@@ -410,10 +410,11 @@ class Boot_Payload {
 	/**
 	 * Password reset link the visitor followed. WooCommerce moves `?key=&login=` from the e-mail link
 	 * into an HTTP-only cookie and redirects to `lost-password/?show-reset-form=true`; the reset form
-	 * needs the pair back, as WooCommerce's own form gets it in hidden fields.
+	 * needs the pair back, as WooCommerce's own form gets it in hidden fields. The cookie holds
+	 * `<user id>:<key>` (`<login>:<key>` before WooCommerce 5.x), so both are tried.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.2
 	 * @return array{login: string, key: string, valid: bool}|null
 	 */
 	private function reset_link(): ?array {
@@ -424,14 +425,34 @@ class Boot_Payload {
 			return null;
 		}
 
-		$value           = sanitize_text_field( wp_unslash( $_COOKIE[ $cookie ] ) );
-		[ $login, $key ] = array_pad( explode( ':', $value, 2 ), 2, '' );
-		$user            = check_password_reset_key( $key, $login );
+		$value          = sanitize_text_field( wp_unslash( $_COOKIE[ $cookie ] ) );
+		[ $user, $key ] = array_pad( explode( ':', $value, 2 ), 2, '' );
+		$candidates     = array();
+
+		if ( ctype_digit( $user ) ) {
+			$by_id = get_userdata( (int) $user );
+
+			if ( $by_id instanceof WP_User ) {
+				$candidates[] = $by_id->user_login;
+			}
+		}
+
+		$candidates[] = $user;
+
+		foreach ( array_unique( $candidates ) as $login ) {
+			if ( '' !== $key && check_password_reset_key( $key, $login ) instanceof WP_User ) {
+				return array(
+					'login' => $login,
+					'key'   => $key,
+					'valid' => true,
+				);
+			}
+		}
 
 		return array(
-			'login' => $login,
-			'key'   => $key,
-			'valid' => $user instanceof WP_User,
+			'login' => '',
+			'key'   => '',
+			'valid' => false,
 		);
 	}
 

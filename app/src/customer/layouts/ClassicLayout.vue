@@ -64,7 +64,7 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
     >
       <aside
         :aria-label="__('Account navigation')"
-        :class="['ag:flex ag:min-w-0 ag:flex-col ag:gap-4 ag:@3xl:sticky ag:@3xl:top-[calc(var(--wp-admin--admin-bar--height,0px)+var(--ag-panel-sticky-offset))]', position === 'right' ? 'ag:@3xl:order-2' : '']"
+        :class="['ag:flex ag:min-w-0 ag:flex-col ag:gap-4 ag:@3xl:sticky ag:@3xl:top-[calc(var(--ag-toolbar-offset)+var(--ag-panel-sticky-offset))]', position === 'right' ? 'ag:@3xl:order-2' : '']"
       >
         <!-- Wide panels only: a narrow one has the compact card of MobileNav. The card doesn't clip
              (the notifications panel opens past its edge); the navigation clips itself to the corners. -->

@@ -41,7 +41,7 @@ if (bar) {
     bar.state.back = props.back ? () => emit('back') : null;
   });
 
-  // The title scrolled under the top bar (its height: 4rem at most, below the WordPress toolbar).
+  // The title scrolled under the top bar (its height: 4rem at most, below the WordPress toolbar where it stays fixed).
   watch(
     [heading, inBar],
     ([element, active]) => {
@@ -53,7 +53,7 @@ if (bar) {
         return;
       }
 
-      const toolbar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--wp-admin--admin-bar--height')) || 0;
+      const toolbar = parseFloat(getComputedStyle(element).getPropertyValue('--ag-toolbar-offset')) || 0;
 
       observer = new IntersectionObserver(
         ([entry]) => {
