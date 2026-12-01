@@ -356,6 +356,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Frontend/Is_Panel_Request` | `$is_panel` | Whether the request renders the panel. |
 | `Account_Genius/Frontend/Panel_Enabled` | `$enabled` | Whether the panel replaces My Account (false brings the WooCommerce templates back). |
 | `Account_Genius/Frontend/Render_Mode` | `$mode` | `canvas` or `classic`. |
+| `Account_Genius/Frontend/Frame_Ancestors` | `$ancestors` | Sources allowed to frame the panel (CSP `frame-ancestors`, `'self'` by default, plus `X-Frame-Options: SAMEORIGIN` while only the site may). Add the origin of an app that embeds My Account; an empty array sends no framing headers. |
 | `Account_Genius/Frontend/Base_Path` | `$path` | Path the panel router is mounted on. |
 | `Account_Genius/Frontend/Server_Endpoint` | `$endpoint` | Endpoint rendered by PHP for the request. |
 | `Account_Genius/Customer/Boot_Payload` | `$payload`, `$user` | Data printed with the panel (add yours here). |
@@ -378,6 +379,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Address/Response` | `$address`, `$user_id`, `$type`, `$context` | An address form: prefill `fields[].value`, explain what saving does (`notice`), add checkboxes (`options`: key, label, default) and send the customer elsewhere on leaving or after saving (`return_to`: `endpoint`, `value`). `$context` is the query of the page the form was opened on; after a save it has `saved`. |
 | `Account_Genius/Payment_Methods/Method` | `$method`, `$token` | A saved payment method in the panel (add fields; the Subscriptions module adds `subscriptions`, `subscriptions_elsewhere`, `can_delete`, `delete_warning`). |
 | `Account_Genius/Payment_Methods/Can_Delete` | `$allowed`, `$token`, `$user_id` | Refuse deleting a saved payment method: return a `WP_Error` (with a status). |
+| `Account_Genius/Card_Vault/Write_Config` | `$allowed` | Return false to keep Account Genius from writing `ACCOUNT_GENIUS_VAULT_KEY` into wp-config.php (the merchant adds the line shown in the module's settings instead). |
 | `Account_Genius/Card_Vault/Brands` | `$brands` | Card brands of the card vault (`id => label`; ids follow `app/src/shared/cards/brands.ts`). |
 | `Account_Genius/Card_Vault/Checkout_Adapters` | `$adapters` | How the checkout finds a gateway's card fields: `gateway_id => array( 'number' => '#my-number', 'holder' => …, 'expiry' => … or 'month' and 'year' => …, 'cvv' => …, 'expiry_format' => 'MM/YY' \| 'MM / YY' \| 'MM/YYYY' )`, CSS selectors inside the gateway's fields box. Missing keys fall back to the generic detection (`autocomplete="cc-*"`, common names). |
 | `Account_Genius/Payment_Methods/Types` | `$types` | How saved methods of each token type show (`WC_Payment_Token::get_type()` => `label`, `icon`, `card`: card face with brand and last digits, `details`: `fn( WC_Payment_Token $token ): string[]` lines under the name). CC and eCheck are built in; gateways add theirs (PayPal agreements, automatic Pix). |
@@ -396,6 +398,7 @@ for that card (what the module depends on), or an empty array.
 | `Account_Genius/Appearance/Components` | `$components` | Styleable components: `label`, `targets`, `properties` (`--ag-<id>-<key>`). |
 | `Account_Genius/Appearance/Layout` | `$options` | Layout options (e.g. dashboard widgets). |
 | `Account_Genius/Appearance/Presets` | `$presets` | Ready-made looks. |
+| `Account_Genius/Appearance/Site_Brand` | `$brand` | The site brand the panel falls back to when the brand options are empty: `name`, `tagline` (Settings → General), `logo`, `logo_id` (site logo), `icon` (site icon), `links`. |
 | `Account_Genius/Preview/Data` | `$data` | Sample answers of the appearance preview, keyed by route path. |
 | `Account_Genius/Security/Client_IP` | `$ip` | Client IP for rate limits (behind proxies). |
 | `Account_Genius/Avatar/Image_Options` | `$options`, `$user_id` | How an uploaded profile picture is processed: `size` (side of the stored square, default 512), `mime` (`image/avif`, `image/webp`; `''` keeps the uploaded format), `quality` (1–100: 64 for AVIF, 80 for WebP) and `sizes` (smaller squares generated with it, default `96`, `192`). |

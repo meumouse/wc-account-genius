@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 env:
-  MDS_PRODUCT_SLUG: account-genius
+  MDS_PRODUCT_SLUG: wc-account-genius
 
 jobs:
   release:

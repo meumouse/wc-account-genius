@@ -10,6 +10,7 @@ import AgLink from '@/shared/ui/AgLink.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
 import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import AuthFrame from '../../components/AuthFrame.vue';
 import ViewSections from '../../components/ViewSections.vue';
 import GoogleButton from '../../components/auth/GoogleButton.vue';
@@ -58,12 +59,28 @@ const buttonSize = computed(() => (plain.value ? 'lg' : 'md'));
 const whatsappModule = computed(() => session.boot.modules.whatsapp_login as unknown as WhatsappLoginConfig | undefined);
 /** Sign in with WhatsApp, while Joinotify can deliver the codes. */
 const whatsapp = computed(() => (whatsappModule.value?.ready ? whatsappModule.value : null));
-/** The WhatsApp number on registration: required, optional, or not asked (null). */
+/** The phone on registration (General setting): required, optional, or not asked (null). */
 const askPhone = computed(() => {
-  const mode = whatsappModule.value ? (whatsappModule.value.register_phone ?? 'required') : 'hidden';
+  const mode = auth.value?.register_phone ?? 'hidden';
 
   return mode === 'hidden' ? null : mode;
 });
+/** With Sign in with WhatsApp the phone is the WhatsApp number (mobile only); otherwise any phone. */
+const phoneField = computed(() =>
+  whatsappModule.value
+    ? {
+        label: __('WhatsApp'),
+        hint: __('To sign in with a code and receive updates about your orders.'),
+        missing: __('Enter your WhatsApp number.'),
+        invalid: __('Enter a valid WhatsApp number.'),
+      }
+    : {
+        label: __('Phone'),
+        hint: __('Choose your country and type your number.'),
+        missing: __('Enter your phone number.'),
+        invalid: __('Enter a valid phone number, with the country code.'),
+      },
+);
 const method = ref<'whatsapp' | 'password'>(whatsapp.value && whatsapp.value.default_method !== 'password' ? 'whatsapp' : 'password');
 /** Step of the WhatsApp form: once the code is sent, the form itself says where it went. */
 const whatsappStep = ref<'phone' | 'code'>('phone');
@@ -87,6 +104,8 @@ const description = computed(() => {
 const busy = ref(false);
 const message = ref('');
 const errors = ref<Record<string, string>>({});
+/** The sign in or registration form, whichever shows: a failed submission focuses its first invalid field. */
+const form = ref<HTMLFormElement | null>(null);
 const login = ref({ login: '', password: '', remember: false });
 const register = ref({ email: '', username: '', password: '', phone: '', phoneValid: null as boolean | null, consent: false });
 
@@ -154,6 +173,7 @@ async function submit(task: () => Promise<unknown>): Promise<void> {
       errors.value = reason.fields;
       // A second step a plugin asks for (Account_Genius/Auth/Login_Challenge): its nodes show below.
       challenge.value = (reason.data.challenge as UiPayload | undefined) ?? null;
+      void focusFirstInvalid(form.value);
     }
   }
 }
@@ -166,10 +186,10 @@ function phoneError(): string {
   }
 
   if (register.value.phone === '') {
-    return askPhone.value === 'required' ? __('Enter your WhatsApp number.') : '';
+    return askPhone.value === 'required' ? phoneField.value.missing : '';
   }
 
-  return register.value.phoneValid === false ? __('Enter a valid WhatsApp number.') : '';
+  return register.value.phoneValid === false ? phoneField.value.invalid : '';
 }
 
 function signUp(): void {
@@ -178,6 +198,7 @@ function signUp(): void {
   if (phone !== '') {
     message.value = '';
     errors.value = { phone };
+    void focusFirstInvalid(form.value);
 
     return;
   }
@@ -235,6 +256,7 @@ async function finishSignUp(): Promise<void> {
   errors.value = fields;
   signupErrors.value = {};
   signupStep.value = 'form';
+  void focusFirstInvalid(form.value);
 }
 </script>
 
@@ -264,12 +286,12 @@ async function finishSignUp(): Promise<void> {
 
         <WhatsappLogin v-if="mode === 'login' && whatsapp && method === 'whatsapp'" :config="whatsapp" :size="buttonSize" @password="method = 'password'" @step="whatsappStep = $event" />
 
-        <form v-else-if="mode === 'login'" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signIn">
+        <form v-else-if="mode === 'login'" ref="form" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signIn">
           <AgFormField :label="__('Username or email address')" :error="errors.login" required>
-            <AgInput v-model="login.login" autocomplete="username" icon="user" />
+            <AgInput v-model="login.login" name="username" autocomplete="username" icon="user" :spellcheck="false" autocapitalize="none" />
           </AgFormField>
-          <AgFormField :label="__('Password')" required>
-            <AgPasswordInput v-model="login.password" autocomplete="current-password" />
+          <AgFormField :label="__('Password')" :error="errors.password" required>
+            <AgPasswordInput v-model="login.password" name="password" autocomplete="current-password" enterkeyhint="go" />
           </AgFormField>
           <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3">
             <AgCheckbox v-model="login.remember" :label="__('Remember me')" />
@@ -296,18 +318,31 @@ async function finishSignUp(): Promise<void> {
           @change="(signupStep = 'form'), clearSignup()"
         />
 
-        <form v-else class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signUp">
+        <form v-else ref="form" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="signUp">
           <AgFormField v-if="!auth?.generate_username" :label="__('Username')" :error="errors.username" required>
-            <AgInput v-model="register.username" autocomplete="username" />
+            <AgInput v-model="register.username" name="username" autocomplete="username" :spellcheck="false" autocapitalize="none" />
           </AgFormField>
+          <!-- Without a user name field the email is what signs in: password managers save it as the username. -->
           <AgFormField :label="__('Email address')" :error="errors.email" required>
-            <AgInput v-model="register.email" type="email" autocomplete="email" icon="envelope" />
+            <AgInput
+              v-model="register.email"
+              type="email"
+              name="email"
+              :autocomplete="auth?.generate_username ? 'username' : 'email'"
+              icon="envelope"
+            />
           </AgFormField>
-          <AgFormField v-if="askPhone" :label="__('WhatsApp')" :hint="__('To sign in with a code and receive updates about your orders.')" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
-            <AgPhoneInput v-model="register.phone" v-model:valid="register.phoneValid" :default-country="whatsappModule?.default_country" :size="buttonSize" />
+          <AgFormField v-if="askPhone" :label="phoneField.label" :hint="phoneField.hint" :error="errors.phone || signupErrors.phone" :required="askPhone === 'required'">
+            <AgPhoneInput
+              v-model="register.phone"
+              v-model:valid="register.phoneValid"
+              :default-country="whatsappModule?.default_country || session.boot.store.country"
+              :mobile-only="Boolean(whatsappModule)"
+              :size="buttonSize"
+            />
           </AgFormField>
           <AgFormField v-if="!auth?.generate_password" :label="__('Password')" :error="errors.password" required>
-            <AgPasswordInput v-model="register.password" autocomplete="new-password" show-strength />
+            <AgPasswordInput v-model="register.password" name="new-password" autocomplete="new-password" show-strength />
           </AgFormField>
           <p v-else class="ag:text-sm ag:text-muted">{{ __('A link to set a new password will be sent to your email address.') }}</p>
           <AgCheckbox v-if="whatsappModule?.consent" v-model="register.consent" :label="whatsappModule.consent" data-ag-action="whatsapp-consent" />

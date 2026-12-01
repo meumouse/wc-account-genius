@@ -9,7 +9,12 @@ the Vue frontend, REST routes as the only contract between them.
 > Distribution Service (MDS) with the MDS PHP SDK. The license gates **updates and version downloads
 > only**, never a feature. WordPress.org review rules still guide the code: no remote code, no external
 > request before the owner enables the feature that makes it, no tracking, and no minified asset
-> without its source (the package ships `app/src`).
+> without its source (the zip ships only the Vite build `app/dist`; the source is public on GitHub,
+> linked from the "Source code" section of `readme.txt`, which must stay in step).
+> Check with Plugin Check: `wp plugin check wc-account-genius --use-pcpignore` (or the
+> ".pcpignore" option of its screen). `.pcpignore` lists what never reaches the zip and must follow
+> `scripts/build.mjs`. What remains is the MDS updater (`Update URI`, `License`) and the "wc" slug, by
+> design: the plugin is not hosted on WordPress.org.
 
 ---
 
@@ -34,9 +39,11 @@ the Vue frontend, REST routes as the only contract between them.
    messages, source strings). Users get pt_BR and es_ES through the i18n pipeline. The roadmaps in
    `docs/PLANO-V3.md`, `docs/PLANO-PAINEL-CLIENTE.md` (dashboard-style customer panel, phases
    PC1–PC8) and `docs/PLANO-EXTENSIBILIDADE.md` (inserting and modifying Vue panel components
-   through PHP hooks on the API, plus integration registries; phases EX1–EX7) and
+   through PHP hooks on the API, plus integration registries; phases EX1–EX7),
    `docs/PLANO-COFRE-CARTOES.md` (encrypted card vault with checkout autofill and the 3D card;
-   phases CV1–CV7) are the only Portuguese documents, written for the product owner.
+   phases CV1–CV7) and `docs/PLANO-MODERN-WEB.md` (Chrome's Modern Web Guidance applied to the
+   front end: forms, accessibility, native overlays, motion; waves MW1–MW3) are the only Portuguese
+   documents, written for the product owner.
 9. **No authorship or tool attribution** in commits, PRs, docblocks or changelogs.
 10. **Don't commit, push, publish or run destructive commands** without an explicit request.
 11. **`legacy/v2/` is read-only reference** for the migration (phase 1). It is never loaded or shipped.
@@ -77,7 +84,8 @@ admin/                     PHP backend — PSR-4 MeuMouse\Account_Genius\ => adm
   src/Admin/               Menu (top-level menu: Settings, Tools, License), Assets, Views/App_View (mount point)
                            Plugin_Row ("Check for updates" link in the plugins list)
   src/Frontend/            Render_Mode, Renderer (Canvas/Classic), Assets, Boot_Payload, Preview,
-                           Preview_Data, Views/canvas.php
+                           Preview_Data, Frame_Options (frame-ancestors / X-Frame-Options on panel
+                           pages), Views/canvas.php
 uninstall.php              Caps and events always; data only with general.delete_data_on_uninstall
 tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
@@ -118,8 +126,8 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `admin` (capability), `customer` (logged-in user, no-store, rate limits), `auth` (anyone, no-store,
   rate limits) or `public`. Routes declare `args()` (request schema), `schema()` (response schema for
   non-admin scopes) and `rate_limits()`. Errors are `WP_Error( 'account_genius_<code>', …, [ status ] )`.
-- **License (MDS)** gates updates and version downloads only. Product slug `account-genius` (SDK hooks
-  and options `mds_account_genius_*`). The public product keys are bundled in `Core\License` or set in
+- **License (MDS)** gates updates and version downloads only. Product slug `wc-account-genius` (SDK hooks
+  and options `mds_wc_account_genius_*`). The public product keys are bundled in `Core\License` or set in
   wp-config.php (`ACCOUNT_GENIUS_MDS_API_KEY`, `ACCOUNT_GENIUS_MDS_PUBLIC_KEY`); without them the SDK
   is not registered and the license screen says licensing is unavailable. SDK `^1.4`: activation
   failures carry the SDK's diagnosis (`ApiException::user_message()`: blocked HTTP, site clock, CA
@@ -152,8 +160,15 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   private post type `ag_icon`; `Icons\Icon_Resolver` turns references into payload data (Boxicons
   data cached in `account_genius_icon_cache`, so front-end requests never read the catalog).
 - **Version 2 migration** (`Migration\V2_Migrator`) runs once on `admin_init` when 2.x options exist,
-  writes the report to `account_genius_v2_migration`, queues the old license key for one MDS activation
+  writes the report to `account_genius_v2_migration`, queues the old license key for MDS activation
   and never deletes the 2.x options (rollback safety; removal planned for 3.1).
+- **Version 2 license** (`License::activate_legacy_key()`): when the 2.x options say the license is
+  active (`wc_account_genius_license_status` = `valid`, or the license file activation) or the
+  migrator queued a key, the next admin load of a license manager activates that key on MDS (also the
+  cron event and `POST /admin/license/legacy`, the License screen's "Try again"). The outcome is kept
+  per key hash in `account_genius_legacy_license`: activated, refused and skipped (a version 3 key
+  was already there) are final, so a later deactivation sticks; an unreachable server is retried
+  hourly, five times. `summary().legacy` feeds the License screen notice.
 
 ## 3. Backend conventions (PHP)
 
@@ -294,6 +309,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`). Its layout options
   (`auth_layout`, `auth_image`, `auth_title`, `auth_text`) are edited in the appearance editor and in
   the "Sign-in screen" card of the General screen (`components/SignInScreenCard.vue`, layout save).
+- **Store brand from the site**: `Appearance\Site_Brand::get()` (filter `Account_Genius/Appearance/Site_Brand`)
+  reads the WordPress title and tagline, the site logo (`custom_logo`, else `site_logo`) and the site
+  icon. It fills `boot.store` (`name`, `tagline`, `logo`, `icon`) and `site` of GET /admin/appearance;
+  empty brand options fall back to it (`canvas_logo` → site logo, `auth_title` → title, `auth_text` →
+  tagline, the monogram → site icon), and the admin shows those values as placeholders and hints.
+  Never copy them into the layout options: a change in Settings → General must reach the panel.
 - **Sign in with WhatsApp** (module `whatsapp_login`, requires Joinotify): `components/auth/WhatsappLogin.vue`
   (`AgPhoneInput` → POST /auth/whatsapp/request, `AgOtpInput` → /auth/whatsapp/verify) on the sign-in
   screen, first or second (`default_method`). `Modules\Whatsapp_Login\Whatsapp_Login_Service` is the
@@ -301,10 +322,10 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   channel, sender and AUTHENTICATION template; its own login form may stay off); Account Genius finds
   the account by number (strict match, one account only, no `manage_options` accounts by default),
   rate limits and signs in. `boot.modules.whatsapp_login.ready` is false while Joinotify can't deliver.
-  Registration asks for the number too (`register_phone`: required, optional, hidden) through the
-  `Account_Genius/Auth/Register_*` hooks of `Auth_Service::register()`: unique, saved as `user_phone`
-  and `joinotify_user_phone` before `user_register` (Joinotify's workflows and Cloud Sync read it), and
-  Joinotify's marketing consent checkbox shows when Cloud Sync asks for it. The WhatsApp number is the
+  The phone the registration asks for (General setting `register_phone`, see Phone numbers) is the
+  WhatsApp number: through the `Account_Genius/Auth/Register_*` hooks the module makes it unique,
+  confirms it and saves `joinotify_user_phone` before `user_register` (Joinotify's workflows and Cloud
+  Sync read it), and Joinotify's marketing consent checkbox shows when Cloud Sync asks for it. The WhatsApp number is the
   account phone (`Customer\Phone`), edited in the profile too: one account per number, Joinotify's copy
   follows it (`Account_Genius/Account/Phone_Changed`).
   Numbers are confirmed with a Joinotify code (`verify_register` on registration, the
@@ -356,6 +377,13 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   (`Modules\Card_Vault\Card_Vault_Service`, user meta `account_genius_card_vault`) never gets a
   number, a password or the security code (no field asks for it); its share is encrypted with
   `ACCOUNT_GENIUS_VAULT_KEY` (wp-config.php) or the generated `account_genius_vault_key` option.
+  `Card_Vault\Config_Writer` moves that generated key (the same bytes, so existing vaults keep
+  opening) into wp-config.php on `admin_init` for administrators, when the file and its folder are
+  writable: above WordPress's "stop editing" comment (or the wp-settings.php line), through a
+  temporary file renamed over the original; never twice, never on multisite or with
+  `DISALLOW_FILE_MODS`, off with `Account_Genius/Card_Vault/Write_Config`. Failures retry after a day
+  (`account_genius_vault_key_config`) and the "Configure" dialog shows the line to add by hand (a
+  `copy` field). Once the constant holds the stored key, the option is deleted.
   Unlock counts wrong passwords (15 minutes after five, a day after ten); writes need the vault
   `session` (HMAC, bound to the login session). Reset (forgotten password) deletes the cards and
   needs the account password or an e-mailed code. The 3D card is `AgCreditCard` (container units,
@@ -390,7 +418,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   variables to the mount points. Numbers travel and are stored in E.164 (`+5511987654321`) and are shown
   with `useFormattedPhone()` (`shared/phone.ts`). The account phone is `Customer\Phone`: user meta
   `user_phone`, never `billing_phone` (the address's), part of the WordPress personal data export and
-  erasure.
+  erasure. The registration form asks for it without any plugin (`Auth\Registration_Phone`, General
+  setting `register_phone`: required, optional, hidden by default; `boot.auth.register_phone`): only
+  international numbers (`+` and 8 to 15 digits), saved before `user_register` (hooks at priority 5);
+  any phone type unless Sign in with WhatsApp is on (then mobile, labelled WhatsApp). The 3.0.0 choice
+  of that module moves to General on upgrade (`Registration_Phone::migrate()`).
 - **Account menu** (layout option `user_menu`: navigation item ids in order, "Log out" always last;
   edited in `components/AccountMenuCard.vue` on the Navigation screen) feeds the avatar menu of the
   Canvas top bar (`shell/UserMenu`) and the **site menu widget**: `Site_Menu\Account_Menu` renders it
@@ -463,6 +495,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `Ui\Section_Types` (`Account_Genius/Tabs/Section_Types`: blocks for "sections" tabs, edited through
   `SchemaForm` in `SectionsEditor`, drawn from `ui` in `ContentView`). The example add-on
   (`examples/account-genius-loyalty`) uses all of it without JavaScript.
+- **Forms**: text controls take a stable `name` (autofill and password managers need it) and the
+  right `autocomplete` (`username` for the e-mail when no user name is asked; address fields come
+  scoped as `billing …` / `shipping …` from `Address_Service`). Field errors are not live regions:
+  after a failed submission call `focusFirstInvalid(form)` (`shared/ui/form.ts`), which focuses the
+  first `aria-invalid` control so its description (the error) is read. Custom Enter handlers check
+  `isCommitEnter(event)`, so an Enter that confirms an IME composition doesn't submit.
 - Components carry `data-ag-component="<name>"` (and `data-ag-variant` when relevant): the visual
   customizer selects elements through them. Controls the end-to-end tests press carry
   `data-ag-action="<name>"`; tests select by these attributes and roles, never by text (the site may
@@ -586,6 +624,13 @@ would deactivate the plugin on every 2.x site that updates.
   `Stable tag` and `package.json` disagree (`scripts/version.mjs`).
 - Releases: pushing a `vx.y.z` tag runs `.github/workflows/release.yml` (build, GitHub Release, MDS
   ingestion). Product setup, secrets and the version 2 bridge are in `docs/distribution.md`.
+- **Changelog.** Record every user-facing change in `CHANGELOG.md` under the next version, in the
+  [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) sections (Added, Changed, Deprecated,
+  Removed, Fixed, Security), and mirror it in the `readme.txt` `== Changelog ==` entry with the
+  `New:`, `Changed:`, `Deprecated:`, `Removed:`, `Fixed:` or `Security:` prefix (the readme entry is
+  the release body on MDS). Each item is one short, direct sentence naming the change: no
+  explanations, examples, lists of sub-features or nested items (`Sign in with Google.`, not a
+  paragraph about the OAuth flow). README.md only links to `CHANGELOG.md`.
 - Not versioned: `app/dist/`, `admin/vendor/`, `node_modules/`, `release/`, `.env`.
 - The package never contains `legacy/`, `docs/`, `scripts/`, `brand/`, `updater/`, `dist/`, tests, dotfiles or agent docs, `examples/` or `languages/manual/`.
 - Plugin Check (`wp plugin check <path to release/wc-account-genius>`) reports only WordPress.org

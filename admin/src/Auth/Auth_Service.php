@@ -21,19 +21,29 @@ defined( 'ABSPATH' ) || exit;
  * new REST nonce.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Auth
  * @author MeuMouse.com
  */
 class Auth_Service {
 
 	/**
+	 * Constructor.
+	 *
+	 * @since 3.0.1
+	 * @version 3.0.1
+	 * @param Registration_Phone|null $phone The phone of the registration form (none: not asked).
+	 */
+	public function __construct( private ?Registration_Phone $phone = null ) {}
+
+	/**
 	 * What the login and registration screens need: WooCommerce registration settings and links.
 	 * `privacy_text` keeps WooCommerce's [privacy_policy] and [terms] placeholders: the panel turns them
 	 * into links to `privacy_url` and `terms_url` (plain words when the page is not set, as WooCommerce).
+	 * `register_phone`: whether the registration form asks for a phone (required, optional, hidden).
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	public function settings(): array {
@@ -44,6 +54,7 @@ class Auth_Service {
 			'privacy_text'         => function_exists( 'wc_get_privacy_policy_text' ) ? Formatter::text( (string) wc_get_privacy_policy_text( 'registration' ) ) : '',
 			'privacy_url'          => $this->page_url( function_exists( 'wc_privacy_policy_page_id' ) ? (int) wc_privacy_policy_page_id() : 0 ),
 			'terms_url'            => $this->page_url( function_exists( 'wc_terms_and_conditions_page_id' ) ? (int) wc_terms_and_conditions_page_id() : 0 ),
+			'register_phone'       => $this->phone?->mode() ?? Registration_Phone::HIDDEN,
 		);
 	}
 

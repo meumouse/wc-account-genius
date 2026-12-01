@@ -46,7 +46,8 @@ function toPhpString(value) {
  * @returns {string} PHP source.
  */
 export function catalogToPhp(catalog) {
-	const lines = ['<?php', 'return ['];
+	// Translations are text: a host name in a string (".apps.googleusercontent.com") loads nothing.
+	const lines = ['<?php', '// phpcs:disable PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- translated strings only; nothing is loaded from the hosts they name.', 'return ['];
 
 	for (const [name, value] of Object.entries(catalog.headers ?? {})) {
 		lines.push(`\t${toPhpString(name.toLowerCase())} => ${toPhpString(value)},`);

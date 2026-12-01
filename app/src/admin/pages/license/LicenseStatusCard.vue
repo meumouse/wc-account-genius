@@ -62,6 +62,42 @@ const notice = computed((): { tone: 'error' | 'warning'; message: string } | nul
   return props.license.notice ? { tone: props.license.notice.code === 'invalid' ? 'error' : 'warning', message: props.license.notice.message } : null;
 });
 
+/**
+ * The version 2 license key: activated on MDS automatically after the update, or why it was not (with
+ * "Try again" while there is no version 3 key).
+ */
+const legacy = computed((): { tone: 'success' | 'warning' | 'info'; message: string; retry: boolean } | null => {
+  const state = props.license.legacy;
+
+  if (!state) {
+    return null;
+  }
+
+  const reason = state.message ? ` ${sprintf(__('Licensing server: %s'), state.message)}` : '';
+
+  switch (state.status) {
+    case 'activated':
+      return { tone: 'success', message: __('The license key of version 2 was activated for this version automatically.'), retry: false };
+    case 'refused':
+      return {
+        tone: 'warning',
+        message: __('The license key of version 2 could not be activated for this version.') + reason + ' ' + __('Enter the key from your MeuMouse account below.'),
+        retry: true,
+      };
+    case 'failed':
+      return {
+        tone: 'warning',
+        message:
+          __('The license key of version 2 could not be activated: the licensing server did not answer.') +
+          reason +
+          (state.retries ? ' ' + __('Account Genius tries again automatically.') : ''),
+        retry: true,
+      };
+    default:
+      return { tone: 'info', message: __('Activating the license key of version 2…'), retry: false };
+  }
+});
+
 /** Expiry dates are day boundaries in UTC; showing them in the local zone could move them a day. */
 function date(value: string | null): string {
   return value ? new Date(value).toLocaleDateString(undefined, { timeZone: 'UTC' }) : '';
@@ -137,6 +173,23 @@ async function check(): Promise<void> {
   }
 }
 
+async function retryLegacy(): Promise<void> {
+  busy.value = 'legacy';
+
+  try {
+    const license = await adminApi.activateLegacyLicense();
+    store.setLicense(license);
+
+    if (license.legacy?.status === 'activated') {
+      toasts.success(__('License activated.'));
+    }
+  } catch (failure) {
+    toasts.error(message(failure));
+  } finally {
+    busy.value = '';
+  }
+}
+
 async function deactivate(): Promise<void> {
   busy.value = 'deactivate';
 
@@ -169,7 +222,15 @@ async function deactivate(): Promise<void> {
     </template>
 
     <div class="ag:flex ag:flex-col ag:gap-5">
-      <AgNotice v-if="notice" :tone="notice.tone">{{ notice.message }}</AgNotice>
+      <AgNotice v-if="legacy" :tone="legacy.tone">
+        {{ legacy.message }}
+        <div v-if="legacy.retry && !license.has_key" class="ag:mt-3">
+          <AgButton variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'legacy'" :disabled="!!busy" @click="retryLegacy">
+            {{ __('Try again') }}
+          </AgButton>
+        </div>
+      </AgNotice>
+      <AgNotice v-else-if="notice" :tone="notice.tone">{{ notice.message }}</AgNotice>
 
       <form v-if="!license.has_key && license.available" class="ag:flex ag:flex-wrap ag:items-start ag:gap-3" @submit.prevent="activate">
         <div class="ag:min-w-72 ag:flex-1">

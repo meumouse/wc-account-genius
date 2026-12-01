@@ -63,6 +63,18 @@ class Vault_Crypto {
 	}
 
 	/**
+	 * The key the vault uses now, in base64, for wp-config.php (generated on first use when there is
+	 * none yet).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	public function config_value(): string {
+		return base64_encode( $this->key() ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- binary key, not obfuscation.
+	}
+
+	/**
 	 * HMAC of an auth hash, bound to the customer.
 	 *
 	 * @since 3.0.0
@@ -220,6 +232,14 @@ class Vault_Crypto {
 			$decoded = base64_decode( $value, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- binary key material, not code.
 
 			$this->key = false !== $decoded && 32 === strlen( $decoded ) ? $decoded : hash( 'sha256', $value, true );
+
+			// The generated key moved to wp-config.php (Config_Writer): the copy in the database goes.
+			// A different stored key stays, so it is never lost by mistake.
+			$stored = (string) get_option( self::KEY_OPTION, '' );
+
+			if ( '' !== $stored && hash_equals( $stored, base64_encode( $this->key ) ) ) { // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- binary key, not obfuscation.
+				delete_option( self::KEY_OPTION );
+			}
 
 			return $this->key;
 		}

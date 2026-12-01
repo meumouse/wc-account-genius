@@ -18,8 +18,10 @@ const props = withDefaults(
     variant?: 'underline' | 'pills';
     /** Tabs share the whole width (narrow sidebars). */
     stretch?: boolean;
+    /** Accessible name of the tab list ("Order status"). */
+    label?: string;
   }>(),
-  { variant: 'underline', stretch: false },
+  { variant: 'underline', stretch: false, label: undefined },
 );
 
 const id = `ag-tabs-${useId()}`;
@@ -44,6 +46,7 @@ function onKeydown(event: KeyboardEvent, index: number): void {
   <div class="ag:flex ag:flex-col ag:gap-4" data-ag-component="tabs">
     <div
       role="tablist"
+      :aria-label="label"
       :class="[
         'ag:flex ag:max-w-full ag:gap-1 ag:overflow-x-auto ag:[scrollbar-width:none] ag:overflow-y-hidden',
         variant === 'underline' ? 'ag:border-b ag:border-border' : 'ag:rounded-control ag:bg-surface-muted ag:p-1',
@@ -57,7 +60,6 @@ function onKeydown(event: KeyboardEvent, index: number): void {
         type="button"
         role="tab"
         :aria-selected="model === tab.value"
-        :aria-controls="`${id}-panel`"
         :tabindex="model === tab.value ? 0 : -1"
         :class="[
           'ag:inline-flex ag:items-center ag:gap-2 ag:whitespace-nowrap ag:py-2 ag:text-sm ag:font-medium ag:transition-colors ag:duration-(--ag-duration)',

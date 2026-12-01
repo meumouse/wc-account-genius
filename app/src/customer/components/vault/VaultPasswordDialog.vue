@@ -4,6 +4,7 @@ import AgButton from '@/shared/ui/AgButton.vue';
 import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgModal from '@/shared/ui/AgModal.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import { vaultErrorMessage } from '@/shared/cards/messages';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __ } from '@/shared/i18n';
@@ -44,6 +45,8 @@ async function submit(): Promise<void> {
   }
 
   if (Object.keys(errors.value).length) {
+    void focusFirstInvalid(document.getElementById(formId));
+
     return;
   }
 
@@ -55,6 +58,7 @@ async function submit(): Promise<void> {
     toasts.success(__('Your vault password was changed.'));
   } catch (reason) {
     errors.value.current = vaultErrorMessage(reason);
+    void focusFirstInvalid(document.getElementById(formId));
   } finally {
     busy.value = false;
   }

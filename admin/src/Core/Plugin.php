@@ -2,6 +2,8 @@
 
 namespace MeuMouse\Account_Genius\Core;
 
+defined( 'ABSPATH' ) || exit;
+
 use MeuMouse\Account_Genius\Account\Endpoints;
 use MeuMouse\Account_Genius\Account\Navigation_Counts;
 use MeuMouse\Account_Genius\Account\Tab_Endpoints;
@@ -19,6 +21,7 @@ use MeuMouse\Account_Genius\Appearance\Repository as Appearance_Repository;
 use MeuMouse\Account_Genius\Appearance\Token_Schema;
 use MeuMouse\Account_Genius\Auth\Auth_Service;
 use MeuMouse\Account_Genius\Auth\Providers as Auth_Providers;
+use MeuMouse\Account_Genius\Auth\Registration_Phone;
 use MeuMouse\Account_Genius\Customer\Account_Service;
 use MeuMouse\Account_Genius\Customer\Address_Service;
 use MeuMouse\Account_Genius\Customer\Dashboard_Service;
@@ -31,6 +34,7 @@ use MeuMouse\Account_Genius\Customer\Phone;
 use MeuMouse\Account_Genius\Customer\Security_Service;
 use MeuMouse\Account_Genius\Frontend\Assets as Frontend_Assets;
 use MeuMouse\Account_Genius\Frontend\Boot_Payload;
+use MeuMouse\Account_Genius\Frontend\Frame_Options;
 use MeuMouse\Account_Genius\Frontend\Preview;
 use MeuMouse\Account_Genius\Frontend\Preview_Data;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
@@ -59,13 +63,11 @@ use MeuMouse\Account_Genius\Ui\Section_Types as Ui_Section_Types;
 use MeuMouse\Account_Genius\Ui\Views as Ui_Views;
 use MeuMouse\Account_Genius\Ui\Widgets as Ui_Widgets;
 
-defined( 'ABSPATH' ) || exit;
-
 /**
  * Plugin kernel: defines constants, builds the service container and wires the core services.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Core
  * @author MeuMouse.com
  */
@@ -186,7 +188,7 @@ final class Plugin {
 	 * Register the core services in the container.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return void
 	 */
 	private function register_services(): void {
@@ -214,7 +216,8 @@ final class Plugin {
 		$c->set( 'customer.payment_methods', fn() => new Payment_Methods_Service() );
 		$c->set( 'payments.types', fn() => new Payment_Method_Types() );
 		$c->set( 'customer.dashboard', fn( Container $c ) => new Dashboard_Service( $c->get( 'customer.orders' ), $c->get( 'settings' ) ) );
-		$c->set( 'auth', fn() => new Auth_Service() );
+		$c->set( 'auth.phone', fn( Container $c ) => new Registration_Phone( $c->get( 'settings' ) ) );
+		$c->set( 'auth', fn( Container $c ) => new Auth_Service( $c->get( 'auth.phone' ) ) );
 		$c->set( 'auth.providers', fn() => new Auth_Providers() );
 		$c->set( 'boot_payload', fn( Container $c ) => new Boot_Payload( $c ) );
 		$c->set( 'tools', fn( Container $c ) => new Tools_Service( $c ) );
@@ -257,7 +260,7 @@ final class Plugin {
 	 * Wire the core services to WordPress.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return void
 	 */
 	private function register_hooks(): void {
@@ -281,12 +284,17 @@ final class Plugin {
 		// options are read when there is nothing to do).
 		add_action( 'admin_init', fn() => $c->get( 'migration.v2' )->maybe_run(), 20 );
 
+		// A site that had an active version 2 license activates that key on MDS on the next admin
+		// load, after the migration above queued it (or straight from the version 2 options).
+		add_action( 'admin_init', fn() => $c->get( 'license' )->maybe_activate_legacy_key(), 30 );
+
 		$c->get( 'rest' )->register_hooks();
 		$c->get( 'customer.dashboard' )->register_hooks();
 		$c->get( 'customer.notifications' )->register_hooks();
 		$c->get( 'customer.statuses' )->register_hooks();
 		$c->get( 'payments.types' )->register_hooks();
 		Phone::register_hooks();
+		$c->get( 'auth.phone' )->register_hooks();
 		( new Tab_Endpoints( $c->get( 'tabs' ) ) )->register_hooks();
 		( new Multilingual( $c->get( 'tabs' ) ) )->register_hooks();
 
@@ -302,6 +310,9 @@ final class Plugin {
 		// The Boxicons catalog may change with an update: resolved icons are cached from it.
 		add_action( 'Account_Genius/Core/Upgraded', fn() => $c->get( 'icons.resolver' )->flush() );
 
+		// The phone of the registration moved from Sign in with WhatsApp to the General settings.
+		add_action( 'Account_Genius/Core/Upgraded', array( Registration_Phone::class, 'migrate' ) );
+
 		// The customer panel needs WooCommerce, which loads after this plugin (alphabetical order).
 		add_action( 'plugins_loaded', function() use ( $c ) {
 			if ( ! Dependencies::has_woocommerce() ) {
@@ -314,6 +325,7 @@ final class Plugin {
 			( new Block() )->register_hooks();
 			$c->get( 'site_menu' )->register_hooks();
 			( new Cache() )->register_hooks();
+			( new Frame_Options() )->register_hooks();
 			( new Theme_Compatibility( $c->get( 'frontend.mode' ) ) )->register_hooks();
 		}, 20 );
 
@@ -335,6 +347,6 @@ final class Plugin {
 	 * @return void
 	 */
 	public function load_textdomain(): void {
-		load_plugin_textdomain( 'wc-account-genius', false, dirname( ACCOUNT_GENIUS_BASENAME ) . '/languages' );
+		load_plugin_textdomain( 'wc-account-genius', false, dirname( ACCOUNT_GENIUS_BASENAME ) . '/languages' ); // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- distributed through MDS, not WordPress.org: no language pack is downloaded for it.
 	}
 }

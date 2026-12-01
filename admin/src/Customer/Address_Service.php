@@ -276,6 +276,32 @@ class Address_Service {
 	}
 
 	/**
+	 * Autocomplete token of an address field scoped to its address ("billing address-line1"), so the
+	 * browser fills each address from the matching saved one. Tokens already scoped, "off" and fields
+	 * outside the billing and shipping groups are left as they are.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $key Field key (billing_address_1, shipping_city…).
+	 * @param string $autocomplete WooCommerce autocomplete token.
+	 * @return string
+	 */
+	private function scoped_autocomplete( string $key, string $autocomplete ): string {
+		$autocomplete = trim( $autocomplete );
+		$section      = strtok( $key, '_' );
+
+		if ( '' === $autocomplete || 'off' === $autocomplete || 'on' === $autocomplete || ! in_array( $section, array( 'billing', 'shipping' ), true ) ) {
+			return $autocomplete;
+		}
+
+		if ( preg_match( '/(^|\s)(billing|shipping|section-\S+)(\s|$)/', $autocomplete ) ) {
+			return $autocomplete;
+		}
+
+		return $section . ' ' . $autocomplete;
+	}
+
+	/**
 	 * Panel shape of a field.
 	 *
 	 * @since 3.0.0
@@ -310,7 +336,7 @@ class Address_Service {
 			'type'         => in_array( $type, array( 'text', 'email', 'tel', 'select', 'radio', 'textarea', 'checkbox', 'hidden', 'number', 'date' ), true ) ? $type : 'text',
 			'required'     => ! empty( $field['required'] ),
 			'placeholder'  => (string) ( $field['placeholder'] ?? '' ),
-			'autocomplete' => (string) ( $field['autocomplete'] ?? '' ),
+			'autocomplete' => $this->scoped_autocomplete( $key, (string) ( $field['autocomplete'] ?? '' ) ),
 			'width'        => array_intersect( $classes, array( 'form-row-first', 'form-row-last' ) ) ? 'half' : 'full',
 			'options'      => array_map( fn( $option_value, $label ) => array( 'value' => (string) $option_value, 'label' => Formatter::text( (string) $label ) ), array_keys( $options ), array_values( $options ) ),
 			'value'        => $value,

@@ -11,6 +11,7 @@
  */
 
 use MeuMouse\Account_Genius\Modules\Card_Vault\Card_Vault_Module;
+use MeuMouse\Account_Genius\Modules\Card_Vault\Config_Writer;
 use MeuMouse\Account_Genius\Modules\Card_Vault\Vault_Repository;
 
 defined( 'ABSPATH' ) || exit;
@@ -201,3 +202,66 @@ account_genius_check_same( true, $account_genius_vault->erase_personal_data( $ac
 
 delete_user_meta( $account_genius_customer, Vault_Repository::META );
 delete_user_meta( $account_genius_other, Vault_Repository::META );
+
+// The key's move to wp-config.php, on temporary copies only (the site's wp-config.php is never
+// touched here: maybe_write() runs from wp-admin).
+$account_genius_writer  = $account_genius_container->get( 'card_vault.config' );
+$account_genius_key     = $account_genius_container->get( 'card_vault.crypto' )->config_value();
+$account_genius_config  = "<?php
+define( 'DB_NAME', 'shop' );
+
+/* Add any custom values between this line and the \"stop editing\" line. */
+
+/* That's all, stop editing! Happy publishing. */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	define( 'ABSPATH', __DIR__ . '/' );
+}
+
+require_once ABSPATH . 'wp-settings.php';
+";
+$account_genius_temp    = trailingslashit( get_temp_dir() ) . 'ag-wp-config-' . wp_generate_password( 6, false ) . '.php';
+$account_genius_line    = Config_Writer::line( $account_genius_key );
+
+file_put_contents( $account_genius_temp, $account_genius_config ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary test file.
+
+account_genius_check_same( 44, strlen( $account_genius_key ), 'the key for wp-config.php is the vault key in base64' );
+account_genius_check_same( true, $account_genius_writer->write( $account_genius_key, $account_genius_temp ), 'the constant is written', file_get_contents( $account_genius_temp ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- temporary test file.
+
+$account_genius_written = (string) file_get_contents( $account_genius_temp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- temporary test file.
+
+account_genius_check( strpos( $account_genius_written, $account_genius_line ) < strpos( $account_genius_written, "/* That's all" ), 'it goes above the "stop editing" comment' );
+account_genius_check_same( $account_genius_config, str_replace( $account_genius_line . "
+
+", '', $account_genius_written ), 'nothing else in the file changes' );
+account_genius_check( false !== @token_get_all( $account_genius_written ), 'the file still parses' ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- the result is what matters.
+account_genius_check_same( 'account_genius_vault_config_exists', $account_genius_writer->write( $account_genius_key, $account_genius_temp )->get_error_code(), 'a second write is refused' );
+
+file_put_contents( $account_genius_temp, str_replace( "
+", "
+", "<?php
+require_once( ABSPATH . 'wp-settings.php' );
+" ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary test file.
+
+account_genius_check_same( true, $account_genius_writer->write( $account_genius_key, $account_genius_temp ), 'without the comment, it goes above the wp-settings.php line' );
+account_genius_check( str_contains( (string) file_get_contents( $account_genius_temp ), $account_genius_line . "
+
+require_once(" ), 'Windows line endings are kept' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- temporary test file.
+
+file_put_contents( $account_genius_temp, "<?php
+// A custom loader.
+" ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- temporary test file.
+
+account_genius_check_same( 'account_genius_vault_config_anchor', $account_genius_writer->write( $account_genius_key, $account_genius_temp )->get_error_code(), 'a file without a standard place is left alone' );
+account_genius_check_same( "<?php
+// A custom loader.
+", file_get_contents( $account_genius_temp ), 'and unchanged' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- temporary test file.
+account_genius_check_same( 'account_genius_vault_config_key', $account_genius_writer->write( "abc'); evil(); //", $account_genius_temp )->get_error_code(), 'only a base64 key is ever written' );
+account_genius_check_same( 'account_genius_vault_config_missing', $account_genius_writer->write( $account_genius_key, $account_genius_temp . '.missing' )->get_error_code(), 'a missing file is reported' );
+account_genius_check_same( array(), glob( $account_genius_temp . '.account-genius-*' ), 'no temporary file is left behind' );
+
+add_filter( 'Account_Genius/Card_Vault/Write_Config', '__return_false' );
+account_genius_check( is_wp_error( $account_genius_writer->can_write() ), 'a filter can turn the writing off' );
+remove_filter( 'Account_Genius/Card_Vault/Write_Config', '__return_false' );
+
+wp_delete_file( $account_genius_temp );

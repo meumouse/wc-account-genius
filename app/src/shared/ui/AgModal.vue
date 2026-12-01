@@ -50,7 +50,8 @@ const { onKeydown } = useFocusTrap(open, dialog, close);
       <span aria-hidden="true" class="ag:mx-auto ag:mt-2 ag:block ag:h-1 ag:w-10 ag:rounded-full ag:bg-border ag:sm:hidden" />
       <header class="ag:flex ag:items-start ag:justify-between ag:gap-4 ag:p-5 ag:pb-3">
         <div>
-          <h2 :id="`${id}-title`" class="ag:text-lg ag:text-text ag:font-(--ag-heading-weight)">{{ title }}</h2>
+          <!-- Level 1: a modal dialog is a document of its own while it is open. -->
+          <h1 :id="`${id}-title`" class="ag:text-lg ag:text-text ag:font-(--ag-heading-weight)">{{ title }}</h1>
           <p v-if="description" :id="`${id}-description`" class="ag:mt-1 ag:text-sm ag:text-muted">{{ description }}</p>
         </div>
         <AgIconButton v-if="!persistent" icon="x" :label="__('Close')" size="sm" class="ag:-m-1" @click="close" />

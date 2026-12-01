@@ -34,6 +34,16 @@ export interface ApiConfig {
   transport?: Transport;
 }
 
+/** Fetch options of one request. */
+export interface RequestOptions {
+  /**
+   * `low` for data the user may need later (counters, unread dots): it waits behind the requests a
+   * screen needs instead of competing with them. Browsers without fetch priorities ignore it.
+   */
+  priority?: RequestPriority;
+  signal?: AbortSignal;
+}
+
 /** A page of a list route, with the totals from X-WP-Total and X-WP-TotalPages. */
 export interface Page<T> {
   items: T[];
@@ -49,7 +59,7 @@ export interface Page<T> {
 export function createApiClient(config: ApiConfig) {
   const base = config.restUrl.replace(/\/?$/, '/');
 
-  async function send<T>(method: Method, path: string, body?: unknown): Promise<{ data: T; response: Response }> {
+  async function send<T>(method: Method, path: string, body?: unknown, options: RequestOptions = {}): Promise<{ data: T; response: Response }> {
     const local = config.transport ? await config.transport(method, path, body) : undefined;
 
     if (local) {
@@ -58,10 +68,10 @@ export function createApiClient(config: ApiConfig) {
       return { data: local.data as T, response: new Response(null, { status: 200, headers }) };
     }
 
-    return fetchJson<T>(method, base + path.replace(/^\//, ''), body);
+    return fetchJson<T>(method, base + path.replace(/^\//, ''), body, options);
   }
 
-  async function fetchJson<T>(method: Method, url: string, body?: unknown): Promise<{ data: T; response: Response }> {
+  async function fetchJson<T>(method: Method, url: string, body?: unknown, options: RequestOptions = {}): Promise<{ data: T; response: Response }> {
     let response: Response;
 
     try {
@@ -74,8 +84,15 @@ export function createApiClient(config: ApiConfig) {
           ...(body === undefined ? {} : { 'Content-Type': 'application/json' }),
         },
         body: body === undefined ? undefined : JSON.stringify(body),
+        ...(options.priority ? { priority: options.priority } : {}),
+        ...(options.signal ? { signal: options.signal } : {}),
       });
-    } catch {
+    } catch (reason) {
+      // A request the caller aborted keeps its AbortError, so callers can tell it from a network error.
+      if (reason instanceof DOMException && reason.name === 'AbortError') {
+        throw reason;
+      }
+
       throw new ApiError(__('Could not reach the server. Check your connection and try again.'), 'network_error', 0);
     }
 
@@ -100,8 +117,8 @@ export function createApiClient(config: ApiConfig) {
 
   return {
     /** Send a JSON request to a route relative to the namespace, e.g. "customer/orders". */
-    async request<T>(method: Method, path: string, body?: unknown): Promise<T> {
-      return (await send<T>(method, path, body)).data;
+    async request<T>(method: Method, path: string, body?: unknown, options?: RequestOptions): Promise<T> {
+      return (await send<T>(method, path, body, options)).data;
     },
 
     /**

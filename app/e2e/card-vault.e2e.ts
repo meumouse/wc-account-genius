@@ -81,6 +81,12 @@ test.describe.serial('Card vault', () => {
 
     await expect(card).toHaveCount(1);
     await expect(card).toContainText('1111');
+
+    // A card-sized card, not one stretched across the panel.
+    const box = await card.locator('[data-ag-component="credit-card"]').boundingBox();
+
+    expect(box?.width ?? 0).toBeGreaterThanOrEqual(240);
+    expect(box?.width ?? 0).toBeLessThanOrEqual(320);
     expect(bodies.join('\n')).not.toContain(NUMBER);
     expect(bodies.join('\n')).not.toContain(PASSWORD);
 
@@ -97,7 +103,11 @@ test.describe.serial('Card vault', () => {
     await card.locator('[data-ag-action="vault-card-reveal"]').click();
 
     await unlock(page, 'wrong password');
-    await expect(page.locator('[data-ag-component="vault-unlock"] [role="alert"]')).toBeVisible();
+    // The refused password is marked invalid and takes the focus back, which reads its error (its description).
+    const field = page.locator('[data-ag-component="vault-unlock"] input[aria-invalid="true"]');
+
+    await expect(field).toBeFocused();
+    await expect(field).toHaveAccessibleDescription(/.+/);
 
     await page.locator('[data-ag-component="vault-unlock"] input[type="password"]').fill(PASSWORD);
     await page.locator('[data-ag-action="vault-unlock"]').click();
@@ -107,13 +117,11 @@ test.describe.serial('Card vault', () => {
     await expect(reveal).toContainText('4111 1111 1111 1111');
     await expect(reveal).toContainText('ANA TESTER');
 
-    // The vault's own components. Colors come from the appearance tokens, whose contrast
-    // accessibility.e2e.ts checks on every screen, so that rule is left to it.
+    // The vault's own components (the rest of the panel is accessibility.e2e.ts's).
     const results = await new AxeBuilder({ page })
       .include('[data-ag-widget="card-vault"]')
       .include('[role="dialog"]')
       .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .disableRules(['color-contrast'])
       .analyze();
 
     const serious = results.violations.filter((item) => item.impact === 'serious' || item.impact === 'critical');

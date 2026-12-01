@@ -32,10 +32,12 @@ const props = withDefaults(
     /** Icon at the end of the field. */
     icon?: string;
     id?: string;
+    /** Stable field name, so the browser offers its saved number. */
+    name?: string;
     /** Only mobile numbers are valid (WhatsApp); off, any valid number (landlines too). */
     mobileOnly?: boolean;
   }>(),
-  { defaultCountry: '', size: 'md', disabled: false, autocomplete: 'tel', icon: 'phone', id: undefined, mobileOnly: true },
+  { defaultCountry: '', size: 'md', disabled: false, autocomplete: 'tel', icon: 'phone', id: undefined, name: 'tel', mobileOnly: true },
 );
 
 const field = useFieldContext();
@@ -170,6 +172,7 @@ onBeforeUnmount(() => {
       type="tel"
       inputmode="tel"
       :autocomplete="autocomplete"
+      :name="name"
       :disabled="disabled"
       :required="field?.required.value || undefined"
       :aria-invalid="field?.invalid.value || undefined"

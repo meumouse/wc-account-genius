@@ -5,6 +5,7 @@ import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import { isCommitEnter } from '@/shared/ui/form';
 import { __ } from '@/shared/i18n';
 import { optionList, referenceKey, type TokenDefinition, type TokenType } from '@/shared/tokens';
 
@@ -117,7 +118,7 @@ function reset(): void {
         <AgColorPicker v-if="type === 'color'" :model-value="literal" @update:model-value="set" />
         <AgSelect v-else-if="type === 'select' || type === 'shadow' || type === 'font'" :model-value="literal" :options="selectOptions" size="sm" class="ag:w-full" @update:model-value="set" />
         <div v-else class="ag:w-40">
-          <AgInput v-model="draft" size="sm" @change="set(String(draft))" @keydown.enter="set(String(draft))" />
+          <AgInput v-model="draft" size="sm" @change="set(String(draft))" @keydown.enter="isCommitEnter($event) && set(String(draft))" />
         </div>
       </template>
     </div>

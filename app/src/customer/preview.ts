@@ -49,7 +49,7 @@ export const previewTransport: Transport | undefined = preview
         let items = (data as OrderSummary[]).filter((order) => (!statuses.length || statuses.includes(order.status.key)) && (!term || order.number.toLowerCase().includes(term)));
 
         if (params.get('order') === 'asc') {
-          items = [...items].reverse();
+          items = items.toReversed();
         }
 
         return { data: items.slice((page - 1) * perPage, page * perPage), total: items.length, totalPages: Math.max(1, Math.ceil(items.length / perPage)) };

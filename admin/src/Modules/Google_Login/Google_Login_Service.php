@@ -555,7 +555,7 @@ class Google_Login_Service {
 			|| ! $plugin
 			|| ! $plugin->container()->get( 'modules' )->is_active( 'avatar' )
 			|| 'https' !== strtolower( (string) ( $parts['scheme'] ?? '' ) )
-			|| ! str_ends_with( '.' . $host, '.googleusercontent.com' )
+			|| ! str_ends_with( '.' . $host, '.googleusercontent.com' ) // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- checks the host before copying the picture to the media library; it is never served from Google.
 		) {
 			return false;
 		}

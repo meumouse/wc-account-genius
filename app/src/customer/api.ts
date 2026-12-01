@@ -13,7 +13,8 @@ export const customerApi = {
   bootstrap: () => client.request<BootPayload>('GET', 'customer/bootstrap'),
   dashboard: () => client.request<DashboardData>('GET', 'customer/dashboard'),
 
-  navigationCounts: () => client.request<{ counts: Record<string, number> }>('GET', 'customer/navigation/counts'),
+  /** Loaded after the first render for the menu counters: low priority, behind the screen's own data. */
+  navigationCounts: () => client.request<{ counts: Record<string, number> }>('GET', 'customer/navigation/counts', undefined, { priority: 'low' }),
 
   orders: (page = 1, status = '', perPage = 10, filters: { search?: string; period?: string; order?: string } = {}) => {
     const query = new URLSearchParams({ page: String(page), per_page: String(perPage) });
@@ -70,7 +71,9 @@ export const customerApi = {
 
   tabContent: (id: string) => client.request<TabContent>('GET', `customer/tabs/${id}`),
 
-  notifications: () => client.request<{ items: NotificationItem[]; unread: number }>('GET', 'customer/notifications'),
+  /** `background`: only the unread dot needs it (low priority); opening the bell asks at normal priority. */
+  notifications: (background = false) =>
+    client.request<{ items: NotificationItem[]; unread: number }>('GET', 'customer/notifications', undefined, background ? { priority: 'low' } : undefined),
   readNotifications: (id = '') => client.request<{ items: NotificationItem[]; unread: number }>('POST', 'customer/notifications/read', { id }),
   search: (q: string) => client.request<{ orders: OrderSummary[]; downloads: Download[]; subscriptions?: SubscriptionSummary[] }>('GET', `customer/search?q=${encodeURIComponent(q)}`),
 

@@ -27,7 +27,10 @@ const background = computed(() => session.layout.canvas_background);
       <div class="ag:mx-auto ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-4 ag:py-3" :style="{ maxWidth: session.layout.container_width }">
         <a :href="session.boot.urls.home" class="ag:flex ag:min-w-0 ag:items-center ag:gap-3">
           <img v-if="session.boot.store.logo" :src="session.boot.store.logo" :alt="session.boot.store.name" class="ag:h-9 ag:w-auto ag:max-w-40 ag:object-contain" />
-          <span v-else class="ag:truncate ag:text-lg ag:font-semibold">{{ session.boot.store.name }}</span>
+          <template v-else>
+            <img v-if="session.boot.store.icon" :src="session.boot.store.icon" alt="" class="ag:size-8 ag:shrink-0 ag:rounded-control ag:object-contain" />
+            <span class="ag:truncate ag:text-lg ag:font-semibold">{{ session.boot.store.name }}</span>
+          </template>
         </a>
         <div class="ag:flex ag:items-center ag:gap-3">
           <span v-if="session.layout.show_store_link" class="ag:hidden ag:@2xl:contents">

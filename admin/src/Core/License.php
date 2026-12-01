@@ -3,6 +3,7 @@
 namespace MeuMouse\Account_Genius\Core;
 
 use MeuMouse\Account_Genius\Admin\Menu;
+use MeuMouse\Account_Genius\Migration\V2_Migrator;
 use MeuMouse\MDS\SDK\Api\ApiException;
 use MeuMouse\MDS\SDK\Config\Features;
 use MeuMouse\MDS\SDK\Integration;
@@ -33,7 +34,7 @@ defined( 'ABSPATH' ) || exit;
 class License {
 
 	/**
-	 * MDS product slug. Also the prefix of the SDK options, transients and hooks (`mds_account_genius_*`).
+	 * MDS product slug. Also the prefix of the SDK options, transients and hooks (`mds_wc_account_genius_*`).
 	 *
 	 * @since 3.0.0
 	 * @var string
@@ -65,6 +66,38 @@ class License {
 	private const PUBLIC_KEY = 'fLpjcbSx1ccEDAYjf0BheQDhn9W+iBYaJAxT+eQ0Mac=';
 
 	/**
+	 * Option holding the outcome of the version 2 key activation (key hash, status, attempts).
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	public const LEGACY_STATE_OPTION = 'account_genius_legacy_license';
+
+	/**
+	 * Option where `V2_Migrator` queues the version 2 key.
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	public const LEGACY_QUEUE_OPTION = 'account_genius_legacy_license_key';
+
+	/**
+	 * Seconds before a version 2 key that could not reach the server is tried again.
+	 *
+	 * @since 3.0.0
+	 * @var int
+	 */
+	private const LEGACY_RETRY_AFTER = 3600;
+
+	/**
+	 * Attempts made on a version 2 key that cannot reach the server before giving up.
+	 *
+	 * @since 3.0.0
+	 * @var int
+	 */
+	private const LEGACY_MAX_ATTEMPTS = 5;
+
+	/**
 	 * Constructor.
 	 *
 	 * @since 3.0.0
@@ -84,10 +117,10 @@ class License {
 	public function register_hooks(): void {
 		// The SDK notice (Dashboard, Plugins and Updates screens) links to the panel's License screen,
 		// uses the Account Genius wording and follows the Account Genius capability.
-		add_filter( 'mds_account_genius_capability', array( $this, 'filter_capability' ), 10, 2 );
-		add_filter( 'mds_account_genius_settings_url', array( $this, 'settings_url' ) );
-		add_filter( 'mds_account_genius_notice_message', array( $this, 'filter_notice_message' ) );
-		add_filter( 'mds_account_genius_notice_args', array( $this, 'filter_notice_args' ) );
+		add_filter( 'mds_wc_account_genius_capability', array( $this, 'filter_capability' ), 10, 2 );
+		add_filter( 'mds_wc_account_genius_settings_url', array( $this, 'settings_url' ) );
+		add_filter( 'mds_wc_account_genius_notice_message', array( $this, 'filter_notice_message' ) );
+		add_filter( 'mds_wc_account_genius_notice_args', array( $this, 'filter_notice_args' ) );
 
 		if ( did_action( 'mds_sdk_loaded' ) ) {
 			$this->register_product();
@@ -180,25 +213,177 @@ class License {
 	}
 
 	/**
-	 * Activate the key version 2 stored, once, after the migration (cron event
-	 * `account_genius_activate_legacy_license`). The key is forgotten whatever the answer.
+	 * Version 2 license key this site may carry over: the key `V2_Migrator` queued, else the version
+	 * 2 key while its options say the license is active (`valid` status, or the license file
+	 * activation). Empty when there is none. The version 2 options are only read, never changed.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return string
+	 */
+	public function legacy_key(): string {
+		$queued = (string) preg_replace( '/\s+/', '', (string) get_option( self::LEGACY_QUEUE_OPTION, '' ) );
+
+		if ( '' !== $queued ) {
+			return $queued;
+		}
+
+		$key    = (string) preg_replace( '/\s+/', '', (string) get_option( V2_Migrator::LEGACY_LICENSE_KEY, '' ) );
+		$active = 'valid' === get_option( V2_Migrator::LEGACY_LICENSE_STATUS ) || 'active' === get_option( 'account_genius_alternative_license' );
+
+		return $active ? $key : '';
+	}
+
+	/**
+	 * Try the version 2 key on an admin load (`admin_init`), for the users who manage the license.
+	 * Nothing is sent when there is no key to carry over or it was already tried.
 	 *
 	 * @since 3.0.0
 	 * @version 3.0.0
 	 * @return void
 	 */
-	public function activate_legacy_key(): void {
-		$key = (string) get_option( 'account_genius_legacy_license_key', '' );
-
-		if ( '' === $key || null === $this->integration || $this->has_key() ) {
+	public function maybe_activate_legacy_key(): void {
+		if ( wp_doing_ajax() || ! current_user_can( Capabilities::manage() ) ) {
 			return;
 		}
 
+		$this->activate_legacy_key();
+	}
+
+	/**
+	 * Activate the version 2 license key on MDS, so a site that had an active license keeps
+	 * receiving updates after the update to version 3.
+	 *
+	 * Runs on admin loads, on the `account_genius_activate_legacy_license` cron event and from the
+	 * License screen ("Try again"). The outcome is kept per key in `account_genius_legacy_license`:
+	 * an activated or refused key is not sent again (so deactivating the license later sticks), a
+	 * failure to reach the server is retried an hour later, up to five times. A site that already
+	 * holds a version 3 key keeps it and the version 2 key is set aside.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param bool $force Retry now, whatever the previous outcome (the "Try again" button).
+	 * @return string|null The outcome (`activated`, `refused`, `failed`, `skipped`), or null when
+	 *                     nothing was tried.
+	 */
+	public function activate_legacy_key( bool $force = false ): ?string {
+		$key = $this->legacy_key();
+
+		if ( '' === $key || ! $this->is_available() ) {
+			return null;
+		}
+
+		$hash  = hash( 'sha256', $key );
+		$state = get_option( self::LEGACY_STATE_OPTION, array() );
+		$state = is_array( $state ) && ( $state['key'] ?? '' ) === $hash ? $state : array();
+
+		if ( $this->has_key() ) {
+			// The site was licensed through version 3 already: that key wins, now and later.
+			if ( empty( $state ) ) {
+				$this->save_legacy_state( $hash, 'skipped', 0, '' );
+			}
+
+			delete_option( self::LEGACY_QUEUE_OPTION );
+
+			return empty( $state ) ? 'skipped' : null;
+		}
+
+		if ( ! $force && ! empty( $state ) ) {
+			$final    = in_array( $state['status'] ?? '', array( 'activated', 'refused', 'skipped' ), true );
+			$waiting  = time() - (int) ( $state['attempted_at'] ?? 0 ) < self::LEGACY_RETRY_AFTER;
+			$attempts = (int) ( $state['attempts'] ?? 0 );
+
+			if ( $final || $waiting || $attempts >= self::LEGACY_MAX_ATTEMPTS ) {
+				return null;
+			}
+		}
+
+		$attempts = (int) ( $state['attempts'] ?? 0 ) + 1;
+
+		// Written before the request: a parallel admin load sees a fresh attempt and waits.
+		$this->save_legacy_state( $hash, 'pending', $attempts, '' );
+
 		$result = $this->activate( $key );
 
-		delete_option( 'account_genius_legacy_license_key' );
+		if ( ! is_wp_error( $result ) ) {
+			$outcome = 'activated';
+			$message = '';
+		} else {
+			$data    = $result->get_error_data();
+			$outcome = 422 === (int) ( is_array( $data ) ? ( $data['status'] ?? 0 ) : 0 ) ? 'refused' : 'failed';
+			$message = $result->get_error_message();
+		}
 
-		$this->logger->info( 'Version 2 license key reactivation finished.', array( 'success' => ! is_wp_error( $result ) ) );
+		$this->save_legacy_state( $hash, $outcome, $attempts, $message );
+
+		if ( 'failed' !== $outcome ) {
+			delete_option( self::LEGACY_QUEUE_OPTION );
+		}
+
+		$this->logger->info( 'Version 2 license key activation tried.', array(
+			'outcome'  => $outcome,
+			'attempts' => $attempts,
+			'message'  => $message,
+		) );
+
+		return $outcome;
+	}
+
+	/**
+	 * What became of the version 2 key, for the License screen: null when there is nothing to say
+	 * (no version 2 key, or a version 3 key was already there).
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @return array{status: string, message: string, attempted_at: string|null, retries: bool}|null
+	 */
+	public function legacy_migration(): ?array {
+		$state = get_option( self::LEGACY_STATE_OPTION, array() );
+
+		if ( ! is_array( $state ) || ! in_array( $state['status'] ?? '', array( 'activated', 'refused', 'failed', 'pending' ), true ) ) {
+			return null;
+		}
+
+		$status = (string) $state['status'];
+
+		// The note about an automatic activation lasts while that key is the active one.
+		if ( 'activated' === $status ) {
+			$current = $this->integration ? (string) $this->integration->license()->get_key() : '';
+
+			if ( '' === $current || hash( 'sha256', $current ) !== ( $state['key'] ?? '' ) ) {
+				return null;
+			}
+		} elseif ( $this->has_key() ) {
+			return null;
+		}
+
+		return array(
+			'status'       => $status,
+			'message'      => (string) ( $state['message'] ?? '' ),
+			'attempted_at' => ! empty( $state['attempted_at'] ) ? gmdate( 'c', (int) $state['attempted_at'] ) : null,
+			'retries'      => 'failed' === $status && (int) ( $state['attempts'] ?? 0 ) < self::LEGACY_MAX_ATTEMPTS,
+		);
+	}
+
+	/**
+	 * Store the outcome of a version 2 key activation.
+	 *
+	 * @since 3.0.0
+	 * @version 3.0.0
+	 * @param string $hash SHA-256 of the key (the key itself is never stored again).
+	 * @param string $status pending, activated, refused, failed or skipped.
+	 * @param int    $attempts Attempts so far.
+	 * @param string $message Server or transport message of the last attempt.
+	 * @return void
+	 */
+	private function save_legacy_state( string $hash, string $status, int $attempts, string $message ): void {
+		update_option( self::LEGACY_STATE_OPTION, array(
+			'key'          => $hash,
+			'status'       => $status,
+			'attempts'     => $attempts,
+			'attempted_at' => time(),
+			'message'      => $message,
+		), false );
 	}
 
 	/**
@@ -214,7 +399,7 @@ class License {
 		if ( $integration ) {
 			$integration->shutdown();
 		} else {
-			wp_clear_scheduled_hook( 'mds_account_genius_heartbeat' );
+			wp_clear_scheduled_hook( 'mds_wc_account_genius_heartbeat' );
 		}
 	}
 
@@ -636,6 +821,7 @@ class License {
 			'allows_updates'     => $this->allows_updates(),
 			'allows_downloads'   => $this->allows_downloads(),
 			'notice'             => $this->notice(),
+			'legacy'             => $this->legacy_migration(),
 		);
 	}
 

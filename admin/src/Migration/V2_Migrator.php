@@ -74,6 +74,14 @@ class V2_Migrator {
 	public const LICENSE_EVENT = 'account_genius_activate_legacy_license';
 
 	/**
+	 * Version 2's default primary color: not carried over (the version 3 default replaces it).
+	 *
+	 * @since 3.0.0
+	 * @var string
+	 */
+	private const V2_DEFAULT_PRIMARY = '#008aff';
+
+	/**
 	 * Version 2 menu keys of the WooCommerce core endpoints.
 	 *
 	 * @since 3.0.0
@@ -230,7 +238,9 @@ class V2_Migrator {
 		$tokens  = $current['tokens'];
 		$layout  = $current['layout'];
 
-		if ( $color ) {
+		// Version 2's default blue is left out: the version 3 default (a darker blue that reads on
+		// white) applies instead. Colors the merchant chose are kept.
+		if ( $color && self::V2_DEFAULT_PRIMARY !== strtolower( $color ) ) {
 			$tokens['color.primary'] = $color;
 		}
 

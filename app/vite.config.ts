@@ -42,7 +42,12 @@ export default defineConfig({
         entryFileNames: '[name]/app-[hash].js',
         // WordPress.org rejects unusual file names; keep chunk names to [A-Za-z0-9-].
         chunkFileNames: (chunk) => `chunks/${chunk.name.replace(/[^A-Za-z0-9-]+/g, '-')}-[hash].js`,
-        assetFileNames: (asset) => (asset.names?.[0]?.endsWith('.css') ? 'styles/[name]-[hash][extname]' : 'assets/[name]-[hash][extname]'),
+        assetFileNames: (asset) => {
+          const name = asset.names?.[0] ?? 'asset';
+          const base = name.replace(/\.[^.]+$/, '').replace(/[^A-Za-z0-9-]+/g, '-');
+
+          return `${name.endsWith('.css') ? 'styles' : 'assets'}/${base}-[hash][extname]`;
+        },
       },
     },
   },

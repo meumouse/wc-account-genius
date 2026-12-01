@@ -16,8 +16,9 @@ const props = withDefaults(
     disabled?: boolean;
     id?: string;
     autofocus?: boolean;
+    name?: string;
   }>(),
-  { length: 6, size: 'md', disabled: false, id: undefined, autofocus: false },
+  { length: 6, size: 'md', disabled: false, id: undefined, autofocus: false, name: 'one-time-code' },
 );
 
 const emit = defineEmits<{ complete: [code: string] }>();
@@ -81,6 +82,8 @@ defineExpose({ focus: () => input.value?.focus() });
       type="text"
       inputmode="numeric"
       autocomplete="one-time-code"
+      enterkeyhint="done"
+      :name="name"
       :pattern="`\\d{${length}}`"
       :maxlength="length"
       :disabled="disabled"

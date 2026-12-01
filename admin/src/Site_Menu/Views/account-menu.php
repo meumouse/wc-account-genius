@@ -19,6 +19,8 @@ use MeuMouse\Account_Genius\Site_Menu\Account_Menu;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- included by Account_Menu::render(): local variables of that method, not globals.
+
 $ag_id       = (string) $view['id'];
 $ag_atts     = (array) $view['atts'];
 $ag_user     = $view['user'];

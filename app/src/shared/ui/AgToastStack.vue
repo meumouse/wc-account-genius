@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, ref } from 'vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import AgIconButton from './AgIconButton.vue';
 import type { NoticeTone } from './AgNotice.vue';
@@ -25,7 +25,46 @@ const props = withDefaults(
   { position: 'top-right', variant: 'header', raised: false, title: '' },
 );
 
-const { toasts, dismiss } = useToasts();
+const { toasts, dismiss, hold } = useToasts();
+
+const stack = ref<HTMLElement | null>(null);
+/** Where the focus was before it entered the stack: it goes back there when the last focused toast closes. */
+let returnTo: HTMLElement | null = null;
+
+function onStackFocusIn(event: FocusEvent): void {
+  const from = event.relatedTarget as HTMLElement | null;
+
+  if (from && !stack.value?.contains(from)) {
+    returnTo = from;
+  }
+}
+
+/** A toast keeps itself open while the focus is inside it (a customer reading or reaching its button). */
+function onToastFocusOut(event: FocusEvent, id: number): void {
+  if (!(event.currentTarget as HTMLElement).contains(event.relatedTarget as Node | null)) {
+    hold(id, false);
+  }
+}
+
+/** Close a toast by hand; when it had the focus, the focus moves to the next toast or back to where it came from. */
+function close(id: number): void {
+  const index = toasts.findIndex((toast) => toast.id === id);
+  const focused = !!stack.value?.contains(document.activeElement);
+
+  dismiss(id);
+
+  if (!focused) {
+    return;
+  }
+
+  const next = toasts[index] ?? toasts[index - 1];
+
+  void nextTick(() => {
+    const target = next ? stack.value?.querySelector<HTMLElement>(`[data-ag-toast-id="${next.id}"] [data-ag-action="toast-close"]`) : returnTo;
+
+    target?.focus();
+  });
+}
 
 /** Static class names only: Tailwind scans the source and can't see classes built at runtime. */
 const top = 'ag:top-[calc(var(--wp-admin--admin-bar--height,0px)_+_1rem)]';
@@ -54,13 +93,17 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; hea
 </script>
 
 <template>
-  <!-- Fixed, but rendered inside the mount point so tokens and the reset still apply. -->
+  <!-- Fixed, but rendered inside the mount point so tokens and the reset still apply. A named region, so it can be found from the landmarks. -->
   <div
+    ref="stack"
     :class="['ag:pointer-events-none ag:fixed ag:z-[100000] ag:w-[min(var(--ag-toast-width),calc(100vw_-_2rem))]', placement]"
+    role="region"
+    :aria-label="__('Notifications')"
     aria-live="polite"
     aria-atomic="false"
     data-ag-component="toast-stack"
     :data-ag-variant="variant"
+    @focusin="onStackFocusIn"
   >
     <TransitionGroup
       tag="div"
@@ -80,6 +123,9 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; hea
         :role="toast.tone === 'error' ? 'alert' : 'status'"
         data-ag-component="toast"
         :data-ag-variant="toast.tone"
+        :data-ag-toast-id="toast.id"
+        @focusin="hold(toast.id, true)"
+        @focusout="onToastFocusOut($event, toast.id)"
       >
         <template v-if="variant === 'header'">
           <header :class="['ag:flex ag:items-center ag:gap-2 ag:px-4 ag:py-2 ag:font-bold', tones[toast.tone].fill, tones[toast.tone].header]">
@@ -90,7 +136,8 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; hea
               type="button"
               class="ag:flex ag:size-6 ag:shrink-0 ag:cursor-pointer ag:items-center ag:justify-center ag:rounded ag:border-0 ag:bg-transparent ag:p-0 ag:text-current ag:opacity-60 ag:transition-opacity ag:hover:opacity-90 ag:focus-visible:opacity-100 ag:focus-visible:outline-2 ag:focus-visible:outline-current"
               :aria-label="__('Close')"
-              @click="dismiss(toast.id)"
+              data-ag-action="toast-close"
+              @click="close(toast.id)"
             >
               <AgIcon icon="x" :size="18" />
             </button>
@@ -104,7 +151,7 @@ const tones: Record<NoticeTone, { icon: string; title: string; fill: string; hea
             <p v-if="toast.title" class="ag:font-semibold">{{ toast.title }}</p>
             <p>{{ toast.message }}</p>
           </div>
-          <AgIconButton icon="x" :label="__('Close')" size="sm" class="ag:-mt-0.5" @click="dismiss(toast.id)" />
+          <AgIconButton icon="x" :label="__('Close')" size="sm" class="ag:-mt-0.5" data-ag-action="toast-close" @click="close(toast.id)" />
         </div>
 
         <div

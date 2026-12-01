@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue';
 import AgIcon from '@/shared/icons/AgIcon.vue';
 import { __ } from '@/shared/i18n';
-import { controlBase, controlSizes, useFieldContext, type ControlSize } from './form';
+import { controlBase, controlSizes, isCommitEnter, useFieldContext, type ControlSize } from './form';
 
 export interface SelectOption {
   value: string;
@@ -161,6 +161,11 @@ function onKeydown(event: KeyboardEvent): void {
       break;
     case 'Enter':
       event.preventDefault();
+
+      // In the search box, an Enter that confirms an IME composition only finishes the query.
+      if (!isCommitEnter(event)) {
+        break;
+      }
 
       if (open.value && filtered.value[active.value]) {
         choose(filtered.value[active.value]);

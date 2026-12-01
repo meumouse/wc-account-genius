@@ -9,6 +9,7 @@ import AgInput from '@/shared/ui/AgInput.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
 import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import type { IconRef } from '@/shared/icons/types';
 import type { FieldErrors } from '@/shared/api/client';
 
@@ -34,6 +35,7 @@ const props = defineProps<{ node: UiNode }>();
 const fields = computed(() => ((props.node.props?.fields as FormField[] | undefined) ?? []).filter((field) => field.key));
 const values = reactive<Record<string, string | number | boolean>>({});
 const errors = ref<FieldErrors>({});
+const form = ref<HTMLFormElement | null>(null);
 const { busy, send } = useNodeRequest();
 
 watch(
@@ -65,12 +67,13 @@ async function submit(): Promise<void> {
 
   if (result) {
     errors.value = result;
+    void focusFirstInvalid(form.value);
   }
 }
 </script>
 
 <template>
-  <form class="ag:flex ag:flex-col ag:gap-5" novalidate data-ag-component="node-form" @submit.prevent="submit">
+  <form ref="form" class="ag:flex ag:flex-col ag:gap-5" novalidate data-ag-component="node-form" @submit.prevent="submit">
     <div :class="['ag:grid ag:grid-cols-1 ag:gap-5', twoColumns ? 'ag:@xl:grid-cols-2' : '']">
       <template v-for="field in fields" :key="field.key">
         <template v-if="field.type !== 'hidden'">

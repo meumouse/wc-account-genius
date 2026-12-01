@@ -76,6 +76,18 @@ export interface AppearancePayload {
   values: AppearanceValues;
   variables: { light: Record<string, string>; dark: Record<string, string> };
   preview: { url: string; selector: string };
+  /** The site's brand, which empty brand options fall back to (Appearance\Site_Brand). */
+  site?: SiteBrand;
+}
+
+/** Title, tagline, logo and icon from the WordPress settings, and the screens that edit them. */
+export interface SiteBrand {
+  name: string;
+  tagline: string;
+  logo: string;
+  logo_id: number;
+  icon: string;
+  links: { general: string; identity: string };
 }
 
 /** Options of a select-like definition as a list. */

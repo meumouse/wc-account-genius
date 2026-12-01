@@ -27,7 +27,7 @@ function account_genius_uninstall_site(): void {
 	}
 
 	wp_clear_scheduled_hook( 'account_genius_activate_legacy_license' );
-	wp_clear_scheduled_hook( 'mds_account_genius_heartbeat' );
+	wp_clear_scheduled_hook( 'mds_wc_account_genius_heartbeat' );
 
 	$settings = get_option( 'account_genius_settings', array() );
 
@@ -45,11 +45,13 @@ function account_genius_uninstall_site(): void {
 		'account_genius_db_version',
 		'account_genius_v2_migration',
 		'account_genius_legacy_license_key',
+		'account_genius_legacy_license',
 		'account_genius_flush_rewrites',
 		'account_genius_vault_key',
+		'account_genius_vault_key_config',
 		'account_genius_screen_endpoints',
-		'mds_account_genius_license_key',
-		'mds_account_genius_license_state',
+		'mds_wc_account_genius_license_key',
+		'mds_wc_account_genius_license_state',
 		// Version 2 options, kept by the migration for rollbacks.
 		'wc-account-genius-setting',
 		'account_genius_get_tabs_options',
@@ -65,8 +67,8 @@ function account_genius_uninstall_site(): void {
 		delete_option( $option );
 	}
 
-	delete_site_option( 'mds_account_genius_license_key' );
-	delete_site_option( 'mds_account_genius_license_state' );
+	delete_site_option( 'mds_wc_account_genius_license_key' );
+	delete_site_option( 'mds_wc_account_genius_license_state' );
 
 	// Icons uploaded by the merchant (custom post type `ag_icon`).
 	$icons = get_posts( array(

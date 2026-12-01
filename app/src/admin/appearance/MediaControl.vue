@@ -7,10 +7,11 @@ import { __ } from '@/shared/i18n';
  * An image from the media library, stored as its attachment id (0: none). The media modal also
  * uploads new images. `large` shows a photo-sized preview (the sign-in image, 8:9 like its recommended
  * 960 × 1080 px) instead of a logo slot; `hint` (recommended size, formats) shows below the buttons.
+ * `fallback` is the image the panel uses while none is chosen (the site logo), shown faded in the slot.
  */
 const model = defineModel<number>({ default: 0 });
 
-withDefaults(defineProps<{ large?: boolean; hint?: string }>(), { large: false, hint: '' });
+withDefaults(defineProps<{ large?: boolean; hint?: string; fallback?: string }>(), { large: false, hint: '', fallback: '' });
 
 interface MediaAttachment {
   id: number;
@@ -97,6 +98,7 @@ watch(model, refresh);
     </div>
     <div v-else class="ag:flex ag:h-12 ag:w-20 ag:shrink-0 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
       <img v-if="url" :src="url" alt="" class="ag:max-h-full ag:max-w-full ag:object-contain" />
+      <img v-else-if="fallback" :src="fallback" alt="" class="ag:max-h-full ag:max-w-full ag:object-contain ag:opacity-50" />
     </div>
     <div class="ag:flex ag:flex-wrap ag:gap-2">
       <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : large ? __('Choose or upload') : __('Choose') }}</AgButton>

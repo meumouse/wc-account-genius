@@ -13,6 +13,7 @@ import AgRating from '@/shared/ui/AgRating.vue';
 import AgRatingInput from '@/shared/ui/AgRatingInput.vue';
 import AgTabs from '@/shared/ui/AgTabs.vue';
 import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { ApiError, type FieldErrors } from '@/shared/api/client';
@@ -34,6 +35,7 @@ const session = useSession();
 const toasts = useToasts();
 const { data, loading, error, reload } = useResource(() => customerApi.reviews());
 const tab = ref<'pending' | 'reviews'>('pending');
+const form = ref<HTMLFormElement | null>(null);
 
 const pending = computed(() => data.value?.pending ?? []);
 const reviews = computed(() => data.value?.reviews ?? []);
@@ -107,6 +109,8 @@ async function submit(): Promise<void> {
   errors.value = local;
 
   if (Object.keys(local).length) {
+    void focusFirstInvalid(form.value);
+
     return;
   }
 
@@ -121,6 +125,7 @@ async function submit(): Promise<void> {
   } catch (reason) {
     if (reason instanceof ApiError && Object.keys(reason.fields).length) {
       errors.value = reason.fields;
+      void focusFirstInvalid(form.value);
     } else {
       toasts.error(reason instanceof Error ? reason.message : String(reason));
     }
@@ -151,7 +156,7 @@ async function skip(item: PendingReview): Promise<void> {
 
     <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
       <div class="ag:flex ag:flex-col ag:gap-4">
-        <div><AgTabs v-model="tab" :tabs="tabs" variant="pills" /></div>
+        <div><AgTabs v-model="tab" :tabs="tabs" variant="pills" :label="__('Reviews')" /></div>
 
         <template v-if="tab === 'pending'">
           <AgCard v-if="pending.length === 0">
@@ -214,7 +219,7 @@ async function skip(item: PendingReview): Promise<void> {
     </ViewState>
 
     <AgModal v-model:open="open" :title="__('Review product')" :description="editing?.name ?? ''">
-      <form class="ag:flex ag:flex-col ag:gap-5" novalidate @submit.prevent="submit">
+      <form ref="form" class="ag:flex ag:flex-col ag:gap-5" novalidate @submit.prevent="submit">
         <AgFormField v-if="rating.enabled" :label="__('Your rating')" :error="errors.rating" :required="rating.required" group>
           <AgRatingInput v-model="stars" :disabled="saving" />
         </AgFormField>

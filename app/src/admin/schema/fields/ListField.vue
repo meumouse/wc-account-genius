@@ -3,6 +3,7 @@ import { computed, ref } from 'vue';
 import AgButton from '@/shared/ui/AgButton.vue';
 import AgIconButton from '@/shared/ui/AgIconButton.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
+import { isCommitEnter } from '@/shared/ui/form';
 import { __ } from '@/shared/i18n';
 import type { FieldDefinition } from '../../types';
 
@@ -21,6 +22,13 @@ function add(): void {
 
   draft.value = '';
 }
+
+/** Enter adds the item, unless it only confirms an IME composition. */
+function onEnter(event: KeyboardEvent): void {
+  if (isCommitEnter(event)) {
+    add();
+  }
+}
 </script>
 
 <template>
@@ -30,7 +38,7 @@ function add(): void {
       <AgIconButton icon="x" :label="__('Remove')" size="sm" @click="model = items.filter((_, i) => i !== index)" />
     </div>
     <div class="ag:flex ag:gap-2">
-      <div class="ag:flex-1"><AgInput v-model="draft" :placeholder="field.placeholder || undefined" @keydown.enter.prevent="add" /></div>
+      <div class="ag:flex-1"><AgInput v-model="draft" :placeholder="field.placeholder || undefined" enterkeyhint="done" @keydown.enter.prevent="onEnter" /></div>
       <AgButton variant="outline" icon="plus" @click="add">{{ __('Add') }}</AgButton>
     </div>
   </div>

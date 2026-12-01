@@ -34,6 +34,7 @@ export const adminApi = {
   activateLicense: (key: string) => client.request<LicenseSummary>('POST', 'admin/license/activate', { key }),
   deactivateLicense: () => client.request<LicenseSummary>('POST', 'admin/license/deactivate'),
   checkLicense: () => client.request<LicenseSummary>('POST', 'admin/license/check'),
+  activateLegacyLicense: () => client.request<LicenseSummary>('POST', 'admin/license/legacy'),
   versions: (refresh = false) => client.request<VersionRow[]>('GET', `admin/license/versions${refresh ? '?refresh=1' : ''}`),
   rollback: (version: string) => client.request<{ version: string }>('POST', 'admin/license/rollback', { version }),
   checkUpdates: () => client.request<UpdateCheck>('POST', 'admin/updates/check'),

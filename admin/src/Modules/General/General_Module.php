@@ -2,6 +2,7 @@
 
 namespace MeuMouse\Account_Genius\Modules\General;
 
+use MeuMouse\Account_Genius\Auth\Registration_Phone;
 use MeuMouse\Account_Genius\Frontend\Render_Mode;
 use MeuMouse\Account_Genius\Modules\Abstract_Module;
 
@@ -13,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * "Accounts & Privacy" settings (`option` fields: the values stay in the WooCommerce options).
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.1
  * @package MeuMouse\Account_Genius\Modules\General
  * @author MeuMouse.com
  */
@@ -119,7 +120,7 @@ class General_Module extends Abstract_Module {
 	 * the General settings form leaves it out.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	public function settings(): array {
@@ -213,7 +214,7 @@ class General_Module extends Abstract_Module {
 	 * checkout needs a block theme (WooCommerce hides it otherwise).
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.1
 	 * @return array
 	 */
 	private function woocommerce_settings(): array {
@@ -262,6 +263,19 @@ class General_Module extends Abstract_Module {
 				'label'       => __( 'Create an account on the My Account page', 'wc-account-genius' ),
 				'description' => __( 'Shows the registration form next to the sign-in form of the customer panel.', 'wc-account-genius' ),
 				'default'     => false,
+			),
+			array(
+				'key'         => 'register_phone',
+				'type'        => 'select',
+				'section'     => 'woocommerce_accounts',
+				'label'       => __( 'Phone on registration', 'wc-account-genius' ),
+				'description' => __( 'Ask for a phone number when a customer creates an account. Customers choose their country and the number is saved in international format (+5511987654321) as the account phone, which they can edit in their profile. With Sign in with WhatsApp on, this is the WhatsApp number.', 'wc-account-genius' ),
+				'default'     => Registration_Phone::HIDDEN,
+				'options'     => array(
+					Registration_Phone::REQUIRED => __( 'Required', 'wc-account-genius' ),
+					Registration_Phone::OPTIONAL => __( 'Optional', 'wc-account-genius' ),
+					Registration_Phone::HIDDEN   => __( 'Do not ask', 'wc-account-genius' ),
+				),
 			),
 			array(
 				'key'         => 'wc_generate_password',

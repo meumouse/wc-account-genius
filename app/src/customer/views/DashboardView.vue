@@ -272,14 +272,23 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
 
           <AgCard v-else-if="widget === 'buy_again' && data && data.buy_again?.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Buy again'))" data-ag-widget="buy-again">
             <AgCarousel :label="__('Products you bought before')">
+              <!-- Slides past the first few start off screen: their images wait behind the visible ones. -->
               <article
-                v-for="product in data.buy_again"
+                v-for="(product, index) in data.buy_again"
                 :key="product.id"
                 class="ag:flex ag:w-40 ag:shrink-0 ag:snap-start ag:flex-col ag:gap-2 ag:@xl:w-44"
                 data-ag-component="product-tile"
               >
                 <a :href="product.url" class="ag:block ag:aspect-square ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
-                  <img :src="product.image" :alt="product.name" loading="lazy" width="176" height="176" class="ag:size-full ag:object-cover ag:transition-transform ag:duration-300 ag:hover:scale-105" />
+                  <img
+                    :src="product.image"
+                    :alt="product.name"
+                    loading="lazy"
+                    decoding="async"
+                    :fetchpriority="index >= 3 ? 'low' : undefined"
+                    width="176"
+                    height="176"
+                    class="ag:size-full ag:object-cover ag:transition-transform ag:duration-300 ag:hover:scale-105" />
                 </a>
                 <a :href="product.url" class="ag:line-clamp-2 ag:text-sm ag:font-medium ag:text-text ag:hover:text-primary">{{ product.name }}</a>
                 <p class="ag:text-sm ag:text-muted">{{ product.price }}</p>

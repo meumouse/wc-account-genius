@@ -6,6 +6,7 @@ import AgInput from '@/shared/ui/AgInput.vue';
 import AgModal from '@/shared/ui/AgModal.vue';
 import AgNotice from '@/shared/ui/AgNotice.vue';
 import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import { focusFirstInvalid } from '@/shared/ui/form';
 import { vaultErrorMessage } from '@/shared/cards/messages';
 import { useToasts } from '@/shared/composables/useToasts';
 import { __, sprintf } from '@/shared/i18n';
@@ -55,6 +56,7 @@ async function submit(): Promise<void> {
 
   if (!Object.values(proof)[0]) {
     error.value = mode.value === 'password' ? __('Enter your account password.') : __('Enter the code from the e-mail.');
+    void focusFirstInvalid(document.getElementById(formId));
 
     return;
   }
@@ -68,6 +70,7 @@ async function submit(): Promise<void> {
     toasts.success(__('Your card vault was reset. Create a new one to save cards again.'));
   } catch (reason) {
     error.value = vaultErrorMessage(reason);
+    void focusFirstInvalid(document.getElementById(formId));
   } finally {
     busy.value = false;
   }
@@ -87,7 +90,7 @@ async function submit(): Promise<void> {
         </AgButton>
       </template>
       <AgFormField v-else :label="__('Code')" :hint="sprintf(__('We sent a code to %s.'), sentTo)" :error="error">
-        <AgInput v-model="code" inputmode="numeric" autocomplete="one-time-code" :maxlength="6" :disabled="busy" />
+        <AgInput v-model="code" name="one-time-code" inputmode="numeric" autocomplete="one-time-code" :maxlength="6" :disabled="busy" />
       </AgFormField>
     </form>
     <template #footer>

@@ -70,6 +70,16 @@ export interface LicenseNotice {
   link_url: string;
 }
 
+/** What became of the version 2 license key (activated on MDS automatically after the update). */
+export interface LegacyLicense {
+  status: 'activated' | 'refused' | 'failed' | 'pending';
+  /** Server or transport message of the last attempt. */
+  message: string;
+  attempted_at: string | null;
+  /** A failure that is still retried automatically. */
+  retries: boolean;
+}
+
 export interface LicenseSummary {
   available: boolean;
   configured: boolean;
@@ -87,6 +97,7 @@ export interface LicenseSummary {
   allows_updates: boolean;
   allows_downloads: boolean;
   notice: LicenseNotice | null;
+  legacy: LegacyLicense | null;
 }
 
 export interface CustomIcon {
