@@ -3,6 +3,7 @@
 namespace MeuMouse\Account_Genius\Rest\Routes\Admin;
 
 use MeuMouse\Account_Genius\Frontend\Assets;
+use MeuMouse\Account_Genius\Migration\V2_Migrator;
 use MeuMouse\Account_Genius\Rest\Abstract_Route;
 use WP_REST_Request;
 
@@ -13,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * values, the license summary and a few environment facts.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.2
  * @package MeuMouse\Account_Genius\Rest\Routes\Admin
  * @author MeuMouse.com
  */
@@ -53,7 +54,7 @@ class Bootstrap_Get extends Abstract_Route {
 			'icons'         => $this->container->get( 'icons.custom' )->all(),
 			// Blocks add-ons offer to "sections" tabs (Ui\Section_Types), for the tab editor.
 			'section_types' => $this->container->get( 'ui.section_types' )->for_admin(),
-			'migration'     => get_option( 'account_genius_v2_migration', null ),
+			'migration'     => $this->migration(),
 			'environment'   => array(
 				'woocommerce_version'  => defined( 'WC_VERSION' ) ? WC_VERSION : null,
 				'my_account_url'       => Assets::account_url(),
@@ -83,5 +84,28 @@ class Bootstrap_Get extends Abstract_Route {
 		 * @param array $payload Payload.
 		 */
 		return (array) apply_filters( 'Account_Genius/Admin/Bootstrap', $payload );
+	}
+
+	/**
+	 * The version 2 migration report, with the icons still to review taken from the current tabs: a
+	 * tab keeps `legacy_icon` until the merchant picks another icon or keeps the placeholder.
+	 *
+	 * @since 3.0.2
+	 * @version 3.0.2
+	 * @return array|null Null when there was no migration.
+	 */
+	private function migration(): ?array {
+		$report = get_option( V2_Migrator::REPORT_OPTION, null );
+
+		if ( ! is_array( $report ) ) {
+			return null;
+		}
+
+		$report['unmapped_icons'] = array_values( array_filter( array_map(
+			fn( array $tab ) => (string) ( $tab['legacy_icon'] ?? '' ),
+			$this->container->get( 'tabs' )->all()
+		) ) );
+
+		return $report;
 	}
 }

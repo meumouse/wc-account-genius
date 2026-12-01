@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Changelog ==` section of
 `readme.txt` mirrors each entry and is published with the release on MDS.
 
+## [3.0.2] - Unreleased
+
+### Added
+
+- Option to keep the top bar of the Canvas dashboard fixed on phones.
+
+### Changed
+
+- Links, buttons and selects of the panel no longer show the theme's focus outline.
+
+### Fixed
+
+- The switches of the layout editor show their labels.
+- The version 2 import notice goes away once the tab icons are reviewed.
+
 ## [3.0.1] - 2026-11-30
 
 ### Added

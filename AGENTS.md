@@ -513,7 +513,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 
 - Utilities use the **`ag:` prefix** (`ag:flex`, `ag:@3xl:grid-cols-2`, `ag:hover:bg-primary`). Theme
   variables come out as `--ag-*` (e.g. `--ag-color-primary`), the names appearance tokens override.
-- No preflight; a reset scoped to `#ag-admin` / `#ag-customer` replaces it (`styles/tailwind.css`).
+- No preflight; a reset scoped to `#ag-admin` / `#ag-customer` replaces it (`styles/tailwind.css`). It
+  removes the outline of links, buttons and selects (the id beats the theme's `a:focus`): a control that
+  needs a keyboard ring draws it with `ag:focus-visible:outline-*`.
   HTML the plugin doesn't render (shortcodes, third-party endpoints) goes inside `.ag-raw`, which the
   reset skips.
 - Utilities are emitted with `!important`: Tailwind 4 puts them in cascade layers, which always lose
@@ -580,7 +582,7 @@ would deactivate the plugin on every 2.x site that updates.
   while a field has the keyboard: `useTypingFocus()`) shows the first four screens of the navigation
   (no submenus, external links or "Log out": the menu order decides) with counters, plus "More", which
   opens `shell/MoreSheet` (customer, store, cart, light/dark switch, whole navigation); tapping the
-  current tab scrolls to the top. The top bar turns into a 56px navigation bar fed by the page bar
+  current tab scrolls to the top. The top bar (sticky unless `topbar_sticky_mobile` is off: then it scrolls away) turns into a 56px navigation bar fed by the page bar
   (`shared/ui/pageBar.ts`, provided by the layout): `AgPageHeader` hands it its title and "Back" and
   drops its own back button and breadcrumb; the title shows in the bar once the page's h1 scrolls
   under it. On phones, in every layout, screens cross-fade through the View Transitions API

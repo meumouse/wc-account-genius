@@ -118,6 +118,13 @@
   cursor: pointer;
 }
 
+/* No outline from the theme or wp-admin (`a:focus`, `button:focus`) on links, buttons and selects
+   (AgSelect's trigger is a button): the id beats them without !important, and the components' own
+   `ag:focus-visible:outline-*` utilities (important) still draw the keyboard ring. */
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(a, button, [role="button"], select):not(:where(.ag-raw *)) {
+  outline: none;
+}
+
 :is(#ag-admin, #ag-customer, .ag-site-menu) :where(a):not(:where(.ag-raw *)) {
   color: inherit;
   text-decoration: inherit;

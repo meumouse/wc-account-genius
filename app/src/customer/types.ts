@@ -216,6 +216,8 @@ export interface Layout {
   canvas_shell: 'app' | 'simple';
   /** Canvas dashboard on phones: "app" (tab bar and a "More" sheet) or "drawer" (menu button). */
   canvas_mobile_nav: 'app' | 'drawer';
+  /** Canvas dashboard on phones: the top bar stays at the top while the page scrolls (default) or scrolls away. */
+  topbar_sticky_mobile: boolean;
   sidebar_default: 'expanded' | 'collapsed';
   sidebar_hover_expand: boolean;
   topbar_theme_toggle: boolean;

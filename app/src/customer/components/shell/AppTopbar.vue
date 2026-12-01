@@ -16,7 +16,8 @@ import { useSession } from '../../stores/session';
  * Top bar of the Canvas dashboard: the navigation button (collapses the sidebar on large screens,
  * opens the drawer on smaller ones), the brand on small screens, the search (Ctrl K), the store link,
  * the cart, the light/dark switch, the notifications and the account menu. Sticky, below the
- * WordPress toolbar when it shows.
+ * WordPress toolbar when it shows; below 768px only while `topbar_sticky_mobile` is on (otherwise it
+ * scrolls away with the page).
  *
  * Phone app layout (the page bar is active): a navigation bar like a native app's. "Back" on deeper
  * pages, the brand on the others, the page title once the page's own title scrolls under the bar,
@@ -30,6 +31,8 @@ const session = useSession();
 const wide = useMediaQuery('(min-width: 768px)');
 const general = computed(() => session.settings('general') as { search?: boolean; notifications?: boolean });
 const cartCount = computed(() => session.boot.cart?.count ?? 0);
+/** Phones (the viewport: the Canvas shell owns it) let the bar scroll away when the merchant turns it off. */
+const position = computed(() => (session.layout.topbar_sticky_mobile === false ? 'ag:sticky ag:max-md:static' : 'ag:sticky'));
 
 const pageBar = inject(pageBarKey, null);
 const app = computed(() => pageBar?.active.value ?? false);
@@ -39,7 +42,8 @@ const page = computed(() => pageBar?.state ?? { title: '', back: null, scrolled:
 <template>
   <header
     v-if="app"
-    class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:box-content ag:flex ag:h-14 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:pl-2 ag:pr-3 ag:pt-[env(safe-area-inset-top)] ag:text-(--ag-topbar-text)"
+    :class="position"
+    class="ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:box-content ag:flex ag:h-14 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:pl-2 ag:pr-3 ag:pt-[env(safe-area-inset-top)] ag:text-(--ag-topbar-text)"
     data-ag-component="topbar"
     data-ag-variant="app"
     data-ag-theme-color
@@ -73,7 +77,8 @@ const page = computed(() => pageBar?.state ?? { title: '', back: null, scrolled:
 
   <header
     v-else
-    class="ag:sticky ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:px-3 ag:text-(--ag-topbar-text) ag:sm:gap-4 ag:sm:px-4 ag:lg:h-[4.75rem] ag:lg:px-6"
+    :class="position"
+    class="ag:top-[var(--wp-admin--admin-bar--height,0px)] ag:z-30 ag:flex ag:h-16 ag:shrink-0 ag:items-center ag:gap-2 ag:border-b ag:border-(--ag-topbar-border) ag:bg-(--ag-topbar-bg) ag:px-3 ag:text-(--ag-topbar-text) ag:sm:gap-4 ag:sm:px-4 ag:lg:h-[4.75rem] ag:lg:px-6"
     data-ag-component="topbar"
     data-ag-theme-color
   >

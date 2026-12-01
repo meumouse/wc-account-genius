@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
  * layouts, toasts and dashboard widgets. Each option belongs to a group of the layout editor.
  *
  * @since 3.0.0
- * @version 3.0.0
+ * @version 3.0.2
  * @package MeuMouse\Account_Genius\Appearance
  * @author MeuMouse.com
  */
@@ -89,7 +89,7 @@ class Layout_Schema {
 	 * Every option, keyed by key.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.2
 	 * @return array<string, array{key: string, type: string, label: string, default: mixed, options: array, group: string}>
 	 */
 	public function options(): array {
@@ -133,6 +133,7 @@ class Layout_Schema {
 				'app'    => __( 'App: tab bar at the bottom', 'wc-account-genius' ),
 				'drawer' => __( 'Menu button in the top bar', 'wc-account-genius' ),
 			), 'canvas' ),
+			$this->option( 'topbar_sticky_mobile', 'toggle', __( 'Keep the top bar fixed while scrolling on phones', 'wc-account-genius' ), true, 'canvas' ),
 			$this->option( 'canvas_logo', 'media', __( 'Canvas logo', 'wc-account-genius' ), 0, 'canvas' ),
 			$this->select( 'sidebar_default', __( 'Sidebar on large screens', 'wc-account-genius' ), 'expanded', array(
 				'expanded'  => __( 'Expanded', 'wc-account-genius' ),
