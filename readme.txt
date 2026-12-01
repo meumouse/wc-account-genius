@@ -123,6 +123,7 @@ automatically and kept for rollback.
 = 3.0.2 =
 * New: Option to keep the top bar of the Canvas dashboard fixed on phones.
 * Changed: Links of the panel no longer show the theme's focus outline.
+* Fixed: The switches of the layout editor show their labels.
 * Fixed: The version 2 import notice goes away once the tab icons are reviewed.
 
 = 3.0.1 =

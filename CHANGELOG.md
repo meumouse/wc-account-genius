@@ -18,6 +18,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 
 ### Fixed
 
+- The switches of the layout editor show their labels.
 - The version 2 import notice goes away once the tab icons are reviewed.
 
 ## [3.0.1] - 2026-11-30

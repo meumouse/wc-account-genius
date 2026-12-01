@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import AgFormField from '@/shared/ui/AgFormField.vue';
 import AgInput from '@/shared/ui/AgInput.vue';
 import AgSelect from '@/shared/ui/AgSelect.vue';
 import AgSwitch from '@/shared/ui/AgSwitch.vue';
@@ -87,9 +88,10 @@ function setText(option: LayoutOption, value: string): void {
       <h3 :id="`ag-layout-${section.id}`" class="ag:mb-1 ag:text-xs ag:font-semibold ag:uppercase ag:tracking-wider ag:text-muted">{{ section.label }}</h3>
       <div class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
         <div v-for="option in section.options" :key="option.key" class="ag:flex ag:flex-col ag:gap-1.5 ag:py-3">
-          <template v-if="option.type === 'toggle'">
-            <AgSwitch :model-value="Boolean(store.values.layout[option.key])" :label="option.label" @update:model-value="store.setLayout(option.key, $event)" />
-          </template>
+          <!-- AgSwitch only names itself for assistive technology: the field shows the label beside it. -->
+          <AgFormField v-if="option.type === 'toggle'" :label="option.label" inline>
+            <AgSwitch :model-value="Boolean(store.values.layout[option.key])" @update:model-value="store.setLayout(option.key, $event)" />
+          </AgFormField>
           <template v-else>
             <span class="ag:text-sm ag:text-text">{{ option.label }}</span>
             <AgSelect v-if="option.type === 'select'" :model-value="String(store.values.layout[option.key] ?? option.default)" :options="optionList(option.options)" size="sm" :aria-label="option.label" @update:model-value="store.setLayout(option.key, $event)" />
