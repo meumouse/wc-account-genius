@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import type { BadgeTone } from '@/shared/ui/AgBadge.vue';
-import DescriptionList, { type DescriptionItem } from '../../ui/DescriptionList.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import type { BadgeTone } from '@/shared/ui/Badge.vue';
+import AdminDescriptionList, { type DescriptionItem } from '../../ui/AdminDescriptionList.vue';
 import SectionCard from '../../ui/SectionCard.vue';
 import { adminApi } from '../../api';
 import { useAppStore } from '../../stores/app';
@@ -211,51 +211,51 @@ async function deactivate(): Promise<void> {
     :description="__('The license keeps Account Genius updated and lets you install other versions. Every feature works with or without it.')"
   >
     <template #title-extra>
-      <AgBadge :tone="badge.tone">{{ badge.label }}</AgBadge>
+      <Badge :tone="badge.tone">{{ badge.label }}</Badge>
     </template>
     <template v-if="license.has_key" #actions>
-      <AgButton v-if="license.renew_url && !license.active" variant="primary" size="sm" icon-end="arrow-up-right" :href="license.renew_url" target="_blank">
+      <Button v-if="license.renew_url && !license.active" variant="primary" size="sm" icon-end="arrow-up-right" :href="license.renew_url" target="_blank">
         {{ __('Renew license') }}
-      </AgButton>
-      <AgButton variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'check'" :disabled="!!busy" @click="check">{{ __('Check now') }}</AgButton>
-      <AgButton variant="ghost" size="sm" :disabled="!!busy" @click="confirmDeactivate = true">{{ __('Deactivate') }}</AgButton>
+      </Button>
+      <Button variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'check'" :disabled="!!busy" @click="check">{{ __('Check now') }}</Button>
+      <Button variant="ghost" size="sm" :disabled="!!busy" @click="confirmDeactivate = true">{{ __('Deactivate') }}</Button>
     </template>
 
     <div class="ag:flex ag:flex-col ag:gap-5">
-      <AgNotice v-if="legacy" :tone="legacy.tone">
+      <Notice v-if="legacy" :tone="legacy.tone">
         {{ legacy.message }}
         <div v-if="legacy.retry && !license.has_key" class="ag:mt-3">
-          <AgButton variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'legacy'" :disabled="!!busy" @click="retryLegacy">
+          <Button variant="outline" size="sm" icon="refresh-cw" :loading="busy === 'legacy'" :disabled="!!busy" @click="retryLegacy">
             {{ __('Try again') }}
-          </AgButton>
+          </Button>
         </div>
-      </AgNotice>
-      <AgNotice v-else-if="notice" :tone="notice.tone">{{ notice.message }}</AgNotice>
+      </Notice>
+      <Notice v-else-if="notice" :tone="notice.tone">{{ notice.message }}</Notice>
 
       <form v-if="!license.has_key && license.available" class="ag:flex ag:flex-wrap ag:items-start ag:gap-3" @submit.prevent="activate">
         <div class="ag:min-w-72 ag:flex-1">
-          <AgFormField :label="__('License key')" :hint="__('Find your key in your MeuMouse account.')" :error="error">
-            <AgInput v-model="key" autocomplete="off" />
-          </AgFormField>
+          <FormField :label="__('License key')" :hint="__('Find your key in your MeuMouse account.')" :error="error">
+            <Input v-model="key" autocomplete="off" />
+          </FormField>
         </div>
-        <AgButton type="submit" class="ag:mt-7" :loading="busy === 'activate'">{{ __('Activate') }}</AgButton>
+        <Button type="submit" class="ag:mt-7" :loading="busy === 'activate'">{{ __('Activate') }}</Button>
       </form>
 
-      <DescriptionList v-if="license.has_key" :items="details">
+      <AdminDescriptionList v-if="license.has_key" :items="details">
         <template #value-updates>
-          <AgBadge :tone="license.allows_updates ? 'success' : 'warning'">{{ license.allows_updates ? __('Delivered') : __('Paused') }}</AgBadge>
+          <Badge :tone="license.allows_updates ? 'success' : 'warning'">{{ license.allows_updates ? __('Delivered') : __('Paused') }}</Badge>
         </template>
         <template #value-downloads>
-          <AgBadge :tone="license.allows_downloads ? 'success' : 'warning'">{{ license.allows_downloads ? __('Allowed') : __('Paused') }}</AgBadge>
+          <Badge :tone="license.allows_downloads ? 'success' : 'warning'">{{ license.allows_downloads ? __('Allowed') : __('Paused') }}</Badge>
         </template>
-      </DescriptionList>
+      </AdminDescriptionList>
 
       <p v-if="license.has_key && license.message && !license.active" class="ag:text-[13px] ag:text-slate-500">
         {{ sprintf(__('Licensing server: %s'), license.message) }}
       </p>
     </div>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       v-model:open="confirmDeactivate"
       :title="__('Deactivate the license on this site?')"
       :message="__('This site stops receiving updates and the activation is released, so the key can be used on another site. Every feature keeps working.')"

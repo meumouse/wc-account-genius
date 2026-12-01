@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
+import Button from '@/shared/ui/Button.vue';
 import GoogleMark from '@/shared/icons/GoogleMark.vue';
 import type { ButtonSize } from '@/shared/ui/button';
 
@@ -29,8 +29,8 @@ async function go(): Promise<void> {
 </script>
 
 <template>
-  <AgButton variant="outline" block :size="size" :loading="busy" data-ag-action="google-login" @click="go">
+  <Button variant="outline" block :size="size" :loading="busy" data-ag-action="google-login" @click="go">
     <GoogleMark v-if="!busy" :size="size === 'lg' ? 20 : 18" />
     {{ label }}
-  </AgButton>
+  </Button>
 </template>

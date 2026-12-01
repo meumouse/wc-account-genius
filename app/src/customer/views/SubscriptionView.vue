@@ -1,21 +1,21 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import AgAddressCard from '@/shared/ui/AgAddressCard.vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
-import AgDownloadItem from '@/shared/ui/AgDownloadItem.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgOrderCard from '@/shared/ui/AgOrderCard.vue';
-import AgOrderItems from '@/shared/ui/AgOrderItems.vue';
-import AgOrderTotals from '@/shared/ui/AgOrderTotals.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
-import AgTimeline from '@/shared/ui/AgTimeline.vue';
+import AddressCard from '@/shared/ui/AddressCard.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import DescriptionList from '@/shared/ui/DescriptionList.vue';
+import DownloadItem from '@/shared/ui/DownloadItem.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import OrderCard from '@/shared/ui/OrderCard.vue';
+import OrderItems from '@/shared/ui/OrderItems.vue';
+import OrderTotals from '@/shared/ui/OrderTotals.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Switch from '@/shared/ui/Switch.vue';
+import Timeline from '@/shared/ui/Timeline.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
 import { sectionTitle } from '../components/viewSections';
@@ -169,7 +169,7 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="subscription">
     <ViewSections view="subscription" :manifest="subscription?.ui" :data="subscription" @reload="reload">
       <template #layout="{ area, has }">
-        <AgPageHeader
+        <PageHeader
           :title="subscription ? sprintf(__('Subscription #%s'), subscription.number) : __('Subscription')"
           :description="subscription?.name ?? ''"
           back
@@ -178,7 +178,7 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
           <template v-if="subscription && has('header')" #actions>
             <component :is="area('header')" />
           </template>
-        </AgPageHeader>
+        </PageHeader>
 
         <ViewState :loading="loading" :error="error" :lines="3" @retry="reload">
           <template v-if="subscription">
@@ -195,17 +195,17 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
       </template>
 
       <template #status>
-        <AgBadge v-if="subscription" :tone="subscription.status.tone">{{ subscription.status.label }}</AgBadge>
+        <Badge v-if="subscription" :tone="subscription.status.tone">{{ subscription.status.label }}</Badge>
       </template>
 
       <template #notices>
-        <AgNotice v-if="notice" :tone="notice.tone">{{ notice.text }}</AgNotice>
-        <AgNotice v-if="gift" tone="info">{{ gift }}</AgNotice>
+        <Notice v-if="notice" :tone="notice.tone">{{ notice.text }}</Notice>
+        <Notice v-if="gift" tone="info">{{ gift }}</Notice>
       </template>
 
       <template #actions>
         <div v-if="subscription?.actions.length" class="ag:flex ag:flex-wrap ag:gap-2" data-ag-widget="subscription-actions">
-          <AgButton
+          <Button
             v-for="action in subscription.actions"
             :key="action.id"
             :href="opensDialog(action) ? undefined : action.url"
@@ -216,13 +216,13 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
             @click="opensDialog(action) && press(action)"
           >
             {{ action.label }}
-          </AgButton>
+          </Button>
         </div>
       </template>
 
       <template #details="{ props: section }">
-        <AgCard v-if="subscription" :title="sectionTitle(section, __('Details'))">
-          <AgDescriptionList :items="details" :columns="2" />
+        <Card v-if="subscription" :title="sectionTitle(section, __('Details'))">
+          <DescriptionList :items="details" :columns="2" />
           <div v-if="subscription.auto_renew" class="ag:mt-5 ag:flex ag:items-start ag:justify-between ag:gap-4 ag:border-t ag:border-border ag:pt-4" data-ag-widget="subscription-auto-renew">
             <div class="ag:flex ag:flex-col ag:gap-0.5">
               <p class="ag:text-sm ag:font-medium ag:text-text">{{ __('Automatic renewal') }}</p>
@@ -236,7 +236,7 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
                 }}
               </p>
             </div>
-            <AgSwitch
+            <Switch
               :model-value="subscription.auto_renew.enabled"
               :label="__('Automatic renewal')"
               :disabled="!subscription.auto_renew.can_toggle || savingRenewal"
@@ -244,14 +244,14 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
               @update:model-value="toggleAutoRenew"
             />
           </div>
-        </AgCard>
+        </Card>
       </template>
 
       <template #items="{ props: section }">
-        <AgCard v-if="subscription" :title="sectionTitle(section, __('Items'))">
-          <AgOrderItems :items="subscription.items">
+        <Card v-if="subscription" :title="sectionTitle(section, __('Items'))">
+          <OrderItems :items="subscription.items">
             <template #actions="{ item }">
-              <AgButton
+              <Button
                 v-for="action in item.actions"
                 :key="action.id"
                 :href="action.confirm ? undefined : action.url"
@@ -262,17 +262,17 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
                 @click="action.confirm && (confirming = action)"
               >
                 {{ action.label }}
-              </AgButton>
+              </Button>
             </template>
-          </AgOrderItems>
+          </OrderItems>
           <div class="ag:mt-6 ag:border-t ag:border-border ag:pt-4">
-            <AgOrderTotals :totals="subscription.totals" />
+            <OrderTotals :totals="subscription.totals" />
           </div>
-        </AgCard>
+        </Card>
       </template>
 
       <template #billing_address="{ props: section }">
-        <AgAddressCard
+        <AddressCard
           v-if="subscription?.billing_address.length"
           :title="sectionTitle(section, __('Billing address'))"
           :lines="[...subscription.billing_address, subscription.billing_phone, subscription.billing_email].filter(Boolean)"
@@ -280,43 +280,43 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
       </template>
 
       <template #shipping_address="{ props: section }">
-        <AgAddressCard v-if="subscription?.shipping_address.length" :title="sectionTitle(section, __('Shipping address'))" :lines="subscription.shipping_address" />
+        <AddressCard v-if="subscription?.shipping_address.length" :title="sectionTitle(section, __('Shipping address'))" :lines="subscription.shipping_address" />
       </template>
 
       <template #downloads="{ props: section }">
-        <AgCard v-if="subscription?.downloads.length" :title="sectionTitle(section, __('Downloads'))">
+        <Card v-if="subscription?.downloads.length" :title="sectionTitle(section, __('Downloads'))">
           <div class="ag:divide-y ag:divide-border">
-            <AgDownloadItem v-for="download in subscription.downloads" :key="download.id + download.order_id" :download="download" />
+            <DownloadItem v-for="download in subscription.downloads" :key="download.id + download.order_id" :download="download" />
           </div>
           <div v-if="subscription.downloads_more" class="ag:mt-4">
-            <AgButton :to="session.endpointPath('downloads')" variant="outline" size="sm" icon-end="chevron-right">{{ __('View all downloads') }}</AgButton>
+            <Button :to="session.endpointPath('downloads')" variant="outline" size="sm" icon-end="chevron-right">{{ __('View all downloads') }}</Button>
           </div>
-        </AgCard>
+        </Card>
       </template>
 
       <template #updates="{ props: section }">
-        <AgCard v-if="subscription?.notes.length" :title="sectionTitle(section, __('Subscription updates'))">
-          <AgTimeline :items="subscription.notes.map((note, index) => ({ id: note.id, title: note.date.formatted, text: note.content, highlight: index === 0 }))" />
-        </AgCard>
+        <Card v-if="subscription?.notes.length" :title="sectionTitle(section, __('Subscription updates'))">
+          <Timeline :items="subscription.notes.map((note, index) => ({ id: note.id, title: note.date.formatted, text: note.content, highlight: index === 0 }))" />
+        </Card>
       </template>
 
       <template #related_orders="{ props: section }">
         <section v-if="subscription?.related_orders.length" class="ag:flex ag:flex-col ag:gap-3" data-ag-widget="subscription-orders">
           <h2 class="ag:text-base ag:font-semibold ag:text-(--ag-heading-color)">{{ sectionTitle(section, __('Related orders')) }}</h2>
-          <AgOrderCard v-for="order in subscription.related_orders" :key="order.id" :order="order" :to="session.endpointPath('view-order', order.id)">
+          <OrderCard v-for="order in subscription.related_orders" :key="order.id" :order="order" :to="session.endpointPath('view-order', order.id)">
             <template #tags>
-              <AgBadge tone="neutral">{{ order.relation.label }}</AgBadge>
+              <Badge tone="neutral">{{ order.relation.label }}</Badge>
             </template>
-          </AgOrderCard>
+          </OrderCard>
           <p v-if="subscription.related_orders_total > subscription.related_orders.length" class="ag:text-sm ag:text-muted">
             {{ sprintf(__('Showing the latest %1$d of %2$d orders.'), subscription.related_orders.length, subscription.related_orders_total) }}
-            <AgButton :to="session.endpointPath('orders')" variant="ghost" size="sm">{{ __('View all orders') }}</AgButton>
+            <Button :to="session.endpointPath('orders')" variant="ghost" size="sm">{{ __('View all orders') }}</Button>
           </p>
         </section>
       </template>
     </ViewSections>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="confirming !== null"
       :title="confirmation(confirming).title"
       :message="confirming?.confirm ?? ''"
@@ -327,15 +327,15 @@ async function toggleAutoRenew(enabled: boolean): Promise<void> {
       @confirm="confirming && follow(confirming.url)"
     />
 
-    <AgModal v-if="subscription?.early_renewal" v-model:open="renewing" :title="__('Renew early')" :persistent="leaving !== ''">
+    <Modal v-if="subscription?.early_renewal" v-model:open="renewing" :title="__('Renew early')" :persistent="leaving !== ''">
       <div class="ag:flex ag:flex-col ag:gap-4" data-ag-widget="subscription-early-renewal">
-        <AgOrderTotals :totals="subscription.early_renewal.totals" />
+        <OrderTotals :totals="subscription.early_renewal.totals" />
         <p class="ag:text-sm ag:text-muted">{{ renewalNote }}</p>
       </div>
       <template #footer>
-        <AgButton variant="ghost" :href="subscription.early_renewal.checkout_url" :disabled="leaving !== ''">{{ __('Renew via the checkout') }}</AgButton>
-        <AgButton :loading="leaving === subscription.early_renewal.pay_url" data-ag-action="subscription-pay-now" @click="follow(subscription.early_renewal.pay_url)">{{ __('Pay now') }}</AgButton>
+        <Button variant="ghost" :href="subscription.early_renewal.checkout_url" :disabled="leaving !== ''">{{ __('Renew via the checkout') }}</Button>
+        <Button :loading="leaving === subscription.early_renewal.pay_url" data-ag-action="subscription-pay-now" @click="follow(subscription.early_renewal.pay_url)">{{ __('Pay now') }}</Button>
       </template>
-    </AgModal>
+    </Modal>
   </div>
 </template>

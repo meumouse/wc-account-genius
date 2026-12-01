@@ -432,7 +432,7 @@ class Account_Menu {
 		}
 
 		// The body comes from the bundled Boxicons catalog or from an upload sanitized when saved
-		// (Icons\Svg_Sanitizer), the same data AgIcon renders in the panel.
+		// (Icons\Svg_Sanitizer), the same data Icon renders in the panel.
 		return sprintf(
 			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="%1$s" width="%2$d" height="%2$d" fill="currentColor" class="%3$s" aria-hidden="true" focusable="false">%4$s</svg>',
 			esc_attr( (string) $data[0] ),

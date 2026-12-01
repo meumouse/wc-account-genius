@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import AgButton from '@/shared/ui/AgButton.vue';
+import Button from '@/shared/ui/Button.vue';
 import SchemaForm from '../schema/SchemaForm.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useModuleSettings } from '../composables/useModuleSettings';
@@ -29,8 +29,8 @@ const { schema, values, errors, saving, dirty, save, discard, inShell } = useMod
     <SchemaForm v-model="values" :schema="schema" :errors="errors" />
     <template v-if="!inShell" #footer>
       <span v-if="dirty" class="ag:mr-auto ag:text-xs ag:text-muted">{{ __('You have unsaved changes.') }}</span>
-      <AgButton variant="ghost" :disabled="!dirty || saving" @click="discard">{{ __('Discard') }}</AgButton>
-      <AgButton :disabled="!dirty" :loading="saving" @click="save()">{{ __('Save changes') }}</AgButton>
+      <Button variant="ghost" :disabled="!dirty || saving" @click="discard">{{ __('Discard') }}</Button>
+      <Button :disabled="!dirty" :loading="saving" @click="save()">{{ __('Save changes') }}</Button>
     </template>
   </SectionCard>
 </template>

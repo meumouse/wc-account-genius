@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, getCurrentInstance, h, onBeforeUnmount, onMounted, ref, render } from 'vue';
 import { useRoute } from 'vue-router';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
 import { __ } from '@/shared/i18n';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
 import { useSession } from '../stores/session';
 
 /**
@@ -31,7 +31,7 @@ async function mountIslands(root: HTMLElement): Promise<void> {
     return;
   }
 
-  const { default: AgNodeRenderer } = await import('@/shared/nodes/AgNodeRenderer.vue');
+  const { default: UiNodeRenderer } = await import('@/shared/nodes/UiNodeRenderer.vue');
 
   for (const island of islands) {
     let payload: unknown;
@@ -42,7 +42,7 @@ async function mountIslands(root: HTMLElement): Promise<void> {
       continue;
     }
 
-    const vnode = h(AgNodeRenderer, { payload: payload as never });
+    const vnode = h(UiNodeRenderer, { payload: payload as never });
 
     vnode.appContext = appContext;
     island.dataset.agUiMounted = '1';
@@ -89,13 +89,13 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="server">
-    <AgPageHeader v-if="item" :title="item.label" />
-    <AgEmptyState v-if="missing" icon="search" :title="__('Page not found')" :description="__('This page does not exist in your account.')">
-      <AgButton to="/" size="sm">{{ __('Back to dashboard') }}</AgButton>
-    </AgEmptyState>
-    <AgCard v-else>
+    <PageHeader v-if="item" :title="item.label" />
+    <EmptyState v-if="missing" icon="search" :title="__('Page not found')" :description="__('This page does not exist in your account.')">
+      <Button to="/" size="sm">{{ __('Back to dashboard') }}</Button>
+    </EmptyState>
+    <Card v-else>
       <div ref="slot" />
-      <AgSkeleton v-if="!moved" :lines="4" />
-    </AgCard>
+      <Skeleton v-if="!moved" :lines="4" />
+    </Card>
   </div>
 </template>

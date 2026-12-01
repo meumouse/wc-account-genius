@@ -1,20 +1,20 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
-import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
-import AgProfileHeader from '@/shared/ui/AgProfileHeader.vue';
-import AgProgress from '@/shared/ui/AgProgress.vue';
-import AgSessionItem from '@/shared/ui/AgSessionItem.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import DescriptionList from '@/shared/ui/DescriptionList.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
+import PhoneInput from '@/shared/ui/PhoneInput.vue';
+import ProfileHeader from '@/shared/ui/ProfileHeader.vue';
+import Progress from '@/shared/ui/Progress.vue';
+import SessionItem from '@/shared/ui/SessionItem.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import ProfileSummary from '../components/shell/ProfileSummary.vue';
 import ViewSections from '../components/ViewSections.vue';
@@ -264,7 +264,7 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="account">
-    <AgPageHeader :title="__('Account details')" />
+    <PageHeader :title="__('Account details')" />
 
     <ViewSections view="account" :manifest="details?.ui" :data="details" @reload="reload">
       <template #layout="{ area, has }">
@@ -280,7 +280,7 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
       </template>
 
       <template #profile>
-        <AgProfileHeader
+        <ProfileHeader
           v-if="details && session.user"
           :name="session.user.display_name"
           :email="session.user.email"
@@ -289,22 +289,22 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
           <template #avatar><ProfileSummary avatar-only /></template>
           <template #aside>
             <div class="ag:flex ag:items-center ag:gap-3 ag:text-left">
-              <AgProgress variant="ring" :value="completeness" :size="72" :label="__('Profile completeness')" :tone="completeness === 100 ? 'success' : 'primary'" />
+              <Progress variant="ring" :value="completeness" :size="72" :label="__('Profile completeness')" :tone="completeness === 100 ? 'success' : 'primary'" />
               <div class="ag:max-w-48 ag:text-sm">
                 <p class="ag:font-medium ag:text-text">{{ completeness === 100 ? __('Profile complete') : __('Complete your profile') }}</p>
                 <p v-if="missing.length" class="ag:text-xs ag:text-muted">{{ sprintf(__('Missing: %s'), missing.join(', ')) }}</p>
               </div>
             </div>
           </template>
-        </AgProfileHeader>
+        </ProfileHeader>
       </template>
 
       <template #personal="{ props: section }">
-        <AgCard v-if="details" :title="sectionTitle(section, __('Personal information'))">
+        <Card v-if="details" :title="sectionTitle(section, __('Personal information'))">
           <template #actions>
-            <AgButton variant="outline" size="sm" icon="edit" data-ag-action="edit-details" @click="openEditor">{{ __('Edit') }}</AgButton>
+            <Button variant="outline" size="sm" icon="edit" data-ag-action="edit-details" @click="openEditor">{{ __('Edit') }}</Button>
           </template>
-          <AgDescriptionList
+          <DescriptionList
             :columns="2"
             :items="[
               { label: __('First name'), value: details.first_name || '—' },
@@ -314,7 +314,7 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
               { label: __('Phone'), value: phoneLabel || '—' },
             ]"
           />
-        </AgCard>
+        </Card>
       </template>
 
       <template #whatsapp>
@@ -331,28 +331,28 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
       </template>
 
       <template #addresses="{ props: section }">
-        <AgCard :title="sectionTitle(section, __('Addresses'))">
-          <div v-if="addresses.loading.value" class="ag:grid ag:gap-3"><AgSkeleton v-for="n in 2" :key="n" height="4rem" /></div>
+        <Card :title="sectionTitle(section, __('Addresses'))">
+          <div v-if="addresses.loading.value" class="ag:grid ag:gap-3"><Skeleton v-for="n in 2" :key="n" height="4rem" /></div>
           <div v-else class="ag:grid ag:gap-4 ag:@md:grid-cols-2">
             <div v-for="address in Object.values(addresses.data.value ?? {})" :key="address.type" class="ag:flex ag:flex-col ag:gap-2">
               <p class="ag:text-xs ag:text-muted">{{ address.title }}</p>
               <p v-if="address.lines.length" class="ag:whitespace-pre-line ag:text-sm ag:text-text">{{ address.lines.join('\n') }}</p>
               <p v-else class="ag:text-sm ag:text-muted">{{ __('Not set yet.') }}</p>
-              <div><AgButton :to="addressPath(address.type)" variant="ghost" size="sm" icon="edit">{{ address.lines.length ? __('Edit') : __('Add') }}</AgButton></div>
+              <div><Button :to="addressPath(address.type)" variant="ghost" size="sm" icon="edit">{{ address.lines.length ? __('Edit') : __('Add') }}</Button></div>
             </div>
           </div>
-        </AgCard>
+        </Card>
       </template>
 
       <template #security="{ props: section }">
-        <AgCard :title="sectionTitle(section, __('Security'))" class="ag:@4xl:col-span-2">
+        <Card :title="sectionTitle(section, __('Security'))" class="ag:@4xl:col-span-2">
           <div class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
             <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:pb-4">
               <div>
                 <p class="ag:text-sm ag:font-medium ag:text-text">{{ __('Password') }}</p>
                 <p class="ag:text-xs ag:text-muted">{{ __('Use a long password you do not use anywhere else.') }}</p>
               </div>
-              <AgButton variant="outline" size="sm" icon="lock" @click="openPassword">{{ __('Change password') }}</AgButton>
+              <Button variant="outline" size="sm" icon="lock" @click="openPassword">{{ __('Change password') }}</Button>
             </div>
 
             <div v-if="general.show_sessions !== false" class="ag:flex ag:flex-col ag:gap-3 ag:pt-4">
@@ -361,87 +361,87 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
                   <p class="ag:text-sm ag:font-medium ag:text-text">{{ __('Signed-in devices') }}</p>
                   <p class="ag:text-xs ag:text-muted">{{ __('Where your account is signed in right now.') }}</p>
                 </div>
-                <AgButton v-if="sessions && sessions.length > 1" variant="outline" size="sm" icon="arrow-out-right-square-half" @click="confirmSignOut = true">
+                <Button v-if="sessions && sessions.length > 1" variant="outline" size="sm" icon="arrow-out-right-square-half" @click="confirmSignOut = true">
                   {{ __('Sign out of other devices') }}
-                </AgButton>
+                </Button>
               </div>
-              <div v-if="sessions === null" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 2" :key="n" height="2.75rem" /></div>
+              <div v-if="sessions === null" class="ag:grid ag:gap-2"><Skeleton v-for="n in 2" :key="n" height="2.75rem" /></div>
               <ul v-else class="ag:flex ag:flex-col ag:gap-3">
                 <li v-for="item in sessions" :key="item.id">
-                  <AgSessionItem :browser="item.browser" :os="item.os" :device="item.device" :ip="item.ip" :login="item.login?.formatted" :current="item.current" />
+                  <SessionItem :browser="item.browser" :os="item.os" :device="item.device" :ip="item.ip" :login="item.login?.formatted" :current="item.current" />
                 </li>
               </ul>
             </div>
           </div>
-        </AgCard>
+        </Card>
       </template>
 
       <template #privacy="{ props: section }">
-        <AgCard v-if="general.privacy_export !== false || general.privacy_erasure" :title="sectionTitle(section, __('Your data'))" class="ag:@4xl:col-span-2">
+        <Card v-if="general.privacy_export !== false || general.privacy_erasure" :title="sectionTitle(section, __('Your data'))" class="ag:@4xl:col-span-2">
           <div class="ag:flex ag:flex-col ag:divide-y ag:divide-border">
             <div v-if="general.privacy_export !== false" class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:pb-4 ag:last:pb-0">
               <div>
                 <p class="ag:text-sm ag:font-medium ag:text-text">{{ __('Download a copy of your data') }}</p>
                 <p class="ag:text-xs ag:text-muted">{{ __('We e-mail you a link to confirm; the file comes once the store prepares it.') }}</p>
               </div>
-              <AgButton variant="outline" size="sm" icon="arrow-in-down-square-half" :loading="requesting === 'export'" @click="request('export')">{{ __('Request a copy') }}</AgButton>
+              <Button variant="outline" size="sm" icon="arrow-in-down-square-half" :loading="requesting === 'export'" @click="request('export')">{{ __('Request a copy') }}</Button>
             </div>
             <div v-if="general.privacy_erasure" class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-3 ag:pt-4 ag:first:pt-0">
               <div>
                 <p class="ag:text-sm ag:font-medium ag:text-danger">{{ __('Delete your data') }}</p>
                 <p class="ag:text-xs ag:text-muted">{{ __('Ask the store to erase your personal data. Orders the law requires the store to keep stay.') }}</p>
               </div>
-              <AgButton variant="danger" size="sm" icon="trash" :loading="requesting === 'erase'" @click="confirmErase = true">{{ __('Request deletion') }}</AgButton>
+              <Button variant="danger" size="sm" icon="trash" :loading="requesting === 'erase'" @click="confirmErase = true">{{ __('Request deletion') }}</Button>
             </div>
           </div>
-        </AgCard>
+        </Card>
       </template>
     </ViewSections>
 
-    <AgModal v-model:open="editing" :title="__('Personal information')" size="lg">
+    <Modal v-model:open="editing" :title="__('Personal information')" size="lg">
       <form id="ag-account-details" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2" @submit.prevent="saveDetails">
-        <AgFormField :label="__('First name')" :error="errors.first_name" required>
-          <AgInput v-model="form.first_name" name="first_name" autocomplete="given-name" />
-        </AgFormField>
-        <AgFormField :label="__('Last name')" :error="errors.last_name" required>
-          <AgInput v-model="form.last_name" name="last_name" autocomplete="family-name" />
-        </AgFormField>
-        <AgFormField :label="__('Display name')" :hint="__('How your name appears in reviews and in your account.')" :error="errors.display_name" required>
-          <AgInput v-model="form.display_name" name="display_name" autocomplete="nickname" />
-        </AgFormField>
-        <AgFormField :label="__('Email address')" :error="errors.email" required>
-          <AgInput v-model="form.email" type="email" name="email" autocomplete="email" />
-        </AgFormField>
-        <AgFormField :label="__('Phone')" :hint="phoneIsWhatsapp ? __('Also your WhatsApp number: a new one needs to be confirmed.') : ''" :error="errors.phone">
-          <AgPhoneInput v-model="form.phone" v-model:valid="phoneValid" :default-country="session.boot.store.country" :mobile-only="phoneIsWhatsapp" />
-        </AgFormField>
+        <FormField :label="__('First name')" :error="errors.first_name" required>
+          <Input v-model="form.first_name" name="first_name" autocomplete="given-name" />
+        </FormField>
+        <FormField :label="__('Last name')" :error="errors.last_name" required>
+          <Input v-model="form.last_name" name="last_name" autocomplete="family-name" />
+        </FormField>
+        <FormField :label="__('Display name')" :hint="__('How your name appears in reviews and in your account.')" :error="errors.display_name" required>
+          <Input v-model="form.display_name" name="display_name" autocomplete="nickname" />
+        </FormField>
+        <FormField :label="__('Email address')" :error="errors.email" required>
+          <Input v-model="form.email" type="email" name="email" autocomplete="email" />
+        </FormField>
+        <FormField :label="__('Phone')" :hint="phoneIsWhatsapp ? __('Also your WhatsApp number: a new one needs to be confirmed.') : ''" :error="errors.phone">
+          <PhoneInput v-model="form.phone" v-model:valid="phoneValid" :default-country="session.boot.store.country" :mobile-only="phoneIsWhatsapp" />
+        </FormField>
       </form>
       <template #footer>
-        <AgButton variant="ghost" @click="editing = false">{{ __('Cancel') }}</AgButton>
-        <AgButton type="submit" form="ag-account-details" :loading="saving">{{ __('Save changes') }}</AgButton>
+        <Button variant="ghost" @click="editing = false">{{ __('Cancel') }}</Button>
+        <Button type="submit" form="ag-account-details" :loading="saving">{{ __('Save changes') }}</Button>
       </template>
-    </AgModal>
+    </Modal>
 
-    <AgModal v-model:open="changingPassword" :title="__('Change password')">
+    <Modal v-model:open="changingPassword" :title="__('Change password')">
       <form id="ag-account-password" class="ag:grid ag:gap-4" @submit.prevent="savePassword">
-        <AgNotice tone="info">{{ __('You stay signed in on this device after the change.') }}</AgNotice>
-        <AgFormField :label="__('Current password')" :error="errors.current_password" required>
-          <AgPasswordInput v-model="password.current_password" name="current-password" autocomplete="current-password" />
-        </AgFormField>
-        <AgFormField :label="__('New password')" :error="errors.new_password" required>
-          <AgPasswordInput v-model="password.new_password" name="new-password" autocomplete="new-password" show-strength />
-        </AgFormField>
-        <AgFormField :label="__('Confirm new password')" :error="errors.confirm" required>
-          <AgPasswordInput v-model="password.confirm" name="confirm-password" autocomplete="new-password" />
-        </AgFormField>
+        <Notice tone="info">{{ __('You stay signed in on this device after the change.') }}</Notice>
+        <FormField :label="__('Current password')" :error="errors.current_password" required>
+          <PasswordInput v-model="password.current_password" name="current-password" autocomplete="current-password" />
+        </FormField>
+        <FormField :label="__('New password')" :error="errors.new_password" required>
+          <PasswordInput v-model="password.new_password" name="new-password" autocomplete="new-password" show-strength />
+        </FormField>
+        <FormField :label="__('Confirm new password')" :error="errors.confirm" required>
+          <PasswordInput v-model="password.confirm" name="confirm-password" autocomplete="new-password" />
+        </FormField>
       </form>
       <template #footer>
-        <AgButton variant="ghost" @click="changingPassword = false">{{ __('Cancel') }}</AgButton>
-        <AgButton type="submit" form="ag-account-password" :loading="saving">{{ __('Change password') }}</AgButton>
+        <Button variant="ghost" @click="changingPassword = false">{{ __('Cancel') }}</Button>
+        <Button type="submit" form="ag-account-password" :loading="saving">{{ __('Change password') }}</Button>
       </template>
-    </AgModal>
+    </Modal>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       v-model:open="confirmSignOut"
       :title="__('Sign out of other devices?')"
       :message="__('Every other device will need to sign in again. This device stays signed in.')"
@@ -450,7 +450,7 @@ const addressPath = (type: string) => `${session.endpointPath('edit-address')}${
       @confirm="signOutOthers"
     />
 
-    <AgConfirmDialog
+    <ConfirmDialog
       v-model:open="confirmErase"
       :title="__('Request the deletion of your data?')"
       :message="__('We e-mail you a link to confirm. After the store completes the request, your personal data is erased and cannot be recovered.')"

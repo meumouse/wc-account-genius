@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgColorPicker from '@/shared/ui/AgColorPicker.vue';
+import ColorPicker from '@/shared/ui/ColorPicker.vue';
 import type { FieldDefinition } from '../../types';
 
 const model = defineModel<unknown>();
@@ -13,5 +13,5 @@ const color = computed({
 </script>
 
 <template>
-  <AgColorPicker v-model="color" />
+  <ColorPicker v-model="color" />
 </template>

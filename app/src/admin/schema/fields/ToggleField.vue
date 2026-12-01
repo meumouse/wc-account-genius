@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import Switch from '@/shared/ui/Switch.vue';
 import type { FieldDefinition } from '../../types';
 
 const model = defineModel<unknown>();
@@ -13,5 +13,5 @@ const checked = computed({
 </script>
 
 <template>
-  <AgSwitch v-model="checked" :label="label" />
+  <Switch v-model="checked" :label="label" />
 </template>

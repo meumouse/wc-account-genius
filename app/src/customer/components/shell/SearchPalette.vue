@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import AgCommandPalette, { type CommandGroup } from '@/shared/ui/AgCommandPalette.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
+import CommandPalette, { type CommandGroup } from '@/shared/ui/CommandPalette.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
 import { customerApi } from '../../api';
 import { __, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
@@ -116,7 +116,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onShortcut));
 </script>
 
 <template>
-  <AgIconButton v-if="compact" icon="search" variant="outline" round class="ag:shrink-0 ag:max-sm:size-10" :label="__('Search')" @click="open = true" />
+  <IconButton v-if="compact" icon="search" variant="outline" round class="ag:shrink-0 ag:max-sm:size-10" :label="__('Search')" @click="open = true" />
   <button
     v-else
     type="button"
@@ -125,9 +125,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onShortcut));
     data-ag-component="search-trigger"
     @click="open = true"
   >
-    <AgIcon icon="search" :size="20" />
+    <Icon icon="search" :size="20" />
     <span class="ag:flex-1 ag:truncate ag:text-left">{{ __('Search…') }}</span>
     <kbd class="ag:shrink-0 ag:whitespace-nowrap ag:rounded-(--ag-input-radius) ag:border ag:border-border ag:bg-surface-muted ag:px-2 ag:py-1 ag:font-sans ag:text-xs ag:leading-none ag:text-muted">{{ isMac ? '⌘' : 'Ctrl' }} K</kbd>
   </button>
-  <AgCommandPalette v-model:open="open" v-model:query="query" :groups="groups" :loading="loading" />
+  <CommandPalette v-model:open="open" v-model:query="query" :groups="groups" :loading="loading" />
 </template>

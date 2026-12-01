@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
 import { adminApi } from '../api';
@@ -118,7 +118,7 @@ useScreenForm({ dirty, save, discard: () => (selected.value = JSON.parse(saved.v
     :title="__('Account menu')"
     :description="__('Shortcuts in the menu that opens from the customer\'s avatar: in the top bar of the Canvas dashboard and in the account menu of your site header. Customers only see the tabs they can open; \'Log out\' always comes last.')"
   >
-    <div v-if="fetching || loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 4" :key="n" height="3rem" /></div>
+    <div v-if="fetching || loading" class="ag:grid ag:gap-2"><Skeleton v-for="n in 4" :key="n" height="3rem" /></div>
     <ul v-else class="ag:grid ag:gap-2 ag:@3xl:max-w-3xl" data-ag-component="account-menu-editor">
       <li
         v-for="(row, index) in rows"
@@ -135,18 +135,18 @@ useScreenForm({ dirty, save, discard: () => (selected.value = JSON.parse(saved.v
         @drop.prevent="onDrop(index)"
         @dragend="dragIndex = null; overIndex = null"
       >
-        <span :class="['ag:text-muted', row.enabled && row.tab.id !== 'customer-logout' ? 'ag:cursor-grab ag:active:cursor-grabbing' : 'ag:invisible']" aria-hidden="true"><AgIcon icon="menu" :size="18" /></span>
+        <span :class="['ag:text-muted', row.enabled && row.tab.id !== 'customer-logout' ? 'ag:cursor-grab ag:active:cursor-grabbing' : 'ag:invisible']" aria-hidden="true"><Icon icon="menu" :size="18" /></span>
         <span class="ag:flex ag:size-8 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
-          <AgIcon v-if="!Array.isArray(row.tab.icon)" :icon="row.tab.icon" :size="18" />
+          <Icon v-if="!Array.isArray(row.tab.icon)" :icon="row.tab.icon" :size="18" />
         </span>
         <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-wrap ag:items-center ag:gap-2">
-          <AgCheckbox :model-value="row.enabled" :label="row.tab.label" :data-ag-action="`account-menu-item-${row.tab.id}`" @update:model-value="toggle(row.tab.id, Boolean($event))" />
-          <AgBadge v-if="!row.tab.enabled" tone="warning">{{ __('Hidden in the navigation') }}</AgBadge>
-          <AgBadge v-if="row.enabled && row.tab.id === 'customer-logout'" tone="neutral">{{ __('Always last') }}</AgBadge>
+          <Checkbox :model-value="row.enabled" :label="row.tab.label" :data-ag-action="`account-menu-item-${row.tab.id}`" @update:model-value="toggle(row.tab.id, Boolean($event))" />
+          <Badge v-if="!row.tab.enabled" tone="warning">{{ __('Hidden in the navigation') }}</Badge>
+          <Badge v-if="row.enabled && row.tab.id === 'customer-logout'" tone="neutral">{{ __('Always last') }}</Badge>
         </div>
         <template v-if="row.enabled && row.tab.id !== 'customer-logout'">
-          <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
-          <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index >= movable - 1" @click="move(index, index + 1)" />
+          <IconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
+          <IconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index >= movable - 1" @click="move(index, index + 1)" />
         </template>
       </li>
     </ul>

@@ -1,5 +1,5 @@
 import { reactive, readonly } from 'vue';
-import type { NoticeTone } from '@/shared/ui/AgNotice.vue';
+import type { NoticeTone } from '@/shared/ui/Notice.vue';
 
 export interface Toast {
   id: number;

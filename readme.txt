@@ -124,6 +124,8 @@ automatically and kept for rollback.
 * New: Option to keep the top bar of the Canvas dashboard fixed on phones.
 * Changed: Settings screens, feature dialogs and editor panels open from links in the address bar.
 * Changed: Links, buttons and selects of the panel no longer show the theme's focus outline.
+* Changed: The panel components of the add-on API drop the Ag prefix (ui.Card, ui.UiNodeRenderer).
+* Deprecated: The Ag names of the add-on API components (ui.AgCard, ui.AgNodeRenderer).
 * Fixed: Password reset links from the e-mail no longer show as invalid.
 * Fixed: The phone top bar no longer covers the start of the page.
 * Fixed: The switches of the layout editor show their labels.

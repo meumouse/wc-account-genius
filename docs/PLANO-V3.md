@@ -76,7 +76,7 @@ wc-account-genius/
         │   ├── ui/                # biblioteca de componentes (seção 4)
         │   ├── api/               # client.ts (fetch + nonce + ApiError), admin.ts, customer.ts, auth.ts
         │   ├── composables/       # useForm, usePagination, useMoney, useDate, useBreakpoint
-        │   ├── icons/             # AgIcon, loader Boxicons, ícones customizados
+        │   ├── icons/             # Icon, loader Boxicons, ícones customizados
         │   ├── tokens/            # tipos do schema de tokens, applyTokens() (preview ao vivo)
         │   ├── registry/          # extensões (rotas, widgets, componentes de campo)
         │   ├── i18n/              # wrapper de wp.i18n
@@ -145,17 +145,17 @@ Variantes de componente ficam em arquivos `.ts` (mapas de classes por variante e
 
 ## 4. Biblioteca de componentes (`app/src/shared/ui`)
 
-Componentes **apresentacionais** (sem store e sem REST), com o prefixo `Ag`. Cada um declara `data-ag-component="<nome>"` e lê só tokens próprios (`--ag-<componente>-*`), que caem nos tokens globais quando não definidos.
+Componentes **apresentacionais** (sem store e sem REST), sem prefixo no nome (`Button`, `Card`). Cada um declara `data-ag-component="<nome>"` e lê só tokens próprios (`--ag-<componente>-*`), que caem nos tokens globais quando não definidos.
 
 | Grupo | Componentes |
 |---|---|
-| Base | AgButton, AgIconButton, AgLink, AgIcon, AgBadge, AgAvatar, AgSpinner, AgSkeleton |
-| Formulário | AgInput, AgTextarea, AgSelect, AgCheckbox, AgRadioGroup, AgSwitch, AgFormField, AgPasswordInput, AgFileUpload, AgColorPicker*, AgIconPicker* |
-| Layout | AgCard, AgSection, AgTabs, AgAccordion, AgDivider, AgEmptyState, AgPageHeader |
-| Dados | AgTable (vira lista de cards no mobile), AgPagination, AgDescriptionList, AgStatTile, AgTimeline |
-| Feedback | AgNotice, AgToast/AgToastStack, AgModal, AgConfirmDialog, AgTooltip |
-| Domínio WooCommerce | AgOrderStatus, AgOrderCard, AgOrderItems, AgOrderTotals, AgAddressCard, AgDownloadItem, AgPaymentMethodCard, AgMoney |
-| Navegação | AgNavMenu (vertical, horizontal, só ícones, barra inferior mobile), AgNavItem, AgUserCard |
+| Base | Button, IconButton, Link, Icon, Badge, Avatar, Spinner, Skeleton |
+| Formulário | Input, Textarea, Select, Checkbox, RadioGroup, Switch, FormField, PasswordInput, FileUpload, ColorPicker*, IconPicker* |
+| Layout | Card, Section, Tabs, Accordion, Divider, EmptyState, PageHeader |
+| Dados | Table (vira lista de cards no mobile), Pagination, DescriptionList, StatTile, Timeline |
+| Feedback | Notice, Toast/ToastStack, Modal, ConfirmDialog, Tooltip |
+| Domínio WooCommerce | OrderStatus, OrderCard, OrderItems, OrderTotals, AddressCard, DownloadItem, PaymentMethodCard, Money |
+| Navegação | NavMenu (vertical, horizontal, só ícones, barra inferior mobile), NavItem, UserCard |
 
 \* usados só no admin.
 
@@ -167,7 +167,7 @@ Componentes **apresentacionais** (sem store e sem REST), com o prefixo `Ag`. Cad
 
 ## 5. Ícones
 
-- **`AgIcon`** recebe uma referência `{ source: 'boxicons', name: 'cart', variant?: 'solid' | 'logo' }` ou `{ source: 'custom', id: 123 }`.
+- **`Icon`** recebe uma referência `{ source: 'boxicons', name: 'cart', variant?: 'solid' | 'logo' }` ou `{ source: 'custom', id: 123 }`.
 - **Boxicons Vue:**
   - ícones estáticos dos componentes são importados direto (tree-shaking);
   - ícones dinâmicos (configurados pelo admin, como os do menu) usam um loader por nome com chunks lazy, e o PHP injeta `modulepreload` dos ícones em uso para não piscar;
@@ -348,7 +348,7 @@ O migrador é **idempotente** e **não apaga** as options da v2 até a 3.1, para
 - Schema de tokens (globais + componentes) em PHP e tipos TS gerados ou espelhados.
 - `Css_Compiler` + injeção inline.
 - Todos os componentes da seção 4, com estados, acessibilidade (foco, ARIA, teclado) e responsividade.
-- `AgIcon` + loader Boxicons + ícones customizados (upload, sanitização, CPT `ag_icon`).
+- `Icon` + loader Boxicons + ícones customizados (upload, sanitização, CPT `ag_icon`).
 - i18n (wrapper + pipeline).
 - Página interna de catálogo dos componentes (rota oculta no admin) para QA visual.
 
@@ -415,7 +415,7 @@ Segue o molde do módulo `whatsapp_login`: um service é o único código que fa
 2. **Conta existente com o mesmo e-mail** é vinculada automaticamente quando o Google diz que o e-mail está verificado (`email_verified`). A opção `link_existing` permite trocar para "pedir a senha antes".
 3. **Cadastro pelo Google não exige o WhatsApp**, mesmo com `register_phone: required`: os hooks `Account_Genius/Auth/Register_*` recebem `source: google`, o módulo WhatsApp dispensa o número para cadastros externos e o `WhatsappVerifyBanner` pede depois.
 4. **Logo**: o "G" colorido oficial, como pedem as diretrizes de marca do Google (exceção à regra de tokens, como um asset de marca).
-5. **Fluxo**: OAuth 2.0 / OpenID Connect "authorization code" com PKCE, feito no servidor, com botão próprio (`AgButton`). O script do Google Identity Services fica de fora (código remoto, iframe que não aceita os tokens, One Tap depende de FedCM e cookies de terceiros); o One Tap pode entrar depois, como opção.
+5. **Fluxo**: OAuth 2.0 / OpenID Connect "authorization code" com PKCE, feito no servidor, com botão próprio (`Button`). O script do Google Identity Services fica de fora (código remoto, iframe que não aceita os tokens, One Tap depende de FedCM e cookies de terceiros); o One Tap pode entrar depois, como opção.
 
 **Fluxo**
 
@@ -442,8 +442,8 @@ Segue o molde do módulo `whatsapp_login`: um service é o único código que fa
 
 **Frontend**
 
-- `components/auth/GoogleButton.vue` (`AgButton` outline com o logo) e `AgDivider` "ou" na `LoginView`, no login e no cadastro, ao lado do WhatsApp.
-- Card "Contas conectadas" na `AccountView`: vincular e desvincular (`AgConfirmDialog`, que avisa para usar "Esqueci a senha" quando o cliente nunca definiu uma).
+- `components/auth/GoogleButton.vue` (`Button` outline com o logo) e `Divider` "ou" na `LoginView`, no login e no cadastro, ao lado do WhatsApp.
+- Card "Contas conectadas" na `AccountView`: vincular e desvincular (`ConfirmDialog`, que avisa para usar "Esqueci a senha" quando o cliente nunca definiu uma).
 - `customerApi.googleStart`, `googleLink`, `googleUnlink` e os tipos em `types.ts`.
 
 **Etapas**

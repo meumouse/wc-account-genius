@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgTabs from '@/shared/ui/AgTabs.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Tabs from '@/shared/ui/Tabs.vue';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
 import { useResource } from '@/shared/composables/useResource';
@@ -68,43 +68,43 @@ function giftLabel(subscription: SubscriptionSummary): string {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="subscriptions">
-    <AgPageHeader :title="__('Subscriptions')" />
+    <PageHeader :title="__('Subscriptions')" />
 
     <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
-      <AgEmptyState
+      <EmptyState
         v-if="subscriptions && subscriptions.length === 0"
         icon="refresh-cw"
         :title="__('No subscriptions yet')"
         :description="__('Subscriptions you buy appear here.')"
       >
-        <AgButton :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</AgButton>
-      </AgEmptyState>
+        <Button :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</Button>
+      </EmptyState>
 
       <div v-else class="ag:flex ag:flex-col ag:gap-4">
-        <AgTabs v-if="split" v-model="tab" :tabs="tabs" :label="__('Subscriptions')" />
+        <Tabs v-if="split" v-model="tab" :tabs="tabs" :label="__('Subscriptions')" />
 
         <div class="ag:grid ag:gap-4">
-          <AgCard v-for="subscription in visible" :key="subscription.id" data-ag-component="subscription-card">
+          <Card v-for="subscription in visible" :key="subscription.id" data-ag-component="subscription-card">
             <div class="ag:flex ag:flex-wrap ag:items-start ag:justify-between ag:gap-4">
               <span class="ag:flex ag:size-11 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-(--ag-metric-icon-radius) ag:bg-(--ag-metric-icon-bg) ag:text-(--ag-metric-icon-color)">
-                <AgIcon :icon="subscription.gift ? 'gift' : 'repeat'" :size="22" />
+                <Icon :icon="subscription.gift ? 'gift' : 'repeat'" :size="22" />
               </span>
               <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col ag:gap-1">
                 <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
                   <span class="ag:font-semibold ag:text-text">{{ sprintf(__('Subscription #%s'), subscription.number) }}</span>
-                  <AgBadge :tone="subscription.status.tone">{{ subscription.status.label }}</AgBadge>
-                  <AgBadge v-if="subscription.gift" tone="info" icon="gift">{{ giftLabel(subscription) }}</AgBadge>
+                  <Badge :tone="subscription.status.tone">{{ subscription.status.label }}</Badge>
+                  <Badge v-if="subscription.gift" tone="info" icon="gift">{{ giftLabel(subscription) }}</Badge>
                 </div>
                 <span v-if="subscription.name" class="ag:truncate ag:text-sm ag:text-muted">{{ subscription.name }}</span>
                 <span class="ag:text-sm ag:font-medium ag:text-text">{{ subscription.recurring }}</span>
                 <span v-if="schedule(subscription)" class="ag:flex ag:items-center ag:gap-1 ag:text-xs ag:text-muted">
-                  <AgIcon icon="calendar" :size="14" />
+                  <Icon icon="calendar" :size="14" />
                   {{ schedule(subscription) }}
                 </span>
               </div>
-              <AgButton :to="session.endpointPath('view-subscription', subscription.id)" variant="outline" size="sm" icon-end="chevron-right" data-ag-action="subscription-view">{{ __('View') }}</AgButton>
+              <Button :to="session.endpointPath('view-subscription', subscription.id)" variant="outline" size="sm" icon-end="chevron-right" data-ag-action="subscription-view">{{ __('View') }}</Button>
             </div>
-          </AgCard>
+          </Card>
         </div>
       </div>
     </ViewState>

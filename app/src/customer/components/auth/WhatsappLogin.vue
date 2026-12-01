@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPhoneInput from '@/shared/ui/AgPhoneInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PhoneInput from '@/shared/ui/PhoneInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import type { ButtonSize } from '@/shared/ui/button';
 import WhatsappCodeForm from './WhatsappCodeForm.vue';
@@ -65,15 +65,15 @@ function changeNumber(): void {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-5" data-ag-component="whatsapp-login" :data-ag-step="step">
-    <AgNotice v-if="message" tone="error">{{ message }}</AgNotice>
+    <Notice v-if="message" tone="error">{{ message }}</Notice>
 
     <form v-if="step === 'phone'" ref="phoneForm" class="ag:flex ag:flex-col ag:gap-5" @submit.prevent="requestCode">
-      <AgFormField :label="__('WhatsApp')" :hint="__('Use the WhatsApp number linked to your account.')" :error="errors.phone" required>
-        <AgPhoneInput v-model="phone" v-model:country="country" :default-country="config.default_country" :size="size === 'sm' ? 'sm' : size" />
-      </AgFormField>
-      <AgButton type="submit" block :icon="whatsappIcon" :size="size" :loading="busy" :disabled="phone === ''" data-ag-action="whatsapp-send-code">
+      <FormField :label="__('WhatsApp')" :hint="__('Use the WhatsApp number linked to your account.')" :error="errors.phone" required>
+        <PhoneInput v-model="phone" v-model:country="country" :default-country="config.default_country" :size="size === 'sm' ? 'sm' : size" />
+      </FormField>
+      <Button type="submit" block :icon="whatsappIcon" :size="size" :loading="busy" :disabled="phone === ''" data-ag-action="whatsapp-send-code">
         {{ __('Send code') }}
-      </AgButton>
+      </Button>
     </form>
 
     <WhatsappCodeForm
@@ -90,11 +90,11 @@ function changeNumber(): void {
       @resend="requestCode"
       @change="changeNumber"
     >
-      <AgCheckbox v-model="remember" :label="__('Remember me')" />
+      <Checkbox v-model="remember" :label="__('Remember me')" />
     </WhatsappCodeForm>
 
-    <AgButton variant="outline" block :size="size" icon="envelope" data-ag-action="show-password-login" @click="emit('password')">
+    <Button variant="outline" block :size="size" icon="envelope" data-ag-action="show-password-login" @click="emit('password')">
       {{ __('Sign in with email and password') }}
-    </AgButton>
+    </Button>
   </div>
 </template>

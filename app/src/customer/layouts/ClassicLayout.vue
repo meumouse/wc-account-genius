@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { RouterView, useRoute } from 'vue-router';
-import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
+import NavMenu from '@/shared/ui/NavMenu.vue';
 import ClassicBand from '../components/shell/ClassicBand.vue';
 import AnnouncementBanner from '../components/AnnouncementBanner.vue';
 import MobileNav from '../components/MobileNav.vue';
@@ -84,7 +84,7 @@ const grid = computed(() => (position.value === 'right' ? 'ag:@3xl:grid-cols-[mi
               variant === 'divided' ? (session.layout.show_user_card ? 'ag:border-t ag:border-(--ag-nav-group-divider)' : '') : 'ag:p-3',
             ]"
           >
-            <AgNavMenu :items="tree" :active-id="activeId" :variant="variant" :label="__('Account')" />
+            <NavMenu :items="tree" :active-id="activeId" :variant="variant" :label="__('Account')" />
           </div>
         </div>
         <MobileNav tools />

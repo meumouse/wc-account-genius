@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Select from '@/shared/ui/Select.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
 import ModuleSettingsCard from '../components/ModuleSettingsCard.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
@@ -114,7 +114,7 @@ useScreenForm({ dirty, save, discard: () => (widgets.value = JSON.parse(saved.va
 <template>
   <div class="ag:flex ag:flex-col ag:gap-12">
     <SectionCard plain :title="__('Widgets')" :description="__('Choose which blocks the dashboard shows and their width; drag them (or use the arrows) to change the order. Widths apply on large screens; phones show one block per row.')">
-      <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 4" :key="n" height="3rem" /></div>
+      <div v-if="loading" class="ag:grid ag:gap-2"><Skeleton v-for="n in 4" :key="n" height="3rem" /></div>
       <ul v-else class="ag:grid ag:gap-2 ag:@3xl:max-w-3xl">
         <li
           v-for="(widget, index) in widgets"
@@ -131,11 +131,11 @@ useScreenForm({ dirty, save, discard: () => (widgets.value = JSON.parse(saved.va
           @drop.prevent="onDrop(index)"
           @dragend="onDragEnd"
         >
-          <span class="ag:cursor-grab ag:text-muted ag:active:cursor-grabbing" aria-hidden="true"><AgIcon icon="menu" :size="18" /></span>
-          <div class="ag:flex-1"><AgCheckbox v-model="widget.enabled" :label="widget.label" /></div>
-          <div class="ag:w-40"><AgSelect v-model="widget.size" :options="sizeOptions" size="sm" :aria-label="`${__('Width')}: ${widget.label}`" :disabled="!widget.enabled" /></div>
-          <AgIconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
-          <AgIconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === widgets.length - 1" @click="move(index, index + 1)" />
+          <span class="ag:cursor-grab ag:text-muted ag:active:cursor-grabbing" aria-hidden="true"><Icon icon="menu" :size="18" /></span>
+          <div class="ag:flex-1"><Checkbox v-model="widget.enabled" :label="widget.label" /></div>
+          <div class="ag:w-40"><Select v-model="widget.size" :options="sizeOptions" size="sm" :aria-label="`${__('Width')}: ${widget.label}`" :disabled="!widget.enabled" /></div>
+          <IconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
+          <IconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index === widgets.length - 1" @click="move(index, index + 1)" />
         </li>
       </ul>
     </SectionCard>

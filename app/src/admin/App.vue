@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import PageHeader from './ui/PageHeader.vue';
+import Button from '@/shared/ui/Button.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import AdminPageHeader from './ui/AdminPageHeader.vue';
 import SectionTabs from './ui/SectionTabs.vue';
 import SettingsActionBar from './ui/SettingsActionBar.vue';
 import SettingsPanel from './ui/SettingsPanel.vue';
-import AgToastStack from '@/shared/ui/AgToastStack.vue';
+import ToastStack from '@/shared/ui/ToastStack.vue';
 import { useFullscreen, useFullscreenLayer } from './composables/useFullscreen';
 import { provideSettingsScreen } from './composables/useSettingsScreen';
 import { useSettingFocus } from './composables/useQueryState';
@@ -67,32 +67,32 @@ onMounted(() => store.load());
 <template>
   <div class="ag:@container" :class="fullscreen && 'ag:h-full'">
     <div class="ag:flex ag:w-full ag:flex-col" :class="fullscreen ? 'ag:min-h-full ag:p-3 ag:@5xl:h-full' : 'ag:gap-8 ag:py-6 ag:pr-5'">
-      <PageHeader v-if="!fullscreen" :title="header.title" :description="header.description">
+      <AdminPageHeader v-if="!fullscreen" :title="header.title" :description="header.description">
         <template v-if="store.bootstrap?.version" #meta>
           <span class="ag:rounded-full ag:bg-shell-100 ag:px-2 ag:py-0.5 ag:tracking-normal ag:normal-case ag:text-shell-600">v{{ store.bootstrap.version }}</span>
         </template>
         <template v-if="store.bootstrap?.environment.my_account_url" #actions>
-          <AgButton variant="outline" icon-end="arrow-up-right" :href="store.bootstrap.environment.my_account_url" target="_blank">
+          <Button variant="outline" icon-end="arrow-up-right" :href="store.bootstrap.environment.my_account_url" target="_blank">
             {{ __('View customer panel') }}
-          </AgButton>
+          </Button>
         </template>
-      </PageHeader>
+      </AdminPageHeader>
 
-      <AgNotice v-if="!fullscreen && store.license?.notice && currentPage !== 'license'" tone="warning">
+      <Notice v-if="!fullscreen && store.license?.notice && currentPage !== 'license'" tone="warning">
         {{ store.license.notice.message }}
         <a :href="store.license.notice.link_url" class="ag:ml-1 ag:font-medium ag:text-primary ag:underline">{{ store.license.notice.link_text }}</a>
-      </AgNotice>
+      </Notice>
 
-      <AgNotice v-if="store.error" tone="error" :title="__('Could not load the settings')">{{ store.error }}</AgNotice>
+      <Notice v-if="store.error" tone="error" :title="__('Could not load the settings')">{{ store.error }}</Notice>
 
       <SectionTabs v-if="!fullscreen && currentPage === 'settings'" :tabs="tabs" :active-id="activeId" :label="__('Account Genius settings')" />
 
       <SettingsPanel v-if="store.loading">
         <div class="ag:grid ag:gap-6">
-          <AgSkeleton height="2rem" width="40%" />
-          <AgSkeleton height="6rem" rounded="card" />
-          <AgSkeleton height="6rem" rounded="card" />
-          <AgSkeleton height="6rem" rounded="card" />
+          <Skeleton height="2rem" width="40%" />
+          <Skeleton height="6rem" rounded="card" />
+          <Skeleton height="6rem" rounded="card" />
+          <Skeleton height="6rem" rounded="card" />
         </div>
       </SettingsPanel>
 
@@ -112,5 +112,5 @@ onMounted(() => store.load());
     </div>
   </div>
   <div data-ag-portal />
-  <AgToastStack :title="__('Account Genius')" />
+  <ToastStack :title="__('Account Genius')" />
 </template>

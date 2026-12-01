@@ -1,8 +1,8 @@
 import type { ComputedRef, InjectionKey } from 'vue';
-import type { BreadcrumbItem } from './AgBreadcrumb.vue';
+import type { BreadcrumbItem } from './Breadcrumb.vue';
 
 /**
- * Trail of the current page up to its navigation item, provided by the panel shell. `AgPageHeader`
+ * Trail of the current page up to its navigation item, provided by the panel shell. `PageHeader`
  * shows it and adds its own title as the last step when the page is deeper than the item (an order
  * inside "Orders").
  */

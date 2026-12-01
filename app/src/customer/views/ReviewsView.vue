@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgLink from '@/shared/ui/AgLink.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgRating from '@/shared/ui/AgRating.vue';
-import AgRatingInput from '@/shared/ui/AgRatingInput.vue';
-import AgTabs from '@/shared/ui/AgTabs.vue';
-import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Link from '@/shared/ui/Link.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Rating from '@/shared/ui/Rating.vue';
+import RatingInput from '@/shared/ui/RatingInput.vue';
+import Tabs from '@/shared/ui/Tabs.vue';
+import Textarea from '@/shared/ui/Textarea.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import ViewState from '../components/ViewState.vue';
 import { customerApi } from '../api';
@@ -152,59 +152,59 @@ async function skip(item: PendingReview): Promise<void> {
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="reviews">
-    <AgPageHeader :title="__('Reviews')" :description="__('Tell us how your purchases went and follow the reviews you wrote.')" />
+    <PageHeader :title="__('Reviews')" :description="__('Tell us how your purchases went and follow the reviews you wrote.')" />
 
     <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
       <div class="ag:flex ag:flex-col ag:gap-4">
-        <div><AgTabs v-model="tab" :tabs="tabs" variant="pills" :label="__('Reviews')" /></div>
+        <div><Tabs v-model="tab" :tabs="tabs" variant="pills" :label="__('Reviews')" /></div>
 
         <template v-if="tab === 'pending'">
-          <AgCard v-if="pending.length === 0">
-            <AgEmptyState icon="star" :title="__('Nothing to review right now')" :description="__('Products from your orders show up here when they are ready to review.')">
-              <AgButton :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</AgButton>
-            </AgEmptyState>
-          </AgCard>
+          <Card v-if="pending.length === 0">
+            <EmptyState icon="star" :title="__('Nothing to review right now')" :description="__('Products from your orders show up here when they are ready to review.')">
+              <Button :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</Button>
+            </EmptyState>
+          </Card>
 
-          <AgCard v-for="item in pending" :key="item.product_id" data-ag-component="review-request">
+          <Card v-for="item in pending" :key="item.product_id" data-ag-component="review-request">
             <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-4">
               <span class="ag:flex ag:size-16 ag:shrink-0 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
                 <img v-if="item.image" :src="item.image" :alt="item.name" loading="lazy" width="64" height="64" class="ag:size-full ag:object-cover" />
-                <AgIcon v-else icon="package" :size="24" class="ag:text-muted" />
+                <Icon v-else icon="package" :size="24" class="ag:text-muted" />
               </span>
               <div class="ag:flex ag:min-w-0 ag:flex-1 ag:basis-48 ag:flex-col ag:gap-1">
-                <AgLink v-if="item.url" :href="item.url" class="ag:font-medium ag:text-text">{{ item.name }}</AgLink>
+                <Link v-if="item.url" :href="item.url" class="ag:font-medium ag:text-text">{{ item.name }}</Link>
                 <span v-else class="ag:font-medium ag:text-text">{{ item.name }}</span>
                 <span class="ag:text-xs ag:text-muted">{{ origin(item) }}</span>
               </div>
               <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
-                <AgButton variant="ghost" size="sm" :loading="skipping === item.product_id" data-ag-action="review-skip" @click="skip(item)">{{ __('Not now') }}</AgButton>
-                <AgButton icon="star" size="sm" data-ag-action="review-start" @click="startReview(item)">{{ __('Review') }}</AgButton>
+                <Button variant="ghost" size="sm" :loading="skipping === item.product_id" data-ag-action="review-skip" @click="skip(item)">{{ __('Not now') }}</Button>
+                <Button icon="star" size="sm" data-ag-action="review-start" @click="startReview(item)">{{ __('Review') }}</Button>
               </div>
             </div>
-          </AgCard>
+          </Card>
         </template>
 
         <template v-else>
-          <AgCard v-if="reviews.length === 0">
-            <AgEmptyState icon="message" :title="__('No reviews yet')" :description="__('Reviews you write about your purchases appear here.')" />
-          </AgCard>
+          <Card v-if="reviews.length === 0">
+            <EmptyState icon="message" :title="__('No reviews yet')" :description="__('Reviews you write about your purchases appear here.')" />
+          </Card>
 
-          <AgCard v-for="review in reviews" :key="review.id" data-ag-component="review-card">
+          <Card v-for="review in reviews" :key="review.id" data-ag-component="review-card">
             <div class="ag:flex ag:items-start ag:gap-4">
               <span class="ag:flex ag:size-14 ag:shrink-0 ag:items-center ag:justify-center ag:overflow-hidden ag:rounded-control ag:border ag:border-border ag:bg-surface-muted">
                 <img v-if="review.product.image" :src="review.product.image" :alt="review.product.name" loading="lazy" width="56" height="56" class="ag:size-full ag:object-cover" />
-                <AgIcon v-else icon="package" :size="22" class="ag:text-muted" />
+                <Icon v-else icon="package" :size="22" class="ag:text-muted" />
               </span>
               <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-col ag:gap-2">
                 <div class="ag:flex ag:flex-wrap ag:items-center ag:justify-between ag:gap-2">
-                  <AgLink v-if="review.product.url" :href="review.product.url" class="ag:font-medium ag:text-text">{{ review.product.name }}</AgLink>
+                  <Link v-if="review.product.url" :href="review.product.url" class="ag:font-medium ag:text-text">{{ review.product.name }}</Link>
                   <span v-else class="ag:font-medium ag:text-text">{{ review.product.name }}</span>
-                  <AgBadge v-if="review.status === 'pending'" tone="warning" icon="clock">{{ __('Awaiting approval') }}</AgBadge>
+                  <Badge v-if="review.status === 'pending'" tone="warning" icon="clock">{{ __('Awaiting approval') }}</Badge>
                 </div>
                 <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-x-3 ag:gap-y-1 ag:text-xs ag:text-muted">
-                  <AgRating v-if="review.rating" :value="review.rating" />
+                  <Rating v-if="review.rating" :value="review.rating" />
                   <span v-if="review.date">{{ review.date.formatted }}</span>
-                  <span v-if="review.verified" class="ag:inline-flex ag:items-center ag:gap-1"><AgIcon icon="check-circle" :size="14" />{{ __('Verified owner') }}</span>
+                  <span v-if="review.verified" class="ag:inline-flex ag:items-center ag:gap-1"><Icon icon="check-circle" :size="14" />{{ __('Verified owner') }}</span>
                 </div>
                 <p class="ag:whitespace-pre-line ag:text-sm ag:text-text">{{ review.content }}</p>
                 <div v-if="review.reply" class="ag:rounded-control ag:bg-surface-muted ag:p-3">
@@ -213,24 +213,24 @@ async function skip(item: PendingReview): Promise<void> {
                 </div>
               </div>
             </div>
-          </AgCard>
+          </Card>
         </template>
       </div>
     </ViewState>
 
-    <AgModal v-model:open="open" :title="__('Review product')" :description="editing?.name ?? ''">
+    <Modal v-model:open="open" :title="__('Review product')" :description="editing?.name ?? ''">
       <form ref="form" class="ag:flex ag:flex-col ag:gap-5" novalidate @submit.prevent="submit">
-        <AgFormField v-if="rating.enabled" :label="__('Your rating')" :error="errors.rating" :required="rating.required" group>
-          <AgRatingInput v-model="stars" :disabled="saving" />
-        </AgFormField>
-        <AgFormField :label="__('Your review')" :error="errors.content" :hint="sprintf(__('%1$d of %2$d characters'), content.length, MAX_LENGTH)" required>
-          <AgTextarea v-model="content" :rows="5" :maxlength="MAX_LENGTH" :disabled="saving" :placeholder="__('What did you like? How are the quality, the size and the finish?')" />
-        </AgFormField>
+        <FormField v-if="rating.enabled" :label="__('Your rating')" :error="errors.rating" :required="rating.required" group>
+          <RatingInput v-model="stars" :disabled="saving" />
+        </FormField>
+        <FormField :label="__('Your review')" :error="errors.content" :hint="sprintf(__('%1$d of %2$d characters'), content.length, MAX_LENGTH)" required>
+          <Textarea v-model="content" :rows="5" :maxlength="MAX_LENGTH" :disabled="saving" :placeholder="__('What did you like? How are the quality, the size and the finish?')" />
+        </FormField>
       </form>
       <template #footer>
-        <AgButton variant="ghost" :disabled="saving" @click="open = false">{{ __('Cancel') }}</AgButton>
-        <AgButton icon="star" :loading="saving" data-ag-action="review-submit" @click="submit">{{ __('Publish review') }}</AgButton>
+        <Button variant="ghost" :disabled="saving" @click="open = false">{{ __('Cancel') }}</Button>
+        <Button icon="star" :loading="saving" data-ag-action="review-submit" @click="submit">{{ __('Publish review') }}</Button>
       </template>
-    </AgModal>
+    </Modal>
   </div>
 </template>

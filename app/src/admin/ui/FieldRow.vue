@@ -4,7 +4,7 @@ import { fieldKey } from '@/shared/ui/form';
 
 /**
  * Settings row of the MeuMouse admin design system: title and description on the left, the control
- * on the right (stacked on narrow screens). Gives the control the same field context as AgFormField
+ * on the right (stacked on narrow screens). Gives the control the same field context as FormField
  * (label target, aria-describedby, invalid state), so every form control works inside it.
  */
 const props = withDefaults(

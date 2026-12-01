@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgSpinner from '@/shared/ui/AgSpinner.vue';
+import Button from '@/shared/ui/Button.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Spinner from '@/shared/ui/Spinner.vue';
 import { __ } from '@/shared/i18n';
 import { isAgMessage, type EditorMessage, type PreviewMessage, type PreviewView } from '@/shared/preview/protocol';
 
@@ -127,18 +127,18 @@ defineExpose({ reload: load });
     />
 
     <div v-if="!ready && !failed" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:gap-3 ag:bg-surface-muted/80 ag:text-sm ag:text-muted">
-      <AgSpinner :size="20" />
+      <Spinner :size="20" />
       {{ __('Loading the preview…') }}
     </div>
 
     <div v-if="failed" class="ag:absolute ag:inset-0 ag:flex ag:items-center ag:justify-center ag:p-6">
-      <AgNotice tone="warning" :title="__('The preview did not load')" class="ag:max-w-md">
+      <Notice tone="warning" :title="__('The preview did not load')" class="ag:max-w-md">
         <p>{{ __('The My Account page could not be shown here. A security plugin, a redirect or a page cache may block it.') }}</p>
         <div class="ag:mt-3 ag:flex ag:flex-wrap ag:gap-2">
-          <AgButton size="sm" variant="outline" icon="refresh-cw" @click="load">{{ __('Try again') }}</AgButton>
-          <AgButton size="sm" variant="ghost" icon-end="arrow-up-right" :href="url" target="_blank">{{ __('Open in a new tab') }}</AgButton>
+          <Button size="sm" variant="outline" icon="refresh-cw" @click="load">{{ __('Try again') }}</Button>
+          <Button size="sm" variant="ghost" icon-end="arrow-up-right" :href="url" target="_blank">{{ __('Open in a new tab') }}</Button>
         </div>
-      </AgNotice>
+      </Notice>
     </div>
   </div>
 </template>

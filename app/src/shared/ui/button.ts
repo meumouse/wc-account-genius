@@ -1,5 +1,5 @@
 /**
- * Class maps of AgButton and AgIconButton. Every value reads a component token
+ * Class maps of Button and IconButton. Every value reads a component token
  * (`--ag-button-*`, see Appearance\Component_Schema), so the appearance settings restyle buttons by
  * changing variables only.
  */

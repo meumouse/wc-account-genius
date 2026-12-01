@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Select from '@/shared/ui/Select.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import Switch from '@/shared/ui/Switch.vue';
 import FieldRow from '../ui/FieldRow.vue';
 import FileButton from '../ui/FileButton.vue';
 import SectionCard from '../ui/SectionCard.vue';
@@ -120,7 +120,7 @@ async function copyStatus(): Promise<void> {
         :description="__('Download the settings, features, navigation and appearance as JSON, to move them to another site.')"
       >
         <div>
-          <AgButton variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings') }}</AgButton>
+          <Button variant="outline" icon="arrow-in-down-square-half" :loading="busy === 'export'" @click="exportSettings">{{ __('Export settings') }}</Button>
         </div>
       </FieldRow>
 
@@ -131,10 +131,10 @@ async function copyStatus(): Promise<void> {
         <div>
           <FileButton accept="application/json,.json" icon="arrow-out-up-square-half" :loading="busy === 'import'" @select="importSettings">{{ __('Choose a file') }}</FileButton>
         </div>
-        <AgNotice v-if="report" :tone="Object.keys(report.errors).length ? 'warning' : 'success'">
+        <Notice v-if="report" :tone="Object.keys(report.errors).length ? 'warning' : 'success'">
           {{ __('Imported:') }} {{ report.imported.join(', ') || '—' }}
           <span v-if="Object.keys(report.errors).length"><br />{{ __('Skipped (invalid):') }} {{ Object.keys(report.errors).join(', ') }}</span>
-        </AgNotice>
+        </Notice>
       </FieldRow>
     </div>
 
@@ -147,7 +147,7 @@ async function copyStatus(): Promise<void> {
       >
         <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-3">
           <div class="ag:min-w-48 ag:flex-1">
-            <AgSelect
+            <Select
               v-model="scope"
               :aria-label="__('What to reset')"
               :options="[
@@ -159,34 +159,34 @@ async function copyStatus(): Promise<void> {
               ]"
             />
           </div>
-          <AgButton variant="danger" :loading="busy === 'reset'" @click="confirming = true">{{ __('Reset') }}</AgButton>
+          <Button variant="danger" :loading="busy === 'reset'" @click="confirming = true">{{ __('Reset') }}</Button>
         </div>
       </FieldRow>
 
       <FieldRow v-if="deleteDataField" :label="deleteDataField.label" :description="deleteDataField.description">
-        <AgSwitch :model-value="deleteData" :label="deleteDataField.label" :disabled="busy === 'uninstall'" @update:model-value="setDeleteData" />
+        <Switch :model-value="deleteData" :label="deleteDataField.label" :disabled="busy === 'uninstall'" @update:model-value="setDeleteData" />
       </FieldRow>
     </div>
 
     <div class="ag:mt-6 ag:border-t ag:border-slate-100 ag:pt-8">
       <SectionCard :title="__('System status')" :description="__('The environment Account Genius runs in.')" flush>
         <template #actions>
-          <AgButton variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy') }}</AgButton>
+          <Button variant="ghost" size="sm" icon="copy" :disabled="!status" @click="copyStatus">{{ __('Copy') }}</Button>
         </template>
-        <div v-if="!status" class="ag:grid ag:gap-2 ag:px-5 ag:pb-5"><AgSkeleton v-for="n in 6" :key="n" /></div>
+        <div v-if="!status" class="ag:grid ag:gap-2 ag:px-5 ag:pb-5"><Skeleton v-for="n in 6" :key="n" /></div>
         <dl v-else class="ag:divide-y ag:divide-slate-100 ag:border-t ag:border-slate-200">
           <div v-for="row in status" :key="row.label" class="ag:flex ag:items-center ag:justify-between ag:gap-4 ag:px-5 ag:py-3 ag:text-sm">
             <dt class="ag:text-slate-500">{{ row.label }}</dt>
             <dd class="ag:flex ag:items-center ag:gap-2 ag:text-right ag:font-medium ag:text-slate-800">
               {{ row.value }}
-              <AgBadge v-if="row.status !== 'ok'" :tone="row.status === 'error' ? 'danger' : 'warning'">{{ row.status === 'error' ? __('Problem') : __('Check') }}</AgBadge>
+              <Badge v-if="row.status !== 'ok'" :tone="row.status === 'error' ? 'danger' : 'warning'">{{ row.status === 'error' ? __('Problem') : __('Check') }}</Badge>
             </dd>
           </div>
         </dl>
       </SectionCard>
     </div>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       v-model:open="confirming"
       :title="__('Reset the configuration?')"
       :message="__('This cannot be undone. Export your settings first if you may need them.')"

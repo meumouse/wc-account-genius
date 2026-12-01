@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { onMounted, ref, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
+import Button from '@/shared/ui/Button.vue';
 import { __ } from '@/shared/i18n';
 
 /**
@@ -101,8 +101,8 @@ watch(model, refresh);
       <img v-else-if="fallback" :src="fallback" alt="" class="ag:max-h-full ag:max-w-full ag:object-contain ag:opacity-50" />
     </div>
     <div class="ag:flex ag:flex-wrap ag:gap-2">
-      <AgButton size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : large ? __('Choose or upload') : __('Choose') }}</AgButton>
-      <AgButton v-if="model" size="sm" variant="ghost" @click="model = 0">{{ __('Remove') }}</AgButton>
+      <Button size="sm" variant="outline" icon="image" @click="choose">{{ model ? __('Replace') : large ? __('Choose or upload') : __('Choose') }}</Button>
+      <Button v-if="model" size="sm" variant="ghost" @click="model = 0">{{ __('Remove') }}</Button>
     </div>
     <p v-if="hint" class="ag:text-xs ag:text-slate-500">{{ hint }}</p>
   </div>

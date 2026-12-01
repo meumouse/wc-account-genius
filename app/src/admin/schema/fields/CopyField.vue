@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgCopyField from '@/shared/ui/AgCopyField.vue';
+import CopyValue from '@/shared/ui/CopyValue.vue';
 import type { FieldDefinition } from '../../types';
 
 /** Read-only value to paste into another service (a callback URL): the server computes it. */
@@ -11,5 +11,5 @@ const value = computed(() => (typeof model.value === 'string' ? model.value : ''
 </script>
 
 <template>
-  <AgCopyField :value="value" />
+  <CopyValue :value="value" />
 </template>

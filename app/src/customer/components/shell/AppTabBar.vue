@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import type { NavMenuItem } from '@/shared/ui/AgNavMenu.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import type { NavMenuItem } from '@/shared/ui/NavMenu.vue';
 import { useTypingFocus } from '@/shared/composables/useTypingFocus';
 import { __, _n, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
@@ -92,7 +92,7 @@ const pillClass = 'ag:relative ag:flex ag:h-8 ag:w-14 ag:items-center ag:justify
             @click="onTab(item)"
           >
             <span :class="[pillClass, item.id === activeId ? 'ag:bg-(--ag-nav-item-active-bg)' : 'ag:group-active:scale-95 ag:group-active:bg-(--ag-nav-item-hover-bg)']">
-              <AgIcon :icon="item.icon ?? 'extension'" :size="22" />
+              <Icon :icon="item.icon ?? 'extension'" :size="22" />
               <span
                 v-if="item.count"
                 aria-hidden="true"
@@ -114,7 +114,7 @@ const pillClass = 'ag:relative ag:flex ag:h-8 ag:w-14 ag:items-center ag:justify
             @click="$emit('more')"
           >
             <span :class="[pillClass, moreActive ? 'ag:bg-(--ag-nav-item-active-bg)' : 'ag:group-active:scale-95 ag:group-active:bg-(--ag-nav-item-hover-bg)']">
-              <AgIcon icon="menu" :size="22" />
+              <Icon icon="menu" :size="22" />
             </span>
             <span class="ag:max-w-full ag:truncate">{{ __('More') }}</span>
           </button>

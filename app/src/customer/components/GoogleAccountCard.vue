@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
 import GoogleMark from '@/shared/icons/GoogleMark.vue';
 import { customerApi } from '../api';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -52,19 +52,19 @@ async function unlink(): Promise<void> {
 </script>
 
 <template>
-  <AgCard :title="__('Google')" data-ag-component="google-account">
+  <Card :title="__('Google')" data-ag-component="google-account">
     <template #actions>
-      <AgButton v-if="props.account" variant="outline" size="sm" icon="unlink" data-ag-action="google-unlink" @click="confirming = true">{{ __('Unlink') }}</AgButton>
-      <AgButton v-else variant="outline" size="sm" :loading="linking" data-ag-action="google-link" @click="link">
+      <Button v-if="props.account" variant="outline" size="sm" icon="unlink" data-ag-action="google-unlink" @click="confirming = true">{{ __('Unlink') }}</Button>
+      <Button v-else variant="outline" size="sm" :loading="linking" data-ag-action="google-link" @click="link">
         <GoogleMark v-if="!linking" :size="16" />
         {{ __('Link account') }}
-      </AgButton>
+      </Button>
     </template>
 
     <div class="ag:flex ag:flex-col ag:gap-2">
       <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
         <span class="ag:min-w-0 ag:break-all ag:text-sm ag:font-medium ag:text-text">{{ props.account ? props.account.email || __('Google account') : __('Not linked') }}</span>
-        <AgBadge v-if="props.account" tone="success" icon="check-circle">{{ __('Linked') }}</AgBadge>
+        <Badge v-if="props.account" tone="success" icon="check-circle">{{ __('Linked') }}</Badge>
       </div>
       <p class="ag:text-sm ag:text-muted">
         <template v-if="props.account">
@@ -74,7 +74,7 @@ async function unlink(): Promise<void> {
       </p>
     </div>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       v-model:open="confirming"
       :title="__('Unlink your Google account?')"
       :message="__('You will no longer be able to sign in with Google. If you never set a password, use “Lost your password?” on the sign in screen to create one.')"
@@ -83,5 +83,5 @@ async function unlink(): Promise<void> {
       :loading="unlinking"
       @confirm="unlink"
     />
-  </AgCard>
+  </Card>
 </template>

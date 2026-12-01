@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
-import AgTable, { type TableColumn } from '@/shared/ui/AgTable.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
+import Table, { type TableColumn } from '@/shared/ui/Table.vue';
 import SectionCard from '../../ui/SectionCard.vue';
 import { adminApi } from '../../api';
 import { useAppStore } from '../../stores/app';
@@ -115,53 +115,53 @@ watch(
     flush
   >
     <template v-if="canCheck || license.allows_downloads" #actions>
-      <AgButton v-if="canCheck" variant="outline" size="sm" :loading="checking" @click="checkUpdates">{{ __('Check for updates') }}</AgButton>
-      <AgButton v-if="license.allows_downloads" variant="ghost" size="sm" icon="refresh-cw" :loading="loading" @click="load(true)">{{ __('Refresh') }}</AgButton>
+      <Button v-if="canCheck" variant="outline" size="sm" :loading="checking" @click="checkUpdates">{{ __('Check for updates') }}</Button>
+      <Button v-if="license.allows_downloads" variant="ghost" size="sm" icon="refresh-cw" :loading="loading" @click="load(true)">{{ __('Refresh') }}</Button>
     </template>
 
     <div v-if="update" class="ag:px-5">
-      <AgNotice :tone="update.update_available ? 'info' : 'success'">
+      <Notice :tone="update.update_available ? 'info' : 'success'">
         {{ update.update_available ? sprintf(__('Version %s is available.'), update.latest_version) : __('You have the latest version.') }}
         <a v-if="update.update_url" :href="update.update_url" class="ag:ml-1 ag:font-medium ag:text-primary ag:underline">{{ __('Update now') }}</a>
-      </AgNotice>
+      </Notice>
     </div>
 
     <div v-if="!license.allows_downloads" class="ag:border-t ag:border-slate-200 ag:px-5 ag:py-5">
-      <AgNotice tone="info">{{ __('Downloading versions needs an active license.') }}</AgNotice>
+      <Notice tone="info">{{ __('Downloading versions needs an active license.') }}</Notice>
     </div>
 
     <div v-else-if="versionsError" class="ag:border-t ag:border-slate-200 ag:px-5 ag:py-5">
-      <AgNotice tone="error">{{ versionsError }}</AgNotice>
+      <Notice tone="error">{{ versionsError }}</Notice>
     </div>
 
     <div v-else-if="versions === null" class="ag:grid ag:gap-3 ag:border-t ag:border-slate-200 ag:px-5 ag:py-5" aria-busy="true">
-      <AgSkeleton height="2.5rem" />
-      <AgSkeleton height="2.5rem" />
+      <Skeleton height="2.5rem" />
+      <Skeleton height="2.5rem" />
     </div>
 
     <div v-else class="ag:border-t ag:border-slate-200">
-      <AgTable :columns="columns" :rows="versions" row-key="version" :loading="loading" :caption="__('Versions')">
+      <Table :columns="columns" :rows="versions" row-key="version" :loading="loading" :caption="__('Versions')">
         <template #cell-version="{ row }">
           <span class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
             <span class="ag:font-mono ag:font-semibold ag:text-slate-800">{{ row.version }}</span>
-            <AgBadge v-if="row.is_installed" tone="info">{{ __('Installed') }}</AgBadge>
-            <AgBadge v-else-if="row.is_latest" tone="success">{{ __('Latest') }}</AgBadge>
-            <AgBadge v-if="row.channel !== 'stable'" tone="warning">{{ row.channel }}</AgBadge>
+            <Badge v-if="row.is_installed" tone="info">{{ __('Installed') }}</Badge>
+            <Badge v-else-if="row.is_latest" tone="success">{{ __('Latest') }}</Badge>
+            <Badge v-if="row.channel !== 'stable'" tone="warning">{{ row.channel }}</Badge>
           </span>
         </template>
         <template #cell-published_at="{ row }">{{ row.published_at ? new Date(row.published_at).toLocaleDateString() : '—' }}</template>
         <template #cell-requires="{ row }">{{ requirements(row) }}</template>
         <template #cell-size="{ row }">{{ size(row.size) }}</template>
         <template #cell-actions="{ row }">
-          <AgButton v-if="!row.is_installed" variant="outline" size="sm" :disabled="installing" @click="target = row">{{ __('Install') }}</AgButton>
+          <Button v-if="!row.is_installed" variant="outline" size="sm" :disabled="installing" @click="target = row">{{ __('Install') }}</Button>
         </template>
         <template #empty>
           <p class="ag:px-5 ag:py-5 ag:text-sm ag:text-slate-500">{{ __('No published version is available for this license.') }}</p>
         </template>
-      </AgTable>
+      </Table>
     </div>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="!!target"
       :title="target ? sprintf(__('Install Account Genius %s?'), target.version) : ''"
       :message="__('WordPress replaces the installed Account Genius files with this version and keeps the plugin active. Settings and data are kept.')"

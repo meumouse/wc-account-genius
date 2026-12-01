@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import AgColorPicker from '@/shared/ui/AgColorPicker.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import ColorPicker from '@/shared/ui/ColorPicker.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Input from '@/shared/ui/Input.vue';
+import Select from '@/shared/ui/Select.vue';
+import Tooltip from '@/shared/ui/Tooltip.vue';
 import { isCommitEnter } from '@/shared/ui/form';
 import { __ } from '@/shared/i18n';
 import { optionList, referenceKey, type TokenDefinition, type TokenType } from '@/shared/tokens';
@@ -102,23 +102,23 @@ function reset(): void {
       <span class="ag:flex ag:items-center ag:gap-1.5 ag:text-sm ag:text-text">
         <span v-if="type === 'color'" class="ag:size-3.5 ag:shrink-0 ag:rounded-full ag:border ag:border-border" :style="{ background: literal }" aria-hidden="true" />
         {{ label }}
-        <AgTooltip v-if="value !== undefined" :text="__('Changed')" :describe="false">
+        <Tooltip v-if="value !== undefined" :text="__('Changed')" :describe="false">
           <span class="ag:size-1.5 ag:rounded-full ag:bg-primary"><span class="ag:sr-only">{{ __('Changed') }}</span></span>
-        </AgTooltip>
+        </Tooltip>
       </span>
-      <AgIconButton v-if="value !== undefined" icon="refresh-cw" size="sm" :label="__('Back to the default')" @click="reset" />
+      <IconButton v-if="value !== undefined" icon="refresh-cw" size="sm" :label="__('Back to the default')" @click="reset" />
     </div>
 
     <div class="ag:flex ag:flex-wrap ag:items-center ag:gap-2">
       <div v-if="references.length" class="ag:w-full">
-        <AgSelect :model-value="linked ?? ''" :options="sourceOptions" size="sm" :aria-label="__('Value source')" @update:model-value="setSource" />
+        <Select :model-value="linked ?? ''" :options="sourceOptions" size="sm" :aria-label="__('Value source')" @update:model-value="setSource" />
       </div>
 
       <template v-if="!linked">
-        <AgColorPicker v-if="type === 'color'" :model-value="literal" @update:model-value="set" />
-        <AgSelect v-else-if="type === 'select' || type === 'shadow' || type === 'font'" :model-value="literal" :options="selectOptions" size="sm" class="ag:w-full" @update:model-value="set" />
+        <ColorPicker v-if="type === 'color'" :model-value="literal" @update:model-value="set" />
+        <Select v-else-if="type === 'select' || type === 'shadow' || type === 'font'" :model-value="literal" :options="selectOptions" size="sm" class="ag:w-full" @update:model-value="set" />
         <div v-else class="ag:w-40">
-          <AgInput v-model="draft" size="sm" @change="set(String(draft))" @keydown.enter="isCommitEnter($event) && set(String(draft))" />
+          <Input v-model="draft" size="sm" @change="set(String(draft))" @keydown.enter="isCommitEnter($event) && set(String(draft))" />
         </div>
       </template>
     </div>

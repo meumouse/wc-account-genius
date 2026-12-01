@@ -47,6 +47,11 @@ the Vue frontend, REST routes as the only contract between them.
 9. **No authorship or tool attribution** in commits, PRs, docblocks or changelogs.
 10. **Don't commit, push, publish or run destructive commands** without an explicit request.
 11. **`legacy/v2/` is read-only reference** for the migration (phase 1). It is never loaded or shipped.
+12. **Reuse before you add.** Before writing a component, composable, type, helper, PHP service or REST
+    route, look for one that already covers it (`shared/ui`, `shared/composables`, `shared/*.ts`,
+    `admin/src`) and use it, extend it with a prop, variant or slot, or move the shared part into a
+    common piece both callers use. Two copies of the same structure (two page headers, two
+    description lists) are a bug to fold, not a pattern to follow.
 
 ---
 
@@ -96,7 +101,7 @@ app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm works
   src/site-menu/           Site menu entry (no Vue): menu.ts, behavior of the PHP-rendered account menu
   src/plugin-row/          Plugins list entry (no Vue): update-check.ts, in-place "Check for updates"
   src/checkout/            Checkout entry of the card vault: "Fill with a saved card" (fill.ts)
-  src/shared/              ui/ (components), nodes/ (AgNodeRenderer), icons/, api/, i18n/, cards/,
+  src/shared/              ui/ (components), nodes/ (UiNodeRenderer), icons/, api/, i18n/, cards/,
                            composables/, commerce.ts
   src/styles/              tailwind.css (shared), admin.css, customer.css, site-menu.css
 scripts/                   build.mjs, version.mjs, env.mjs, lint-php.mjs, release-info.mjs, bridge-v2.mjs
@@ -203,18 +208,18 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   viewport) read the viewport. Reference widths to test: 320, 390, 768, 1024, 1280 and 1536 px
   (docs/PLANO-PAINEL-CLIENTE.md §5). Touch targets ≥ 44 px, `dvh` instead of `vh`, safe-area
   insets on fixed bars, nothing that only works on hover, tables turn into cards when narrow, dialogs
-  become bottom sheets on phones (`AgModal`; `AgPopover`/`AgDropdown` with `sheet`), the actions of a
-  page form go in `AgActionBar` (sticky at the bottom of a narrow panel, above the tab bar through
+  become bottom sheets on phones (`Modal`; `Popover`/`Dropdown` with `sheet`), the actions of a
+  page form go in `ActionBar` (sticky at the bottom of a narrow panel, above the tab bar through
   `--ag-bottom-bar`), and buttons show a pressed state (`ag:active:`).
-- **Overlays**: `AgModal` (dialog), `AgDrawer` (off-canvas side or bottom panel) and the command
-  palette trap the focus through `composables/useFocusTrap.ts`; `AgPopover` (anchored panel) and
-  `AgDropdown` (menu built on it: links, router links, separators, arrow keys) close on outside clicks
+- **Overlays**: `Modal` (dialog), `Drawer` (off-canvas side or bottom panel) and the command
+  palette trap the focus through `composables/useFocusTrap.ts`; `Popover` (anchored panel) and
+  `Dropdown` (menu built on it: links, router links, separators, arrow keys) close on outside clicks
   and Escape; with `sheet` they open as a bottom sheet below 640px (in the portal, focus trapped).
   Stacking order: popovers `z-[60]`, bottom bar and tab bar `z-[9990]`, drawers and sheets `z-[99990]`, dialogs
   `z-[99999]`, toasts `z-[100000]`, select lists `z-[100010]`, tooltips `z-[100020]`.
-- **Tooltips, never `title`**: wrap the control in `AgTooltip` (no extra markup: its attributes land on
+- **Tooltips, never `title`**: wrap the control in `Tooltip` (no extra markup: its attributes land on
   the control). It shows on hover and keyboard focus (not on touch taps), closes on Escape, flips when
-  there is no room and is teleported to the portal; colors from `--ag-tooltip-*`. `AgIconButton`
+  there is no room and is teleported to the portal; colors from `--ag-tooltip-*`. `IconButton`
   shows its `label` as a tooltip already (`tooltip` prop: side or `false`). Pass `:describe="false"`
   when the text repeats the control's accessible name; otherwise it becomes its description.
 - Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes live
@@ -243,7 +248,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **Customer panel** (`src/customer`): the boot payload (`window.accountGeniusCustomer.boot`, built by
   `FrontendBoot_Payload`) carries the user, the navigation, the layout, icons and notices, so the
   first screen renders without a request. Notices (the boot payload's WooCommerce notices and every
-  `useToasts()` call) show as toasts: `ui/AgToastStack` (the settings screens' toast too) reads the
+  `useToasts()` call) show as toasts: `ui/ToastStack` (the settings screens' toast too) reads the
   `toast` component tokens (`--ag-toast-*`) and the layout options `toast_position`, `toast_style` (`header` / `minimal`) and
   `toast_duration` (errors stay until dismissed); the preview shows sample toasts while the toast
   component or a toast option is being edited. Each navigation item has a renderer: `vue` (a view in
@@ -269,23 +274,23 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `Account\Navigation_Counts`, loaded after the first render from `/customer/navigation/counts`), a
   visibility `condition` and a `highlight`. `useNavigation()` returns `tree` (vertical menus: groups and
   submenus) and `items` (flat, children after their parent: bottom bar, scrolling tabs). Every menu
-  renders through `AgNavMenu`.
+  renders through `NavMenu`.
 - **Dashboard** (`views/DashboardView.vue`): the widgets of `dashboard_widgets`, in order, on a grid
   of 12 columns (6 on medium containers, 1 on phones); each takes its width from `dashboard_sizes`
-  (full, two_thirds, half, third: set on the Dashboard screen). Data components: `AgMetricCard`
-  (+ `AgTrendBadge`, `AgSparkline`), `AgChartBar`, `AgChartArea`, `AgChartDonut` (own container),
-  `AgProgress` (bar or ring), `AgSegmented`, `AgList`. Charts are SVG drawn at the measured width
+  (full, two_thirds, half, third: set on the Dashboard screen). Data components: `MetricCard`
+  (+ `TrendBadge`, `Sparkline`), `ChartBar`, `ChartArea`, `ChartDonut` (own container),
+  `Progress` (bar or ring), `Segmented`, `List`. Charts are SVG drawn at the measured width
   (`shared/charts/scale.ts`), colored by `--ag-chart-1…6`, with a visually hidden data table; no chart
   library.
 - **Purchases**: the order list (`OrdersView`) keeps its filters in the URL query (`tab`, `q`, `period`,
-  `order`), shows `AgOrderRow` rows, `AgOrderCard` cards or an `AgTable` (`orders_layout`) and pages
-  with `AgLoadMore` or `AgPagination` (`list_pagination`). The order view adds `AgOrderTracker`, tracking
-  numbers (`AgCopyField`), invoices (`AgInvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
+  `order`), shows `OrderRow` rows, `OrderCard` cards or an `Table` (`orders_layout`) and pages
+  with `LoadMore` or `Pagination` (`list_pagination`). The order view adds `OrderTracker`, tracking
+  numbers (`CopyValue`), invoices (`InvoiceItem`, filter `Account_Genius/Orders/Invoices`: Bling ERP
   hands its NF-e/NFS-e there) and documents. Downloads are grouped by product; saved cards show a card face
-  in the brand's colors (`AgPaymentMethodCard`).
+  in the brand's colors (`PaymentMethodCard`).
 - **Saved payment methods** (`Payments\Method_Types`, service `payments.types`): token types
   (`describe()` adds `kind`, `type_label`, `icon`, `details` to each method), card brand colors as the
-  "Payment cards" appearance component (`AgPaymentMethodCard` paints the face with
+  "Payment cards" appearance component (`PaymentMethodCard` paints the face with
   `--ag-payment-card-<brand>-from/-to` and falls back to the primary colors: no hex in the component)
   and the ways to add a method (`add_options`: `server` page, `redirect`, or a gateway component in a
   dialog through `registerPaymentAddComponent`). Filters `Account_Genius/Payment_Methods/Types`,
@@ -307,11 +312,11 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   inserts the steps; `boot.order_groups` drives the tabs of `OrdersView`. Order actions take
   `icon`/`variant`/`confirm` and API requests (`Account_Genius/Orders/Actions`, `Action_Meta`), sent as
   a button node.
-- **Profile** (`AccountView`): `AgProfileHeader` (avatar with change/remove, customer since,
+- **Profile** (`AccountView`): `ProfileHeader` (avatar with change/remove, customer since,
   completeness ring; pictures of any size: the browser shrinks them to 1024 px with `shared/image.ts`
   and `Avatar_Service` stores a 512 px square in the `output_format` setting, AVIF by default, WebP
-  when chosen or when the server can't write AVIF; filter `Account_Genius/Avatar/Image_Options`), personal information (with the account phone) and password in `AgModal`
-  dialogs, addresses, signed-in devices (`AgSessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
+  when chosen or when the server can't write AVIF; filter `Account_Genius/Avatar/Image_Options`), personal information (with the account phone) and password in `Modal`
+  dialogs, addresses, signed-in devices (`SessionItem`, `Customer\Security_Service`: sessions identified by an HMAC fingerprint,
   never their verifier; masked IPs) and personal data requests through the WordPress privacy tools
   (General settings `show_sessions`, `privacy_export`, `privacy_erasure`). Guests in Canvas mode get
   the split sign-in screen (`auth_layout`, brand panel tokens `--ag-auth-*`). Its layout options
@@ -324,7 +329,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   tagline, the monogram → site icon), and the admin shows those values as placeholders and hints.
   Never copy them into the layout options: a change in Settings → General must reach the panel.
 - **Sign in with WhatsApp** (module `whatsapp_login`, requires Joinotify): `components/auth/WhatsappLogin.vue`
-  (`AgPhoneInput` → POST /auth/whatsapp/request, `AgOtpInput` → /auth/whatsapp/verify) on the sign-in
+  (`PhoneInput` → POST /auth/whatsapp/request, `OtpInput` → /auth/whatsapp/verify) on the sign-in
   screen, first or second (`default_method`). `Modules\Whatsapp_Login\Whatsapp_Login_Service` is the
   only code that touches Joinotify classes: Joinotify sends and checks the code (`Otp_Code`, its OTP
   channel, sender and AUTHENTICATION template; its own login form may stay off); Account Genius finds
@@ -365,7 +370,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   shapes the list and detail and runs the auto-renew toggle (POST /customer/subscriptions/{id}/auto-renew);
   every other change is a link Subscriptions processes itself (status, items, switching, early
   renewal: `early_renewal.pay_url` in the panel dialog), rebased on the subscription page and
-  unescaped by `link()`; `confirm` texts open `AgConfirmDialog` first. `Panel_Integration` does
+  unescaped by `link()`; `confirm` texts open `ConfirmDialog` first. `Panel_Integration` does
   what Subscriptions does on the classic pages but can't over REST (it reads `$_POST`/`$_GET`):
   through `Account_Genius/Address/*` (a form opened with `?subscription=` updates that
   subscription; the `update_all_subscriptions` option updates every active one),
@@ -394,9 +399,9 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   `copy` field). Once the constant holds the stored key, the option is deleted.
   Unlock counts wrong passwords (15 minutes after five, a day after ten); writes need the vault
   `session` (HMAC, bound to the login session). Reset (forgotten password) deletes the cards and
-  needs the account password or an e-mailed code. The 3D card is `AgCreditCard` (container units,
+  needs the account password or an e-mailed code. The 3D card is `CreditCard` (container units,
   `--ag-credit-card-*` tokens, Boxicons brand marks; other brands show their name) and
-  `AgCardForm` types into it. On the checkout, `Checkout_Integration` loads `src/checkout` for
+  `CardForm` types into it. On the checkout, `Checkout_Integration` loads `src/checkout` for
   customers with cards (classic, order-pay or Checkout block; `checkout_classic` /
   `checkout_blocks`); its root is an `#ag-customer` element at the end of the page (dialogs get the
   panel's reset and tokens) and the button is teleported into the chosen gateway's fields box
@@ -410,7 +415,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   of the `statuses` (completed by default), after `delay_days` and within `max_age_days`, one entry per
   product (a variation counts as its parent), without the reviewed ones or those skipped ("Not now",
   user meta `account_genius_reviews_skipped`). `views/ReviewsView.vue` ("To review" / "My reviews",
-  `AgRatingInput` in an `AgModal`; stars drawn by `AgRating`, tokens `--ag-rating-*`) posts to POST
+  `RatingInput` in an `Modal`; stars drawn by `Rating`, tokens `--ag-rating-*`) posts to POST
   /customer/reviews, which creates a WooCommerce product review through `wp_new_comment()` (moderation,
   flood and duplicate checks, store e-mails, "verified owner") with the `rating` meta, then recounts
   the product rating (`WC_Comments::clear_transients()`). The endpoint `reviews` (slug option
@@ -419,7 +424,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   (`dashboard_notice`, `boot.modules.reviews.pending`/`latest`) and the bell gets a `review_request`
   notification when an order reaches a status (`notify`; delayed through Action Scheduler,
   `account_genius_review_request`).
-- **Phone numbers** use `AgPhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
+- **Phone numbers** use `PhoneInput` on intl-tel-input (the library Joinotify uses): flags, search,
   formatting, validation (`v-model:valid`; mobile only unless `:mobile-only="false"`). The library, its
   stylesheet and libphonenumber load on demand (never on the first screen); the widget sits in `.ag-raw`
   with theme-proof rules in `styles/customer.css`, and `build/scope-css-globals.ts` moves its `:root`
@@ -445,25 +450,25 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   menu keyboard and loads the counters from /customer/navigation/counts. Widgets rendered after
   `wp_head()` print their stylesheets next to them. `SiteMenuCard.vue` documents the shortcode.
 - **Engagement**: `shell/NotificationBell` (`Customer\Notifications_Service`, user meta, 50 per
-  customer), `shell/SearchPalette` (`AgCommandPalette`, Ctrl K / ⌘K: navigation in the browser,
+  customer), `shell/SearchPalette` (`CommandPalette`, Ctrl K / ⌘K: navigation in the browser,
   orders and downloads from `/customer/search`), the cart count in the top bar (`boot.cart`), the
   store announcement (`AnnouncementBanner` from the Dashboard settings, dismissed per text in
-  localStorage) and the "Buy again" widget (`AgCarousel`). The Classic cards shell puts search and
+  localStorage) and the "Buy again" widget (`Carousel`). The Classic cards shell puts search and
   bell at the top of its navigation card.
 - **Sections tabs** (`type: sections`): blocks `text`, `cards`, `faq`, `cta` and `links`
   (`Tab_Repository::sanitize_sections()`, edited in `components/SectionsEditor.vue`, rendered by
   `ContentView`). Don't put "//" in static attributes inside a `v-for` (vue-tsc loses the loop
   scope): bind the value instead.
 - **Admin design system** (the MeuMouse admin look, shared with Joinotify): the shell (`App.vue`) is
-  full width: `ui/PageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
+  full width: `ui/AdminPageHeader` (logo, version, screen title and description) → `ui/SectionTabs`
   (Settings only; segmented, rounded at its ends) → `ui/SettingsPanel` holding the routed section →
   `ui/SettingsActionBar`. Tools, License and the appearance editor render their own cards without
-  the panel. Toasts are the customer panel's `AgToastStack` (colored header, close button, countdown
+  the panel. Toasts are the customer panel's `ToastStack` (colored header, close button, countdown
   bar; the same toast on both panels), fed by the shared `useToasts()` and colored by `Admin_Theme`. No shadows on sections, panels or cards, and none on hover (only toasts and
   the active tab keep one).
   Screens group content in `ui/SectionCard` (`plain` inside the panel, carded for tools) and settings
   in `ui/FieldRow` (title and description left, control right; the field renderer uses it). The
-  customer components (`Ag*`) take the admin look from `Appearance\Admin_Theme`, compiled on
+  customer components (`shared/ui`) take the admin look from `Appearance\Admin_Theme`, compiled on
   `#ag-admin` (filter `Account_Genius/Admin/Theme`), never from the merchant's appearance; the admin
   palette utilities (`ag:bg-primary-700`, `ag:text-ink`, `ag:bg-shell-50`, `ag:shadow-soft`, brand
   colors) live in `styles/admin.css`. `ui/BrandMark` is the logo, inline (source: `brand/`).
@@ -477,12 +482,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 - **Nodes (panel UI described in PHP, docs/PLANO-EXTENSIBILIDADE.md)**: `Ui\Ui` builds `Ui\Node` trees
   (catalog name, snake_case props, children, `Ui\Action`: link, navigate, request, modal, copy);
   `Ui::payload()` validates them with `Ui\Sanitizer` against `Ui\Catalog` (filter
-  `Account_Genius/Ui/Catalog`) and adds icon data. `shared/nodes/AgNodeRenderer.vue` draws them with
-  the `Ag*` components (`registry.ts` maps names; `stack`, `grid`, `heading`, `text`, `image` and
-  `html` are drawn by `AgNode`); it is loaded on demand (`ui.AgNodeRenderer` in `extensions.ts`), so
+  `Account_Genius/Ui/Catalog`) and adds icon data. `shared/nodes/UiNodeRenderer.vue` draws them with
+  the `shared/ui` components (`registry.ts` maps names; `stack`, `grid`, `heading`, `text`, `image` and
+  `html` are drawn by `UiNode`); it is loaded on demand (`ui.UiNodeRenderer` in `extensions.ts`), so
   it stays out of the first screen. Actions use the `nodeContextKey` the customer app provides
   (`client.requestUrl()`: same-origin REST URLs only). A new catalog component means: the PHP
-  `Catalog` entry, the `registry.ts` entry and the `CATALOG` list of `AgNodeRenderer.test.ts`.
+  `Catalog` entry, the `registry.ts` entry and the `CATALOG` list of `UiNodeRenderer.test.ts`.
 - **View manifests**: `Ui\Views` lists, per view, its areas, native sections, regions and table
   columns; `payload( view, context )` runs `Account_Genius/Ui/Region/{region}` and
   `Account_Genius/Ui/View/{view}` (a `Ui\View_Manifest`: hide, move, set_props, insert, wrap, replace,
@@ -498,7 +503,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   endpoint, `GET /customer/screens/{id}`, plain HTML fallback; routed to `views/ScreenView.vue` from
   `boot.ui.screens`; each screen is the view `screen-{id}`), `Ui\Widgets` (Dashboard screen option,
   nodes in `widgets` of GET /customer/dashboard, default sizes in `boot.ui.widgets`), the `form` node
-  (`shared/nodes/AgNodeForm.vue`; requests of buttons and forms share `shared/nodes/request.ts`),
+  (`shared/nodes/UiNodeForm.vue`; requests of buttons and forms share `shared/nodes/request.ts`),
   islands (`account_genius_render_ui()`, mounted by `ServerView`; plain HTML by `Ui\Html`) and
   `Ui\Section_Types` (`Account_Genius/Tabs/Section_Types`: blocks for "sections" tabs, edited through
   `SchemaForm` in `SectionsEditor`, drawn from `ui` in `ContentView`). The example add-on
@@ -537,12 +542,12 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 
 ### 4.2 Icons
 
-- `AgIcon` takes a Boxicons name (`"cart"`) or an `IconRef` (`{ source: 'boxicons', name, pack }`,
+- `Icon` takes a Boxicons name (`"cart"`) or an `IconRef` (`{ source: 'boxicons', name, pack }`,
   `{ source: 'custom', id }`).
 - Icons the UI uses are imported statically from `@boxicons/vue` in `shared/icons/registry.ts`.
 - Icons chosen at runtime are never imported dynamically (one chunk per icon would add ~2,200 files).
   PHP resolves them from `app/dist/icons/boxicons.json` (or the uploaded SVG) and sends their SVG
-  data in the boot payload; `registerIconSvgs()` makes them available to `AgIcon`.
+  data in the boot payload; `registerIconSvgs()` makes them available to `Icon`.
 
 ## 5. Naming and prefixes
 
@@ -558,6 +563,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
 | Admin page slugs | `account-genius`, `account-genius-tools`, `account-genius-license` | Account Genius → Settings, Tools, License |
 | Script handles | `account-genius-admin`, `account-genius-customer` | |
 | JS globals | `accountGeniusAdmin`, `accountGeniusCustomer` | |
+| Vue components | PascalCase, no prefix; an `admin/ui` piece that would take a `shared/ui` name starts with `Admin` | `Button`, `UiNodeRenderer`, `AdminPageHeader` |
 | CSS | prefix `ag:`, variables `--ag-*`, ids `#ag-admin`, `#ag-customer` | |
 | Text domain | `wc-account-genius` | |
 | Error codes | `account_genius_<snake_case>` | `account_genius_validation_failed` |
@@ -583,7 +589,7 @@ would deactivate the plugin on every 2.x site that updates.
   optional full-width band (`shell/ClassicBand`, measured in JS: never `100vw`); `flat` or a top
   navigation fall back to `PanelShell`. Both size to the theme column (container queries); the
   "full width" setting lets block themes widen the panel through `alignfull`. Every
-  shell calls `usePageTrail()`, which provides the breadcrumb `AgPageHeader` shows (`show_breadcrumb`).
+  shell calls `usePageTrail()`, which provides the breadcrumb `PageHeader` shows (`show_breadcrumb`).
   The content column of the Canvas dashboard is its own `@container`, so views size to it.
 - **Canvas on phones (app layout)**: below 768px the dashboard behaves like a native app unless
   `canvas_mobile_nav` is `drawer` (`useTabBar()`). `shell/AppTabBar` (fixed, safe-area padded, hidden
@@ -591,7 +597,7 @@ would deactivate the plugin on every 2.x site that updates.
   (no submenus, external links or "Log out": the menu order decides) with counters, plus "More", which
   opens `shell/MoreSheet` (customer, store, cart, light/dark switch, whole navigation); tapping the
   current tab scrolls to the top. The top bar (sticky unless `topbar_sticky_mobile` is off: then it scrolls away) turns into a 56px navigation bar fed by the page bar
-  (`shared/ui/pageBar.ts`, provided by the layout): `AgPageHeader` hands it its title and "Back" and
+  (`shared/ui/pageBar.ts`, provided by the layout): `PageHeader` hands it its title and "Back" and
   drops its own back button and breadcrumb; the title shows in the bar once the page's h1 scrolls
   under it. On phones, in every layout, screens cross-fade through the View Transitions API
   (`useViewTransitions` in `App.vue`, off with reduced motion). The Canvas document sets `viewport-fit=cover` (and removes the block theme's second
@@ -604,7 +610,7 @@ would deactivate the plugin on every 2.x site that updates.
   on phones (navigation only: the store shortcuts are the Canvas dashboard's) and a side drawer in a
   narrow column on a wider screen. `bottom_bar` on phones renders `AppTabBar floating` at the end of the
   shell: sticky, not fixed, so it rests above the theme's footer instead of covering it;
-  `useBottomBarOffset(…, FLOATING_TAB_BAR_HEIGHT)` lifts `AgActionBar` above it.
+  `useBottomBarOffset(…, FLOATING_TAB_BAR_HEIGHT)` lifts `ActionBar` above it.
 - **Layout options** (`Appearance\Layout_Schema`) belong to a `group` (general, navigation, canvas,
   classic, lists, notices) that the layout editor uses as sections; types: select, toggle, length,
   media, text, url and widgets.

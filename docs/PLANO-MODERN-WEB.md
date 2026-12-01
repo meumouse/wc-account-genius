@@ -48,8 +48,8 @@ demais seguem o fallback que o próprio guia manda, salvo decisão contrária re
 | Item | Por que ficou | O que falta |
 |------|---------------|-------------|
 | Senha do cofre com `autocomplete="off"` (`VaultUnlockDialog`, `VaultPasswordDialog`) | Com `current-password`, o gerenciador de senhas pode preencher a **senha da conta** no desbloqueio, e cada erro conta para o bloqueio do cofre (15 min após 5 erros). | Testar com Chrome, Safari e 1Password um campo `username` oculto com valor próprio do cofre, para que o gerenciador guarde a senha do cofre como credencial separada. Só então trocar para `current-password`. (`forms`) |
-| `content-visibility` nos grupos de downloads | A contenção de pintura recorta o conteúdo do card, e cortaria os menus de ações (`AgDropdown` em `ItemNodes`) abertos dentro dele. | Reavaliar quando os popovers forem para o top layer (MW3-1): aí deixam de ser recortados. (`defer-rendering-heavy-content`) |
-| Página atual do breadcrumb como texto | O guia pede link com `aria-current="page"`. | Trocar o `<span>` por link para a própria página em `AgBreadcrumb.vue`. (`breadcrumbs`) |
+| `content-visibility` nos grupos de downloads | A contenção de pintura recorta o conteúdo do card, e cortaria os menus de ações (`Dropdown` em `ItemNodes`) abertos dentro dele. | Reavaliar quando os popovers forem para o top layer (MW3-1): aí deixam de ser recortados. (`defer-rendering-heavy-content`) |
+| Página atual do breadcrumb como texto | O guia pede link com `aria-current="page"`. | Trocar o `<span>` por link para a própria página em `Breadcrumb.vue`. (`breadcrumbs`) |
 | Guia `client-side-encryption` não consultado | O Modern Web Guidance bloqueia o guia por cobrir recurso volátil. | Rodar `npx modern-web-guidance@latest set-allow-volatile-features` e revisar `shared/cards/vault-crypto.ts` contra ele. |
 
 ---
@@ -63,7 +63,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
 
 - **Hoje:** `styles/tailwind.css:152-158` zera **todas** as animações e transições para `1ms` quando o
   sistema pede menos movimento. Isso também corta transições de cor e deixa o spinner girando na
-  velocidade normal. `AgCarousel.vue:28` e `AppTabBar.vue:45` chamam `behavior: 'smooth'` direto, o
+  velocidade normal. `Carousel.vue:28` e `AppTabBar.vue:45` chamam `behavior: 'smooth'` direto, o
   que ignora a preferência.
 - **Proposta:**
   - movimento só dentro de `@media (prefers-reduced-motion: no-preference)`;
@@ -76,8 +76,8 @@ aceite do dono do produto antes (marcado com **Decisão**).
 ### MW2-2. Modo de cores forçadas (forced-colors)
 
 - **Hoje:** não há nenhum tratamento. No Windows com alto contraste:
-  - a barra de `AgProgress` some (preenchimento por `background`);
-  - o item ativo de `AgSegmented` e das abas em pílula some (marcado só por fundo e sombra).
+  - a barra de `Progress` some (preenchimento por `background`);
+  - o item ativo de `Segmented` e das abas em pílula some (marcado só por fundo e sombra).
 - **Proposta:** um bloco `@media (forced-colors: active)` escopado a `#ag-customer` / `#ag-admin`, com
   borda ou outline em cores do sistema (`Highlight`, `CanvasText`) para:
   - estado ativo;
@@ -89,7 +89,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
 
 - **Hoje:** ao navegar dentro do painel, o foco fica onde estava e o `document.title` nunca muda.
 - **Proposta:** num `router.afterEach`, depois de `transition.finished` quando houver View Transition:
-  - focar o `h1` do `AgPageHeader` (com `tabindex="-1"`);
+  - focar o `h1` do `PageHeader` (com `tabindex="-1"`);
   - atualizar `document.title` para `"<título da tela> – <loja>"`.
 - **Guias:** `same-document-transitions`, `accessibility`.
 
@@ -137,7 +137,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
 - **Proposta:** manter habilitado e mostrar o erro ao enviar (`required` já existe).
 - **Guia:** `forms`.
 
-### MW2-8. Teclado do AgDropdown
+### MW2-8. Teclado do Dropdown
 
 - **Hoje:** foca o primeiro item em qualquer abertura, não fecha quando o foco sai e não abre com seta no gatilho.
 - **Proposta:** copiar a lógica de `site-menu/menu.ts`:
@@ -147,7 +147,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
   - setas no gatilho.
 - **Guia:** `menu`.
 
-### MW2-9. AgTabs
+### MW2-9. Tabs
 
 - **Proposta:**
   - prop `activation: 'manual'`: em `OrdersView`, hoje cada seta dispara `router.push` e um fetch;
@@ -155,7 +155,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
   - `scrollIntoView({ container: 'nearest' })` na aba ativa.
 - **Guias:** `tabs`, `scrollability-affordance-hints`.
 
-### MW2-10. AgCarousel
+### MW2-10. Carousel
 
 - **Hoje:** rola 0,85 × a largura e perde o foco quando o botão da ponta é desabilitado. Os botões vêm
   depois da trilha, e falta o anúncio "N de M".
@@ -167,11 +167,11 @@ aceite do dono do produto antes (marcado com **Decisão**).
   - `overscroll-behavior-x: contain`.
 - **Guia:** `carousel`. O guia pede para **não** usar `::scroll-button()` / `::scroll-marker` por enquanto.
 
-### MW2-11. AgProgress e AgSpinner
+### MW2-11. Progress e Spinner
 
 - **Proposta:**
-  - migrar `AgProgress` para `<progress>` (o anel com o fallback por `mask-image` do guia);
-  - `AgSpinner` sem `role="status"`: estados de carregamento são comunicados por `aria-busy` na região
+  - migrar `Progress` para `<progress>` (o anel com o fallback por `mask-image` do guia);
+  - `Spinner` sem `role="status"`: estados de carregamento são comunicados por `aria-busy` na região
     ou por um `<progress>` indeterminado.
 - **Guias:** `progress`, `progress-ring`, `spinner`, `accessibility`.
 
@@ -206,14 +206,14 @@ aceite do dono do produto antes (marcado com **Decisão**).
 - **Busca:**
   - envolver a paleta de busca e o filtro de downloads em `<search>` (confirmar que o compilador do Vue reconhece a tag);
   - input `type="search"` na paleta.
-- **Endereço:** `AgSelect` de país/estado sem autocomplete. Proposta: um input visualmente oculto com
-  `autocomplete="country"` / `address-level1` sincronizado (o `AgSelect` continua sendo a lista
+- **Endereço:** `Select` de país/estado sem autocomplete. Proposta: um input visualmente oculto com
+  `autocomplete="country"` / `address-level1` sincronizado (o `Select` continua sendo a lista
   própria, decisão do produto). Guia: `autofill-address-form`.
 - **Cartão:**
-  - validade com dica de formato visível (não só placeholder) em `AgCardForm`;
+  - validade com dica de formato visível (não só placeholder) em `CardForm`;
   - nome do titular aceitando `-`, `'` e `.` (`brands.ts:217`).
   - Guia: `autofill-payment-form`.
-- **Checkbox e radio:** área de toque de 44px e `AgRadioGroup` lendo o contexto do `AgFormField`. Guia: `checkbox`.
+- **Checkbox e radio:** área de toque de 44px e `RadioGroup` lendo o contexto do `FormField`. Guia: `checkbox`.
 - **Títulos:** `ag:text-balance` em títulos e `ag:text-pretty` em parágrafos longos. Guia: `typography`.
 - **Clone:** `structuredClone` em `admin/stores/appearance.ts:79` (a entrada é crua). Em `:215` fica o
   JSON, porque a entrada é Proxy do Pinia e vira JSON de qualquer forma. Guia: `js`.
@@ -225,8 +225,8 @@ aceite do dono do produto antes (marcado com **Decisão**).
 ### MW3-1. Overlays nativos (`<dialog>` e `popover`)
 
 - **O que muda:**
-  - `AgModal`, `AgDrawer`, `AgCommandPalette` e a folha do `AgPopover` passam a `<dialog>` aberto com `showModal()`;
-  - `AgPopover` e `AgDropdown` passam a `popover="auto"` com anchor positioning, já usado no menu do site.
+  - `Modal`, `Drawer`, `CommandPalette` e a folha do `Popover` passam a `<dialog>` aberto com `showModal()`;
+  - `Popover` e `Dropdown` passam a `popover="auto"` com anchor positioning, já usado no menu do site.
 - **O elemento continua dentro de `[data-ag-portal]`:** o top layer não move o DOM, então o reset e os
   tokens seguem valendo.
 - **O que sai:**
@@ -236,7 +236,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
   - as divs de fundo e a escala de z-index 99990/99999.
 - **O que entra de graça:** o gesto de voltar no celular e o Esc nativo.
 - **Bloqueio a resolver primeiro:** dentro de um modal nativo, tudo que estiver fora do `<dialog>` fica
-  inerte e por baixo. Hoje `AgSelect` (lista em z 100010), `AgTooltip` e os toasts são teleportados
+  inerte e por baixo. Hoje `Select` (lista em z 100010), `Tooltip` e os toasts são teleportados
   para fora do diálogo. Caminhos:
   - um alvo de portal dentro de cada diálogo aberto; ou
   - esses componentes também virando `[popover]` cujo DOM fica dentro do diálogo.
@@ -255,15 +255,15 @@ aceite do dono do produto antes (marcado com **Decisão**).
   `prevent-page-scroll-under-modal-dialog`, `animate-to-from-top-layer`, `viewport-aware-dropdowns`,
   `persistent-toast-notifications`, `menu`.
 - **Decisão:** substitui as regras "Teleport para `[data-ag-portal]`" e a escala de z-index do AGENTS.md §4.
-- **Esforço:** grande. Começar por `AgPopover` (sem dependências) e só depois o `AgModal`.
+- **Esforço:** grande. Começar por `Popover` (sem dependências) e só depois o `Modal`.
 - **Destrava:** `content-visibility` nos downloads (pendência da MW1) e os toasts em `popover="manual"`.
 
 ### MW3-2. Arrastar para fechar as folhas
 
-- **Hoje:** a alça de arrastar aparece em `AgModal`, `AgDrawer` e na folha do `AgPopover`, mas não faz nada.
+- **Hoje:** a alça de arrastar aparece em `Modal`, `Drawer` e na folha do `Popover`, mas não faz nada.
 - **Proposta:** arrastar para fechar com scroll-snap + IntersectionObserver, como no guia (ambos amplamente disponíveis).
 - **Guias:** `navigation-drawer`, `swipe-to-remove`.
-- **Decisão:** o guia pede `svh` na altura da folha (`AgDrawer.vue:38` usa `92dvh`), contra a regra
+- **Decisão:** o guia pede `svh` na altura da folha (`Drawer.vue:38` usa `92dvh`), contra a regra
   "`dvh` em vez de `vh`" do AGENTS.md. Definir qual vale para folhas.
 
 ### MW3-3. Passkeys
@@ -284,7 +284,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
 
 ### MW3-4. Switch nativo
 
-- **Proposta:** `AgSwitch` como `<input type="checkbox" switch>`, com `role="switch"` de fallback (hoje
+- **Proposta:** `Switch` como `<input type="checkbox" switch>`, com `role="switch"` de fallback (hoje
   só o Safari suporta o atributo). Ganho: participa do formulário sem código extra.
 - **Guia:** `switch`.
 - **Opcional:** só faz sentido junto de uma revisão dos controles de formulário.
@@ -297,7 +297,7 @@ aceite do dono do produto antes (marcado com **Decisão**).
 2. **MW2-2 e MW2-8 a MW2-13:** componentes isolados.
 3. **MW2-1, MW2-4 e MW2-5:** pedem as decisões marcadas (regras do AGENTS.md e visual).
 4. **MW2-6:** junto com a revisão de formulários.
-5. **MW3-1:** começar pelo `AgPopover`; depois MW3-2. MW3-3 e MW3-4 são independentes.
+5. **MW3-1:** começar pelo `Popover`; depois MW3-2. MW3-3 e MW3-4 são independentes.
 
 Cada item fecha com: typecheck, `npm run test:app`, `npm run test`, `npm run test:e2e` (inclui o
 axe) e a convenção registrada no `AGENTS.md`.

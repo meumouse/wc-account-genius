@@ -1,14 +1,14 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgDropdown, { type DropdownItem } from '@/shared/ui/AgDropdown.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgPaymentMethodCard from '@/shared/ui/AgPaymentMethodCard.vue';
-import AgTooltip from '@/shared/ui/AgTooltip.vue';
+import Button from '@/shared/ui/Button.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import Dropdown, { type DropdownItem } from '@/shared/ui/Dropdown.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import PaymentMethodCard from '@/shared/ui/PaymentMethodCard.vue';
+import Tooltip from '@/shared/ui/Tooltip.vue';
 import ItemNodes from '../components/ItemNodes.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
@@ -128,11 +128,11 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
   <div class="ag:flex ag:flex-col ag:gap-6" data-ag-view="payment-methods">
     <ViewSections view="payment_methods" :manifest="data?.ui" :data="data" @reload="reload">
       <template #layout="{ area, has }">
-        <AgPageHeader :title="__('Payment methods')">
+        <PageHeader :title="__('Payment methods')">
           <template v-if="data && has('header')" #actions>
             <component :is="area('header')" />
           </template>
-        </AgPageHeader>
+        </PageHeader>
 
         <ViewState :loading="loading" :error="error" :lines="2" @retry="reload">
           <component :is="area('main')" />
@@ -141,27 +141,27 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
 
       <template #add>
         <template v-if="addOptions.length === 1">
-          <AgButton v-if="addOptions[0].mode === 'component'" icon="plus" size="sm" @click="adding = addOptions[0]">{{ __('Add payment method') }}</AgButton>
-          <AgButton v-else :href="addOptions[0].url" icon="plus" size="sm">{{ __('Add payment method') }}</AgButton>
+          <Button v-if="addOptions[0].mode === 'component'" icon="plus" size="sm" @click="adding = addOptions[0]">{{ __('Add payment method') }}</Button>
+          <Button v-else :href="addOptions[0].url" icon="plus" size="sm">{{ __('Add payment method') }}</Button>
         </template>
-        <AgDropdown v-else-if="addOptions.length > 1" :items="addItems" :label="__('Add payment method')" align="right" sheet @select="chooseAdd">
+        <Dropdown v-else-if="addOptions.length > 1" :items="addItems" :label="__('Add payment method')" align="right" sheet @select="chooseAdd">
           <template #trigger="{ toggle, attrs }">
-            <AgButton v-bind="attrs" icon="plus" size="sm" @click="toggle">{{ __('Add payment method') }}</AgButton>
+            <Button v-bind="attrs" icon="plus" size="sm" @click="toggle">{{ __('Add payment method') }}</Button>
           </template>
-        </AgDropdown>
+        </Dropdown>
       </template>
 
       <template #list>
-        <AgEmptyState v-if="data && data.methods.length === 0" icon="credit-card" :title="__('No saved methods found.')" />
+        <EmptyState v-if="data && data.methods.length === 0" icon="credit-card" :title="__('No saved methods found.')" />
         <div v-else-if="data" class="ag:flex ag:flex-col ag:gap-3">
           <div v-for="method in data.methods" :key="method.id" class="ag:flex ag:flex-col ag:gap-2">
-            <AgPaymentMethodCard :method="method">
+            <PaymentMethodCard :method="method">
               <template #actions>
                 <ItemNodes :payload="method.ui?.actions" @reload="reload" />
-                <AgButton v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default') }}</AgButton>
+                <Button v-if="!method.is_default" variant="ghost" size="sm" :loading="busy === method.id" @click="makeDefault(method)">{{ __('Make default') }}</Button>
                 <!-- Why the card can't be deleted, when it can't. -->
-                <AgTooltip :text="method.can_delete === false ? (method.delete_warning ?? '') : ''">
-                  <AgButton
+                <Tooltip :text="method.can_delete === false ? (method.delete_warning ?? '') : ''">
+                  <Button
                     variant="ghost"
                     size="sm"
                     icon="trash"
@@ -170,27 +170,27 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
                     @click="removing = method"
                   >
                     {{ __('Delete') }}
-                  </AgButton>
-                </AgTooltip>
+                  </Button>
+                </Tooltip>
               </template>
-            </AgPaymentMethodCard>
+            </PaymentMethodCard>
             <p v-if="method.subscriptions" class="ag:px-1 ag:text-xs ag:text-muted" data-ag-widget="payment-method-subscriptions">
               {{ sprintf(_n('Renews %d subscription automatically.', 'Renews %d subscriptions automatically.', method.subscriptions), method.subscriptions) }}
             </p>
-            <AgNotice v-if="method.can_delete === false && method.delete_warning" tone="warning">{{ method.delete_warning }}</AgNotice>
+            <Notice v-if="method.can_delete === false && method.delete_warning" tone="warning">{{ method.delete_warning }}</Notice>
           </div>
         </div>
       </template>
     </ViewSections>
 
     <!-- A gateway that adds methods without leaving the panel (registerPaymentAddComponent). -->
-    <AgModal :open="adding !== null && Boolean(addComponent)" :title="adding?.label || __('Add payment method')" @update:open="!$event && (adding = null)">
+    <Modal :open="adding !== null && Boolean(addComponent)" :title="adding?.label || __('Add payment method')" @update:open="!$event && (adding = null)">
       <component :is="addComponent" v-if="addComponent && adding" :gateway="adding.gateway" @added="added" @cancel="adding = null" />
-    </AgModal>
+    </Modal>
 
     <CardVaultSection v-if="vaultEnabled" />
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="removing !== null"
       :title="__('Delete this payment method?')"
       :message="describe(removing)"
@@ -200,9 +200,9 @@ const describe = (method: PaymentMethod | null) => (method ? `${method.brand || 
       @confirm="remove"
     >
       <p v-if="removing?.delete_warning" class="ag:mt-3 ag:text-sm ag:text-text">{{ removing.delete_warning }}</p>
-    </AgConfirmDialog>
+    </ConfirmDialog>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="moving !== null"
       :title="__('Update your subscriptions?')"
       :message="moving ? sprintf(_n('%1$d subscription renews with another saved card. Renew it with your %2$s from now on?', '%1$d subscriptions renew with other saved cards. Renew them with your %2$s from now on?', moving.subscriptions_elsewhere ?? 0), moving.subscriptions_elsewhere ?? 0, describe(moving)) : ''"

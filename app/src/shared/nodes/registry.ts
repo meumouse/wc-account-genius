@@ -1,22 +1,22 @@
 import type { Component } from 'vue';
 import { customNodeComponents } from './custom';
 import type { NodeLink } from './types';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgCopyField from '@/shared/ui/AgCopyField.vue';
-import AgDescriptionList from '@/shared/ui/AgDescriptionList.vue';
-import AgDivider from '@/shared/ui/AgDivider.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgLink from '@/shared/ui/AgLink.vue';
-import AgList from '@/shared/ui/AgList.vue';
-import AgMetricCard from '@/shared/ui/AgMetricCard.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgProgress from '@/shared/ui/AgProgress.vue';
-import AgSection from '@/shared/ui/AgSection.vue';
-import AgStatTile from '@/shared/ui/AgStatTile.vue';
-import AgTimeline from '@/shared/ui/AgTimeline.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import CopyValue from '@/shared/ui/CopyValue.vue';
+import DescriptionList from '@/shared/ui/DescriptionList.vue';
+import Divider from '@/shared/ui/Divider.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Link from '@/shared/ui/Link.vue';
+import List from '@/shared/ui/List.vue';
+import MetricCard from '@/shared/ui/MetricCard.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Progress from '@/shared/ui/Progress.vue';
+import Section from '@/shared/ui/Section.vue';
+import StatTile from '@/shared/ui/StatTile.vue';
+import Timeline from '@/shared/ui/Timeline.vue';
 
 /** Turns a link field into router or plain link props. */
 export type LinkResolver = (link: NodeLink) => { to?: string; href?: string };
@@ -36,20 +36,20 @@ export interface NodeEntry {
 
 /**
  * The panel components behind the catalog of `Ui\Catalog`; `stack`, `grid`, `heading`, `text`,
- * `image` and `html` are drawn by `AgNode` itself. Both lists must match (tests/ui-test.php covers the
- * server side, AgNodeRenderer.test.ts this one).
+ * `image` and `html` are drawn by `UiNode` itself. Both lists must match (tests/ui-test.php covers the
+ * server side, UiNodeRenderer.test.ts this one).
  */
 export const nodeRegistry: Record<string, NodeEntry> = {
-  card: { component: AgCard, slots: ['actions', 'footer'] },
-  section: { component: AgSection, slots: ['actions'] },
-  notice: { component: AgNotice, text: 'text' },
-  badge: { component: AgBadge, text: 'text' },
-  button: { component: AgButton, text: 'label', links: true },
-  link: { component: AgLink, text: 'label', links: true },
-  icon: { component: AgIcon },
-  description_list: { component: AgDescriptionList },
+  card: { component: Card, slots: ['actions', 'footer'] },
+  section: { component: Section, slots: ['actions'] },
+  notice: { component: Notice, text: 'text' },
+  badge: { component: Badge, text: 'text' },
+  button: { component: Button, text: 'label', links: true },
+  link: { component: Link, text: 'label', links: true },
+  icon: { component: Icon },
+  description_list: { component: DescriptionList },
   list: {
-    component: AgList,
+    component: List,
     props: (props, link) => ({
       ...props,
       items: ((props.items as Record<string, unknown>[] | undefined) ?? []).map((item, index) => {
@@ -59,19 +59,19 @@ export const nodeRegistry: Record<string, NodeEntry> = {
       }),
     }),
   },
-  metric: { component: AgMetricCard, links: true },
-  stat_tile: { component: AgStatTile },
-  progress: { component: AgProgress },
+  metric: { component: MetricCard, links: true },
+  stat_tile: { component: StatTile },
+  progress: { component: Progress },
   timeline: {
-    component: AgTimeline,
+    component: Timeline,
     props: (props) => ({ ...props, items: ((props.items as Record<string, unknown>[] | undefined) ?? []).map((item, index) => ({ id: index, ...item })) }),
   },
-  copy_field: { component: AgCopyField },
-  empty_state: { component: AgEmptyState },
-  divider: { component: AgDivider },
+  copy_field: { component: CopyValue },
+  empty_state: { component: EmptyState },
+  divider: { component: Divider },
 };
 
-/** Names `AgNode` draws itself (`form` through `AgNodeForm`). */
+/** Names `UiNode` draws itself (`form` through `UiNodeForm`). */
 export const primitiveNodes = ['stack', 'grid', 'heading', 'text', 'image', 'html', 'form'] as const;
 
 /** Entry of a node name: a core component or one an add-on registered. */

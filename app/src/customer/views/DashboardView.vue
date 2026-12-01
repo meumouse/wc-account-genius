@@ -1,27 +1,27 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgCarousel from '@/shared/ui/AgCarousel.vue';
-import AgChartArea from '@/shared/ui/AgChartArea.vue';
-import AgChartBar from '@/shared/ui/AgChartBar.vue';
-import AgChartDonut from '@/shared/ui/AgChartDonut.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgList, { type ListItem } from '@/shared/ui/AgList.vue';
-import AgMetricCard from '@/shared/ui/AgMetricCard.vue';
-import AgOrderCard from '@/shared/ui/AgOrderCard.vue';
-import AgProgress from '@/shared/ui/AgProgress.vue';
-import AgSegmented from '@/shared/ui/AgSegmented.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import Carousel from '@/shared/ui/Carousel.vue';
+import ChartArea from '@/shared/ui/ChartArea.vue';
+import ChartBar from '@/shared/ui/ChartBar.vue';
+import ChartDonut from '@/shared/ui/ChartDonut.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import List, { type ListItem } from '@/shared/ui/List.vue';
+import MetricCard from '@/shared/ui/MetricCard.vue';
+import OrderCard from '@/shared/ui/OrderCard.vue';
+import Progress from '@/shared/ui/Progress.vue';
+import Segmented from '@/shared/ui/Segmented.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
 import { TONE_COLORS } from '@/shared/charts/scale';
 import ViewSections from '../components/ViewSections.vue';
 import ReviewRequestBanner from '../components/ReviewRequestBanner.vue';
 import WhatsappVerifyBanner from '../components/WhatsappVerifyBanner.vue';
 import { sectionTitle } from '../components/viewSections';
 import { isPreview } from '../preview';
-import AgNode from '@/shared/nodes/AgNode.vue';
-import AgNodeRenderer from '@/shared/nodes/AgNodeRenderer.vue';
+import UiNode from '@/shared/nodes/UiNode.vue';
+import UiNodeRenderer from '@/shared/nodes/UiNodeRenderer.vue';
 import { customSectionComponents } from '@/shared/nodes/custom';
 import type { ViewSection } from '@/shared/nodes/types';
 import { customerApi } from '../api';
@@ -182,12 +182,12 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
         <ReviewRequestBanner class="ag:col-span-full" />
         <div v-if="has('before')" class="ag:col-span-full ag:flex ag:flex-col ag:gap-6"><component :is="area('before')" /></div>
         <template v-for="widget in widgets" :key="widget">
-          <AgCard v-if="widget === 'welcome'" :class="span(widget)" data-ag-widget="welcome">
+          <Card v-if="widget === 'welcome'" :class="span(widget)" data-ag-widget="welcome">
             <h1 class="ag:text-xl ag:leading-tight ag:text-(--ag-heading-color) ag:font-(--ag-heading-weight) ag:@2xl:text-2xl">{{ title }}</h1>
             <p class="ag:mt-2 ag:whitespace-pre-line ag:text-muted">
               {{ settings.welcome_text || __('From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details.') }}
             </p>
-          </AgCard>
+          </Card>
 
           <!--
             Narrow containers: a swipeable row where each card takes the width minus a 10% peek of the
@@ -205,19 +205,19 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
             ]"
             data-ag-widget="stats"
           >
-            <template v-if="loading || !data"><AgSkeleton v-for="n in 4" :key="n" height="8.5rem" rounded="card" /></template>
+            <template v-if="loading || !data"><Skeleton v-for="n in 4" :key="n" height="8.5rem" rounded="card" /></template>
             <template v-else>
-              <AgMetricCard :label="__('Orders')" :value="data.stats.orders" icon="cart" :trend="data.stats.trends.orders.change" :trend-label="trendLabel" :to="pathOf('orders')" />
-              <AgMetricCard :label="__('Total spent')" :value="data.stats.total_spent.formatted" icon="wallet" :trend="data.stats.trends.spent.change" :trend-label="trendLabel" />
-              <AgMetricCard
+              <MetricCard :label="__('Orders')" :value="data.stats.orders" icon="cart" :trend="data.stats.trends.orders.change" :trend-label="trendLabel" :to="pathOf('orders')" />
+              <MetricCard :label="__('Total spent')" :value="data.stats.total_spent.formatted" icon="wallet" :trend="data.stats.trends.spent.change" :trend-label="trendLabel" />
+              <MetricCard
                 v-if="data.stats.subscriptions !== undefined"
                 :label="__('Active subscriptions')"
                 :value="data.stats.subscriptions"
                 icon="repeat"
                 :to="pathOf('subscriptions')"
               />
-              <AgMetricCard v-else :label="__('Downloads')" :value="data.stats.downloads" icon="arrow-in-down-square-half" :to="pathOf('downloads')" />
-              <AgMetricCard
+              <MetricCard v-else :label="__('Downloads')" :value="data.stats.downloads" icon="arrow-in-down-square-half" :to="pathOf('downloads')" />
+              <MetricCard
                 :label="__('Awaiting payment')"
                 :value="data.stats.pending_payment"
                 icon="clock"
@@ -226,13 +226,13 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
             </template>
           </div>
 
-          <AgCard v-else-if="widget === 'attention' && data && data.attention.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Needs your attention'))" data-ag-widget="attention">
-            <AgList :items="attention" />
-          </AgCard>
+          <Card v-else-if="widget === 'attention' && data && data.attention.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Needs your attention'))" data-ag-widget="attention">
+            <List :items="attention" />
+          </Card>
 
-          <AgCard v-else-if="widget === 'spending'" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Spending'))" :description="__('Paid orders in the last 12 months')" data-ag-widget="spending">
+          <Card v-else-if="widget === 'spending'" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Spending'))" :description="__('Paid orders in the last 12 months')" data-ag-widget="spending">
             <template #actions>
-              <AgSegmented
+              <Segmented
                 v-model="chartType"
                 :label="__('Chart type')"
                 :options="[
@@ -241,36 +241,36 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
                 ]"
               />
             </template>
-            <AgSkeleton v-if="loading || !data" height="220px" rounded="card" />
+            <Skeleton v-if="loading || !data" height="220px" rounded="card" />
             <template v-else>
               <p class="ag:mb-4 ag:text-2xl ag:font-semibold ag:text-text">{{ data.spending_total.formatted }}</p>
-              <AgChartBar v-if="chartType === 'bar'" :data="spending" :label="__('Spending per month')" />
-              <AgChartArea v-else :data="spending" :label="__('Spending per month')" />
+              <ChartBar v-if="chartType === 'bar'" :data="spending" :label="__('Spending per month')" />
+              <ChartArea v-else :data="spending" :label="__('Spending per month')" />
             </template>
-          </AgCard>
+          </Card>
 
-          <AgCard v-else-if="widget === 'status_breakdown'" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Orders by status'))" data-ag-widget="status-breakdown">
-            <AgSkeleton v-if="loading || !data" height="168px" rounded="card" />
-            <AgEmptyState v-else-if="statuses.length === 0" icon="pie-chart" :title="__('No orders yet')" />
-            <AgChartDonut v-else :segments="statuses" :label="__('Orders by status')" :total-label="__('orders')" />
-          </AgCard>
+          <Card v-else-if="widget === 'status_breakdown'" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Orders by status'))" data-ag-widget="status-breakdown">
+            <Skeleton v-if="loading || !data" height="168px" rounded="card" />
+            <EmptyState v-else-if="statuses.length === 0" icon="pie-chart" :title="__('No orders yet')" />
+            <ChartDonut v-else :segments="statuses" :label="__('Orders by status')" :total-label="__('orders')" />
+          </Card>
 
-          <AgCard v-else-if="widget === 'recent_orders'" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Recent orders'))" data-ag-widget="recent-orders">
+          <Card v-else-if="widget === 'recent_orders'" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Recent orders'))" data-ag-widget="recent-orders">
             <template #actions>
-              <AgButton :to="session.endpointPath('orders')" variant="ghost" size="sm" icon-end="chevron-right">{{ __('View all') }}</AgButton>
+              <Button :to="session.endpointPath('orders')" variant="ghost" size="sm" icon-end="chevron-right">{{ __('View all') }}</Button>
             </template>
-            <div v-if="loading || !data" class="ag:flex ag:flex-col ag:gap-3"><AgSkeleton v-for="n in 2" :key="n" height="4.5rem" rounded="card" /></div>
-            <AgEmptyState v-else-if="data.recent_orders.length === 0" icon="cart" :title="__('No orders yet')">
-              <AgButton :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</AgButton>
-            </AgEmptyState>
+            <div v-if="loading || !data" class="ag:flex ag:flex-col ag:gap-3"><Skeleton v-for="n in 2" :key="n" height="4.5rem" rounded="card" /></div>
+            <EmptyState v-else-if="data.recent_orders.length === 0" icon="cart" :title="__('No orders yet')">
+              <Button :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</Button>
+            </EmptyState>
             <div v-else class="ag:flex ag:flex-col ag:gap-3">
-              <AgOrderCard v-for="order in data.recent_orders" :key="order.id" :order="order" :to="session.endpointPath('view-order', order.id)" />
+              <OrderCard v-for="order in data.recent_orders" :key="order.id" :order="order" :to="session.endpointPath('view-order', order.id)" />
             </div>
-          </AgCard>
+          </Card>
 
-          <AgCard v-else-if="widget === 'next_renewal' && data && data.next_renewal" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Next renewal'))" data-ag-widget="next-renewal">
+          <Card v-else-if="widget === 'next_renewal' && data && data.next_renewal" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Next renewal'))" data-ag-widget="next-renewal">
             <div class="ag:flex ag:flex-col ag:items-center ag:gap-4 ag:text-center">
-              <AgProgress
+              <Progress
                 variant="ring"
                 :value="Math.max(0, 100 - (data.next_renewal.days / 30) * 100)"
                 :display="sprintf(__('%d days'), data.next_renewal.days)"
@@ -281,12 +281,12 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
                 <p class="ag:font-medium ag:text-text">{{ data.next_renewal.name }}</p>
                 <p class="ag:text-sm ag:text-muted">{{ data.next_renewal.date.formatted }} · {{ data.next_renewal.total.formatted }}</p>
               </div>
-              <AgButton :href="data.next_renewal.url" variant="outline" size="sm" block>{{ __('View subscription') }}</AgButton>
+              <Button :href="data.next_renewal.url" variant="outline" size="sm" block>{{ __('View subscription') }}</Button>
             </div>
-          </AgCard>
+          </Card>
 
-          <AgCard v-else-if="widget === 'buy_again' && data && data.buy_again?.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Buy again'))" data-ag-widget="buy-again">
-            <AgCarousel :label="__('Products you bought before')">
+          <Card v-else-if="widget === 'buy_again' && data && data.buy_again?.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Buy again'))" data-ag-widget="buy-again">
+            <Carousel :label="__('Products you bought before')">
               <!-- Slides past the first few start off screen: their images wait behind the visible ones. -->
               <article
                 v-for="(product, index) in data.buy_again"
@@ -307,14 +307,14 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
                 </a>
                 <a :href="product.url" class="ag:line-clamp-2 ag:text-sm ag:font-medium ag:text-text ag:hover:text-primary">{{ product.name }}</a>
                 <p class="ag:text-sm ag:text-muted">{{ product.price }}</p>
-                <AgButton :href="product.add_to_cart_url || product.url" size="sm" variant="outline" icon="cart">
+                <Button :href="product.add_to_cart_url || product.url" size="sm" variant="outline" icon="cart">
                   {{ product.add_to_cart_url ? __('Add to cart') : __('View product') }}
-                </AgButton>
+                </Button>
               </article>
-            </AgCarousel>
-          </AgCard>
+            </Carousel>
+          </Card>
 
-          <AgCard v-else-if="widget === 'shortcuts' && shortcuts.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Shortcuts'))" data-ag-widget="shortcuts">
+          <Card v-else-if="widget === 'shortcuts' && shortcuts.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Shortcuts'))" data-ag-widget="shortcuts">
             <div class="ag:grid ag:grid-cols-2 ag:gap-3 ag:@2xl:grid-cols-4">
               <component
                 :is="shortcut.to ? 'router-link' : 'a'"
@@ -323,11 +323,11 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
                 v-bind="shortcut.to ? { to: shortcut.to } : { href: shortcut.href }"
                 class="ag:flex ag:min-h-11 ag:flex-col ag:items-center ag:gap-2 ag:rounded-control ag:border ag:border-border ag:p-4 ag:text-center ag:text-sm ag:text-text ag:transition-colors ag:hover:border-primary ag:hover:text-primary"
               >
-                <AgIcon :icon="shortcut.icon ?? 'extension'" :size="26" />
+                <Icon :icon="shortcut.icon ?? 'extension'" :size="26" />
                 {{ shortcut.label }}
               </component>
             </div>
-          </AgCard>
+          </Card>
 
           <div v-else-if="extraWidgets[widget]" :class="span(widget)">
             <component :is="extraWidgets[widget]" :data-ag-widget="widget" />
@@ -338,11 +338,11 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
             <component :is="customSectionComponents[`dashboard:${widget}`]" :data="data" v-bind="sectionOf(widget)?.props ?? {}" />
           </div>
           <div v-else-if="phpWidget(widget)" :class="span(widget)" :data-ag-widget="widget">
-            <AgNodeRenderer v-if="data?.widgets?.[widget]" :payload="data.widgets[widget]" @reload="reload" />
-            <AgSkeleton v-else height="8.5rem" rounded="card" />
+            <UiNodeRenderer v-if="data?.widgets?.[widget]" :payload="data.widgets[widget]" @reload="reload" />
+            <Skeleton v-else height="8.5rem" rounded="card" />
           </div>
           <div v-else-if="sectionOf(widget)?.node" :class="span(widget)" :data-ag-widget="widget">
-            <AgNode :node="sectionOf(widget)!.node!" />
+            <UiNode :node="sectionOf(widget)!.node!" />
           </div>
         </template>
         <div v-if="has('after')" class="ag:col-span-full ag:flex ag:flex-col ag:gap-6"><component :is="area('after')" /></div>

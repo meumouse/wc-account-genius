@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgRadioGroup from '@/shared/ui/AgRadioGroup.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
+import RadioGroup from '@/shared/ui/RadioGroup.vue';
+import Select from '@/shared/ui/Select.vue';
 import type { FieldDefinition } from '../../types';
 
 const model = defineModel<unknown>();
@@ -17,6 +17,6 @@ const asRadios = computed(() => props.field.options.length <= 3);
 </script>
 
 <template>
-  <AgRadioGroup v-if="asRadios" v-model="value" :options="field.options" />
-  <AgSelect v-else v-model="value" :options="field.options" />
+  <RadioGroup v-if="asRadios" v-model="value" :options="field.options" />
+  <Select v-else v-model="value" :options="field.options" />
 </template>

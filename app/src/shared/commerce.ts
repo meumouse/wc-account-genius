@@ -1,7 +1,7 @@
 import type { IconRef } from '@/shared/icons/types';
 import type { ItemUi, UiPayload, ViewManifest } from '@/shared/nodes/types';
 import type { ButtonVariant } from '@/shared/ui/button';
-import type { BadgeTone } from '@/shared/ui/AgBadge.vue';
+import type { BadgeTone } from '@/shared/ui/Badge.vue';
 
 /**
  * Commerce shapes of the customer API (docs/api/customer.md), shared by the panel views and the
@@ -25,7 +25,7 @@ export interface OrderStatus {
   icon?: IconRef | [];
 }
 
-/** Icon of an order status for AgBadge, or undefined. */
+/** Icon of an order status for Badge, or undefined. */
 export function statusIcon(status: OrderStatus): IconRef | undefined {
   return status.icon && !Array.isArray(status.icon) ? status.icon : undefined;
 }

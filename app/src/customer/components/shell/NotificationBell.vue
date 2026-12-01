@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgList, { type ListItem } from '@/shared/ui/AgList.vue';
-import AgPopover from '@/shared/ui/AgPopover.vue';
-import AgSpinner from '@/shared/ui/AgSpinner.vue';
+import Button from '@/shared/ui/Button.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import List, { type ListItem } from '@/shared/ui/List.vue';
+import Popover from '@/shared/ui/Popover.vue';
+import Spinner from '@/shared/ui/Spinner.vue';
 import { iconButtonClasses } from '@/shared/ui/button';
 import { customerApi } from '../../api';
 import { __, _n, sprintf } from '@/shared/i18n';
@@ -87,7 +87,7 @@ function onListClick(event: MouseEvent): void {
 </script>
 
 <template>
-  <AgPopover v-model:open="open" :align="align" :label="__('Notifications')" width="24rem" sheet data-ag-component="notifications">
+  <Popover v-model:open="open" :align="align" :label="__('Notifications')" width="24rem" sheet data-ag-component="notifications">
     <template #trigger="{ toggle: base, attrs }">
       <button
         type="button"
@@ -96,7 +96,7 @@ function onListClick(event: MouseEvent): void {
         :class="[iconButtonClasses('outline', 'md', true), 'ag:relative ag:max-sm:size-10']"
         @click="toggle(base)"
       >
-        <AgIcon icon="bell" :size="20" />
+        <Icon icon="bell" :size="20" />
         <span v-if="unread" class="ag:absolute ag:right-0 ag:top-0.5 ag:flex ag:size-2.5 ag:rounded-full ag:bg-(--ag-notification-dot) ag:ring-2 ag:ring-(--ag-topbar-bg)" aria-hidden="true" />
       </button>
     </template>
@@ -104,15 +104,15 @@ function onListClick(event: MouseEvent): void {
     <div class="ag:flex ag:items-center ag:justify-between ag:gap-3 ag:border-b ag:border-(--ag-dropdown-border) ag:px-4 ag:py-3">
       <p class="ag:text-sm ag:font-semibold ag:text-text">{{ __('Notifications') }}</p>
       <div class="ag:flex ag:items-center ag:gap-1">
-        <AgButton v-if="unread" variant="ghost" size="sm" @click="markRead()">{{ __('Mark all as read') }}</AgButton>
+        <Button v-if="unread" variant="ghost" size="sm" @click="markRead()">{{ __('Mark all as read') }}</Button>
         <!-- A non-modal dialog shows its own way out, not only Escape and outside clicks. -->
-        <AgIconButton icon="x" :label="__('Close')" size="sm" :tooltip="false" data-ag-action="notifications-close" @click="open = false" />
+        <IconButton icon="x" :label="__('Close')" size="sm" :tooltip="false" data-ag-action="notifications-close" @click="open = false" />
       </div>
     </div>
     <div class="ag:max-h-[min(26rem,60dvh)] ag:overflow-y-auto ag:px-4 ag:py-3" @click="onListClick">
-      <div v-if="loading && !items.length" class="ag:flex ag:justify-center ag:py-6"><AgSpinner :size="20" /></div>
+      <div v-if="loading && !items.length" class="ag:flex ag:justify-center ag:py-6"><Spinner :size="20" /></div>
       <p v-else-if="!items.length" class="ag:py-6 ag:text-center ag:text-sm ag:text-muted">{{ __('No notifications yet.') }}</p>
-      <AgList v-else :items="list" />
+      <List v-else :items="list" />
     </div>
-  </AgPopover>
+  </Popover>
 </template>

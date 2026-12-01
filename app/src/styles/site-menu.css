@@ -57,7 +57,7 @@
   }
 }
 
-/* Phones: a bottom sheet over a dimmed page, like the panel's menus (AgPopover `sheet`). */
+/* Phones: a bottom sheet over a dimmed page, like the panel's menus (Popover `sheet`). */
 @media (max-width: 639.98px) {
   .ag-site-menu__panel {
     position-area: none;

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import AgBanner from '@/shared/ui/AgBanner.vue';
+import Banner from '@/shared/ui/Banner.vue';
 import { __ } from '@/shared/i18n';
 import { useSession } from '../stores/session';
 import type { WhatsappLoginConfig } from '../types';
@@ -37,7 +37,7 @@ function dismiss(): void {
 </script>
 
 <template>
-  <AgBanner
+  <Banner
     v-if="account && !account.verified && !dismissed"
     tone="warning"
     :text="account.number ? __('Confirm your WhatsApp number to receive updates about your orders.') : __('Add your WhatsApp number to receive updates about your orders.')"

@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import { vaultErrorMessage } from '@/shared/cards/messages';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -66,21 +66,21 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Change the vault password')" size="sm">
+  <Modal v-model:open="open" :title="__('Change the vault password')" size="sm">
     <form :id="formId" class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-password" @submit.prevent="submit">
-      <AgFormField :label="__('Current vault password')" :error="errors.current" required>
-        <AgPasswordInput v-model="current" autocomplete="off" :disabled="busy" />
-      </AgFormField>
-      <AgFormField :label="__('New vault password')" :error="errors.next" required>
-        <AgPasswordInput v-model="next" autocomplete="new-password" show-strength :disabled="busy" />
-      </AgFormField>
-      <AgFormField :label="__('Repeat the new vault password')" :error="errors.confirm" required>
-        <AgPasswordInput v-model="confirm" autocomplete="new-password" :disabled="busy" />
-      </AgFormField>
+      <FormField :label="__('Current vault password')" :error="errors.current" required>
+        <PasswordInput v-model="current" autocomplete="off" :disabled="busy" />
+      </FormField>
+      <FormField :label="__('New vault password')" :error="errors.next" required>
+        <PasswordInput v-model="next" autocomplete="new-password" show-strength :disabled="busy" />
+      </FormField>
+      <FormField :label="__('Repeat the new vault password')" :error="errors.confirm" required>
+        <PasswordInput v-model="confirm" autocomplete="new-password" :disabled="busy" />
+      </FormField>
     </form>
     <template #footer>
-      <AgButton variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</AgButton>
-      <AgButton type="submit" :form="formId" :loading="busy" data-ag-action="vault-password">{{ __('Change password') }}</AgButton>
+      <Button variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</Button>
+      <Button type="submit" :form="formId" :loading="busy" data-ag-action="vault-password">{{ __('Change password') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { ref, useId, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgPasswordInput from '@/shared/ui/AgPasswordInput.vue';
+import Button from '@/shared/ui/Button.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import PasswordInput from '@/shared/ui/PasswordInput.vue';
 import { focusFirstInvalid } from '@/shared/ui/form';
 import { vaultErrorMessage } from '@/shared/cards/messages';
 import { useToasts } from '@/shared/composables/useToasts';
@@ -78,24 +78,24 @@ async function submit(): Promise<void> {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="__('Reset the card vault')" size="sm">
+  <Modal v-model:open="open" :title="__('Reset the card vault')" size="sm">
     <form :id="formId" class="ag:flex ag:flex-col ag:gap-4" data-ag-component="vault-reset" @submit.prevent="submit">
-      <AgNotice tone="warning">{{ __('Without the vault password nobody can open your saved cards, so resetting deletes them. You can save them again afterwards.') }}</AgNotice>
+      <Notice tone="warning">{{ __('Without the vault password nobody can open your saved cards, so resetting deletes them. You can save them again afterwards.') }}</Notice>
       <template v-if="mode === 'password'">
-        <AgFormField :label="__('Account password')" :hint="__('The password you use to sign in to the store.')" :error="error">
-          <AgPasswordInput v-model="password" autocomplete="current-password" :disabled="busy" />
-        </AgFormField>
-        <AgButton variant="ghost" size="sm" icon="envelope" :disabled="busy" data-ag-action="vault-reset-code" @click="sendCode">
+        <FormField :label="__('Account password')" :hint="__('The password you use to sign in to the store.')" :error="error">
+          <PasswordInput v-model="password" autocomplete="current-password" :disabled="busy" />
+        </FormField>
+        <Button variant="ghost" size="sm" icon="envelope" :disabled="busy" data-ag-action="vault-reset-code" @click="sendCode">
           {{ __('I don\'t have a password: send a code by e-mail') }}
-        </AgButton>
+        </Button>
       </template>
-      <AgFormField v-else :label="__('Code')" :hint="sprintf(__('We sent a code to %s.'), sentTo)" :error="error">
-        <AgInput v-model="code" name="one-time-code" inputmode="numeric" autocomplete="one-time-code" :maxlength="6" :disabled="busy" />
-      </AgFormField>
+      <FormField v-else :label="__('Code')" :hint="sprintf(__('We sent a code to %s.'), sentTo)" :error="error">
+        <Input v-model="code" name="one-time-code" inputmode="numeric" autocomplete="one-time-code" :maxlength="6" :disabled="busy" />
+      </FormField>
     </form>
     <template #footer>
-      <AgButton variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</AgButton>
-      <AgButton type="submit" :form="formId" variant="danger" icon="trash" :loading="busy" data-ag-action="vault-reset">{{ __('Delete cards and reset') }}</AgButton>
+      <Button variant="ghost" :disabled="busy" @click="open = false">{{ __('Cancel') }}</Button>
+      <Button type="submit" :form="formId" variant="danger" icon="trash" :loading="busy" data-ag-action="vault-reset">{{ __('Delete cards and reset') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

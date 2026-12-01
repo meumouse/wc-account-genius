@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgIcon from '@/shared/icons/AgIcon.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Icon from '@/shared/icons/Icon.vue';
 import TokenControl from './TokenControl.vue';
 import { __, sprintf } from '@/shared/i18n';
 import { literalValue, type ComponentProperty } from '@/shared/tokens';
@@ -55,8 +55,8 @@ function resetComponent(): void {
           >
             <span>{{ item.label }}</span>
             <span class="ag:flex ag:items-center ag:gap-2">
-              <AgBadge v-if="overrides(item.id)" tone="info">{{ overrides(item.id) }}</AgBadge>
-              <AgIcon icon="chevron-right" :size="16" class="ag:text-muted" />
+              <Badge v-if="overrides(item.id)" tone="info">{{ overrides(item.id) }}</Badge>
+              <Icon icon="chevron-right" :size="16" class="ag:text-muted" />
             </span>
           </button>
         </li>
@@ -65,8 +65,8 @@ function resetComponent(): void {
 
     <template v-else>
       <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
-        <AgButton variant="ghost" size="sm" icon="chevron-left" @click="selected = ''">{{ __('Components') }}</AgButton>
-        <AgButton v-if="overrides(component.id)" variant="ghost" size="sm" icon="refresh-cw" @click="resetComponent">{{ __('Reset') }}</AgButton>
+        <Button variant="ghost" size="sm" icon="chevron-left" @click="selected = ''">{{ __('Components') }}</Button>
+        <Button v-if="overrides(component.id)" variant="ghost" size="sm" icon="refresh-cw" @click="resetComponent">{{ __('Reset') }}</Button>
       </div>
       <div>
         <h3 class="ag:text-base ag:font-semibold ag:text-text">{{ component.label }}</h3>

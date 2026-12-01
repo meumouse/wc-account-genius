@@ -52,7 +52,7 @@
 }
 
 /*
- * AgPhoneInput: intl-tel-input sits in `.ag-raw` (the reset would strip the library's own styles), so
+ * PhoneInput: intl-tel-input sits in `.ag-raw` (the reset would strip the library's own styles), so
  * a theme's button, list and input rules could reach its parts. Keep them as the library draws them,
  * in the input tokens.
  */

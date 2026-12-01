@@ -8,8 +8,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * A component of the customer panel described in PHP: a catalog name, its props, child nodes and an
- * optional action. The Vue panel renders it with the same `Ag*` component it uses itself
- * (`shared/nodes/AgNodeRenderer.vue`). Build nodes with the `Ui` factory and send them through
+ * optional action. The Vue panel renders it with the same `shared/ui` component it uses itself
+ * (`shared/nodes/UiNodeRenderer.vue`). Build nodes with the `Ui` factory and send them through
  * `Ui::payload()`, which validates them against the `Catalog`.
  *
  * Nodes are immutable: every `with`-style method returns a copy.

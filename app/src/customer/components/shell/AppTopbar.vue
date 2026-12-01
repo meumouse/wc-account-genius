@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, inject } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
+import Button from '@/shared/ui/Button.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
 import { pageBarKey } from '@/shared/ui/pageBar';
 import ColorSchemeToggle from './ColorSchemeToggle.vue';
 import NotificationBell from './NotificationBell.vue';
@@ -48,7 +48,7 @@ const page = computed(() => pageBar?.state ?? { title: '', back: null, scrolled:
     data-ag-variant="app"
     data-ag-theme-color
   >
-    <AgIconButton v-if="page.back" icon="chevron-left" variant="ghost" class="ag:shrink-0" :label="__('Back')" data-ag-action="back" @click="page.back?.()" />
+    <IconButton v-if="page.back" icon="chevron-left" variant="ghost" class="ag:shrink-0" :label="__('Back')" data-ag-action="back" @click="page.back?.()" />
 
     <div class="ag:relative ag:flex ag:h-full ag:min-w-0 ag:flex-1 ag:items-center ag:px-2">
       <span
@@ -82,7 +82,7 @@ const page = computed(() => pageBar?.state ?? { title: '', back: null, scrolled:
     data-ag-component="topbar"
     data-ag-theme-color
   >
-    <AgIconButton
+    <IconButton
       icon="menu"
       variant="outline"
       class="ag:max-sm:size-10"
@@ -101,14 +101,14 @@ const page = computed(() => pageBar?.state ?? { title: '', back: null, scrolled:
       <!-- Components set their own display: the wrappers decide which version shows. -->
       <template v-if="session.layout.show_store_link">
         <span class="ag:hidden ag:lg:contents">
-          <AgButton :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">{{ __('Back to store') }}</AgButton>
+          <Button :href="session.boot.urls.shop" variant="ghost" size="sm" icon="store">{{ __('Back to store') }}</Button>
         </span>
         <span class="ag:contents ag:lg:hidden">
-          <AgIconButton :href="session.boot.urls.shop" icon="store" variant="outline" round class="ag:max-sm:size-10" :label="__('Back to store')" />
+          <IconButton :href="session.boot.urls.shop" icon="store" variant="outline" round class="ag:max-sm:size-10" :label="__('Back to store')" />
         </span>
       </template>
       <span v-if="session.layout.topbar_cart !== false && session.boot.urls.cart" class="ag:relative ag:inline-flex">
-        <AgIconButton :href="session.boot.urls.cart" icon="cart" variant="outline" round class="ag:max-sm:size-10" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount), cartCount) : __('Cart')" />
+        <IconButton :href="session.boot.urls.cart" icon="cart" variant="outline" round class="ag:max-sm:size-10" :label="cartCount ? sprintf(_n('Cart: %d item', 'Cart: %d items', cartCount), cartCount) : __('Cart')" />
         <span v-if="cartCount" aria-hidden="true" class="ag:pointer-events-none ag:absolute ag:-right-1 ag:-top-1 ag:flex ag:h-4.5 ag:min-w-4.5 ag:items-center ag:justify-center ag:rounded-full ag:bg-primary ag:px-1 ag:text-[10px] ag:font-semibold ag:text-primary-contrast">{{ cartCount > 99 ? '99+' : cartCount }}</span>
       </span>
       <ColorSchemeToggle v-if="session.layout.topbar_theme_toggle" class="ag:max-sm:size-10" />

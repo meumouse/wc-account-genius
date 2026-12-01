@@ -1,7 +1,7 @@
 import { inject, nextTick, type ComputedRef, type InjectionKey } from 'vue';
 
 /**
- * Context AgFormField gives its control: ids for the label, hint and error, and the field state.
+ * Context FormField gives its control: ids for the label, hint and error, and the field state.
  */
 export interface FieldContext {
   id: string;
@@ -18,7 +18,7 @@ export function useFieldContext(): FieldContext | null {
 
 /**
  * After a failed submission, moves the focus to the first field marked invalid inside `root` once the
- * messages have rendered: the field's description (AgFormField's error) is read as it gets the focus,
+ * messages have rendered: the field's description (FormField's error) is read as it gets the focus,
  * so the messages themselves are not live regions.
  */
 export async function focusFirstInvalid(root: HTMLElement | null | undefined): Promise<void> {

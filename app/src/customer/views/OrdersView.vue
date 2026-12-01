@@ -1,22 +1,22 @@
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgLink from '@/shared/ui/AgLink.vue';
-import AgLoadMore from '@/shared/ui/AgLoadMore.vue';
-import AgOrderCard from '@/shared/ui/AgOrderCard.vue';
-import AgOrderRow from '@/shared/ui/AgOrderRow.vue';
-import AgPageHeader from '@/shared/ui/AgPageHeader.vue';
-import AgPagination from '@/shared/ui/AgPagination.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgTable from '@/shared/ui/AgTable.vue';
-import AgTabs from '@/shared/ui/AgTabs.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import Input from '@/shared/ui/Input.vue';
+import Link from '@/shared/ui/Link.vue';
+import LoadMore from '@/shared/ui/LoadMore.vue';
+import OrderCard from '@/shared/ui/OrderCard.vue';
+import OrderRow from '@/shared/ui/OrderRow.vue';
+import PageHeader from '@/shared/ui/PageHeader.vue';
+import Pagination from '@/shared/ui/Pagination.vue';
+import Select from '@/shared/ui/Select.vue';
+import Table from '@/shared/ui/Table.vue';
+import Tabs from '@/shared/ui/Tabs.vue';
 import { statusIcon } from '@/shared/commerce';
-import type { TableColumn } from '@/shared/ui/AgTable.vue';
+import type { TableColumn } from '@/shared/ui/Table.vue';
 import ItemNodes from '../components/ItemNodes.vue';
 import ViewSections from '../components/ViewSections.vue';
 import ViewState from '../components/ViewState.vue';
@@ -182,7 +182,7 @@ const customColumns = computed(() => (manifest.value?.columns ?? []).filter((col
 
 <template>
   <div class="ag:flex ag:flex-col ag:gap-5" data-ag-view="orders">
-    <AgPageHeader :title="__('Orders')" />
+    <PageHeader :title="__('Orders')" />
 
     <ViewSections view="orders" :manifest="manifest" :data="items" @reload="load">
       <template #layout="{ area, has }">
@@ -193,14 +193,14 @@ const customColumns = computed(() => (manifest.value?.columns ?? []).filter((col
       </template>
 
       <template #tabs>
-        <AgTabs v-model="tab" :tabs="tabs" :label="__('Orders')" />
+        <Tabs v-model="tab" :tabs="tabs" :label="__('Orders')" />
       </template>
 
       <template #filters>
         <div class="ag:grid ag:grid-cols-2 ag:gap-2 ag:@xl:grid-cols-[minmax(0,1fr)_11rem_11rem]" role="search">
-          <AgInput
+          <Input
             class="ag:col-span-2 ag:@xl:col-span-1" v-model="searchText" type="search" icon="search" size="sm" :placeholder="__('Search by number or product')" :aria-label="__('Search orders')" />
-          <AgSelect
+          <Select
             v-model="period"
             size="sm"
             :aria-label="__('Period')"
@@ -211,7 +211,7 @@ const customColumns = computed(() => (manifest.value?.columns ?? []).filter((col
               { value: '1y', label: __('Last 12 months') },
             ]"
           />
-          <AgSelect
+          <Select
             v-model="order"
             size="sm"
             :aria-label="__('Sort')"
@@ -225,56 +225,56 @@ const customColumns = computed(() => (manifest.value?.columns ?? []).filter((col
 
       <template #list>
         <ViewState :loading="loading" :error="error" @retry="load">
-          <AgEmptyState
+          <EmptyState
             v-if="items.length === 0"
             icon="cart"
             :title="__('No orders found')"
             :description="filtered ? __('Try other filters.') : __('Orders you place appear here.')"
           >
-            <AgButton v-if="filtered" variant="outline" size="sm" @click="router.push(session.endpointPath('orders'))">{{ __('Clear filters') }}</AgButton>
-            <AgButton v-else :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</AgButton>
-          </AgEmptyState>
+            <Button v-if="filtered" variant="outline" size="sm" @click="router.push(session.endpointPath('orders'))">{{ __('Clear filters') }}</Button>
+            <Button v-else :href="session.boot.urls.shop" size="sm">{{ __('Browse products') }}</Button>
+          </EmptyState>
 
           <template v-else>
             <div v-if="layout === 'rows'" class="ag:flex ag:flex-col ag:gap-3">
-              <AgOrderRow v-for="item in items" :key="item.id" :order="item" :to="viewPath(item)">
+              <OrderRow v-for="item in items" :key="item.id" :order="item" :to="viewPath(item)">
                 <template v-if="item.ui?.meta" #meta><ItemNodes :payload="item.ui.meta" @reload="load" /></template>
-              </AgOrderRow>
+              </OrderRow>
             </div>
 
             <div v-else-if="layout === 'cards'" class="ag:flex ag:flex-col ag:gap-3">
-              <AgOrderCard v-for="item in items" :key="item.id" :order="item" :to="viewPath(item)">
+              <OrderCard v-for="item in items" :key="item.id" :order="item" :to="viewPath(item)">
                 <template v-if="item.ui?.meta" #tags><ItemNodes :payload="item.ui.meta" @reload="load" /></template>
-              </AgOrderCard>
+              </OrderCard>
             </div>
 
-            <AgCard v-else flush>
-              <AgTable :caption="__('Orders')" :columns="columns" :rows="items" row-key="id">
+            <Card v-else flush>
+              <Table :caption="__('Orders')" :columns="columns" :rows="items" row-key="id">
                 <template #cell-number="{ row }">
-                  <AgLink :to="viewPath(row)" class="ag:font-medium">#{{ row.number }}</AgLink>
+                  <Link :to="viewPath(row)" class="ag:font-medium">#{{ row.number }}</Link>
                   <span v-if="row.ui?.meta" class="ag:mt-1 ag:flex ag:flex-wrap ag:gap-1"><ItemNodes :payload="row.ui.meta" @reload="load" /></span>
                 </template>
                 <template #cell-date="{ row }">{{ row.date?.formatted }}</template>
-                <template #cell-status="{ row }"><AgBadge :tone="row.status.tone" :icon="statusIcon(row.status)">{{ row.status.label }}</AgBadge></template>
+                <template #cell-status="{ row }"><Badge :tone="row.status.tone" :icon="statusIcon(row.status)">{{ row.status.label }}</Badge></template>
                 <template #cell-total="{ row }">
                   <span class="ag:font-medium">{{ row.total.formatted }}</span>
                   <span class="ag:block ag:text-xs ag:text-muted">{{ sprintf(__('%d items'), row.item_count) }}</span>
                 </template>
                 <template #cell-actions="{ row }">
                   <div class="ag:flex ag:flex-wrap ag:justify-end ag:gap-2">
-                    <AgButton v-for="action in row.actions.filter((entry: { id: string }) => entry.id === 'pay')" :key="action.id" :href="action.url" size="sm">{{ action.label }}</AgButton>
-                    <AgButton :to="viewPath(row)" size="sm" variant="outline">{{ __('View') }}</AgButton>
+                    <Button v-for="action in row.actions.filter((entry: { id: string }) => entry.id === 'pay')" :key="action.id" :href="action.url" size="sm">{{ action.label }}</Button>
+                    <Button :to="viewPath(row)" size="sm" variant="outline">{{ __('View') }}</Button>
                   </div>
                 </template>
                 <!-- Columns plugins added (View_Manifest::add_column()): each row brings its cell. -->
                 <template v-for="column in customColumns" :key="column" #[`cell-${column}`]="{ row }">
                   <ItemNodes :payload="row.ui?.cells?.[column]" @reload="load" />
                 </template>
-              </AgTable>
-            </AgCard>
+              </Table>
+            </Card>
 
-            <AgLoadMore v-if="loadMore" :shown="items.length" :total="total" :loading="loadingMore" :label="__('Load more orders')" @more="more" />
-            <AgPagination v-else :model-value="page" :total-pages="totalPages" @update:model-value="goToPage" />
+            <LoadMore v-if="loadMore" :shown="items.length" :total="total" :loading="loadingMore" :label="__('Load more orders')" @more="more" />
+            <Pagination v-else :model-value="page" :total-pages="totalPages" @update:model-value="goToPage" />
           </template>
         </ViewState>
       </template>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgInput from '@/shared/ui/AgInput.vue';
+import Input from '@/shared/ui/Input.vue';
 import type { FieldDefinition } from '../../types';
 
 const model = defineModel<unknown>();
@@ -18,6 +18,6 @@ const number = computed({
 
 <template>
   <div class="ag:w-40">
-    <AgInput v-model="number" type="number" :min="field.min ?? undefined" :max="field.max ?? undefined" :step="field.step ?? (field.integer ? 1 : 'any')" />
+    <Input v-model="number" type="number" :min="field.min ?? undefined" :max="field.max ?? undefined" :step="field.step ?? (field.integer ? 1 : 'any')" />
   </div>
 </template>

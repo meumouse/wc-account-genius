@@ -16,6 +16,11 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 
 - Settings screens, feature dialogs and editor panels open from links in the address bar.
 - Links, buttons and selects of the panel no longer show the theme's focus outline.
+- The panel components of the add-on API drop the `Ag` prefix (`ui.Card`, `ui.UiNodeRenderer`).
+
+### Deprecated
+
+- The `Ag` names of the add-on API components (`ui.AgCard`, `ui.AgNodeRenderer`).
 
 ### Fixed
 

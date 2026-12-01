@@ -1,16 +1,16 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgBadge from '@/shared/ui/AgBadge.vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCard from '@/shared/ui/AgCard.vue';
-import AgConfirmDialog from '@/shared/ui/AgConfirmDialog.vue';
-import AgCreditCard from '@/shared/ui/AgCreditCard.vue';
-import AgEmptyState from '@/shared/ui/AgEmptyState.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
+import Badge from '@/shared/ui/Badge.vue';
+import Button from '@/shared/ui/Button.vue';
+import Card from '@/shared/ui/Card.vue';
+import ConfirmDialog from '@/shared/ui/ConfirmDialog.vue';
+import CreditCard from '@/shared/ui/CreditCard.vue';
+import EmptyState from '@/shared/ui/EmptyState.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import Input from '@/shared/ui/Input.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Notice from '@/shared/ui/Notice.vue';
 import { brandLabel } from '@/shared/cards/brands';
 import { vaultErrorMessage, vaultSupported } from '@/shared/cards/messages';
 import type { VaultCard } from '@/shared/cards/vault-client';
@@ -128,55 +128,55 @@ const time = (date: Date) => date.toLocaleString(undefined, { dateStyle: 'short'
 </script>
 
 <template>
-  <AgCard
+  <Card
     :title="__('Cards for checkout')"
     :description="__('Saved in a vault only you can open. At checkout, fill in the card fields with them and type just the security code.')"
     data-ag-widget="card-vault"
   >
     <template v-if="data?.configured" #actions>
-      <AgButton v-if="vault.state.unlocked" variant="ghost" size="sm" icon="lock" data-ag-action="vault-lock" @click="vault.lock()">{{ __('Lock') }}</AgButton>
-      <AgButton v-else variant="ghost" size="sm" icon="lock" data-ag-action="vault-open" @click="unlockOpen = true">{{ __('Unlock') }}</AgButton>
-      <AgButton size="sm" icon="plus" :disabled="full" data-ag-action="vault-card-add" @click="withVault(() => (addOpen = true))">{{ __('Add card') }}</AgButton>
+      <Button v-if="vault.state.unlocked" variant="ghost" size="sm" icon="lock" data-ag-action="vault-lock" @click="vault.lock()">{{ __('Lock') }}</Button>
+      <Button v-else variant="ghost" size="sm" icon="lock" data-ag-action="vault-open" @click="unlockOpen = true">{{ __('Unlock') }}</Button>
+      <Button size="sm" icon="plus" :disabled="full" data-ag-action="vault-card-add" @click="withVault(() => (addOpen = true))">{{ __('Add card') }}</Button>
     </template>
 
-    <AgNotice v-if="!supported" tone="warning">{{ __('This browser can\'t open the card vault. Use an up-to-date browser on a secure (https) page.') }}</AgNotice>
+    <Notice v-if="!supported" tone="warning">{{ __('This browser can\'t open the card vault. Use an up-to-date browser on a secure (https) page.') }}</Notice>
     <ViewState v-else :loading="vault.state.loading && !data" :error="error" :lines="2" @retry="load">
-      <AgEmptyState
+      <EmptyState
         v-if="data && !data.configured"
         icon="credit-card"
         :title="__('Pay faster with saved cards')"
         :description="__('Create a vault protected by a password only you know, and the checkout fills in your card for you.')"
       >
-        <AgButton icon="lock" data-ag-action="vault-create" @click="setupOpen = true">{{ __('Create my card vault') }}</AgButton>
-      </AgEmptyState>
+        <Button icon="lock" data-ag-action="vault-create" @click="setupOpen = true">{{ __('Create my card vault') }}</Button>
+      </EmptyState>
 
       <div v-else-if="data" class="ag:flex ag:flex-col ag:gap-4">
-        <AgNotice v-if="lockedUntil" tone="warning">
+        <Notice v-if="lockedUntil" tone="warning">
           {{ sprintf(__('Your card vault is locked after too many wrong passwords. Try again after %s.'), time(lockedUntil)) }}
-        </AgNotice>
+        </Notice>
 
-        <AgEmptyState v-if="!cards.length" icon="credit-card" :title="__('No cards in your vault yet.')">
-          <AgButton icon="plus" @click="withVault(() => (addOpen = true))">{{ __('Add card') }}</AgButton>
-        </AgEmptyState>
+        <EmptyState v-if="!cards.length" icon="credit-card" :title="__('No cards in your vault yet.')">
+          <Button icon="plus" @click="withVault(() => (addOpen = true))">{{ __('Add card') }}</Button>
+        </EmptyState>
 
         <ul v-else class="ag:grid ag:grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),20rem))] ag:gap-5">
           <!-- As many columns as fit, each the size of a card on screen (never wider than 20rem). -->
           <li v-for="card in cards" :key="card.id" class="ag:flex ag:min-w-0 ag:flex-col ag:gap-3" data-ag-widget="vault-card">
-            <AgCreditCard :brand="card.brand" :last4="card.last4" masked :expiry="card.expires" :holder="title(card)" :holder-caption="__('Saved as')" />
+            <CreditCard :brand="card.brand" :last4="card.last4" masked :expiry="card.expires" :holder="title(card)" :holder-caption="__('Saved as')" />
             <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
               <div class="ag:min-w-0">
                 <p class="ag:flex ag:flex-wrap ag:items-center ag:gap-2 ag:font-medium ag:text-text">
                   <span class="ag:truncate">{{ title(card) }}</span>
-                  <AgBadge v-if="card.expired" tone="danger">{{ __('Expired') }}</AgBadge>
+                  <Badge v-if="card.expired" tone="danger">{{ __('Expired') }}</Badge>
                 </p>
                 <p class="ag:text-xs ag:text-muted">
                   {{ brandLabel(card.brand) || __('Card') }} •••• {{ card.last4 }} · {{ sprintf(__('Expires %s'), card.expires) }}
                 </p>
               </div>
               <div class="ag:flex ag:shrink-0 ag:items-center">
-                <AgIconButton icon="eye" :label="__('Show card')" size="sm" :disabled="busy === card.id" data-ag-action="vault-card-reveal" @click="withVault(() => (revealing = card))" />
-                <AgIconButton icon="edit" :label="__('Rename')" size="sm" :disabled="busy === card.id" @click="rename(card)" />
-                <AgIconButton icon="trash" :label="__('Delete')" size="sm" :disabled="busy === card.id" data-ag-action="vault-card-delete" @click="withVault(() => (removing = card))" />
+                <IconButton icon="eye" :label="__('Show card')" size="sm" :disabled="busy === card.id" data-ag-action="vault-card-reveal" @click="withVault(() => (revealing = card))" />
+                <IconButton icon="edit" :label="__('Rename')" size="sm" :disabled="busy === card.id" @click="rename(card)" />
+                <IconButton icon="trash" :label="__('Delete')" size="sm" :disabled="busy === card.id" data-ag-action="vault-card-delete" @click="withVault(() => (removing = card))" />
               </div>
             </div>
           </li>
@@ -185,8 +185,8 @@ const time = (date: Date) => date.toLocaleString(undefined, { dateStyle: 'short'
         <p v-if="full" class="ag:text-xs ag:text-muted">{{ sprintf(__('Your vault is full (%d cards). Delete one to save another.'), data.max_cards) }}</p>
 
         <div class="ag:flex ag:flex-wrap ag:gap-2 ag:border-t ag:border-border ag:pt-4">
-          <AgButton variant="ghost" size="sm" icon="key" data-ag-action="vault-password-open" @click="passwordOpen = true">{{ __('Change vault password') }}</AgButton>
-          <AgButton variant="ghost" size="sm" icon="help-circle" @click="resetOpen = true">{{ __('Forgot the vault password?') }}</AgButton>
+          <Button variant="ghost" size="sm" icon="key" data-ag-action="vault-password-open" @click="passwordOpen = true">{{ __('Change vault password') }}</Button>
+          <Button variant="ghost" size="sm" icon="help-circle" @click="resetOpen = true">{{ __('Forgot the vault password?') }}</Button>
         </div>
       </div>
     </ViewState>
@@ -198,19 +198,19 @@ const time = (date: Date) => date.toLocaleString(undefined, { dateStyle: 'short'
     <VaultPasswordDialog v-model:open="passwordOpen" />
     <VaultResetDialog v-model:open="resetOpen" />
 
-    <AgModal :open="renaming !== null" :title="__('Rename card')" size="sm" @update:open="!$event && (renaming = null)">
+    <Modal :open="renaming !== null" :title="__('Rename card')" size="sm" @update:open="!$event && (renaming = null)">
       <form id="ag-vault-rename" @submit.prevent="saveName">
-        <AgFormField :label="__('Nickname')">
-          <AgInput v-model="nickname" :maxlength="40" autocomplete="off" />
-        </AgFormField>
+        <FormField :label="__('Nickname')">
+          <Input v-model="nickname" :maxlength="40" autocomplete="off" />
+        </FormField>
       </form>
       <template #footer>
-        <AgButton variant="ghost" @click="renaming = null">{{ __('Cancel') }}</AgButton>
-        <AgButton type="submit" form="ag-vault-rename">{{ __('Save') }}</AgButton>
+        <Button variant="ghost" @click="renaming = null">{{ __('Cancel') }}</Button>
+        <Button type="submit" form="ag-vault-rename">{{ __('Save') }}</Button>
       </template>
-    </AgModal>
+    </Modal>
 
-    <AgConfirmDialog
+    <ConfirmDialog
       :open="removing !== null"
       :title="__('Delete this card from your vault?')"
       :message="removing ? `${title(removing)} •••• ${removing.last4}` : ''"
@@ -219,5 +219,5 @@ const time = (date: Date) => date.toLocaleString(undefined, { dateStyle: 'short'
       @update:open="!$event && (removing = null)"
       @confirm="remove"
     />
-  </AgCard>
+  </Card>
 </template>

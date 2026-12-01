@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgCheckbox from '@/shared/ui/AgCheckbox.vue';
-import AgFormField from '@/shared/ui/AgFormField.vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgModal from '@/shared/ui/AgModal.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgRadioGroup from '@/shared/ui/AgRadioGroup.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSwitch from '@/shared/ui/AgSwitch.vue';
-import AgTextarea from '@/shared/ui/AgTextarea.vue';
+import Button from '@/shared/ui/Button.vue';
+import Checkbox from '@/shared/ui/Checkbox.vue';
+import FormField from '@/shared/ui/FormField.vue';
+import Input from '@/shared/ui/Input.vue';
+import Modal from '@/shared/ui/Modal.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import RadioGroup from '@/shared/ui/RadioGroup.vue';
+import Select from '@/shared/ui/Select.vue';
+import Switch from '@/shared/ui/Switch.vue';
+import Textarea from '@/shared/ui/Textarea.vue';
 import IconField from '../schema/fields/IconField.vue';
 import SectionsEditor from './SectionsEditor.vue';
 import { __ } from '@/shared/i18n';
@@ -196,21 +196,21 @@ function submit(): void {
 </script>
 
 <template>
-  <AgModal v-model:open="open" :title="isHeading ? (isNew ? __('Add group title') : __('Edit group title')) : isNew ? __('Add tab') : __('Edit tab')" size="lg">
+  <Modal v-model:open="open" :title="isHeading ? (isNew ? __('Add group title') : __('Edit group title')) : isNew ? __('Add tab') : __('Edit tab')" size="lg">
     <form class="ag:grid ag:gap-5" @submit.prevent="submit">
-      <AgNotice v-if="draft.legacy_icon" tone="info">
+      <Notice v-if="draft.legacy_icon" tone="info">
         {{ __('The version 2 icon of this tab had no match in the new library:') }} <code>{{ draft.legacy_icon }}</code>
         <div class="ag:mt-2">
-          <AgButton size="sm" variant="outline" @click="keepIcon">{{ __('Keep the current icon') }}</AgButton>
+          <Button size="sm" variant="outline" @click="keepIcon">{{ __('Keep the current icon') }}</Button>
         </div>
-      </AgNotice>
+      </Notice>
 
-      <AgNotice v-if="isHeading" tone="info">
+      <Notice v-if="isHeading" tone="info">
         {{ __('A group title starts a section of the menu: the tabs below it, up to the next group title, are listed under it.') }}
-      </AgNotice>
+      </Notice>
 
-      <AgFormField v-if="!isManaged && !isHeading" :label="__('Type')" group>
-        <AgRadioGroup
+      <FormField v-if="!isManaged && !isHeading" :label="__('Type')" group>
+        <RadioGroup
           v-model="draft.type"
           inline
           :options="[
@@ -220,72 +220,72 @@ function submit(): void {
             { value: 'endpoint', label: __('Endpoint'), description: __('Added by another plugin') },
           ]"
         />
-      </AgFormField>
+      </FormField>
 
       <div class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2">
-        <AgFormField :label="__('Label')" :error="errors.label" required>
-          <AgInput v-model="draft.label" />
-        </AgFormField>
-        <AgFormField
+        <FormField :label="__('Label')" :error="errors.label" required>
+          <Input v-model="draft.label" />
+        </FormField>
+        <FormField
           v-if="editsSlug"
           :label="__('URL slug')"
           :hint="__('Saved in the WooCommerce settings (Advanced → Account endpoints). Links to the old address stop working.')"
           :error="errors.slug"
           required
         >
-          <AgInput v-model="draft.slug" data-ag-action="tab-slug" />
-        </AgFormField>
-        <AgFormField v-else :label="__('Id (URL slug)')" :error="errors.id" required>
-          <AgInput v-model="draft.id" :disabled="!isNew" @input="idTouched = true" />
-        </AgFormField>
+          <Input v-model="draft.slug" data-ag-action="tab-slug" />
+        </FormField>
+        <FormField v-else :label="__('Id (URL slug)')" :error="errors.id" required>
+          <Input v-model="draft.id" :disabled="!isNew" @input="idTouched = true" />
+        </FormField>
       </div>
 
-      <AgFormField v-if="!isHeading" :label="__('Icon')">
+      <FormField v-if="!isHeading" :label="__('Icon')">
         <IconField v-model="draft.icon" />
-      </AgFormField>
+      </FormField>
 
       <div v-if="!isHeading" class="ag:grid ag:gap-4 ag:@2xl:grid-cols-2">
-        <AgFormField
+        <FormField
           :label="__('Show inside')"
           :hint="hasChildren ? __('This tab has its own submenu, so it stays at the top level.') : __('Nest the tab in the submenu of another tab.')"
         >
-          <AgSelect v-model="draft.parent" :options="parentOptions" :disabled="hasChildren" />
-        </AgFormField>
-        <AgFormField :label="__('Counter')" :hint="__('A number next to the label, such as the order count.')">
-          <AgSelect v-model="draft.count" :options="countOptions" />
-        </AgFormField>
-        <AgFormField :label="__('Badge text')" :hint="__('Optional short text next to the tab, such as “New”.')">
-          <AgInput v-model="draft.badge" :maxlength="20" />
-        </AgFormField>
-        <AgFormField :label="__('Show only to')">
-          <AgSelect v-model="draft.condition" :options="conditionOptions" />
-        </AgFormField>
+          <Select v-model="draft.parent" :options="parentOptions" :disabled="hasChildren" />
+        </FormField>
+        <FormField :label="__('Counter')" :hint="__('A number next to the label, such as the order count.')">
+          <Select v-model="draft.count" :options="countOptions" />
+        </FormField>
+        <FormField :label="__('Badge text')" :hint="__('Optional short text next to the tab, such as “New”.')">
+          <Input v-model="draft.badge" :maxlength="20" />
+        </FormField>
+        <FormField :label="__('Show only to')">
+          <Select v-model="draft.condition" :options="conditionOptions" />
+        </FormField>
       </div>
 
-      <AgCheckbox v-if="!isHeading" v-model="draft.highlight" :label="__('Highlight this tab in the menu')" />
+      <Checkbox v-if="!isHeading" v-model="draft.highlight" :label="__('Highlight this tab in the menu')" />
 
-      <AgFormField v-if="draft.type === 'sections'" :label="__('Blocks')" group>
+      <FormField v-if="draft.type === 'sections'" :label="__('Blocks')" group>
         <SectionsEditor v-model="draft.sections" />
-      </AgFormField>
+      </FormField>
 
-      <AgFormField v-if="draft.type === 'content'" :label="__('Content')" :hint="__('HTML and shortcodes are allowed.')">
-        <AgTextarea v-model="draft.content" :rows="8" monospace />
-      </AgFormField>
+      <FormField v-if="draft.type === 'content'" :label="__('Content')" :hint="__('HTML and shortcodes are allowed.')">
+        <Textarea v-model="draft.content" :rows="8" monospace />
+      </FormField>
 
       <template v-if="draft.type === 'link'">
-        <AgFormField :label="__('Address')" :error="errors.url" required>
-          <AgInput v-model="draft.url" type="url" placeholder="https://" />
-        </AgFormField>
-        <AgCheckbox v-model="draft.new_tab" :label="__('Open in a new browser tab')" />
+        <FormField :label="__('Address')" :error="errors.url" required>
+          <Input v-model="draft.url" type="url" placeholder="https://" />
+        </FormField>
+        <Checkbox v-model="draft.new_tab" :label="__('Open in a new browser tab')" />
       </template>
 
-      <AgFormField v-if="draft.type === 'endpoint' && !isManaged" :label="__('Endpoint')" :error="errors.endpoint" required>
-        <AgSelect v-model="draft.endpoint" :options="endpointOptions" :placeholder="__('Choose an endpoint')" />
-      </AgFormField>
+      <FormField v-if="draft.type === 'endpoint' && !isManaged" :label="__('Endpoint')" :error="errors.endpoint" required>
+        <Select v-model="draft.endpoint" :options="endpointOptions" :placeholder="__('Choose an endpoint')" />
+      </FormField>
 
-      <AgFormField v-if="!isHeading" :label="__('Visible to')" :hint="__('No role selected: every customer sees the tab.')" group>
+      <FormField v-if="!isHeading" :label="__('Visible to')" :hint="__('No role selected: every customer sees the tab.')" group>
         <div class="ag:grid ag:gap-2 ag:@2xl:grid-cols-3">
-          <AgCheckbox
+          <Checkbox
             v-for="role in store.bootstrap?.roles ?? []"
             :key="role.value"
             :model-value="draft.roles.includes(role.value)"
@@ -293,20 +293,20 @@ function submit(): void {
             @update:model-value="toggleRole(role.value, $event)"
           />
         </div>
-      </AgFormField>
+      </FormField>
 
       <div :class="['ag:grid ag:gap-4', isHeading ? '' : 'ag:@2xl:grid-cols-2']">
-        <AgFormField v-if="!isHeading" :label="__('CSS class')">
-          <AgInput v-model="draft.css_class" />
-        </AgFormField>
-        <AgFormField :label="__('Visible')" inline>
-          <AgSwitch v-model="draft.enabled" />
-        </AgFormField>
+        <FormField v-if="!isHeading" :label="__('CSS class')">
+          <Input v-model="draft.css_class" />
+        </FormField>
+        <FormField :label="__('Visible')" inline>
+          <Switch v-model="draft.enabled" />
+        </FormField>
       </div>
     </form>
     <template #footer>
-      <AgButton variant="ghost" @click="open = false">{{ __('Cancel') }}</AgButton>
-      <AgButton @click="submit">{{ !isNew ? __('Apply') : isHeading ? __('Add group title') : __('Add tab') }}</AgButton>
+      <Button variant="ghost" @click="open = false">{{ __('Cancel') }}</Button>
+      <Button @click="submit">{{ !isNew ? __('Apply') : isHeading ? __('Add group title') : __('Add tab') }}</Button>
     </template>
-  </AgModal>
+  </Modal>
 </template>

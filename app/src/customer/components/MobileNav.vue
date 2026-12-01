@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
-import AgIcon from '@/shared/icons/AgIcon.vue';
-import AgDrawer from '@/shared/ui/AgDrawer.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
-import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import Icon from '@/shared/icons/Icon.vue';
+import Drawer from '@/shared/ui/Drawer.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import NavMenu from '@/shared/ui/NavMenu.vue';
+import UserCard from '@/shared/ui/UserCard.vue';
 import MoreSheet from './shell/MoreSheet.vue';
 import NotificationBell from './shell/NotificationBell.vue';
 import SearchPalette from './shell/SearchPalette.vue';
@@ -64,34 +64,34 @@ watch(() => route.fullPath, () => (open.value = false));
         data-ag-action="open-navigation"
         @click="open = true"
       >
-        <AgIcon :icon="active?.icon ?? 'menu'" :size="20" class="ag:shrink-0" />
+        <Icon :icon="active?.icon ?? 'menu'" :size="20" class="ag:shrink-0" />
         <span class="ag:min-w-0 ag:truncate">
           <span class="ag:sr-only">{{ __('Account menu') }}: </span>{{ active?.label ?? __('My account') }}
         </span>
-        <AgIcon icon="chevron-down" :size="16" class="ag:ml-auto ag:shrink-0 ag:text-muted" />
+        <Icon icon="chevron-down" :size="16" class="ag:ml-auto ag:shrink-0 ag:text-muted" />
       </button>
       <div v-else class="ag:min-w-0 ag:flex-1 ag:px-1">
-        <AgUserCard v-if="user" :name="user.display_name" :avatar="user.avatar" :size="36" />
+        <UserCard v-if="user" :name="user.display_name" :avatar="user.avatar" :size="36" />
       </div>
 
       <SearchPalette v-if="search" compact />
       <NotificationBell v-if="notifications" />
     </div>
 
-    <AgNavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account')" />
+    <NavMenu v-if="style === 'scroll'" :items="tree" :active-id="activeId" orientation="horizontal" variant="pills" :label="__('Account')" />
 
     <!-- In the portal of the mount point, outside the container-query wrapper. -->
     <template v-if="style === 'drawer'">
       <MoreSheet v-if="phone" v-model:open="open" :title="__('Account menu')" />
-      <AgDrawer v-else v-model:open="open" :title="__('Account menu')" hide-header>
+      <Drawer v-else v-model:open="open" :title="__('Account menu')" hide-header>
         <div class="ag:flex ag:flex-col ag:gap-4 ag:p-4">
           <div class="ag:flex ag:items-center ag:justify-between ag:gap-2">
-            <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
-            <AgIconButton icon="x" :label="__('Close')" @click="open = false" />
+            <UserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
+            <IconButton icon="x" :label="__('Close')" @click="open = false" />
           </div>
-          <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
+          <NavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
         </div>
-      </AgDrawer>
+      </Drawer>
     </template>
   </div>
 </template>

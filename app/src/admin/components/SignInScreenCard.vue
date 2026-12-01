@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import AgInput from '@/shared/ui/AgInput.vue';
-import AgNotice from '@/shared/ui/AgNotice.vue';
-import AgSelect from '@/shared/ui/AgSelect.vue';
-import AgSkeleton from '@/shared/ui/AgSkeleton.vue';
+import Input from '@/shared/ui/Input.vue';
+import Notice from '@/shared/ui/Notice.vue';
+import Select from '@/shared/ui/Select.vue';
+import Skeleton from '@/shared/ui/Skeleton.vue';
 import MediaControl from '../appearance/MediaControl.vue';
 import FieldRow from '../ui/FieldRow.vue';
 import SectionCard from '../ui/SectionCard.vue';
@@ -83,24 +83,24 @@ useScreenForm({ dirty, save, discard: () => (draft.value = JSON.parse(saved.valu
 
 <template>
   <SectionCard plain :title="__('Sign-in screen')" :description="__('What guests see on My Account: sign in, registration and password recovery.')">
-    <AgNotice v-if="!canvas" tone="info">
+    <Notice v-if="!canvas" tone="info">
       {{ __('In Classic mode the sign-in form sits in a card inside your theme. The layout and the image below apply in Canvas mode.') }}
-    </AgNotice>
+    </Notice>
 
-    <div v-if="loading" class="ag:grid ag:gap-2"><AgSkeleton v-for="n in 3" :key="n" height="3rem" /></div>
+    <div v-if="loading" class="ag:grid ag:gap-2"><Skeleton v-for="n in 3" :key="n" height="3rem" /></div>
     <div v-else class="ag:divide-y ag:divide-slate-100">
       <FieldRow :label="label('auth_layout', __('Layout'))">
-        <AgSelect v-model="draft.auth_layout" :options="optionList(options.auth_layout?.options ?? {})" />
+        <Select v-model="draft.auth_layout" :options="optionList(options.auth_layout?.options ?? {})" />
       </FieldRow>
       <template v-if="split">
         <FieldRow :label="__('Image')" :description="__('Fills the side panel next to the form on large screens. Without an image the panel shows the site icon, title and tagline over a pattern.')">
           <MediaControl v-model="draft.auth_image" large :hint="__('Recommended size: 960 × 1080 px (JPG, PNG or WebP). The image is cropped to fill the panel.')" />
         </FieldRow>
         <FieldRow :label="__('Title')" :description="__('Over the image or the pattern. Empty: the site title from Settings → General (no text over an image).')">
-          <AgInput v-model="draft.auth_title" :placeholder="site?.name || undefined" />
+          <Input v-model="draft.auth_title" :placeholder="site?.name || undefined" />
         </FieldRow>
         <FieldRow :label="__('Text')" :description="__('Empty: the site tagline from Settings → General (no text over an image).')">
-          <AgInput v-model="draft.auth_text" :placeholder="site?.tagline || __('Track your orders, download your files and manage your account in one place.')" />
+          <Input v-model="draft.auth_text" :placeholder="site?.tagline || __('Track your orders, download your files and manage your account in one place.')" />
         </FieldRow>
       </template>
     </div>

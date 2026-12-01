@@ -1,7 +1,7 @@
 import type { Method } from '@/shared/api/client';
 import type { IconData } from '@/shared/icons/types';
 
-/** Question asked before a request action runs (`AgConfirmDialog`). */
+/** Question asked before a request action runs (`ConfirmDialog`). */
 export interface NodeConfirm {
   title: string;
   message?: string;

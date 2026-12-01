@@ -1,6 +1,6 @@
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import type { NavMenuItem } from '@/shared/ui/AgNavMenu.vue';
+import type { NavMenuItem } from '@/shared/ui/NavMenu.vue';
 import { customerApi } from '../api';
 import { useSession } from '../stores/session';
 import type { NavItem } from '../types';

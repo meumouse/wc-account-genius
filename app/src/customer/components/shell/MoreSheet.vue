@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import AgButton from '@/shared/ui/AgButton.vue';
-import AgDrawer from '@/shared/ui/AgDrawer.vue';
-import AgIconButton from '@/shared/ui/AgIconButton.vue';
-import AgNavMenu from '@/shared/ui/AgNavMenu.vue';
-import AgUserCard from '@/shared/ui/AgUserCard.vue';
+import Button from '@/shared/ui/Button.vue';
+import Drawer from '@/shared/ui/Drawer.vue';
+import IconButton from '@/shared/ui/IconButton.vue';
+import NavMenu from '@/shared/ui/NavMenu.vue';
+import UserCard from '@/shared/ui/UserCard.vue';
 import ColorSchemeToggle from './ColorSchemeToggle.vue';
 import { __, sprintf } from '@/shared/i18n';
 import { useNavigation } from '../../composables/useNavigation';
@@ -31,26 +31,26 @@ const showScheme = computed(() => dashboard.value && Boolean(session.layout.topb
 </script>
 
 <template>
-  <AgDrawer v-model:open="open" side="bottom" :title="props.title || __('More')" hide-header>
+  <Drawer v-model:open="open" side="bottom" :title="props.title || __('More')" hide-header>
     <template #default="{ close }">
       <div class="ag:flex ag:flex-col ag:gap-4 ag:p-4 ag:pt-2" data-ag-component="more-sheet">
         <div class="ag:flex ag:items-center ag:justify-between ag:gap-3">
-          <AgUserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
-          <AgIconButton icon="x" :label="__('Close')" size="sm" class="ag:shrink-0" @click="close" />
+          <UserCard v-if="session.user" :name="session.user.display_name" :email="session.user.email" :avatar="session.user.avatar" />
+          <IconButton icon="x" :label="__('Close')" size="sm" class="ag:shrink-0" @click="close" />
         </div>
 
         <div v-if="showStore || showCart || showScheme" class="ag:flex ag:items-center ag:gap-2">
-          <AgButton v-if="showStore" :href="session.boot.urls.shop" variant="outline" icon="store" class="ag:min-w-0 ag:flex-1">
+          <Button v-if="showStore" :href="session.boot.urls.shop" variant="outline" icon="store" class="ag:min-w-0 ag:flex-1">
             {{ __('Back to store') }}
-          </AgButton>
-          <AgButton v-if="showCart" :href="session.boot.urls.cart" variant="outline" icon="cart" class="ag:min-w-0 ag:flex-1">
+          </Button>
+          <Button v-if="showCart" :href="session.boot.urls.cart" variant="outline" icon="cart" class="ag:min-w-0 ag:flex-1">
             {{ cartCount ? sprintf(__('Cart (%d)'), cartCount) : __('Cart') }}
-          </AgButton>
+          </Button>
           <ColorSchemeToggle v-if="showScheme" class="ag:shrink-0" />
         </div>
 
-        <AgNavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
+        <NavMenu :items="tree" :active-id="activeId" :label="__('Account')" />
       </div>
     </template>
-  </AgDrawer>
+  </Drawer>
 </template>
