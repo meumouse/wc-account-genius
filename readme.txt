@@ -4,7 +4,7 @@ Tags: woocommerce, my account, customer panel, account page, dashboard
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 3.0.1
+Stable tag: 3.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -123,6 +123,7 @@ automatically and kept for rollback.
 = 3.0.2 =
 * New: Option to keep the top bar of the Canvas dashboard fixed on phones.
 * New: Choice and order of the bottom bar buttons on phones.
+* New: Dashboard metric cards as a swipeable carousel on phones.
 * Changed: Settings screens, feature dialogs and editor panels open from links in the address bar.
 * Changed: Links, buttons and selects of the panel no longer show the theme's focus outline.
 * Changed: The panel components of the add-on API drop the Ag prefix (ui.Card, ui.UiNodeRenderer).

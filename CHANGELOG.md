@@ -12,6 +12,7 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The `== Chan
 
 - Option to keep the top bar of the Canvas dashboard fixed on phones.
 - Choice and order of the bottom bar buttons on phones.
+- Dashboard metric cards as a swipeable carousel on phones.
 
 ### Changed
 
