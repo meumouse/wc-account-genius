@@ -162,7 +162,7 @@ msgid "%s is not valid."
 msgstr ""
 
 #. translators: %s: customer first name
-#: admin/src/Site_Menu/Views/account-menu.php:87 app/src/customer/components/shell/UserMenu.vue:53
+#: admin/src/Site_Menu/Views/account-menu.php:89 app/src/customer/components/shell/UserMenu.vue:53
 msgid "%s, account menu"
 msgstr ""
 
@@ -259,7 +259,7 @@ msgstr ""
 msgid "Account Genius is already on the latest version."
 msgstr ""
 
-#: wc-account-genius.php:52
+#: wc-account-genius.php:51
 msgid "Account Genius is missing its dependencies. Run \"composer install\" in the plugin admin directory or install a release package."
 msgstr ""
 
@@ -267,7 +267,7 @@ msgstr ""
 msgid "Account Genius license"
 msgstr ""
 
-#: wc-account-genius.php:39
+#: wc-account-genius.php:38
 msgid "Account Genius requires PHP 8.1 or newer. The plugin is inactive until PHP is updated."
 msgstr ""
 
@@ -1575,7 +1575,7 @@ msgstr ""
 msgid "Create a vault protected by a password only you know, and the checkout fills in your card for you."
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:312
+#: admin/src/Site_Menu/Views/account-menu.php:163 app/src/customer/views/auth/LoginView.vue:312
 msgid "Create account"
 msgstr ""
 
@@ -2571,7 +2571,7 @@ msgstr ""
 msgid "Headings"
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:35
+#: admin/src/Site_Menu/Views/account-menu.php:37
 msgid "Hello,"
 msgstr ""
 
@@ -4905,7 +4905,7 @@ msgstr ""
 msgid "Sidebar on large screens"
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:74 admin/src/Site_Menu/Views/account-menu.php:98 admin/src/Site_Menu/Views/account-menu.php:156 app/src/customer/components/auth/WhatsappLogin.vue:85
+#: admin/src/Site_Menu/Views/account-menu.php:76 admin/src/Site_Menu/Views/account-menu.php:100 admin/src/Site_Menu/Views/account-menu.php:158 app/src/customer/components/auth/WhatsappLogin.vue:85
 msgid "Sign in"
 msgstr ""
 
@@ -4917,11 +4917,11 @@ msgstr ""
 msgid "Sign in during checkout"
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:89
+#: admin/src/Site_Menu/Views/account-menu.php:91
 msgid "Sign in or create an account"
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:152
+#: admin/src/Site_Menu/Views/account-menu.php:154
 msgid "Sign in to follow your orders and manage your account."
 msgstr ""
 
@@ -6289,7 +6289,7 @@ msgstr ""
 msgid "Welcome title"
 msgstr ""
 
-#: admin/src/Site_Menu/Views/account-menu.php:151
+#: admin/src/Site_Menu/Views/account-menu.php:153
 msgid "Welcome!"
 msgstr ""
 

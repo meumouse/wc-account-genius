@@ -183,7 +183,7 @@ msgstr "%s é um campo obrigatório."
 msgid "%s is not valid."
 msgstr "%s não é válido."
 
-#: admin/src/Site_Menu/Views/account-menu.php:87 app/src/customer/components/shell/UserMenu.vue:53
+#: admin/src/Site_Menu/Views/account-menu.php:89 app/src/customer/components/shell/UserMenu.vue:53
 #. translators: %s: customer first name
 msgid "%s, account menu"
 msgstr "%s, menu da conta"
@@ -297,7 +297,7 @@ msgstr "Ícones do Account Genius"
 msgid "Account Genius is already on the latest version."
 msgstr "O Account Genius já está na versão mais recente."
 
-#: wc-account-genius.php:52
+#: wc-account-genius.php:51
 msgid ""
 "Account Genius is missing its dependencies. Run \"composer install\" in the "
 "plugin admin directory or install a release package."
@@ -309,7 +309,7 @@ msgstr ""
 msgid "Account Genius license"
 msgstr "Licença do Account Genius"
 
-#: wc-account-genius.php:39
+#: wc-account-genius.php:38
 msgid ""
 "Account Genius requires PHP 8.1 or newer. The plugin is inactive until PHP "
 "is updated."
@@ -1718,7 +1718,7 @@ msgstr ""
 "Crie um cofre protegido por uma senha que só você sabe, e o checkout "
 "preenche o cartão para você."
 
-#: admin/src/Site_Menu/Views/account-menu.php:161 app/src/customer/views/auth/LoginView.vue:312
+#: admin/src/Site_Menu/Views/account-menu.php:163 app/src/customer/views/auth/LoginView.vue:312
 msgid "Create account"
 msgstr "Criar conta"
 
@@ -2817,7 +2817,7 @@ msgstr "Peso dos títulos"
 msgid "Headings"
 msgstr "Títulos"
 
-#: admin/src/Site_Menu/Views/account-menu.php:35
+#: admin/src/Site_Menu/Views/account-menu.php:37
 msgid "Hello,"
 msgstr "Olá,"
 
@@ -5312,7 +5312,7 @@ msgstr "Card da barra lateral: título"
 msgid "Sidebar on large screens"
 msgstr "Barra lateral em telas grandes"
 
-#: admin/src/Site_Menu/Views/account-menu.php:74 admin/src/Site_Menu/Views/account-menu.php:98 admin/src/Site_Menu/Views/account-menu.php:156 app/src/customer/components/auth/WhatsappLogin.vue:85
+#: admin/src/Site_Menu/Views/account-menu.php:76 admin/src/Site_Menu/Views/account-menu.php:100 admin/src/Site_Menu/Views/account-menu.php:158 app/src/customer/components/auth/WhatsappLogin.vue:85
 msgid "Sign in"
 msgstr "Entrar"
 
@@ -5324,11 +5324,11 @@ msgstr "Login e contas"
 msgid "Sign in during checkout"
 msgstr "Entrar na finalização da compra"
 
-#: admin/src/Site_Menu/Views/account-menu.php:89
+#: admin/src/Site_Menu/Views/account-menu.php:91
 msgid "Sign in or create an account"
 msgstr "Entre ou crie uma conta"
 
-#: admin/src/Site_Menu/Views/account-menu.php:152
+#: admin/src/Site_Menu/Views/account-menu.php:154
 msgid "Sign in to follow your orders and manage your account."
 msgstr "Entre para acompanhar seus pedidos e gerenciar sua conta."
 
@@ -6914,7 +6914,7 @@ msgstr "Mensagem de boas-vindas"
 msgid "Welcome title"
 msgstr "Título de boas-vindas"
 
-#: admin/src/Site_Menu/Views/account-menu.php:151
+#: admin/src/Site_Menu/Views/account-menu.php:153
 msgid "Welcome!"
 msgstr "Boas-vindas!"
 
