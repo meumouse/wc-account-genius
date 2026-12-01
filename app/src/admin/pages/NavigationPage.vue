@@ -9,6 +9,7 @@ import Skeleton from '@/shared/ui/Skeleton.vue';
 import Switch from '@/shared/ui/Switch.vue';
 import AccountMenuCard from '../components/AccountMenuCard.vue';
 import SiteMenuCard from '../components/SiteMenuCard.vue';
+import TabBarCard from '../components/TabBarCard.vue';
 import TabEditor from '../components/TabEditor.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
@@ -226,6 +227,7 @@ useScreenForm({ dirty, save, discard: () => (tabs.value = JSON.parse(saved.value
     </SectionCard>
 
     <AccountMenuCard :tabs="tabs" :loading="loading" class="ag:mt-6" />
+    <TabBarCard :tabs="tabs" :loading="loading" class="ag:mt-6" />
     <SiteMenuCard class="ag:mt-6" />
 
     <TabEditor

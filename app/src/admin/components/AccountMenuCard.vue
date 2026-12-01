@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
-import Badge from '@/shared/ui/Badge.vue';
-import Checkbox from '@/shared/ui/Checkbox.vue';
-import Icon from '@/shared/icons/Icon.vue';
-import IconButton from '@/shared/ui/IconButton.vue';
 import Skeleton from '@/shared/ui/Skeleton.vue';
+import MenuItemsEditor from './MenuItemsEditor.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
 import { adminApi } from '../api';
@@ -19,35 +16,13 @@ import type { Tab } from '../types';
  */
 const props = defineProps<{ tabs: Tab[]; loading: boolean }>();
 
-const LOGOUT = 'customer-logout';
-
 const toasts = useToasts();
 const fetching = ref(true);
 const selected = ref<string[]>([]);
 const saved = ref('');
-const dragIndex = ref<number | null>(null);
-const overIndex = ref<number | null>(null);
 
 const dirty = computed(() => !fetching.value && JSON.stringify(selected.value) !== saved.value);
-
-/** Chosen tabs in menu order ("Log out" last), then the others in navigation order. */
-const rows = computed(() => {
-  const tabs = props.tabs.filter((tab) => tab.type !== 'heading');
-  const byId = new Map(tabs.map((tab) => [tab.id, tab]));
-  const chosen = selected.value.filter((id) => byId.has(id) && id !== LOGOUT);
-
-  if (selected.value.includes(LOGOUT) && byId.has(LOGOUT)) {
-    chosen.push(LOGOUT);
-  }
-
-  return [
-    ...chosen.map((id) => ({ tab: byId.get(id) as Tab, enabled: true })),
-    ...tabs.filter((tab) => !chosen.includes(tab.id)).map((tab) => ({ tab, enabled: false })),
-  ];
-});
-
-/** Chosen rows that can move (not "Log out"). */
-const movable = computed(() => rows.value.filter((row) => row.enabled && row.tab.id !== LOGOUT).length);
+const menuTabs = computed(() => props.tabs.filter((tab) => tab.type !== 'heading'));
 
 onMounted(async () => {
   try {
@@ -63,38 +38,6 @@ onMounted(async () => {
     fetching.value = false;
   }
 });
-
-function toggle(id: string, enabled: boolean): void {
-  selected.value = enabled ? [...selected.value.filter((item) => item !== id), id] : selected.value.filter((item) => item !== id);
-}
-
-/** Move a chosen row; ids of tabs that are gone (a plugin was deactivated) keep their place at the end. */
-function move(from: number, to: number): void {
-  if (from === to || to < 0 || to >= movable.value) {
-    return;
-  }
-
-  const order = rows.value.filter((row) => row.enabled).map((row) => row.tab.id);
-  const [id] = order.splice(from, 1);
-
-  order.splice(to, 0, id);
-  selected.value = [...order, ...selected.value.filter((item) => !order.includes(item))];
-}
-
-function onDragStart(event: DragEvent, index: number): void {
-  dragIndex.value = index;
-  // Firefox starts a drag only when some data is set.
-  event.dataTransfer?.setData('text/plain', rows.value[index].tab.id);
-}
-
-function onDrop(index: number): void {
-  if (dragIndex.value !== null) {
-    move(dragIndex.value, index);
-  }
-
-  dragIndex.value = null;
-  overIndex.value = null;
-}
 
 async function save(): Promise<boolean> {
   try {
@@ -119,36 +62,6 @@ useScreenForm({ dirty, save, discard: () => (selected.value = JSON.parse(saved.v
     :description="__('Shortcuts in the menu that opens from the customer\'s avatar: in the top bar of the Canvas dashboard and in the account menu of your site header. Customers only see the tabs they can open; \'Log out\' always comes last.')"
   >
     <div v-if="fetching || loading" class="ag:grid ag:gap-2"><Skeleton v-for="n in 4" :key="n" height="3rem" /></div>
-    <ul v-else class="ag:grid ag:gap-2 ag:@3xl:max-w-3xl" data-ag-component="account-menu-editor">
-      <li
-        v-for="(row, index) in rows"
-        :key="row.tab.id"
-        :draggable="row.enabled && row.tab.id !== 'customer-logout'"
-        :class="[
-          'ag:flex ag:items-center ag:gap-3 ag:rounded-lg ag:border ag:px-4 ag:py-3 ag:transition-colors',
-          dragIndex === index ? 'ag:border-primary-600 ag:bg-primary-50 ag:opacity-60' : overIndex === index && dragIndex !== null ? 'ag:border-primary-600 ag:bg-primary-50' : 'ag:border-slate-200 ag:bg-white ag:hover:bg-shell-50',
-          row.enabled ? '' : 'ag:text-slate-500',
-        ]"
-        @dragstart="onDragStart($event, index)"
-        @dragenter.prevent="row.enabled && (overIndex = index)"
-        @dragover.prevent
-        @drop.prevent="onDrop(index)"
-        @dragend="dragIndex = null; overIndex = null"
-      >
-        <span :class="['ag:text-muted', row.enabled && row.tab.id !== 'customer-logout' ? 'ag:cursor-grab ag:active:cursor-grabbing' : 'ag:invisible']" aria-hidden="true"><Icon icon="menu" :size="18" /></span>
-        <span class="ag:flex ag:size-8 ag:shrink-0 ag:items-center ag:justify-center ag:rounded-lg ag:bg-primary-50 ag:text-primary-700">
-          <Icon v-if="!Array.isArray(row.tab.icon)" :icon="row.tab.icon" :size="18" />
-        </span>
-        <div class="ag:flex ag:min-w-0 ag:flex-1 ag:flex-wrap ag:items-center ag:gap-2">
-          <Checkbox :model-value="row.enabled" :label="row.tab.label" :data-ag-action="`account-menu-item-${row.tab.id}`" @update:model-value="toggle(row.tab.id, Boolean($event))" />
-          <Badge v-if="!row.tab.enabled" tone="warning">{{ __('Hidden in the navigation') }}</Badge>
-          <Badge v-if="row.enabled && row.tab.id === 'customer-logout'" tone="neutral">{{ __('Always last') }}</Badge>
-        </div>
-        <template v-if="row.enabled && row.tab.id !== 'customer-logout'">
-          <IconButton icon="chevron-left" class="ag:rotate-90" :label="__('Move up')" size="sm" :disabled="index === 0" @click="move(index, index - 1)" />
-          <IconButton icon="chevron-right" class="ag:rotate-90" :label="__('Move down')" size="sm" :disabled="index >= movable - 1" @click="move(index, index + 1)" />
-        </template>
-      </li>
-    </ul>
+    <MenuItemsEditor v-else v-model="selected" :tabs="menuTabs" pinned-last="customer-logout" action="account-menu-item" component="account-menu-editor" />
   </SectionCard>
 </template>

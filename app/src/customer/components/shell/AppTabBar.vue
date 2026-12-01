@@ -9,10 +9,11 @@ import { useNavigation } from '../../composables/useNavigation';
 import { useSession } from '../../stores/session';
 
 /**
- * Tab bar of phones: the first four screens of the navigation and "More", which opens the sheet with
- * everything else. Entries with a submenu, external links and "Log out" stay in the sheet: the
- * merchant's menu order decides the tabs. Tapping the current tab scrolls its screen back to the top;
- * the bar hides while a field has the keyboard.
+ * Tab bar of phones: up to four screens and "More", which opens the sheet with everything else. The
+ * screens are the ones the merchant chose (layout option `tab_bar`, Navigation screen → Bottom bar on
+ * phones) or, without a choice (or none this customer can open), the first screens of the navigation:
+ * entries with a submenu, external links and "Log out" stay in the sheet. Tapping the current tab
+ * scrolls its screen back to the top; the bar hides while a field has the keyboard.
  *
  * - Canvas dashboard: fixed to the bottom edge (4rem, its 1px border and the home indicator; the
  *   layout pads its column by as much).
@@ -27,13 +28,18 @@ defineProps<{ moreOpen: boolean; floating?: boolean }>();
 defineEmits<{ more: [] }>();
 
 const session = useSession();
-const { tree, activeId } = useNavigation();
+const { tree, items, activeId } = useNavigation();
 const typing = useTypingFocus();
 
 const tabs = computed<NavMenuItem[]>(() => {
   const links = new Set(session.navigation.filter((item) => item.renderer === 'link').map((item) => item.id));
+  const screen = (item: NavMenuItem) => !links.has(item.id) && item.id !== 'customer-logout' && Boolean(item.to || item.href);
+  // The merchant's buttons (layout option `tab_bar`), among the screens this customer can open.
+  const chosen = (session.layout.tab_bar ?? [])
+    .map((id) => items.value.find((item) => item.id === id))
+    .filter((item): item is NavMenuItem => Boolean(item && screen(item)));
 
-  return tree.value.filter((item) => !item.children?.length && !links.has(item.id) && item.id !== 'customer-logout' && (item.to || item.href)).slice(0, MAX_TABS);
+  return (chosen.length ? chosen : tree.value.filter((item) => !item.children?.length && screen(item))).slice(0, MAX_TABS);
 });
 
 /** The current screen lives in the sheet: "More" is the active tab. */

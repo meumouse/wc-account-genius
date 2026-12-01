@@ -68,6 +68,14 @@ class Layout_Schema {
 	public const USER_MENU_MAX = 30;
 
 	/**
+	 * Most screens the phone tab bar takes (the fifth place is "More").
+	 *
+	 * @since 3.0.2
+	 * @var int
+	 */
+	public const TAB_BAR_MAX = 4;
+
+	/**
 	 * Groups the layout editor shows the options in.
 	 *
 	 * @since 3.0.0
@@ -123,6 +131,8 @@ class Layout_Schema {
 			$this->option( 'show_user_card', 'toggle', __( 'Show the customer card in the navigation', 'wc-account-genius' ), true, 'navigation' ),
 			// Edited on the Navigation screen (ids of navigation items, which the layout editor doesn't list).
 			$this->option( 'user_menu', 'menu_items', __( 'Account menu', 'wc-account-genius' ), self::USER_MENU, 'navigation' ),
+			// Buttons of the phone tab bar, in order ("More" always last); empty: the first screens of the navigation.
+			array_merge( $this->option( 'tab_bar', 'menu_items', __( 'Bottom bar buttons', 'wc-account-genius' ), array(), 'navigation' ), array( 'max' => self::TAB_BAR_MAX ) ),
 
 			// Canvas mode.
 			$this->select( 'canvas_shell', __( 'Canvas layout', 'wc-account-genius' ), 'app', array(
@@ -283,7 +293,7 @@ class Layout_Schema {
 	 * Validate and normalize a value; null when invalid.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.2
 	 * @param array $option Option definition.
 	 * @param mixed $value Raw value.
 	 * @return mixed
@@ -298,7 +308,7 @@ class Layout_Schema {
 			'url'        => ( is_scalar( $value ) ? esc_url_raw( trim( (string) $value ) ) : null ),
 			'widgets'    => ( is_array( $value ) ? array_values( array_unique( array_filter( array_map( 'strval', $value ), fn( $id ) => array_key_exists( $id, $option['options'] ) ) ) ) : null ),
 			'sizes'      => ( is_array( $value ) ? self::sanitize_sizes( $value ) : null ),
-			'menu_items' => ( is_array( $value ) ? self::sanitize_menu_items( $value ) : null ),
+			'menu_items' => ( is_array( $value ) ? self::sanitize_menu_items( $value, (int) ( $option['max'] ?? self::USER_MENU_MAX ) ) : null ),
 			default      => null,
 		};
 	}
@@ -308,14 +318,15 @@ class Layout_Schema {
 	 * not checked against the navigation: a tab may come back with its plugin.
 	 *
 	 * @since 3.0.0
-	 * @version 3.0.0
+	 * @version 3.0.2
 	 * @param array $value Raw list.
+	 * @param int   $max Most items kept.
 	 * @return string[]
 	 */
-	public static function sanitize_menu_items( array $value ): array {
+	public static function sanitize_menu_items( array $value, int $max = self::USER_MENU_MAX ): array {
 		$ids = array_filter( array_map( fn( $id ) => is_scalar( $id ) ? sanitize_title( (string) $id ) : '', $value ) );
 
-		return array_slice( array_values( array_unique( $ids ) ), 0, self::USER_MENU_MAX );
+		return array_slice( array_values( array_unique( $ids ) ), 0, $max );
 	}
 
 	/**

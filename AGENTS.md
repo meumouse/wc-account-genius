@@ -593,8 +593,10 @@ would deactivate the plugin on every 2.x site that updates.
   The content column of the Canvas dashboard is its own `@container`, so views size to it.
 - **Canvas on phones (app layout)**: below 768px the dashboard behaves like a native app unless
   `canvas_mobile_nav` is `drawer` (`useTabBar()`). `shell/AppTabBar` (fixed, safe-area padded, hidden
-  while a field has the keyboard: `useTypingFocus()`) shows the first four screens of the navigation
-  (no submenus, external links or "Log out": the menu order decides) with counters, plus "More", which
+  while a field has the keyboard: `useTypingFocus()`) shows up to four screens with counters: the
+  layout option `tab_bar` (ids in order, edited in `components/TabBarCard.vue` on the Navigation
+  screen, like the account menu through the shared `MenuItemsEditor`) or, when empty, the first
+  screens of the navigation (no submenus, external links or "Log out"), plus "More", which
   opens `shell/MoreSheet` (customer, store, cart, light/dark switch, whole navigation); tapping the
   current tab scrolls to the top. The top bar (sticky unless `topbar_sticky_mobile` is off: then it scrolls away) turns into a 56px navigation bar fed by the page bar
   (`shared/ui/pageBar.ts`, provided by the layout): `PageHeader` hands it its title and "Back" and

@@ -33,6 +33,14 @@ $account_genius_result = $account_genius_appearance->save( array( 'layout' => ar
 
 account_genius_check( ! is_wp_error( $account_genius_result ), 'the account menu saves' );
 
+// Phone tab bar: empty by default (the navigation order decides), at most four screens.
+account_genius_check_same( array(), $account_genius_appearance->layout()['tab_bar'], 'the tab bar follows the navigation by default' );
+
+$account_genius_result = $account_genius_appearance->save( array( 'layout' => array( 'tab_bar' => array( 'downloads', 'orders', 'edit-address', 'edit-account', 'payment-methods' ) ) ) );
+
+account_genius_check( ! is_wp_error( $account_genius_result ), 'the tab bar saves' );
+account_genius_check_same( array( 'downloads', 'orders', 'edit-address', 'edit-account' ), $account_genius_appearance->layout()['tab_bar'], 'the tab bar keeps its order and at most four screens' );
+
 // Items: chosen order, unknown ids skipped, "Log out" last with its nonce URL.
 $account_genius_items = $account_genius_menu->items( $account_genius_customer );
 

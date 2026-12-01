@@ -1766,5 +1766,11 @@
 	"Ask for a phone number when a customer creates an account. Customers choose their country and the number is saved in international format (+5511987654321) as the account phone, which they can edit in their profile. With Sign in with WhatsApp on, this is the WhatsApp number.": "Pede um número de telefone quando o cliente cria a conta. O cliente escolhe o país e o número é salvo em formato internacional (+5511987654321) como o telefone da conta, que ele pode editar no perfil. Com o Login com WhatsApp ativo, este é o número do WhatsApp.",
 	"Enter your phone number.": "Informe seu número de telefone.",
 	"Choose your country and type your number.": "Escolha seu país e digite seu número.",
-	"Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile. Whether the registration asks for the number is set in Settings → General (Phone on registration).": "Envia um código ao WhatsApp antes de criar a conta, para que só números do próprio cliente sejam salvos. O cliente sempre pode confirmar o número depois, no perfil. Se o cadastro pede o número é definido em Configurações → Geral (Telefone no cadastro)."
+	"Send a code to the WhatsApp number before creating the account, so only numbers the customer owns are saved. Customers can always confirm their number later in their profile. Whether the registration asks for the number is set in Settings → General (Phone on registration).": "Envia um código ao WhatsApp antes de criar a conta, para que só números do próprio cliente sejam salvos. O cliente sempre pode confirmar o número depois, no perfil. Se o cadastro pede o número é definido em Configurações → Geral (Telefone no cadastro).",
+	"Bottom bar buttons": "Botões da barra inferior",
+	"Bottom bar on phones": "Barra inferior no celular",
+	"Choose up to four screens for the bar at the bottom of the panel on phones, in the order they show. 'More' always comes last and opens the whole navigation. Customers only see the screens they can open.": "Escolha até quatro telas para a barra na parte de baixo do painel no celular, na ordem em que aparecem. 'Mais' sempre fica por último e abre a navegação completa. Os clientes só veem as telas que podem abrir.",
+	"Custom": "Personalizada",
+	"Navigation order": "Ordem da navegação",
+	"Follow the navigation order": "Seguir a ordem da navegação"
 }

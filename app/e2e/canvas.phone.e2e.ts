@@ -232,3 +232,20 @@ test.describe('Canvas dashboard on a phone, menu button', () => {
     await expect(toggle).toBeFocused();
   });
 });
+
+/** The merchant's bottom bar buttons (Navigation screen → Bottom bar on phones). */
+test.describe('Canvas dashboard on a phone, chosen tab bar buttons', () => {
+  test.beforeAll(() => setMode('canvas', { tab_bar: ['downloads', 'gone-plugin', 'orders', 'customer-logout'] }));
+  test.afterAll(() => setMode('canvas'));
+
+  test('shows the chosen screens in order, then "More"', async ({ page }) => {
+    await openPanel(page);
+
+    const bar = page.locator('[data-ag-component="tab-bar"]');
+
+    // Unknown ids and "Log out" are skipped.
+    await expect(bar.locator('[data-ag-tab]')).toHaveCount(2);
+    expect(await bar.locator('[data-ag-tab]').evaluateAll((tabs) => tabs.map((tab) => tab.getAttribute('data-ag-tab')))).toEqual(['downloads', 'orders']);
+    await expect(bar.locator('li').last().locator('[data-ag-action="open-more"]')).toBeVisible();
+  });
+});

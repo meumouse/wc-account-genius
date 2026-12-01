@@ -206,6 +206,8 @@ export interface Layout {
   show_user_card: boolean;
   /** Navigation item ids of the account menu (avatar menu of the top bar, site menu widget), in order. */
   user_menu: string[];
+  /** Navigation item ids of the phone tab bar, in order ("More" comes after them); empty: the first screens of the navigation. */
+  tab_bar: string[];
   canvas_logo: number;
   show_store_link: boolean;
   dashboard_widgets: string[];

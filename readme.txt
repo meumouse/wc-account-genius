@@ -122,6 +122,7 @@ automatically and kept for rollback.
 
 = 3.0.2 =
 * New: Option to keep the top bar of the Canvas dashboard fixed on phones.
+* New: Choice and order of the bottom bar buttons on phones.
 * Changed: Settings screens, feature dialogs and editor panels open from links in the address bar.
 * Changed: Links, buttons and selects of the panel no longer show the theme's focus outline.
 * Changed: The panel components of the add-on API drop the Ag prefix (ui.Card, ui.UiNodeRenderer).
