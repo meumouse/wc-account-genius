@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+admin/vendor/
+
+# Build artifacts
+app/dist/
+
+# Release outputs
+release/
+
+# Local tooling
+.env
+.vscode
+.idea
+.claude
+.history
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test results
+app/e2e/.results/

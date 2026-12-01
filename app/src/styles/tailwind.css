@@ -1,0 +1,159 @@
+/*
+ * Tailwind CSS 4 for a page we don't own (wp-admin, any theme).
+ *
+ * - No preflight: it would restyle the whole page. A reset scoped to our mount points replaces it.
+ * - Prefix `ag:` (`ag:flex`, `ag:hover:bg-primary`): no clash with themes built with Tailwind, and the
+ *   theme variables come out as `--ag-*`, the same names the appearance tokens override.
+ * - `important`: Tailwind emits utilities inside cascade layers, and unlayered CSS (themes,
+ *   wp-admin) always beats layered CSS. Important declarations reverse that order.
+ * - `source(none)`: each entry declares the folders it scans, so the customer panel never ships
+ *   the admin's utilities.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme) prefix(ag);
+@import "tailwindcss/utilities.css" layer(utilities) important source(none);
+
+/*
+ * Design tokens. The source of truth is Appearance\Token_Schema (PHP): it prints every variable on
+ * the mount point (`#ag-customer { --ag-color-primary: …; }`), overriding these build defaults.
+ * tests/appearance-test.php keeps the light colors below in sync with the schema.
+ */
+@theme {
+  --color-primary: #008aff;
+  --color-primary-hover: #0071d1;
+  --color-primary-contrast: #ffffff;
+  --color-secondary: #1f2937;
+  --color-secondary-hover: #111827;
+  --color-secondary-contrast: #ffffff;
+  --color-background: #f9fafb;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f2f4f7;
+  --color-text: #1d2939;
+  --color-muted: #667085;
+  --color-border: #e4e7ec;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-info: #0284c7;
+  --color-success-soft: #f0fdf4;
+  --color-warning-soft: #fffbeb;
+  --color-danger-soft: #fef2f2;
+  --color-info-soft: #f0f9ff;
+
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-badge: 9999px;
+
+  --shadow-card: none;
+
+  --animate-ag-spin: ag-spin 0.8s linear infinite;
+  --animate-ag-pulse: ag-pulse 1.6s ease-in-out infinite;
+  --animate-ag-fade-in: ag-fade-in var(--ag-duration, 150ms) ease-out;
+  --animate-ag-slide-up: ag-slide-up 200ms ease-out;
+  /* Drawers coming in from the left / right edge. */
+  --animate-ag-slide-right: ag-slide-right 220ms ease-out;
+  --animate-ag-slide-left: ag-slide-left 220ms ease-out;
+  /* Toast countdown bar (admin and customer); the duration is set per toast (its timeout). */
+  --animate-ag-toast-progress: ag-toast-progress 4s linear forwards;
+
+  @keyframes ag-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes ag-pulse {
+    50% { opacity: 0.5; }
+  }
+
+  @keyframes ag-fade-in {
+    from { opacity: 0; }
+  }
+
+  @keyframes ag-slide-up {
+    from { opacity: 0; transform: translateY(0.5rem); }
+  }
+
+  @keyframes ag-slide-right {
+    from { transform: translateX(-100%); }
+  }
+
+  @keyframes ag-slide-left {
+    from { transform: translateX(100%); }
+  }
+
+  @keyframes ag-toast-progress {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0); }
+  }
+}
+
+/*
+ * Scoped reset (replaces preflight). Unlayered and scoped by id, so it beats theme selectors such as
+ * `.woocommerce button.button`; the important utilities still beat it. `.ag-site-menu` (the account
+ * menu widget in the site header) counts as an id too: `:is()` takes its most specific selector. Content we don't render
+ * (shortcodes, third-party endpoints) goes inside `.ag-raw` and keeps the theme styles.
+ */
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(*, ::before, ::after):not(:where(.ag-raw, .ag-raw *)) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+  border-color: var(--ag-color-border);
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(button, input, select, textarea):not(:where(.ag-raw *)) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+  text-transform: none;
+  background: transparent;
+  box-shadow: none;
+  min-height: 0;
+  /* wp-admin caps selects at 25rem; the control's own width utilities decide. */
+  max-width: 100%;
+  appearance: none;
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(button, [role="button"]):not(:where(.ag-raw *)) {
+  cursor: pointer;
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(a):not(:where(.ag-raw *)) {
+  color: inherit;
+  text-decoration: inherit;
+  box-shadow: none;
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(h1, h2, h3, h4, h5, h6):not(:where(.ag-raw *)) {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: inherit;
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(ol, ul, menu):not(:where(.ag-raw *)) {
+  list-style: none;
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(img, svg, video):not(:where(.ag-raw *)) {
+  display: block;
+  max-width: 100%;
+}
+
+:is(#ag-admin, #ag-customer, .ag-site-menu) :where(table):not(:where(.ag-raw *)) {
+  border-collapse: collapse;
+  width: auto;
+}
+
+/* Reduced motion: drawers, dialogs, the sidebar and charts appear without animating (loading
+   indicators keep spinning: they are feedback, not decoration). */
+@media (prefers-reduced-motion: reduce) {
+  :is(#ag-admin, #ag-customer, .ag-site-menu) :where(*, ::before, ::after):not([class*="animate-ag-spin"], [class*="animate-ag-pulse"]) {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}

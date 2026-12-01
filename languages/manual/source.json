@@ -1,0 +1,2167 @@
+[
+	{
+		"key": " or ",
+		"note": "translators: separator between alternative plugin names, e.g. \"WPML or Polylang\"."
+	},
+	{
+		"key": "%1$s ending in %2$s",
+		"note": "translators: 1: card brand, 2: last digits"
+	},
+	{
+		"key": "%d changes"
+	},
+	{
+		"key": "%d downloads left"
+	},
+	{
+		"key": "%d item",
+		"plural": "%d items"
+	},
+	{
+		"key": "%d items"
+	},
+	{
+		"key": "%d properties, outlined in the preview."
+	},
+	{
+		"key": "%s / month",
+		"note": "translators: %s: price"
+	},
+	{
+		"key": "%s disabled."
+	},
+	{
+		"key": "%s enabled."
+	},
+	{
+		"key": "%s is a required field.",
+		"note": "translators: %s: field label"
+	},
+	{
+		"key": "%s is not valid.",
+		"note": "translators: %s: field label"
+	},
+	{
+		"key": "3 seconds"
+	},
+	{
+		"key": "5 seconds"
+	},
+	{
+		"key": "8 seconds"
+	},
+	{
+		"key": "A link to set a new password will be sent to your email address."
+	},
+	{
+		"key": "Account"
+	},
+	{
+		"key": "Account details"
+	},
+	{
+		"key": "Account details changed successfully."
+	},
+	{
+		"key": "Account Genius"
+	},
+	{
+		"key": "Account Genius icons"
+	},
+	{
+		"key": "Account Genius is missing its dependencies. Run \"composer install\" in the plugin admin directory or install a release package."
+	},
+	{
+		"key": "Account Genius license"
+	},
+	{
+		"key": "Account Genius requires PHP 8.1 or newer. The plugin is inactive until PHP is updated."
+	},
+	{
+		"key": "Account Genius requires WooCommerce %s or newer to be installed and active.",
+		"note": "translators: %s: minimum WooCommerce version"
+	},
+	{
+		"key": "Account Genius settings"
+	},
+	{
+		"key": "Account Genius tools"
+	},
+	{
+		"key": "Account menu"
+	},
+	{
+		"key": "Account not found."
+	},
+	{
+		"key": "Actions"
+	},
+	{
+		"key": "Activate"
+	},
+	{
+		"key": "Activate your license to receive updates and earlier versions."
+	},
+	{
+		"key": "Activate your license to receive updates and version downloads. Every feature keeps working without one."
+	},
+	{
+		"key": "Activations"
+	},
+	{
+		"key": "Active"
+	},
+	{
+		"key": "Active item background"
+	},
+	{
+		"key": "Active item text"
+	},
+	{
+		"key": "Add"
+	},
+	{
+		"key": "Add %s"
+	},
+	{
+		"key": "Add an icon"
+	},
+	{
+		"key": "Add at most %d items.",
+		"note": "translators: %d: maximum number of items."
+	},
+	{
+		"key": "Add icon"
+	},
+	{
+		"key": "Add payment method"
+	},
+	{
+		"key": "Add tab"
+	},
+	{
+		"key": "Added by another plugin"
+	},
+	{
+		"key": "Address"
+	},
+	{
+		"key": "Address changed successfully."
+	},
+	{
+		"key": "Address form"
+	},
+	{
+		"key": "Addresses"
+	},
+	{
+		"key": "All statuses"
+	},
+	{
+		"key": "Already have an account?"
+	},
+	{
+		"key": "Another tab already uses this id."
+	},
+	{
+		"key": "Any address"
+	},
+	{
+		"key": "Apartment 4B"
+	},
+	{
+		"key": "App build"
+	},
+	{
+		"key": "Appearance"
+	},
+	{
+		"key": "Appearance imported. Review it in the preview and save."
+	},
+	{
+		"key": "Appearance saved."
+	},
+	{
+		"key": "Appearance settings"
+	},
+	{
+		"key": "Apply"
+	},
+	{
+		"key": "Are you sure you want to log out?"
+	},
+	{
+		"key": "Authentication required."
+	},
+	{
+		"key": "Avatar"
+	},
+	{
+		"key": "Back"
+	},
+	{
+		"key": "Back to dashboard"
+	},
+	{
+		"key": "Back to login"
+	},
+	{
+		"key": "Back to store"
+	},
+	{
+		"key": "Back to the default"
+	},
+	{
+		"key": "Back to the defaults. Save to keep it, or undo."
+	},
+	{
+		"key": "Background"
+	},
+	{
+		"key": "Badge corners"
+	},
+	{
+		"key": "Badges and order statuses"
+	},
+	{
+		"key": "Bank transfer"
+	},
+	{
+		"key": "Base font size"
+	},
+	{
+		"key": "Billing address"
+	},
+	{
+		"key": "block theme"
+	},
+	{
+		"key": "Border"
+	},
+	{
+		"key": "Border (focus)"
+	},
+	{
+		"key": "Borders"
+	},
+	{
+		"key": "Bottom bar"
+	},
+	{
+		"key": "Bottom center"
+	},
+	{
+		"key": "Bottom left"
+	},
+	{
+		"key": "Bottom right"
+	},
+	{
+		"key": "Boutique"
+	},
+	{
+		"key": "Boxicons"
+	},
+	{
+		"key": "Brands"
+	},
+	{
+		"key": "Browse products"
+	},
+	{
+		"key": "Buttons"
+	},
+	{
+		"key": "Buttons shown in the shortcuts widget. Empty: the first navigation tabs."
+	},
+	{
+		"key": "Cancel"
+	},
+	{
+		"key": "Cancelled"
+	},
+	{
+		"key": "Cancelled / failed background"
+	},
+	{
+		"key": "Cancelled / failed text"
+	},
+	{
+		"key": "Canvas (without theme header and footer)"
+	},
+	{
+		"key": "Canvas background"
+	},
+	{
+		"key": "Canvas header"
+	},
+	{
+		"key": "Canvas header logo"
+	},
+	{
+		"key": "Canvas tote bag"
+	},
+	{
+		"key": "Capitalize"
+	},
+	{
+		"key": "Card corners"
+	},
+	{
+		"key": "Card shadow"
+	},
+	{
+		"key": "Cards"
+	},
+	{
+		"key": "Care guide (e-book)"
+	},
+	{
+		"key": "Change"
+	},
+	{
+		"key": "Changed"
+	},
+	{
+		"key": "Changes are disabled in the preview."
+	},
+	{
+		"key": "Check"
+	},
+	{
+		"key": "Check for updates"
+	},
+	{
+		"key": "Check now"
+	},
+	{
+		"key": "Choose"
+	},
+	{
+		"key": "Choose a file"
+	},
+	{
+		"key": "Choose a file or drag it here"
+	},
+	{
+		"key": "Choose a picture or drag it here"
+	},
+	{
+		"key": "Choose a valid icon."
+	},
+	{
+		"key": "Choose an endpoint"
+	},
+	{
+		"key": "Choose an icon"
+	},
+	{
+		"key": "Choose an image"
+	},
+	{
+		"key": "Choose an image to upload."
+	},
+	{
+		"key": "Choose from the available options."
+	},
+	{
+		"key": "Choose icon"
+	},
+	{
+		"key": "Choose one of the available options."
+	},
+	{
+		"key": "Choose the endpoint the tab opens."
+	},
+	{
+		"key": "Choose which blocks the dashboard shows, and their order."
+	},
+	{
+		"key": "Classic (inside the theme)"
+	},
+	{
+		"key": "Classic keeps your theme header and footer. Canvas shows the panel on its own screen."
+	},
+	{
+		"key": "Close"
+	},
+	{
+		"key": "Coffee club"
+	},
+	{
+		"key": "Color"
+	},
+	{
+		"key": "Color (hover)"
+	},
+	{
+		"key": "Color scheme"
+	},
+	{
+		"key": "Colored header"
+	},
+	{
+		"key": "Colored header text"
+	},
+	{
+		"key": "Colors"
+	},
+	{
+		"key": "Colors of the layout setting"
+	},
+	{
+		"key": "Colors to edit"
+	},
+	{
+		"key": "Completed"
+	},
+	{
+		"key": "Completed background"
+	},
+	{
+		"key": "Completed text"
+	},
+	{
+		"key": "Components"
+	},
+	{
+		"key": "Configure the customer panel that replaces the WooCommerce My Account page: how it renders, its navigation, dashboard, appearance and icons."
+	},
+	{
+		"key": "Confirm"
+	},
+	{
+		"key": "Confirm and log out"
+	},
+	{
+		"key": "Confirm new password"
+	},
+	{
+		"key": "Content"
+	},
+	{
+		"key": "Control corners"
+	},
+	{
+		"key": "Copied to the clipboard."
+	},
+	{
+		"key": "Copy"
+	},
+	{
+		"key": "Core modules cannot be disabled."
+	},
+	{
+		"key": "Corners"
+	},
+	{
+		"key": "Corporate"
+	},
+	{
+		"key": "Cotton socks (3 pairs)"
+	},
+	{
+		"key": "Could not load the appearance"
+	},
+	{
+		"key": "Could not load the settings"
+	},
+	{
+		"key": "Could not reach the licensing server. Please try again."
+	},
+	{
+		"key": "Could not reach the server. Check your connection and try again."
+	},
+	{
+		"key": "Create an account"
+	},
+	{
+		"key": "Credit card"
+	},
+	{
+		"key": "CSS class"
+	},
+	{
+		"key": "Current"
+	},
+	{
+		"key": "Current password"
+	},
+	{
+		"key": "Custom icon"
+	},
+	{
+		"key": "Custom value"
+	},
+	{
+		"key": "Customer area"
+	},
+	{
+		"key": "Customer panel"
+	},
+	{
+		"key": "Customer panel preview"
+	},
+	{
+		"key": "Danger"
+	},
+	{
+		"key": "Danger background"
+	},
+	{
+		"key": "Danger text"
+	},
+	{
+		"key": "Dark"
+	},
+	{
+		"key": "Dark by default, with a cyan accent."
+	},
+	{
+		"key": "Dark colors"
+	},
+	{
+		"key": "Dark colors apply when the color scheme is Dark, or Follow the device on a device in dark mode."
+	},
+	{
+		"key": "Dashboard"
+	},
+	{
+		"key": "Dashboard look: light gray page, bordered cards without shadows and a blue accent. The default look."
+	},
+	{
+		"key": "Dashboard widgets"
+	},
+	{
+		"key": "Date"
+	},
+	{
+		"key": "Deactivate on this site"
+	},
+	{
+		"key": "Default"
+	},
+	{
+		"key": "Delete"
+	},
+	{
+		"key": "Delete data on uninstall"
+	},
+	{
+		"key": "Delete this icon?"
+	},
+	{
+		"key": "Delete this payment method?"
+	},
+	{
+		"key": "Desktop"
+	},
+	{
+		"key": "Details"
+	},
+	{
+		"key": "Device"
+	},
+	{
+		"key": "Dialogs"
+	},
+	{
+		"key": "Disabled"
+	},
+	{
+		"key": "Discard"
+	},
+	{
+		"key": "Discard changes"
+	},
+	{
+		"key": "Dismiss"
+	},
+	{
+		"key": "Display"
+	},
+	{
+		"key": "Display name"
+	},
+	{
+		"key": "Display name cannot be changed to email address due to privacy concern."
+	},
+	{
+		"key": "Domain"
+	},
+	{
+		"key": "Don't have an account?"
+	},
+	{
+		"key": "Done on %s",
+		"note": "translators: %s: date"
+	},
+	{
+		"key": "Download"
+	},
+	{
+		"key": "Download the settings, features, navigation and appearance as JSON, to move them to another site."
+	},
+	{
+		"key": "Downloading versions needs an active license."
+	},
+	{
+		"key": "Downloads"
+	},
+	{
+		"key": "Drag to reorder. WooCommerce tabs can be hidden but not removed."
+	},
+	{
+		"key": "Each item must be an object."
+	},
+	{
+		"key": "Edit"
+	},
+	{
+		"key": "Edit tab"
+	},
+	{
+		"key": "Effects"
+	},
+	{
+		"key": "Email address"
+	},
+	{
+		"key": "Enable JavaScript to use your account."
+	},
+	{
+		"key": "End date"
+	},
+	{
+		"key": "Endpoint"
+	},
+	{
+		"key": "Ends on %s"
+	},
+	{
+		"key": "Enter a hex color such as #008aff."
+	},
+	{
+		"key": "Enter a label for the tab."
+	},
+	{
+		"key": "Enter a license key."
+	},
+	{
+		"key": "Enter a list of items."
+	},
+	{
+		"key": "Enter a list of values."
+	},
+	{
+		"key": "Enter a number greater than or equal to %s.",
+		"note": "translators: %s: minimum value."
+	},
+	{
+		"key": "Enter a number less than or equal to %s.",
+		"note": "translators: %s: maximum value."
+	},
+	{
+		"key": "Enter a number."
+	},
+	{
+		"key": "Enter a valid email address."
+	},
+	{
+		"key": "Enter a valid URL, including https://."
+	},
+	{
+		"key": "Enter an id for the tab."
+	},
+	{
+		"key": "Enter an object."
+	},
+	{
+		"key": "Enter text."
+	},
+	{
+		"key": "Enter the link address."
+	},
+	{
+		"key": "Enter true or false."
+	},
+	{
+		"key": "Enter your username or email and your password."
+	},
+	{
+		"key": "Error"
+	},
+	{
+		"key": "Error background"
+	},
+	{
+		"key": "Error border"
+	},
+	{
+		"key": "Error color"
+	},
+	{
+		"key": "Every save is kept (the last 20). Restoring a version saves it as the current appearance."
+	},
+	{
+		"key": "Everything"
+	},
+	{
+		"key": "Expires"
+	},
+	{
+		"key": "Expires %s"
+	},
+	{
+		"key": "Expires on %s"
+	},
+	{
+		"key": "Export appearance"
+	},
+	{
+		"key": "Export settings"
+	},
+	{
+		"key": "Export, import or reset the settings and review the system status."
+	},
+	{
+		"key": "Fair"
+	},
+	{
+		"key": "Features"
+	},
+	{
+		"key": "Filled"
+	},
+	{
+		"key": "First name"
+	},
+	{
+		"key": "Follow the device"
+	},
+	{
+		"key": "Follow the text color"
+	},
+	{
+		"key": "Font family"
+	},
+	{
+		"key": "Font weight"
+	},
+	{
+		"key": "Form fields"
+	},
+	{
+		"key": "Free shipping"
+	},
+	{
+		"key": "Fresh"
+	},
+	{
+		"key": "From your account dashboard you can view your recent orders, manage your addresses and edit your password and account details."
+	},
+	{
+		"key": "Full width"
+	},
+	{
+		"key": "General"
+	},
+	{
+		"key": "Genius"
+	},
+	{
+		"key": "Ghost background (hover)"
+	},
+	{
+		"key": "Ghost text"
+	},
+	{
+		"key": "Go back to the default configuration of the part you choose. This cannot be undone."
+	},
+	{
+		"key": "Go to Icons"
+	},
+	{
+		"key": "Good"
+	},
+	{
+		"key": "Gradient"
+	},
+	{
+		"key": "Gray"
+	},
+	{
+		"key": "Green accent on a light mint background."
+	},
+	{
+		"key": "Header background"
+	},
+	{
+		"key": "Header text"
+	},
+	{
+		"key": "Heading weight"
+	},
+	{
+		"key": "Headings"
+	},
+	{
+		"key": "Hello, {name}"
+	},
+	{
+		"key": "Hide password"
+	},
+	{
+		"key": "High-performance order storage"
+	},
+	{
+		"key": "How the customer panel replaces the My Account page."
+	},
+	{
+		"key": "HTML and shortcodes are allowed."
+	},
+	{
+		"key": "Icon"
+	},
+	{
+		"key": "Icon added."
+	},
+	{
+		"key": "Icon deleted."
+	},
+	{
+		"key": "Icon not found."
+	},
+	{
+		"key": "Icons"
+	},
+	{
+		"key": "Icons must be SVG, PNG or WebP files."
+	},
+	{
+		"key": "Icons only"
+	},
+	{
+		"key": "Icons you upload appear here."
+	},
+	{
+		"key": "Id (URL slug)"
+	},
+	{
+		"key": "If an account exists for this address, a password reset email is on its way. Check your inbox."
+	},
+	{
+		"key": "Image icons must be smaller than 1 MB."
+	},
+	{
+		"key": "Import appearance"
+	},
+	{
+		"key": "Import finished."
+	},
+	{
+		"key": "Import settings"
+	},
+	{
+		"key": "Imported:"
+	},
+	{
+		"key": "In Classic mode, let the panel use the full width of the page instead of the theme content column."
+	},
+	{
+		"key": "Information"
+	},
+	{
+		"key": "Information background"
+	},
+	{
+		"key": "Information border"
+	},
+	{
+		"key": "Information color"
+	},
+	{
+		"key": "Inherit from the theme"
+	},
+	{
+		"key": "Initials"
+	},
+	{
+		"key": "Install"
+	},
+	{
+		"key": "Install version %s?"
+	},
+	{
+		"key": "Installed"
+	},
+	{
+		"key": "Installed version: %s"
+	},
+	{
+		"key": "Invalid value."
+	},
+	{
+		"key": "item"
+	},
+	{
+		"key": "Item"
+	},
+	{
+		"key": "Item background (hover)"
+	},
+	{
+		"key": "Item corners"
+	},
+	{
+		"key": "Item icons"
+	},
+	{
+		"key": "Item text"
+	},
+	{
+		"key": "Item text (hover)"
+	},
+	{
+		"key": "Items"
+	},
+	{
+		"key": "Key"
+	},
+	{
+		"key": "Label"
+	},
+	{
+		"key": "Labels"
+	},
+	{
+		"key": "Large"
+	},
+	{
+		"key": "Last check"
+	},
+	{
+		"key": "Last name"
+	},
+	{
+		"key": "Layout"
+	},
+	{
+		"key": "Leather wallet"
+	},
+	{
+		"key": "Leave blank to keep your current password."
+	},
+	{
+		"key": "Left sidebar"
+	},
+	{
+		"key": "Let customers upload their own profile picture."
+	},
+	{
+		"key": "Letter case"
+	},
+	{
+		"key": "License"
+	},
+	{
+		"key": "License activated."
+	},
+	{
+		"key": "License key"
+	},
+	{
+		"key": "Licensing"
+	},
+	{
+		"key": "Licensing is not configured"
+	},
+	{
+		"key": "Licensing is unavailable on this site, so updates are paused. Every feature keeps working."
+	},
+	{
+		"key": "Licensing is unavailable on this site."
+	},
+	{
+		"key": "Light"
+	},
+	{
+		"key": "Light colors"
+	},
+	{
+		"key": "Linen shirt"
+	},
+	{
+		"key": "Link"
+	},
+	{
+		"key": "Links"
+	},
+	{
+		"key": "List"
+	},
+	{
+		"key": "Load a file exported from another site. The parts it contains replace the current ones."
+	},
+	{
+		"key": "Loading Account Genius…"
+	},
+	{
+		"key": "Loading the preview…"
+	},
+	{
+		"key": "Log in"
+	},
+	{
+		"key": "Log in to continue."
+	},
+	{
+		"key": "Log out"
+	},
+	{
+		"key": "Login and registration"
+	},
+	{
+		"key": "Lost password"
+	},
+	{
+		"key": "Lost your password?"
+	},
+	{
+		"key": "Make default"
+	},
+	{
+		"key": "Manage license"
+	},
+	{
+		"key": "Maximum file size (KB)"
+	},
+	{
+		"key": "Maximum width"
+	},
+	{
+		"key": "Medium"
+	},
+	{
+		"key": "Menu"
+	},
+	{
+		"key": "Menu button"
+	},
+	{
+		"key": "Midnight"
+	},
+	{
+		"key": "Minimal"
+	},
+	{
+		"key": "Missing"
+	},
+	{
+		"key": "Module not found."
+	},
+	{
+		"key": "Monochrome, flat cards and tight corners."
+	},
+	{
+		"key": "Monospace"
+	},
+	{
+		"key": "More"
+	},
+	{
+		"key": "More actions"
+	},
+	{
+		"key": "Move down"
+	},
+	{
+		"key": "Move up"
+	},
+	{
+		"key": "Muted surface"
+	},
+	{
+		"key": "Muted text"
+	},
+	{
+		"key": "My account"
+	},
+	{
+		"key": "My Account page"
+	},
+	{
+		"key": "My icons"
+	},
+	{
+		"key": "Name"
+	},
+	{
+		"key": "Navigation"
+	},
+	{
+		"key": "Navigation on phones"
+	},
+	{
+		"key": "Navigation position"
+	},
+	{
+		"key": "Navigation style"
+	},
+	{
+		"key": "Navigation tabs"
+	},
+	{
+		"key": "Navy accent, square corners, strong headings."
+	},
+	{
+		"key": "Neutral background"
+	},
+	{
+		"key": "Neutral text"
+	},
+	{
+		"key": "Never expires"
+	},
+	{
+		"key": "New password"
+	},
+	{
+		"key": "New passwords do not match."
+	},
+	{
+		"key": "Next page"
+	},
+	{
+		"key": "Next payment"
+	},
+	{
+		"key": "Next payment: %s"
+	},
+	{
+		"key": "No downloads available yet"
+	},
+	{
+		"key": "No icon"
+	},
+	{
+		"key": "No icons yet"
+	},
+	{
+		"key": "No orders found"
+	},
+	{
+		"key": "No orders yet"
+	},
+	{
+		"key": "No role selected: every customer sees the tab."
+	},
+	{
+		"key": "No saved methods found."
+	},
+	{
+		"key": "No saved versions yet"
+	},
+	{
+		"key": "No subscriptions yet"
+	},
+	{
+		"key": "No uploaded icons"
+	},
+	{
+		"key": "None"
+	},
+	{
+		"key": "Not activated"
+	},
+	{
+		"key": "Not active"
+	},
+	{
+		"key": "Not configured"
+	},
+	{
+		"key": "Not needed"
+	},
+	{
+		"key": "Not set"
+	},
+	{
+		"key": "Not valid"
+	},
+	{
+		"key": "Note"
+	},
+	{
+		"key": "Notice position"
+	},
+	{
+		"key": "Notice style"
+	},
+	{
+		"key": "Notices"
+	},
+	{
+		"key": "Notices close after"
+	},
+	{
+		"key": "On hold"
+	},
+	{
+		"key": "Only when closed"
+	},
+	{
+		"key": "Open in a new browser tab"
+	},
+	{
+		"key": "Open in a new tab"
+	},
+	{
+		"key": "Open the account menu"
+	},
+	{
+		"key": "Optional"
+	},
+	{
+		"key": "Order"
+	},
+	{
+		"key": "Order #%s"
+	},
+	{
+		"key": "Order again"
+	},
+	{
+		"key": "Order details"
+	},
+	{
+		"key": "Order not found."
+	},
+	{
+		"key": "Order statistics"
+	},
+	{
+		"key": "Order storage"
+	},
+	{
+		"key": "Order updates"
+	},
+	{
+		"key": "Orders"
+	},
+	{
+		"key": "Orders list"
+	},
+	{
+		"key": "Outline"
+	},
+	{
+		"key": "Outline border"
+	},
+	{
+		"key": "Outline border (hover)"
+	},
+	{
+		"key": "Outline text"
+	},
+	{
+		"key": "Overlay"
+	},
+	{
+		"key": "Padding"
+	},
+	{
+		"key": "Page %d"
+	},
+	{
+		"key": "Page background"
+	},
+	{
+		"key": "Page content"
+	},
+	{
+		"key": "Page not found"
+	},
+	{
+		"key": "Page not found."
+	},
+	{
+		"key": "Pagination"
+	},
+	{
+		"key": "Password"
+	},
+	{
+		"key": "Password change"
+	},
+	{
+		"key": "Password changed. Reloading…"
+	},
+	{
+		"key": "Passwords do not match."
+	},
+	{
+		"key": "Paste SVG"
+	},
+	{
+		"key": "Payment method"
+	},
+	{
+		"key": "Payment method deleted."
+	},
+	{
+		"key": "Payment method not found."
+	},
+	{
+		"key": "Payment method:"
+	},
+	{
+		"key": "Payment methods"
+	},
+	{
+		"key": "Pending / on hold background"
+	},
+	{
+		"key": "Pending / on hold text"
+	},
+	{
+		"key": "Pending payment"
+	},
+	{
+		"key": "Personal information"
+	},
+	{
+		"key": "Phone"
+	},
+	{
+		"key": "PHP"
+	},
+	{
+		"key": "Pick a component, or turn on \"Select in preview\" and click it in the preview."
+	},
+	{
+		"key": "Pills"
+	},
+	{
+		"key": "Placed on %s"
+	},
+	{
+		"key": "Placeholder"
+	},
+	{
+		"key": "Placeholder background"
+	},
+	{
+		"key": "Plain"
+	},
+	{
+		"key": "Plan"
+	},
+	{
+		"key": "Please enter your current password."
+	},
+	{
+		"key": "Please enter your password."
+	},
+	{
+		"key": "Please enter your username or email address. You will receive a link to create a new password via email."
+	},
+	{
+		"key": "Please provide a valid email address."
+	},
+	{
+		"key": "Posts"
+	},
+	{
+		"key": "Present"
+	},
+	{
+		"key": "Presets"
+	},
+	{
+		"key": "Preview colors"
+	},
+	{
+		"key": "Previous page"
+	},
+	{
+		"key": "Previous versions"
+	},
+	{
+		"key": "Primary"
+	},
+	{
+		"key": "Primary (hover)"
+	},
+	{
+		"key": "Primary background"
+	},
+	{
+		"key": "Primary background (hover)"
+	},
+	{
+		"key": "Primary text"
+	},
+	{
+		"key": "Privacy policy"
+	},
+	{
+		"key": "Problem"
+	},
+	{
+		"key": "Processing"
+	},
+	{
+		"key": "Processing background"
+	},
+	{
+		"key": "Processing text"
+	},
+	{
+		"key": "Profile picture"
+	},
+	{
+		"key": "Profile picture updated."
+	},
+	{
+		"key": "Profile pictures are disabled."
+	},
+	{
+		"key": "Published"
+	},
+	{
+		"key": "Quantity"
+	},
+	{
+		"key": "Re-enter new password"
+	},
+	{
+		"key": "Recent orders"
+	},
+	{
+		"key": "Recent orders shown"
+	},
+	{
+		"key": "Recommended for single-color SVG icons."
+	},
+	{
+		"key": "Recurring total"
+	},
+	{
+		"key": "Redo"
+	},
+	{
+		"key": "Refunded"
+	},
+	{
+		"key": "Register"
+	},
+	{
+		"key": "Register to follow your orders and check out faster."
+	},
+	{
+		"key": "Registration is not available."
+	},
+	{
+		"key": "Related orders"
+	},
+	{
+		"key": "Remember me"
+	},
+	{
+		"key": "Remove"
+	},
+	{
+		"key": "Remove every Account Genius setting, tab and uploaded icon when the plugin is deleted."
+	},
+	{
+		"key": "Remove picture"
+	},
+	{
+		"key": "Remove this tab?"
+	},
+	{
+		"key": "Render mode"
+	},
+	{
+		"key": "Renew"
+	},
+	{
+		"key": "Renew license"
+	},
+	{
+		"key": "Replace"
+	},
+	{
+		"key": "Replace the My Account page"
+	},
+	{
+		"key": "Requires: %s.",
+		"note": "translators: %s: comma-separated list of required plugins."
+	},
+	{
+		"key": "Reset"
+	},
+	{
+		"key": "Reset done."
+	},
+	{
+		"key": "Reset password"
+	},
+	{
+		"key": "Reset settings"
+	},
+	{
+		"key": "Reset the configuration?"
+	},
+	{
+		"key": "Reset to defaults"
+	},
+	{
+		"key": "Restore"
+	},
+	{
+		"key": "Restoring a version discards your unsaved changes (you can still undo)."
+	},
+	{
+		"key": "Review icon"
+	},
+	{
+		"key": "Right sidebar"
+	},
+	{
+		"key": "roles"
+	},
+	{
+		"key": "Round shapes, pill buttons and a violet accent."
+	},
+	{
+		"key": "Row background (hover)"
+	},
+	{
+		"key": "Row border"
+	},
+	{
+		"key": "Sand"
+	},
+	{
+		"key": "Save"
+	},
+	{
+		"key": "Save address"
+	},
+	{
+		"key": "Save changes"
+	},
+	{
+		"key": "Saved"
+	},
+	{
+		"key": "Saved versions"
+	},
+	{
+		"key": "Screen shown in the preview"
+	},
+	{
+		"key": "Scrolling tabs"
+	},
+	{
+		"key": "Search icons"
+	},
+	{
+		"key": "Secondary"
+	},
+	{
+		"key": "Secondary (hover)"
+	},
+	{
+		"key": "Secondary background"
+	},
+	{
+		"key": "Secondary background (hover)"
+	},
+	{
+		"key": "Secondary text"
+	},
+	{
+		"key": "Select an option…"
+	},
+	{
+		"key": "Select in preview"
+	},
+	{
+		"key": "Serif"
+	},
+	{
+		"key": "Set a new password"
+	},
+	{
+		"key": "Settings"
+	},
+	{
+		"key": "Settings saved."
+	},
+	{
+		"key": "Shadow"
+	},
+	{
+		"key": "Shape"
+	},
+	{
+		"key": "Shipping address"
+	},
+	{
+		"key": "Shipping:"
+	},
+	{
+		"key": "Shortcut"
+	},
+	{
+		"key": "Shortcuts"
+	},
+	{
+		"key": "Show a \"Back to store\" link in Canvas mode"
+	},
+	{
+		"key": "Show password"
+	},
+	{
+		"key": "Show the Account Genius panel instead of the WooCommerce templates."
+	},
+	{
+		"key": "Show the customer card in the navigation"
+	},
+	{
+		"key": "Show WooCommerce Subscriptions in the panel design, with every action the customer can take."
+	},
+	{
+		"key": "Showing the first results; refine the search to find more icons."
+	},
+	{
+		"key": "Size"
+	},
+	{
+		"key": "Skipped (invalid):"
+	},
+	{
+		"key": "Slanted band"
+	},
+	{
+		"key": "Small"
+	},
+	{
+		"key": "Soft"
+	},
+	{
+		"key": "Some appearance values are invalid."
+	},
+	{
+		"key": "Some fields are invalid."
+	},
+	{
+		"key": "Some settings are invalid."
+	},
+	{
+		"key": "Some tab icons had no match in the new icon library and now use a placeholder. Review them on the Navigation screen."
+	},
+	{
+		"key": "Some tabs are invalid."
+	},
+	{
+		"key": "Something went wrong"
+	},
+	{
+		"key": "Something went wrong while handling the request."
+	},
+	{
+		"key": "Spacing"
+	},
+	{
+		"key": "Spacing scale"
+	},
+	{
+		"key": "Start date"
+	},
+	{
+		"key": "Start from a look, then adjust colors, shapes and components. Applying a preset replaces your current style changes."
+	},
+	{
+		"key": "Status"
+	},
+	{
+		"key": "Strong"
+	},
+	{
+		"key": "Styles"
+	},
+	{
+		"key": "Subscription"
+	},
+	{
+		"key": "Subscription #%s"
+	},
+	{
+		"key": "Subscription not found."
+	},
+	{
+		"key": "Subscriptions"
+	},
+	{
+		"key": "Subscriptions you buy appear here."
+	},
+	{
+		"key": "Subtotal:"
+	},
+	{
+		"key": "Success"
+	},
+	{
+		"key": "Success background"
+	},
+	{
+		"key": "Success border"
+	},
+	{
+		"key": "Success color"
+	},
+	{
+		"key": "Sunglasses"
+	},
+	{
+		"key": "Surface"
+	},
+	{
+		"key": "Suspend"
+	},
+	{
+		"key": "SVG files are cleaned on the server before they are stored."
+	},
+	{
+		"key": "SVG icons must be smaller than 200 KB."
+	},
+	{
+		"key": "SVG up to 200 KB, PNG or WebP up to 1 MB"
+	},
+	{
+		"key": "System sans-serif"
+	},
+	{
+		"key": "System status"
+	},
+	{
+		"key": "Table"
+	},
+	{
+		"key": "Tables"
+	},
+	{
+		"key": "Tablet"
+	},
+	{
+		"key": "Tabs that use it will show a placeholder icon."
+	},
+	{
+		"key": "Text"
+	},
+	{
+		"key": "Text on primary"
+	},
+	{
+		"key": "Text on secondary"
+	},
+	{
+		"key": "Text, HTML or shortcodes"
+	},
+	{
+		"key": "Texts and shortcuts of the dashboard widgets."
+	},
+	{
+		"key": "The \"%s\" tab can be hidden but not removed.",
+		"note": "translators: %s: tab label"
+	},
+	{
+		"key": "The Account Genius admin app has not been built. Run \"npm run build:app\" in the plugin directory, or install a release package."
+	},
+	{
+		"key": "The browser did not allow copying. Select the rows and copy them by hand."
+	},
+	{
+		"key": "The customer panel appears here on the My Account page."
+	},
+	{
+		"key": "The customer panel of the My Account page."
+	},
+	{
+		"key": "The data will be deleted with the plugin."
+	},
+	{
+		"key": "The data will be kept when the plugin is deleted."
+	},
+	{
+		"key": "The environment Account Genius runs in."
+	},
+	{
+		"key": "The file could not be uploaded."
+	},
+	{
+		"key": "The file is larger than %s KB."
+	},
+	{
+		"key": "The file is not a usable SVG icon."
+	},
+	{
+		"key": "The file is not valid JSON."
+	},
+	{
+		"key": "The following addresses will be used on the checkout page by default."
+	},
+	{
+		"key": "The license gives access to updates and previous versions. Every feature works without it."
+	},
+	{
+		"key": "The license key was refused."
+	},
+	{
+		"key": "The My Account page could not be shown here. A security plugin, a redirect or a page cache may block it."
+	},
+	{
+		"key": "The picture must be smaller than %d KB.",
+		"note": "translators: %d: size limit in KB"
+	},
+	{
+		"key": "The plugin files are replaced by this version. Settings are kept."
+	},
+	{
+		"key": "The preview did not load"
+	},
+	{
+		"key": "The product keys of the distribution service are missing from this build. Updates are paused; every feature keeps working."
+	},
+	{
+		"key": "The request body must be a JSON object."
+	},
+	{
+		"key": "The request failed."
+	},
+	{
+		"key": "The value does not have the expected format."
+	},
+	{
+		"key": "The version 2 icon of this tab had no match in the new library:"
+	},
+	{
+		"key": "Theme"
+	},
+	{
+		"key": "This cannot be undone. Export your settings first if you may need them."
+	},
+	{
+		"key": "This element has no style options of its own. Use Styles to change colors, fonts and corners."
+	},
+	{
+		"key": "This email address is already registered."
+	},
+	{
+		"key": "This field is required."
+	},
+	{
+		"key": "This file has no Account Genius appearance."
+	},
+	{
+		"key": "This file is not an Account Genius export."
+	},
+	{
+		"key": "This page does not exist in your account."
+	},
+	{
+		"key": "This password reset link is invalid or has expired. Request a new one."
+	},
+	{
+		"key": "This payment method was successfully set as your default."
+	},
+	{
+		"key": "This screen has no sample data in the preview."
+	},
+	{
+		"key": "This will be how your name will be displayed in the account section and in reviews."
+	},
+	{
+		"key": "Title"
+	},
+	{
+		"key": "Toasts"
+	},
+	{
+		"key": "Too many attempts. Please wait a moment and try again."
+	},
+	{
+		"key": "Tools"
+	},
+	{
+		"key": "Top center"
+	},
+	{
+		"key": "Top left"
+	},
+	{
+		"key": "Top right"
+	},
+	{
+		"key": "Top tabs"
+	},
+	{
+		"key": "Total"
+	},
+	{
+		"key": "Total spent"
+	},
+	{
+		"key": "Total:"
+	},
+	{
+		"key": "Transition duration"
+	},
+	{
+		"key": "Try again"
+	},
+	{
+		"key": "Try another status."
+	},
+	{
+		"key": "Turn optional features on or off."
+	},
+	{
+		"key": "Type"
+	},
+	{
+		"key": "Typography"
+	},
+	{
+		"key": "Unavailable"
+	},
+	{
+		"key": "Undo"
+	},
+	{
+		"key": "Unknown address type."
+	},
+	{
+		"key": "Unknown settings module."
+	},
+	{
+		"key": "Unlimited downloads"
+	},
+	{
+		"key": "Update now"
+	},
+	{
+		"key": "Updates"
+	},
+	{
+		"key": "Upload a JPG, PNG, GIF or WebP image."
+	},
+	{
+		"key": "Upload an icon file or paste SVG code."
+	},
+	{
+		"key": "Upload file"
+	},
+	{
+		"key": "Upload your own icons on the Icons screen."
+	},
+	{
+		"key": "Uppercase"
+	},
+	{
+		"key": "Use {name} for the customer first name. Empty: \"Hello, {name}\"."
+	},
+	{
+		"key": "Use a CSS length such as 72rem or 1200px."
+	},
+	{
+		"key": "Use a CSS length such as 8px, 0.5rem or 150ms."
+	},
+	{
+		"key": "Use a hex color (#1f2937), rgb() or transparent."
+	},
+	{
+		"key": "Use them in the navigation and in the dashboard shortcuts."
+	},
+	{
+		"key": "Use this image"
+	},
+	{
+		"key": "Username"
+	},
+	{
+		"key": "Username is required."
+	},
+	{
+		"key": "Username or email"
+	},
+	{
+		"key": "Username or email address"
+	},
+	{
+		"key": "Value source"
+	},
+	{
+		"key": "Version"
+	},
+	{
+		"key": "Version %s installed. Reloading…"
+	},
+	{
+		"key": "Version %s is available."
+	},
+	{
+		"key": "Version 2 migration"
+	},
+	{
+		"key": "Version not found."
+	},
+	{
+		"key": "Version restored."
+	},
+	{
+		"key": "Versions appear here after you save the appearance."
+	},
+	{
+		"key": "Very weak"
+	},
+	{
+		"key": "View"
+	},
+	{
+		"key": "View all"
+	},
+	{
+		"key": "View customer panel"
+	},
+	{
+		"key": "Visible"
+	},
+	{
+		"key": "Visible to"
+	},
+	{
+		"key": "Warm tones, serif type and uppercase buttons."
+	},
+	{
+		"key": "Warning"
+	},
+	{
+		"key": "Warning background"
+	},
+	{
+		"key": "Warning border"
+	},
+	{
+		"key": "Warning color"
+	},
+	{
+		"key": "We are preparing your order."
+	},
+	{
+		"key": "Weak"
+	},
+	{
+		"key": "Weight"
+	},
+	{
+		"key": "Welcome message"
+	},
+	{
+		"key": "Welcome title"
+	},
+	{
+		"key": "What customers see when they open their account."
+	},
+	{
+		"key": "What to reset"
+	},
+	{
+		"key": "Where and how the customer panel appears."
+	},
+	{
+		"key": "Where and how the panel replaces the My Account page."
+	},
+	{
+		"key": "Widgets"
+	},
+	{
+		"key": "Width"
+	},
+	{
+		"key": "WooCommerce"
+	},
+	{
+		"key": "WooCommerce endpoints keep their slug from the WooCommerce settings."
+	},
+	{
+		"key": "Wool scarf"
+	},
+	{
+		"key": "WordPress"
+	},
+	{
+		"key": "You are already signed in."
+	},
+	{
+		"key": "You are not allowed to manage Account Genius."
+	},
+	{
+		"key": "You cannot install plugin versions."
+	},
+	{
+		"key": "You cannot update plugins."
+	},
+	{
+		"key": "You have not set up this address yet."
+	},
+	{
+		"key": "You have the latest version."
+	},
+	{
+		"key": "You have unsaved appearance changes. Leave without saving?"
+	},
+	{
+		"key": "You have unsaved changes."
+	},
+	{
+		"key": "You have unsaved changes. Leave this screen and discard them?"
+	},
+	{
+		"key": "Your current password is incorrect."
+	},
+	{
+		"key": "Your icons"
+	},
+	{
+		"key": "Your license could not be verified. Updates are paused until the next successful check."
+	},
+	{
+		"key": "Your license has expired, but this site is still receiving updates. Renew it to keep them coming."
+	},
+	{
+		"key": "Your license has expired. New versions are still announced here, but installing them needs an active license."
+	},
+	{
+		"key": "Your license has expired. Renew it to receive updates again; every feature keeps working."
+	},
+	{
+		"key": "Your license is not valid for this site. Check the key to receive updates again."
+	},
+	{
+		"key": "Your order is on its way."
+	},
+	{
+		"key": "Your password has been reset successfully."
+	},
+	{
+		"key": "Your session expired. Reload the page and try again."
+	},
+	{
+		"key": "Your version 2 settings were imported"
+	}
+]

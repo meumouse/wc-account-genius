@@ -1,0 +1,66 @@
+<?xml version="1.0"?>
+<ruleset name="Account Genius">
+	<description>WordPress Coding Standards and PHP 8.1 compatibility for Account Genius.</description>
+
+	<file>./admin/src</file>
+	<file>./wc-account-genius.php</file>
+	<file>./uninstall.php</file>
+
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="6.8"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress-Extra">
+		<!-- PSR-4: file names match class names (Studly_Snake_Case.php). -->
+		<exclude name="WordPress.Files.FileName"/>
+		<!-- Hooks follow the Account_Genius/Area/Name convention. -->
+		<exclude name="WordPress.NamingConventions.ValidHookName"/>
+		<!-- Short ternaries and PHP 8 syntax are allowed. -->
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<!-- Closures registered as hook callbacks are fine. -->
+		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
+		<!-- House style (shared with other MeuMouse plugins): single-line associative arrays,
+		     `function() {` closures and array( ... ) arguments that open on the call line. -->
+		<exclude name="WordPress.Arrays.ArrayDeclarationSpacing.AssociativeArrayFound"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature.MultipleArguments"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature.CloseBracketLine"/>
+		<exclude name="PEAR.Functions.FunctionCallSignature.ContentAfterOpenBracket"/>
+		<exclude name="Squiz.Functions.MultiLineFunctionDeclaration.SpaceAfterFunction"/>
+	</rule>
+
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="manage_account_genius"/>
+				<element value="manage_woocommerce"/>
+				<element value="view_order"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wc-account-genius"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="account_genius"/>
+				<element value="MeuMouse\Account_Genius"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

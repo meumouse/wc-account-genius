@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main, v3]
+  pull_request:
+
+jobs:
+  php:
+    name: PHP (8.1)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --no-interaction --no-progress
+        working-directory: admin
+      - name: Syntax check
+        run: node scripts/lint-php.mjs --php=php
+      - name: Coding standards
+        run: composer run phpcs
+        working-directory: admin
+
+  app:
+    name: Vue apps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm run test:app
+      - run: npm run build:app

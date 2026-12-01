@@ -1,0 +1,56 @@
+@import "./tailwind.css";
+
+@source "../admin";
+@source "../shared";
+
+/*
+ * MeuMouse admin design system (shared with Joinotify). The customer components get the admin look
+ * from Appearance\Admin_Theme (printed on #ag-admin); these scales serve the admin layout pieces in
+ * src/admin/ui. Admin entry only: the customer stylesheet never sees them.
+ */
+@theme {
+  --color-primary-50: #e4eef6;
+  --color-primary-100: #d3e6f6;
+  --color-primary-200: #b2d7f8;
+  --color-primary-300: #90c8f9;
+  --color-primary-400: #6fb9fa;
+  --color-primary-500: #4daafc;
+  --color-primary-600: #2c9bfd;
+  --color-primary-700: #0a8cff;
+  --color-primary-800: #0267bf;
+  --color-primary-900: #053763;
+  --color-primary-950: #072036;
+
+  --color-shell-50: #f4f7fb;
+  --color-shell-100: #e8eef8;
+  --color-shell-200: #cddcf1;
+  --color-shell-300: #a7c2e5;
+  --color-shell-400: #7aa1d1;
+  --color-shell-500: #4a78b4;
+  --color-shell-600: #32558a;
+  --color-shell-700: #27436b;
+  --color-shell-800: #1f3656;
+  --color-shell-900: #17253d;
+
+  --color-ink: #102033;
+
+  /* Account Genius brand (logo). */
+  --color-brand-blue: #008aff;
+  --color-brand-magenta: #f12bf2;
+  --color-brand-navy: #021b8d;
+  --color-brand-ink: #1c2a39;
+
+  --shadow-soft: 0 18px 50px rgb(16 32 51 / 0.12);
+  --shadow-toast: 0 0.275rem 1.25rem rgb(11 15 25 / 0.05), 0 0.25rem 0.5625rem rgb(11 15 25 / 0.03);
+}
+
+#ag-admin {
+  /* Off switch track: the border color is too faint on white for a control. */
+  --ag-switch-off-bg: #cbd5e1;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  color: var(--ag-color-text);
+  line-height: 1.5;
+  margin-top: 1rem;
+  -webkit-font-smoothing: antialiased;
+}
