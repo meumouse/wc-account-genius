@@ -2,6 +2,7 @@
 import { mount } from '@vue/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { nextTick } from 'vue';
+import Carousel from './Carousel.vue';
 import ChartBar from './ChartBar.vue';
 import ChartDonut from './ChartDonut.vue';
 import CopyValue from './CopyValue.vue';
@@ -105,6 +106,64 @@ describe('CopyValue', () => {
 
     expect(writeText).toHaveBeenCalledWith('AB123BR');
     expect(wrapper.get('[aria-live="polite"]').text()).toBe('Copied');
+  });
+});
+
+describe('Carousel', () => {
+  let frames: FrameRequestCallback[] = [];
+
+  beforeEach(() => {
+    frames = [];
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        observe(): void {}
+
+        disconnect(): void {}
+      },
+    );
+    vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => frames.push(callback));
+    vi.stubGlobal('cancelAnimationFrame', () => undefined);
+  });
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  /** happy-dom does not lay out: give the track a size and scroll position, and each slide its place. */
+  async function scrollTo(track: HTMLElement, scrollLeft: number): Promise<void> {
+    Object.defineProperties(track, { clientWidth: { value: 300, configurable: true }, scrollWidth: { value: 900, configurable: true }, scrollLeft: { value: scrollLeft, configurable: true } });
+    Array.from(track.children).forEach((slide, index) => {
+      (slide as HTMLElement).getBoundingClientRect = () => ({ left: index * 300 - scrollLeft }) as DOMRect;
+    });
+    track.dispatchEvent(new Event('scroll'));
+    frames.splice(0).forEach((callback) => callback(0));
+    await nextTick();
+  }
+
+  const slots = { default: '<div>One</div><div>Two</div><div>Three</div>' };
+
+  it('shows no dots while nothing overflows', () => {
+    const wrapper = mount(Carousel, { props: { label: 'Overview', controls: 'dots' }, slots });
+
+    expect(wrapper.find('[data-ag-component="carousel-dots"]').exists()).toBe(false);
+    expect(wrapper.attributes('aria-roledescription')).toBeUndefined();
+  });
+
+  it('marks the slide in view with a dot', async () => {
+    const wrapper = mount(Carousel, { props: { label: 'Overview', controls: 'dots' }, slots });
+    const track = wrapper.get('[role="region"] > div').element as HTMLElement;
+    const active = () => wrapper.findAll('[data-ag-component="carousel-dots"] > span').findIndex((dot) => dot.attributes('data-ag-active') !== undefined);
+
+    await scrollTo(track, 0);
+
+    expect(wrapper.findAll('[data-ag-component="carousel-dots"] > span')).toHaveLength(3);
+    expect(wrapper.get('[data-ag-component="carousel-dots"]').attributes('aria-hidden')).toBe('true');
+    expect(active()).toBe(0);
+
+    await scrollTo(track, 300);
+    expect(active()).toBe(1);
+
+    await scrollTo(track, 600);
+    expect(active()).toBe(2);
   });
 });
 

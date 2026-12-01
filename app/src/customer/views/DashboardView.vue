@@ -191,18 +191,20 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
 
           <!--
             Narrow containers: a swipeable row where each card takes the width minus a 10% peek of the
-            next one ((100% - gap) / 1.1), snapping card by card. The 0.25rem padding (cancelled by the
-            negative margin) keeps the card shadows from being clipped by the scroll box. From @md on it
-            is the regular grid.
+            next one ((100% - gap) / 1.1), snapping card by card, with dots marking the card in view. The
+            0.25rem padding (cancelled by the negative margin) keeps the card shadows from being clipped
+            by the scroll box. From @md on it is the regular grid and the dots hide.
           -->
-          <div
+          <Carousel
             v-else-if="widget === 'stats'"
-            :class="[
+            :label="__('Overview')"
+            controls="dots"
+            :track-class="[
               'ag:-m-1 ag:flex ag:snap-x ag:snap-mandatory ag:scroll-px-1 ag:gap-4 ag:overflow-x-auto ag:overscroll-x-contain ag:p-1 ag:[scrollbar-width:none] ag:motion-safe:scroll-smooth',
               'ag:*:shrink-0 ag:*:basis-[calc((100%-1rem)/1.1)] ag:*:snap-start',
               'ag:@md:m-0 ag:@md:grid ag:@md:grid-cols-2 ag:@md:overflow-visible ag:@md:p-0 ag:@4xl:grid-cols-4',
-              span(widget),
             ]"
+            :class="span(widget)"
             data-ag-widget="stats"
           >
             <template v-if="loading || !data"><Skeleton v-for="n in 4" :key="n" height="8.5rem" rounded="card" /></template>
@@ -224,7 +226,7 @@ const span = (widget: string) => layout.value[widget] ?? spans[12];
                 :hint="data.stats.pending_payment ? __('Orders you can still pay') : __('Nothing pending')"
               />
             </template>
-          </div>
+          </Carousel>
 
           <Card v-else-if="widget === 'attention' && data && data.attention.length" :class="span(widget)" :title="sectionTitle(sectionOf(widget)?.props ?? {}, __('Needs your attention'))" data-ag-widget="attention">
             <List :items="attention" />
