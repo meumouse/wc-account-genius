@@ -90,7 +90,7 @@ uninstall.php              Caps and events always; data only with general.delete
 tests/                     PHP harnesses run inside the dev site (run.php + *-test.php)
 app/                       Vue 3 + TypeScript + Vite + Tailwind CSS 4 (npm workspace of the root package)
   build/                   Vite plugins (boxicons-catalog.ts → dist/icons/boxicons.json)
-  src/admin/               Admin entry: main.ts, App.vue, router (hash), pages/
+  src/admin/               Admin entry: main.ts, App.vue, router (query string), pages/
   src/customer/            Customer entry: main.ts, App.vue, router (history), stores/, layouts/,
                            components/, views/ (+ views/auth/), extensions.ts (window.accountGenius)
   src/site-menu/           Site menu entry (no Vue): menu.ts, behavior of the PHP-rendered account menu
@@ -146,7 +146,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   arbitrary-value utilities: `ag:bg-(--ag-button-primary-bg)`, `ag:[font-weight:var(--ag-button-font-weight)]`.
   A new visual property means: a Component_Schema entry + the utility in the component. Each
   component lists its `targets` (the `data-ag-component` names it styles) for click-to-edit.
-- **Visual customizer** (admin `#/appearance`): presets (`Preset_Registry`, filter
+- **Visual customizer** (admin `&tab=appearance`): presets (`Preset_Registry`, filter
   `Account_Genius/Appearance/Presets`) replace the overrides; every save is a version
   (`History`, last 20, `account_genius_appearance_history`). The preview is the real My Account page in
   an iframe (`?ag_preview=<nonce>`, `FrontendPreview`) with sample data (`Preview_Data`, same shapes
@@ -217,8 +217,16 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   there is no room and is teleported to the portal; colors from `--ag-tooltip-*`. `AgIconButton`
   shows its `label` as a tooltip already (`tooltip` prop: side or `false`). Pass `:describe="false"`
   when the text repeats the control's accessible name; otherwise it becomes its description.
-- Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes use
-  the hash.
+- Customer routes use `createWebHistory(baseUrl)` over the real My Account URLs; admin routes live
+  in the query string of the wp-admin screen (`router/queryHistory.ts`: the route
+  `/features?module=google_login` is `admin.php?page=account-genius&tab=features&module=google_login`;
+  `#/…` URLs of 3.0.x are rewritten on load). Screen state worth linking to is a query argument read
+  through `useQueryParam()` (`composables/useQueryState.ts`: writes replace the history entry, defaults
+  stay out of the URL, query changes never ask about drafts): `module` (Features dialog), `edit` /
+  `add` (Navigation tab editor), `panel`, `component`, `scheme`, `preview`, `device`, `colors`,
+  `dialog=history` (appearance editor) and, on any screen, `field=<setting key>`, which scrolls to and
+  highlights that setting row (`data-ag-setting`). PHP links build them with
+  `Admin\Menu::url( 'settings', array( 'tab' => 'features', 'module' => 'google_login' ) )`.
 - **Admin panel** (`src/admin`): `Admin\Menu` registers the top-level **Account Genius** menu with
   three wp-admin screens (Settings `account-genius`, Tools `account-genius-tools`, License
   `account-genius-license`). Each mounts the same app with `data-page`; `screen.ts` reads it
@@ -227,7 +235,7 @@ lists every hook and the JavaScript APIs, docs/compatibility.md the theme and pl
   in `api.ts`. Module settings render from their PHP schema through `schema/SchemaForm.vue` and
   `ModuleSettingsCard` (save, discard, 422 field errors): adding a setting needs no Vue code. Field
   types map to components in `schema/registry.ts`. Optional modules (core and add-on) live on the
-  Features screen (`#/features`, `pages/FeaturesPage.vue`): one `FeatureCard` each (switch, then a
+  Features screen (`&tab=features`, `pages/FeaturesPage.vue`): one `FeatureCard` each (switch, then a
   "Configure" dialog with the module's schema, like the Joinotify integrations; brand logos such as
   `GoogleMark` and `WhatsappMark` replace the icon through `featureMarks.ts`); the draft lives in
   the card (`composables/useModuleSettings.ts`, shared with `ModuleSettingsCard`), so the save bar sees it

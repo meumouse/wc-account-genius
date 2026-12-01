@@ -26,10 +26,11 @@ const stacked = ['repeater', 'list', 'object'];
     :group="groups.includes(field.type)"
     :stacked="stacked.includes(field.type)"
     data-ag-field="row"
+    :data-ag-setting="field.key"
   >
     <component :is="component" v-model="model" :field="field" :label="field.label" />
   </FieldRow>
-  <AgFormField v-else :label="field.label" :hint="field.description" :error="error" :required="field.required" :group="groups.includes(field.type)">
+  <AgFormField v-else :data-ag-setting="field.key" :label="field.label" :hint="field.description" :error="error" :required="field.required" :group="groups.includes(field.type)">
     <component :is="component" v-model="model" :field="field" :label="field.label" />
   </AgFormField>
 </template>

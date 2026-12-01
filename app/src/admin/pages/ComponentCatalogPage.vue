@@ -42,7 +42,7 @@ import { __, sprintf } from '@/shared/i18n';
 import { useToasts } from '@/shared/composables/useToasts';
 
 /**
- * Internal catalog of the component library (`#/components`, not in the menu): every component in
+ * Internal catalog of the component library (`&tab=components`, not in the menu): every component in
  * its states, for visual review and theme checks.
  */
 const toasts = useToasts();

@@ -1,6 +1,7 @@
-import { createRouter, createWebHashHistory, type RouteRecordRaw } from 'vue-router';
+import { createRouter, type RouteRecordRaw } from 'vue-router';
 import { __ } from '@/shared/i18n';
 import { currentPage, pageUrl, type AdminPage } from '../screen';
+import { createQueryHistory } from './queryHistory';
 
 export interface AdminScreen {
   name: string;
@@ -34,8 +35,9 @@ export const pageScreens: Record<Exclude<AdminPage, 'settings'>, AdminScreen> = 
 export const pageRoutes: AdminScreen[] = currentPage === 'settings' ? screens : [pageScreens[currentPage]];
 
 /**
- * Admin routes live in the hash: the WordPress screen URL (admin.php?page=account-genius…) stays fixed.
- * Tools and License used to be sections of the Settings screen; their old hashes open the new screens.
+ * Admin routes live in the query string of the wp-admin screen (`createQueryHistory()`): the route
+ * `/features?module=google_login` is `admin.php?page=account-genius&tab=features&module=google_login`.
+ * Tools and License used to be sections of the Settings screen; their old URLs open the new screens.
  */
 export function createAdminRouter() {
   const routes: RouteRecordRaw[] = pageRoutes.map((screen) => ({ name: screen.name, path: screen.path, component: screen.component!, meta: { wide: screen.wide === true } }));
@@ -63,8 +65,9 @@ export function createAdminRouter() {
   routes.push({ path: '/:pathMatch(.*)*', redirect: '/' });
 
   return createRouter({
-    history: createWebHashHistory(),
+    history: createQueryHistory(),
     routes,
-    scrollBehavior: () => ({ top: 0 }),
+    // A new screen starts at the top; a query change (a dialog, a panel of the same screen) keeps the scroll.
+    scrollBehavior: (to, from, saved) => saved ?? (to.path === from.path ? false : { top: 0 }),
   });
 }

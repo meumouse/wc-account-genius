@@ -12,6 +12,7 @@ import SiteMenuCard from '../components/SiteMenuCard.vue';
 import TabEditor from '../components/TabEditor.vue';
 import SectionCard from '../ui/SectionCard.vue';
 import { useScreenForm } from '../composables/useSettingsScreen';
+import { useQueryParam } from '../composables/useQueryState';
 import { adminApi } from '../api';
 import { ApiError } from '@/shared/api/client';
 import { registerIconData } from '@/shared/icons/registry';
@@ -29,8 +30,20 @@ const countSources = ref<{ value: string; label: string }[]>([]);
 const conditions = ref<{ value: string; label: string }[]>([]);
 const loading = ref(true);
 const saving = ref(false);
-const editing = ref<Tab | null>(null);
-const editorOpen = ref(false);
+// The open editor is in the URL: `&edit=<tab id>` for a tab, `&add=content|heading` for a new one.
+const editId = useQueryParam('edit');
+const addType = useQueryParam<'content' | 'heading'>('add', { values: ['content', 'heading'] });
+const editing = computed(() => (editId.value ? (tabs.value.find((tab) => tab.id === editId.value) ?? null) : null));
+const newType = computed<Tab['type']>(() => addType.value || 'content');
+const editorOpen = computed({
+  get: () => !loading.value && (editing.value !== null || addType.value !== ''),
+  set: (value: boolean) => {
+    if (!value) {
+      editId.value = '';
+      addType.value = '';
+    }
+  },
+});
 const removing = ref<Tab | null>(null);
 const dragIndex = ref<number | null>(null);
 
@@ -105,12 +118,9 @@ function onDrop(index: number): void {
   dragIndex.value = null;
 }
 
-const newType = ref<Tab['type']>('content');
-
-function edit(tab: Tab | null, type: Tab['type'] = 'content'): void {
-  editing.value = tab;
-  newType.value = type;
-  editorOpen.value = true;
+function edit(tab: Tab | null, type: 'content' | 'heading' = 'content'): void {
+  editId.value = tab?.id ?? '';
+  addType.value = tab ? '' : type;
 }
 
 /** Removing a tab moves its submenu items up to the top level. */
